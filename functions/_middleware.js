@@ -1,37 +1,33 @@
 // Cloudflare Pages Edge Routing Middleware
-// Transparently routes requests based on hostname (subdomain) or clean URL paths
+// Transparently routes requests based on hostname (subdomain)
 
 export async function onRequest(context) {
-  const url = new URL(context.request.url);
-  const hostname = url.hostname.toLowerCase();
-  const pathname = url.pathname;
+  try {
+    const url = new URL(context.request.url);
+    const hostname = url.hostname.toLowerCase();
+    const pathname = url.pathname;
 
-  // 1. Check if accessed via mail2mail subdomain
-  if (hostname.startsWith('mail2mail.')) {
-    if (pathname === '/' || pathname === '') {
-      url.pathname = '/mail2mail.html';
-      return context.env.ASSETS.fetch(url);
+    // Subdomain routing: rewrite root path to the dedicated product page
+    if (hostname.startsWith('mail2mail.')) {
+      if (pathname === '/' || pathname === '') {
+        const targetUrl = new URL('/mail2mail.html', context.request.url);
+        return await context.env.ASSETS.fetch(new Request(targetUrl, context.request));
+      }
     }
-  }
 
-  // 2. Check if accessed via mail2rust subdomain
-  if (hostname.startsWith('mail2rust.')) {
-    if (pathname === '/' || pathname === '') {
-      url.pathname = '/mail2rust.html';
-      return context.env.ASSETS.fetch(url);
+    if (hostname.startsWith('mail2rust.')) {
+      if (pathname === '/' || pathname === '') {
+        const targetUrl = new URL('/mail2rust.html', context.request.url);
+        return await context.env.ASSETS.fetch(new Request(targetUrl, context.request));
+      }
     }
-  }
 
-  // 3. Clean path fallbacks on root domain (guap.ca/mail2mail or guap.ca/mail2rust)
-  if (pathname === '/mail2mail' || pathname === '/mail2mail/') {
-    url.pathname = '/mail2mail.html';
-    return context.env.ASSETS.fetch(url);
+    // Default: allow Cloudflare static asset handling and _redirects rules
+    return await context.next();
+  } catch (err) {
+    return new Response(`Edge Middleware Error: ${err.message}\n${err.stack}`, {
+      status: 500,
+      headers: { 'Content-Type': 'text/plain' }
+    });
   }
-  if (pathname === '/mail2rust' || pathname === '/mail2rust/') {
-    url.pathname = '/mail2rust.html';
-    return context.env.ASSETS.fetch(url);
-  }
-
-  // 4. Fall through to standard asset handling
-  return context.next();
 }
