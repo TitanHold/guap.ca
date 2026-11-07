@@ -1,5 +1,3 @@
-# Cloudflare Pages Clean Route Rewrites
-/mail2mail       /mail2mail.html       200
-/mail2rust       /mail2rust.html       200
-/rust            /mail2rust.html       200
-/python          /mail2mail.html       200
+# Cloudflare Pages Clean Route Redirects
+/python   /mail2mail   302
+/rust     /mail2rust   302
