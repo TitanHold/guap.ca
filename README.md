@@ -1,5 +1,5 @@
 # G.U.A.P. — General Utilities & Application Protocols
-### Modern Engineering Showcase by Andrew Paolucci (`@adpaolucci`)
+### Modern Software Showcase by Andrew Paolucci (`@adpaolucci`)
 
 > Official public web hub and deep-dive technical documentation for **mail2mail** and **mail2rust** email forensic & migration software suites.
 
