@@ -7,6 +7,12 @@
   <meta name="description" content="GUAP: General Utilities &amp; Application Protocols. Systems architecture, high-fidelity data migration, and open-source applications developed by Andrew Paolucci (@adpaolucci).">
   
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%236366f1'/><stop offset='100%' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230a0d14'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23g)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='56' fill='url(%23g)' text-anchor='middle'>G</text></svg>">
+    <link rel="canonical" href="https://guap.ca/">
+  <meta name="author" content="Andrew Paolucci">
+  <meta name="keywords" content="GUAP, mail2mail, mail2rust, email migration, PST converter, MBOX to PST, EML to PST, Rust email parser, forensic email migration, Andrew Paolucci">
+  <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
+  <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
+
   <meta property="og:site_name" content="GUAP.CA">
   <meta property="og:title" content="GUAP.CA — General Utilities &amp; Application Protocols | Andrew Paolucci">
   <meta property="og:description" content="Systems architecture, high-fidelity email and binary migration, and open-source applications developed by Andrew Paolucci.">
@@ -752,6 +758,35 @@
       .portal-text { text-align: center; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://guap.ca/#website",
+        "url": "https://guap.ca/",
+        "name": "GUAP.CA — General Utilities & Application Protocols",
+        "description": "High-fidelity systems architecture, zero-data-loss email migration, and open-source applications developed by Andrew Paolucci.",
+        "publisher": {
+          "@id": "https://guap.ca/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://guap.ca/#author",
+        "name": "Andrew Paolucci",
+        "url": "https://guap.ca/",
+        "sameAs": [
+          "https://github.com/adpaolucci"
+        ],
+        "jobTitle": "Lead Software Developer & Systems Programmer",
+        "knowsAbout": ["Rust", "Python", "Email Forensics", "MS-PST", "MAPI", "Binary Container Formats", "Zero-Data-Loss Migration"]
+      }
+    ]
+  }
+  </script>
+
 </head>
 <body>
   <div class="bg-glow-container">
@@ -1205,5 +1240,8 @@
       });
     }
   </script>
+  <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
+
 </body>
 </html>
