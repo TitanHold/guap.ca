@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUAP.CA — General Utilities &amp; Application Protocols | Andrew Paolucci</title>
+  <meta name="description" content="GUAP: General Utilities &amp; Application Protocols. Systems architecture, high-fidelity data migration, and open-source applications engineered by Andrew Paolucci (@adpaolucci).">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #0a0d14;
+      --bg-secondary: #0f1422;
+      --bg-card: rgba(18, 24, 38, 0.75);
+      --bg-card-hover: rgba(26, 34, 54, 0.85);
+      --bg-card-elevated: #161e31;
+      --bg-code: #07090e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.15);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --text-light: #e2e8f0;
+      --rust-color: #f97316;
+      --rust-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+      --rust-glow: rgba(249, 115, 22, 0.25);
+      --python-color: #38bdf8;
+      --python-gradient: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+      --python-glow: rgba(56, 189, 248, 0.25);
+      --accent-purple: #a855f7;
+      --accent-green: #10b981;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Outfit', var(--font-sans);
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+      --transition-fast: 0.15s ease;
+      --transition-normal: 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    .bg-glow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.22;
+    }
+
+    .glow-orb-1 {
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, #f97316 0%, transparent 70%);
+      top: -200px;
+      right: -150px;
+    }
+
+    .glow-orb-2 {
+      width: 750px;
+      height: 750px;
+      background: radial-gradient(circle, #0284c7 0%, transparent 70%);
+      bottom: 10%;
+      left: -200px;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    a {
+      color: var(--rust-color);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover {
+      color: #fb923c;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 0;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 13, 20, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all var(--transition-normal);
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--rust-color);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-item {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+    }
+
+    .subdomain-nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .subdomain-chip-rust {
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      color: var(--rust-color);
+    }
+
+    .subdomain-chip-rust:hover {
+      background: rgba(249, 115, 22, 0.25);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .subdomain-chip-python {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--python-color);
+    }
+
+    .subdomain-chip-python:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-rust {
+      background: var(--rust-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--rust-glow);
+    }
+
+    .btn-rust:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
+    }
+
+    .btn-python {
+      background: var(--python-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--python-glow);
+    }
+
+    .btn-python:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-medium);
+      color: var(--text-light);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+    }
+
+    .hero-section {
+      padding: 160px 0 90px;
+      text-align: center;
+    }
+
+    .acronym-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: var(--radius-pill);
+      color: var(--rust-color);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .acronym-letters {
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    .hero-title {
+      font-size: 3.8rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 1050px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .gradient-rust {
+      background: var(--rust-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-python {
+      background: var(--python-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 860px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .subdomain-portal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xl);
+      padding: 24px 32px;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .portal-text {
+      text-align: left;
+    }
+
+    .portal-text h4 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .portal-text p {
+      font-size: 0.92rem;
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+
+    .portal-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background: rgba(15, 20, 34, 0.45);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 60px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: block;
+      color: var(--rust-color);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    /* Dual App Cards */
+    .app-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: all var(--transition-normal);
+    }
+
+    .app-card.rust-card {
+      border-top: 4px solid var(--rust-color);
+    }
+
+    .app-card.rust-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(249, 115, 22, 0.15);
+      border-color: rgba(249, 115, 22, 0.4);
+    }
+
+    .app-card.python-card {
+      border-top: 4px solid var(--python-color);
+    }
+
+    .app-card.python-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .card-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-rust {
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--rust-color);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .badge-python {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--python-color);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-subdomain {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid var(--border-medium);
+      font-family: var(--font-mono);
+    }
+
+    .app-card h3 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .app-card p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .stat-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .stat-pill {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .stat-pill-val {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .stat-pill-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Comparison Table */
+    .comparison-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin: 40px 0;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .comparison-table th, .comparison-table td {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .comparison-table th {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .comparison-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .win-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-right: 6px;
+    }
+
+    /* Interactive CLI Section */
+    .cli-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      backdrop-filter: blur(14px);
+    }
+
+    .cli-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .form-select {
+      background: var(--bg-code);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-select:focus {
+      border-color: var(--rust-color);
+    }
+
+    .cli-preview {
+      background: #05070a;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      position: relative;
+    }
+
+    .cli-code {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: #38bdf8;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-light);
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Author Card */
+    .author-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      margin: 40px 0;
+    }
+
+    .author-avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: var(--rust-gradient);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .author-avatar-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--rust-color);
+      font-family: var(--font-heading);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px 0 40px;
+      background: #06080d;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 992px) {
+      .hero-title { font-size: 3rem; }
+      .app-cards-grid { grid-template-columns: 1fr; }
+      .author-card { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.2rem; }
+      .nav-links { display: none; }
+      .subdomain-portal-box { flex-direction: column; text-align: center; }
+      .portal-text { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow-container">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="guap.ca.html" class="brand-link">
+        GUAP<span style="color: var(--rust-color);">.CA</span>
+        <span class="brand-pill">Apps &amp; Protocols</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="mail2rust.guap.ca.html" class="subdomain-nav-chip subdomain-chip-rust">
+          <span>&#9881;</span> mail2rust.guap.ca
+        </a>
+        <a href="mail2mail.guap.ca.html" class="subdomain-nav-chip subdomain-chip-python">
+          <span>&#128013;</span> mail2mail.guap.ca
+        </a>
+        <a href="#benchmarks" class="nav-item">Benchmarks</a>
+        <a href="#cli-builder" class="nav-item">CLI Builder</a>
+        <a href="#about" class="nav-item">About</a>
+      </div>
+
+      <div>
+        <a href="https://github.com/adpaolucci" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 7px 14px; font-size: 0.85rem;">
+          GitHub (@adpaolucci)
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="acronym-badge">
+          <span class="acronym-letters">G.U.A.P.</span> &mdash; General Utilities &amp; Application Protocols
+        </div>
+
+        <h1 class="hero-title">
+          High-Fidelity Systems Architecture &amp; <span class="gradient-rust">Zero-Data-Loss</span> Data Engineering
+        </h1>
+
+        <p class="hero-subtitle">
+          The engineering portal of <strong>Andrew Paolucci</strong>. Dedicated to building resilient, cross-platform container parsers, forensic-grade email migration toolkits, and memory-safe systems software.
+        </p>
+
+        <!-- Subdomain Direct Routing Box -->
+        <div class="subdomain-portal-box">
+          <div class="portal-text">
+            <h4>Explore the Dedicated Application Portals</h4>
+            <p>Full developmental histories, RFC compliance matrices, and downloadable binaries.</p>
+          </div>
+          <div class="portal-buttons">
+            <a href="mail2rust.guap.ca.html" class="btn btn-rust">
+              <span>mail2rust.guap.ca (Pure Rust)</span> &rarr;
+            </a>
+            <a href="mail2mail.guap.ca.html" class="btn btn-python">
+              <span>mail2mail.guap.ca (Python)</span> &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Dual Project Showcase -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Flagship Applications</span>
+          <h2 class="section-title">The Evolution from Python Automation to Pure Rust</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Solving the multi-gigabyte mailbox migration problem with two complementary architectures.
+          </p>
+        </div>
+
+        <div class="app-cards-grid">
+          <!-- mail2rust Card -->
+          <div class="app-card rust-card">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-rust">Pure Rust 1.80+</span>
+                <span class="badge badge-subdomain">mail2rust.guap.ca</span>
+                <span class="badge badge-rust">Zero Outlook</span>
+              </div>
+
+              <h3>mail2rust</h3>
+              <p>
+                An ultra-fast, memory-safe, zero-dependency email migration suite featuring a ground-up pure Rust <strong>[MS-PST]</strong> container engine, conversation thread auto-splitting, and a classic Win32 MMC desktop workbench.
+              </p>
+
+              <div class="stat-pills">
+                <div class="stat-pill">
+                  <div class="stat-pill-val gradient-rust">1,500 – 5,000</div>
+                  <div class="stat-pill-lbl">Emails / Sec Throughput</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-green);">&lt; 30 MB</div>
+                  <div class="stat-pill-lbl">Static Memory Footprint</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: #ffffff;">0</div>
+                  <div class="stat-pill-lbl">Office / Outlook DLLs</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-purple);">70,000+</div>
+                  <div class="stat-pill-lbl">Mutational Fuzz Tests</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+                Runs natively on <strong>Linux</strong>, <strong>macOS Apple Silicon &amp; Intel</strong>, and <strong>Windows</strong> as a single static binary.
+              </div>
+              <div class="card-actions">
+                <a href="mail2rust.guap.ca.html" class="btn btn-rust">
+                  <span>Visit mail2rust.guap.ca</span> &rarr;
+                </a>
+                <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener" class="btn btn-secondary">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- mail2mail Card -->
+          <div class="app-card python-card">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-python">Python 3.9+</span>
+                <span class="badge badge-subdomain">mail2mail.guap.ca</span>
+                <span class="badge badge-python">Windows MAPI</span>
+              </div>
+
+              <h3>mail2mail</h3>
+              <p>
+                The universal multi-format email and mailbox migration toolkit that cured the infamous Outlook COM <code>MSGFLAG_UNSENT</code> draft bug, resolved PST flush corruption, and established the Zero-Data-Loss Standard.
+              </p>
+
+              <div class="stat-pills">
+                <div class="stat-pill">
+                  <div class="stat-pill-val gradient-python">15+ Formats</div>
+                  <div class="stat-pill-lbl">MBOX, EMLX, OLM, MSG, PST</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-green);">100%</div>
+                  <div class="stat-pill-lbl">Zero-Data-Loss Spooling</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: #ffffff;">SQLite WAL</div>
+                  <div class="stat-pill-lbl">Incremental Delta Cache</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-purple);">Ctrl+C Pause</div>
+                  <div class="stat-pill-lbl">Interactive TTY Controller</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+                Production-hardened against 36 GB+ live enterprise archives with complete RFC compliance documentation.
+              </div>
+              <div class="card-actions">
+                <a href="mail2mail.guap.ca.html" class="btn btn-python">
+                  <span>Visit mail2mail.guap.ca</span> &rarr;
+                </a>
+                <a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener" class="btn btn-secondary">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparative Benchmarks Table -->
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Engineering Specifications</span>
+          <h2 class="section-title">Head-to-Head Architectural Comparison</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Evaluating performance, portability, and container capabilities across both implementations.
+          </p>
+        </div>
+
+        <div class="comparison-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">Capability / Metric</th>
+                <th style="width: 40%; color: var(--rust-color);">mail2rust (Pure Rust 1.80+)</th>
+                <th style="width: 35%; color: var(--python-color);">mail2mail (Python 3.9+)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Conversion Throughput</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>1,500 – 5,000 emails/sec</strong> (Zero-copy SIMD)</td>
+                <td>50 – 150 emails/sec (GIL &amp; COM bound)</td>
+              </tr>
+              <tr>
+                <td><strong>Outlook / Office Dependency</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Zero</strong> (Native [MS-PST] NDB/LTP engine)</td>
+                <td>Requires Windows + classic Outlook desktop</td>
+              </tr>
+              <tr>
+                <td><strong>Platform Support</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Linux, macOS (Apple Silicon/Intel), Windows</strong></td>
+                <td>Windows (for PST); Linux/macOS (EML/MBOX only)</td>
+              </tr>
+              <tr>
+                <td><strong>Memory Footprint</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>&lt; 30 MB</strong> static memory</td>
+                <td>200 MB – 2.0 GB (Python GC &amp; COM buffers)</td>
+              </tr>
+              <tr>
+                <td><strong>PST Splitting Mode</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Conversation Thread Clustering</strong></td>
+                <td>Year splitting &amp; sequential byte limits</td>
+              </tr>
+              <tr>
+                <td><strong>Forensic eDiscovery</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Bates Stamping + Merkle Root hash</strong></td>
+                <td>SHA-256 CSV / JSONL audit manifests</td>
+              </tr>
+              <tr>
+                <td><strong>Desktop GUI</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Native Win32 MMC 3-Pane Console</strong> (egui/Rust)</td>
+                <td>CLI-driven architecture</td>
+              </tr>
+              <tr>
+                <td><strong>Live Mailbox Streaming</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Direct IMAP/TLS</strong> (<code>BODY.PEEK[]</code>)</td>
+                <td>Mounted PST &amp; local archives</td>
+              </tr>
+              <tr>
+                <td><strong>Interoperability Contract</strong></td>
+                <td colspan="2" style="text-align: center; color: var(--accent-purple);">
+                  <strong>Shared CROSS_COMPATIBILITY_SPEC</strong> (Standard JSON checkpoints, SQLite WAL, and CSV manifests)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive CLI Generator -->
+    <section class="section section-alt" id="cli-builder">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Tool</span>
+          <h2 class="section-title">Universal Migration Command Generator</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Generate ready-to-run production CLI commands for either engine with 1-click clipboard copy.
+          </p>
+        </div>
+
+        <div class="cli-box">
+          <div class="cli-grid">
+            <div class="form-group">
+              <label class="form-label">Select Engine</label>
+              <select id="engine-select" class="form-select">
+                <option value="rust" selected>mail2rust (Pure Rust — Recommended)</option>
+                <option value="python">mail2mail (Python 3.9+)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Source Format</label>
+              <select id="source-select" class="form-select">
+                <option value="takeout" selected>Google Takeout (.zip)</option>
+                <option value="thunderbird">Thunderbird (ImapMail/Mail)</option>
+                <option value="apple">Apple Mail (.emlx bundle)</option>
+                <option value="olm">Outlook for Mac (.olm)</option>
+                <option value="maildir">Maildir++ (cur/new/tmp)</option>
+                <option value="imap">Live IMAP Server (TLS)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Target Container</label>
+              <select id="target-select" class="form-select">
+                <option value="pst" selected>Outlook PST (.pst)</option>
+                <option value="eml">EML Folder Tree</option>
+                <option value="mbox">Standard MBOX (.mbox.gz)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Splitting Mode</label>
+              <select id="split-select" class="form-select">
+                <option value="none">Single Container</option>
+                <option value="threads" selected>Thread Clustering (20 GB)</option>
+                <option value="year">Split by Year (YYYY)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px;">
+            Generated Terminal Command
+          </div>
+          <div class="cli-preview">
+            <div id="cmd-output" class="cli-code">mail2rust pst "D:\Archive\GoogleTakeout.zip" "D:\Migration\Output.pst" --cluster-threads --max-pst-gb 20 --dedup auto</div>
+            <button id="copy-btn" class="copy-btn">Copy Command</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Author Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="author-card">
+          <div class="author-avatar">
+            <div class="author-avatar-inner">AP</div>
+          </div>
+          <div>
+            <h3>Andrew Paolucci</h3>
+            <div style="color: var(--rust-color); font-weight: 600; font-size: 1.05rem; margin-bottom: 12px;">
+              Creator &amp; Lead Architect &bull; @adpaolucci
+            </div>
+            <p>
+              Software and systems engineer specializing in high-performance binary container architectures, zero-data-loss data pipelines, and forensic data engineering. 
+              Built <strong>mail2mail</strong> and <strong>mail2rust</strong> to eliminate decades of broken email migration tooling through deep protocol compliance and clean-room binary engineering.
+            </p>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="https://github.com/adpaolucci" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.9rem;">
+                GitHub Profile
+              </a>
+              <a href="mailto:andrew@paolucci.ca" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.9rem;">
+                andrew@paolucci.ca
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h4 style="font-size: 1.4rem; margin-bottom: 8px;">GUAP<span style="color: var(--rust-color);">.CA</span></h4>
+          <p style="max-width: 420px; font-size: 0.92rem; color: var(--text-muted);">
+            General Utilities &amp; Application Protocols. Open-source systems software and binary container engineering by Andrew Paolucci.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 48px; flex-wrap: wrap;">
+          <div>
+            <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Subdomains</h5>
+            <ul style="list-style: none;">
+              <li style="margin-bottom: 8px;"><a href="mail2rust.guap.ca.html">mail2rust.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="mail2mail.guap.ca.html">mail2mail.guap.ca</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Repositories</h5>
+            <ul style="list-style: none;">
+              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">mail2rust (GitHub)</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">mail2mail (GitHub)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 GUAP.CA &bull; Andrew Paolucci. Released under MIT &amp; Apache-2.0 Licenses.</div>
+        <div>Zero-Data-Loss Standards</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const engineEl = document.getElementById('engine-select');
+      const sourceEl = document.getElementById('source-select');
+      const targetEl = document.getElementById('target-select');
+      const splitEl = document.getElementById('split-select');
+      const outputEl = document.getElementById('cmd-output');
+      const copyBtn = document.getElementById('copy-btn');
+
+      function updateCmd() {
+        const engine = engineEl.value;
+        const source = sourceEl.value;
+        const target = targetEl.value;
+        const split = splitEl.value;
+
+        let src = 'D:\\Archive\\Takeout.zip';
+        if (source === 'thunderbird') src = 'C:\\Users\\User\\AppData\\Roaming\\Thunderbird\\...\\ImapMail';
+        if (source === 'apple') src = '/Users/user/Library/Mail/...';
+        if (source === 'olm') src = 'D:\\Archive\\MacMail.olm';
+        if (source === 'maildir') src = '/var/mail/vhosts/user';
+        if (source === 'imap') src = 'imap://imap.gmail.com:993';
+
+        let dst = target === 'pst' ? 'D:\\Migration\\Output.pst' : (target === 'eml' ? 'D:\\Migration\\EML_Tree' : 'D:\\Migration\\Archive.mbox.gz');
+
+        let cmd = '';
+        if (engine === 'rust') {
+          if (source === 'imap') {
+            cmd = `mail2rust imap --host "imap.gmail.com" --port 993 --username "user@gmail.com" --output "${dst}"`;
+          } else {
+            cmd = `mail2rust ${target} "${src}" "${dst}"`;
+          }
+          if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
+          if (split === 'year') cmd += ' --split-by year';
+          cmd += ' --dedup auto';
+        } else {
+          cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
+          if (split === 'year') cmd += ' --split-by year';
+          cmd += ' --audit-log "audit.csv" --resume';
+        }
+        outputEl.textContent = cmd;
+      }
+
+      [engineEl, sourceEl, targetEl, splitEl].forEach(el => el.addEventListener('change', updateCmd));
+
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(outputEl.textContent).then(() => {
+          const original = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          copyBtn.style.color = '#10b981';
+          setTimeout(() => {
+            copyBtn.textContent = original;
+            copyBtn.style.color = '';
+          }, 1800);
+        });
+      });
+
+      updateCmd();
+    });
+  </script>
+</body>
+</html>
