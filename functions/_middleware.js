@@ -22,6 +22,13 @@ export async function onRequest(context) {
       }
     }
 
+    if (hostname.startsWith('chrome2rust.')) {
+      if (pathname === '/' || pathname === '') {
+        const targetUrl = new URL('/chrome2rust', context.request.url);
+        return await context.env.ASSETS.fetch(new Request(targetUrl, context.request));
+      }
+    }
+
     return await context.next();
   } catch (err) {
     return new Response(`Edge Middleware Error: ${err.message}`, {

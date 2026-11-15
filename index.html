@@ -48,6 +48,10 @@
       --python-gradient: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
       --python-glow: rgba(56, 189, 248, 0.25);
       --accent-purple: #a855f7;
+      --chrome-color: #06b6d4;
+      --chrome-gradient: linear-gradient(135deg, #06b6d4 0%, #0284c7 50%, #2563eb 100%);
+      --chrome-glow: rgba(6, 182, 212, 0.25);
+
       --accent-green: #10b981;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-heading: 'Outfit', var(--font-sans);
@@ -296,6 +300,52 @@
       color: #ffffff;
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .subdomain-chip-cyan {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: var(--chrome-color);
+    }
+
+    .subdomain-chip-cyan:hover {
+      background: rgba(6, 182, 212, 0.25);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan {
+      background: var(--chrome-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--chrome-glow);
+    }
+
+    .btn-cyan:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45);
+    }
+
+    .app-card.chrome-card {
+      border-top: 4px solid var(--chrome-color);
+    }
+
+    .app-card.chrome-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(6, 182, 212, 0.18);
+      border-color: rgba(6, 182, 212, 0.4);
+    }
+
+    .badge-cyan {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--chrome-color);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .gradient-cyan {
+      background: var(--chrome-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .btn-secondary {
@@ -781,7 +831,7 @@
           "https://github.com/adpaolucci"
         ],
         "jobTitle": "Lead Software Developer & Systems Programmer",
-        "knowsAbout": ["Rust", "Python", "Email Forensics", "MS-PST", "MAPI", "Binary Container Formats", "Zero-Data-Loss Migration"]
+        "knowsAbout": ["Rust", "Python", "Email Forensics", "MS-PST", "MAPI", "Binary Container Formats", "Zero-Data-Loss Migration", "Chromium Forensics", "Model Context Protocol (MCP)", "Simple Cache", "LevelDB"]
       }
     ]
   }
@@ -809,6 +859,9 @@
         </a>
         <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="subdomain-nav-chip subdomain-chip-python">
           <span>&#128013;</span> mail2mail.guap.ca
+        </a>
+        <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="subdomain-nav-chip subdomain-chip-cyan">
+          <span>&#128269;</span> chrome2rust.guap.ca
         </a>
         <a href="#benchmarks" class="nav-item">Benchmarks</a>
         <a href="#cli-builder" class="nav-item">CLI Builder</a>
@@ -851,6 +904,9 @@
             </a>
             <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="btn btn-python">
               <span>mail2mail.guap.ca (Python)</span> &rarr;
+            </a>
+            <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="btn btn-cyan">
+              <span>chrome2rust.guap.ca (Forensics &amp; MCP)</span> &rarr;
             </a>
           </div>
         </div>
@@ -966,6 +1022,56 @@
               </div>
             </div>
           </div>
+
+          <!-- chrome2rust Card -->
+          <div class="app-card chrome-card">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-cyan">Pure Rust 1.80+</span>
+                <span class="badge badge-subdomain">chrome2rust.guap.ca</span>
+                <span class="badge badge-cyan">Model Context Protocol (MCP)</span>
+              </div>
+
+              <h3>chrome2rust</h3>
+              <p>
+                Forensic-grade Chromium cache inspection, session recovery, and digital investigation toolkit. Features dual Simple/Blockfile cache decompression, 60+ magic signatures, 100% read-only WAL/SHM snapshots, and a built-in stdio MCP server for agentic forensics.
+              </p>
+
+              <div class="stat-pills">
+                <div class="stat-pill">
+                  <div class="stat-pill-val gradient-cyan">60+ Formats</div>
+                  <div class="stat-pill-lbl">Magic Signature Sniffing</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-green);">100% Read-Only</div>
+                  <div class="stat-pill-lbl">WAL &amp; SHM Live Locks Safe</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: #ffffff;">7 Crates</div>
+                  <div class="stat-pill-lbl">Modular Rust Workspace</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-purple);">stdio MCP</div>
+                  <div class="stat-pill-lbl">8 AI Forensic Tools</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+                Includes <strong>chrome2rust</strong> (CLI), <strong>chrome2rust-gui</strong> (Win32 Console), and <strong>chrome2rust-mcp</strong> (AI server).
+              </div>
+              <div class="card-actions">
+                <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="btn btn-cyan">
+                  <span>Visit chrome2rust.guap.ca</span> &rarr;
+                </a>
+                <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener" class="btn btn-secondary">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -1059,8 +1165,9 @@
             <div class="form-group">
               <label class="form-label">Select Engine</label>
               <select id="engine-select" class="form-select">
-                <option value="rust" selected>mail2rust (Pure Rust — Recommended)</option>
-                <option value="python">mail2mail (Python 3.9+)</option>
+                <option value="rust" selected>mail2rust (Pure Rust — Email Migration)</option>
+                <option value="chrome">chrome2rust (Pure Rust — Chromium Forensics &amp; MCP)</option>
+                <option value="python">mail2mail (Python 3.9+ — Universal Email)</option>
               </select>
             </div>
 
@@ -1153,6 +1260,7 @@
             <ul style="list-style: none;">
               <li style="margin-bottom: 8px;"><a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html">mail2rust.guap.ca</a></li>
               <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html">mail2mail.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: var(--chrome-color);">chrome2rust.guap.ca</a></li>
             </ul>
           </div>
           <div>
@@ -1160,6 +1268,7 @@
             <ul style="list-style: none;">
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">mail2rust (GitHub)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">mail2mail (GitHub)</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener">chrome2rust (GitHub)</a></li>
             </ul>
           </div>
         </div>
@@ -1206,6 +1315,8 @@
           if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
           if (split === 'year') cmd += ' --split-by year';
           cmd += ' --dedup auto';
+        } else if (engine === 'chrome') {
+          cmd = `chrome2rust cache extract "C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data" --out "D:\\Evidence\\Cache_Extracted" --mime-filter "image/*" --decompress`;
         } else {
           cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
           if (split === 'year') cmd += ' --split-by year';
