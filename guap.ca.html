@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    (function() {
+      var h = window.location.hostname.toLowerCase();
+      if (h.startsWith('chrome2rust.')) { window.location.replace('/chrome2rust'); }
+      else if (h.startsWith('mail2rust.')) { window.location.replace('/mail2rust'); }
+      else if (h.startsWith('mail2mail.')) { window.location.replace('/mail2mail'); }
+    })();
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GUAP.CA — General Utilities &amp; Application Protocols | Andrew Paolucci</title>
