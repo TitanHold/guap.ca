@@ -1230,7 +1230,7 @@
               Authentic native Win32 Common Controls built directly on real <code>HWND</code> handles &mdash; designed specifically for Windows desktops, elevated Administrator sessions, Hyper-V/VMware consoles, and <strong>Windows Server over RDP</strong> where GPU drivers may be absent.
             </p>
             <ul class="gui-specs-list">
-              <li><strong>ComCtl v6 + Per-Monitor DPI v2:</strong> Embedded app manifests for crisp scaling across MSVC and MinGW toolchains.</li>
+              <li><strong>ComCtl v6, Per-Monitor DPI v2 &amp; Icons:</strong> Embedded app manifests and native Win32 <code>.ico</code> resources for crisp scaling across MSVC and MinGW toolchains.</li>
               <li><strong>Zero-GPU GDI Rendering:</strong> Zero OpenGL/DirectX shader crashes in headless VMs or remote desktop sessions.</li>
               <li><strong>Vista+ COM Dialogs:</strong> Uses native <code>IFileOpenDialog</code> &amp; <code>IFileSaveDialog</code> plus <code>arboard</code> clipboard copy.</li>
               <li><strong>7 Native TabPages &amp; Relay:</strong> <code>mpsc</code> worker stream marshaled safely onto the UI loop via <code>run_ui_thread</code>, with native OS <code>MessageBox</code> destructive prompts.</li>
@@ -1245,7 +1245,7 @@
             </div>
             <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>robocopy2rust-iced</code></h3>
             <p style="font-size: 0.96rem;">
-              Modern retained-mode desktop workstation built on Elm Model-View-Update architecture, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Linux, macOS, and Windows</strong> (<code>robocopy2rust gui --iced</code>).
+              Modern retained-mode desktop workstation built on Elm Model-View-Update architecture with an embedded native window icon, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Linux, macOS, and Windows</strong> (<code>robocopy2rust gui --iced</code>).
             </p>
             <ul class="gui-specs-list">
               <li><strong>Automatic Software Fallback:</strong> Hardware-accelerated <code>wgpu</code> with built-in <code>tiny-skia</code> CPU rasterizer (<code>ICED_BACKEND=tiny-skia</code>).</li>
@@ -1540,7 +1540,7 @@
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
           <h2 class="section-title">The 7 Workspace Crates</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.88</code>) with 23 automated unit and live-Robocopy integration tests.
+            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.88</code>) with 23 automated unit and live-Robocopy integration tests, backed by <code>cargo-deny</code> supply-chain and license auditing.
           </p>
         </div>
 
@@ -1552,9 +1552,9 @@
           </div>
 
           <div class="crate-card">
-            <div class="crate-header"><span class="crate-name">robocopy2rust-runner</span><span class="crate-badge">Streaming Engine</span></div>
+            <div class="crate-header"><span class="crate-name">robocopy2rust-runner</span><span class="crate-badge">Streaming</span></div>
             <p class="crate-desc">Probes host OS &amp; <code>robocopy.exe</code>, executes transfers cleanly with <code>CREATE_NO_WINDOW</code>, parses live <code>\r</code> percentages and <code>Dirs</code>/<code>Files</code>/<code>Bytes</code> summaries, enforces <code>CancelToken</code> kills, and hashes logs with SHA-256.</p>
-            <div class="crate-tags"><span class="crate-tag">sha2</span><span class="crate-tag">ctrlc</span><span class="crate-tag">mpsc</span></div>
+            <div class="crate-tags"><span class="crate-tag">sha2 0.11</span><span class="crate-tag">ctrlc</span><span class="crate-tag">mpsc</span></div>
           </div>
 
           <div class="crate-card">
@@ -1584,7 +1584,7 @@
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">robocopy2rust-iced</span><span class="crate-badge">Cross-Platform GUI</span></div>
             <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Linux, macOS, and Windows.</p>
-            <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.17</span></div>
+            <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.18</span></div>
           </div>
         </div>
       </div>
@@ -1832,10 +1832,35 @@
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 24px;">
+        <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://github.com/adpaolucci/robocopy2rust/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            View v0.1.0 Release Notes &#8599;
+          </a>
           <a href="https://github.com/adpaolucci/robocopy2rust/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             Download Checksums (SHA256SUMS.txt) &#8599;
           </a>
+          <a href="https://github.com/adpaolucci/robocopy2rust/tree/main/packaging" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Browse packaging/ Manifests &#8599;
+          </a>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;">
+          <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
+          <p style="font-size: 0.92rem; margin-bottom: 16px;">
+            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
+          </p>
+          <div class="console-window">
+            <div class="code-header">
+              <span>WinGet &amp; Homebrew Package Manifests</span>
+              <button class="copy-btn" onclick="copyElementText('pkg-install-code', this)">Copy</button>
+            </div>
+            <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #a7f3d0;"># Windows Package Manager (WinGet) local manifest validation
+winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\robocopy2rust\0.1.0
+
+# Homebrew (macOS &amp; Linux) local formula test
+brew install --formula ./packaging/homebrew/robocopy2rust.rb
+brew test robocopy2rust</pre>
+          </div>
         </div>
       </div>
     </section>
