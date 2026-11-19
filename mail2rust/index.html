@@ -149,98 +149,6 @@
       color: #fb923c;
     }
 
-    /* Subdomain Superheader */
-    .super-header {
-      background: rgba(18, 24, 38, 0.95);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 8px 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .super-header-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .super-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .super-nav-item {
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 500;
-    }
-
-    .super-nav-item:hover {
-      color: #ffffff;
-    }
-
-    /* Main Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 16px 0;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(7, 9, 14, 0.85);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      font-family: var(--font-heading);
-      color: var(--text-primary);
-    }
-
-    .brand-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: var(--radius-sm);
-      background: rgba(249, 115, 22, 0.15);
-      border: 1px solid rgba(249, 115, 22, 0.35);
-      color: var(--rust-color);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-item {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-
-    .nav-item:hover {
-      color: var(--text-primary);
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -637,9 +545,296 @@
 
     @media (max-width: 768px) {
       .hero-title { font-size: 2.3rem; }
-      .nav-links { display: none; }
       .screenshots-grid { grid-template-columns: 1fr; }
     }
+  
+    /* === Unified GUAP Ecosystem Header (v2) === */
+    section[id] {
+      scroll-margin-top: 116px;
+    }
+
+    .guap-header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .guap-header-inner {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .guap-eco-bar {
+      background: rgba(5, 8, 13, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 7px 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .guap-eco-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 500;
+    }
+
+    .guap-eco-brand:hover {
+      color: #ffffff;
+    }
+
+    .guap-eco-wordmark {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .guap-eco-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .guap-eco-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .guap-eco-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .guap-eco-pill:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .guap-eco-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
+    .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
+    .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
+    .guap-eco-pill.eco-r2r .guap-eco-dot { background: #10b981; }
+
+    .guap-eco-pill.eco-hub.active {
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.16);
+      border-color: rgba(168, 85, 247, 0.48);
+    }
+    .guap-eco-pill.eco-m2r.active {
+      color: #fed7aa;
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(249, 115, 22, 0.48);
+    }
+    .guap-eco-pill.eco-m2m.active {
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.48);
+    }
+    .guap-eco-pill.eco-c2r.active {
+      color: #a5f3fc;
+      background: rgba(6, 182, 212, 0.16);
+      border-color: rgba(6, 182, 212, 0.48);
+    }
+    .guap-eco-pill.eco-r2r.active {
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+
+    .guap-nav-bar {
+      background: rgba(10, 15, 25, 0.84);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 12px 0;
+    }
+
+    .guap-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .guap-brand:hover {
+      color: var(--text-primary);
+    }
+
+    .guap-brand-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .guap-page-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .guap-page-link {
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .guap-page-link:hover {
+      color: #ffffff;
+    }
+
+    .guap-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .guap-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-light);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .guap-action-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .guap-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .guap-mobile-drawer {
+      display: none;
+      background: rgba(7, 10, 16, 0.98);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 0 18px;
+    }
+
+    .guap-mobile-drawer.open {
+      display: block;
+    }
+
+    .guap-mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .guap-mobile-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .guap-mobile-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    @media (max-width: 980px) {
+      .guap-eco-tagline { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .guap-page-links { display: none; }
+      .guap-menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 600px) {
+      .guap-header-inner { padding: 0 14px; gap: 10px; }
+      .guap-brand { font-size: 1.15rem; gap: 7px; }
+      .guap-brand-badge { font-size: 0.64rem; padding: 2px 6px; }
+      .guap-action-hide-xs { display: none; }
+    }
+
   </style>
   <script type="application/ld+json">
   {
@@ -673,53 +868,59 @@
     <div class="glow-orb glow-orb-2"></div>
   </div>
 
-  <!-- Super Header -->
-  <div class="super-header">
-    <div class="container super-header-content">
-      <div>
-        <span>Part of the <strong>GUAP</strong> Ecosystem &bull; General Utilities &amp; Application Protocols</span>
-      </div>
-      <div class="super-nav-links">
-        <a href="https://guap.ca" data-local-href="../index.html" class="super-nav-item">
-          <span>&larr;</span> Back to <strong>GUAP.CA</strong>
+    <!-- Unified GUAP Ecosystem Header -->
+  <header class="guap-header">
+    <div class="guap-eco-bar">
+      <div class="guap-header-inner">
+        <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-brand">
+          <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
+          <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
-        <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="super-nav-item" style="color: var(--python-color);">
-          Explore <strong>mail2mail.guap.ca (Python)</strong> &rarr;
-        </a>
-        <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="super-nav-item" style="color: #06b6d4;">
-          <strong>chrome2rust.guap.ca (Forensics)</strong> &rarr;
-        </a>
-        <a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" class="super-nav-item" style="color: #10b981;">
-          <strong>robocopy2rust.guap.ca (Robocopy)</strong> &rarr;
-        </a>
+        <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
+          <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://mail2rust.guap.ca" data-local-href="index.html" class="guap-eco-pill eco-m2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+        </nav>
       </div>
     </div>
-  </div>
 
-  <!-- Main Navbar -->
-  <nav class="navbar">
-    <div class="container nav-content">
-      <a href="https://mail2rust.guap.ca" data-local-href="index.html" class="brand-link">
-        mail2rust<span style="color: var(--rust-color);">.rs</span>
-        <span class="brand-badge">Pure Rust 1.80+</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#leap" class="nav-item">The Leap</a>
-        <a href="#ms-pst" class="nav-item">[MS-PST] Engine</a>
-        <a href="#crates" class="nav-item">10 Crates</a>
-        <a href="#innovations" class="nav-item">Innovations</a>
-        <a href="#screenshots" class="nav-item">MMC GUI</a>
-        <a href="#downloads" class="nav-item">Downloads</a>
-      </div>
-
-      <div>
-        <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-          GitHub Repo
+    <nav class="guap-nav-bar" aria-label="Primary Page Navigation">
+      <div class="guap-header-inner">
+        <a href="https://mail2rust.guap.ca" data-local-href="index.html" class="guap-brand">
+          <span>mail2rust<span style="color: #f97316;">.rs</span></span>
+          <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Pure Rust 1.80+</span>
         </a>
+
+        <div class="guap-page-links">
+          <a href="#leap" class="guap-page-link">The Leap</a>
+          <a href="#ms-pst" class="guap-page-link">[MS-PST]</a>
+          <a href="#crates" class="guap-page-link">10 Crates</a>
+          <a href="#innovations" class="guap-page-link">Innovations</a>
+          <a href="#screenshots" class="guap-page-link">MMC GUI</a>
+          <a href="#downloads" class="guap-page-link">Downloads</a>
+        </div>
+
+        <div class="guap-nav-actions">
+          <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-action-btn">GitHub Repo</a>
+          <button type="button" class="guap-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="guapMobileDrawer">&#9776;</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="guap-mobile-drawer" id="guapMobileDrawer">
+      <div class="guap-mobile-grid">
+        <a href="#leap" class="guap-mobile-link">The Leap</a>
+        <a href="#ms-pst" class="guap-mobile-link">[MS-PST]</a>
+        <a href="#crates" class="guap-mobile-link">10 Crates</a>
+        <a href="#innovations" class="guap-mobile-link">Innovations</a>
+        <a href="#screenshots" class="guap-mobile-link">MMC GUI</a>
+        <a href="#downloads" class="guap-mobile-link">Downloads</a>
+        <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#f97316;">GitHub Repo &#8599;</a>
       </div>
     </div>
-  </nav>
+  </header>
 
   <main>
     <!-- Hero -->
@@ -1100,10 +1301,10 @@
       <div>
         <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h5>
         <ul style="list-style: none;">
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA Home</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" style="color: var(--python-color);">mail2mail.guap.ca (Python)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca" data-local-href="index.html">GUAP.CA Home</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" style="color: var(--python-color);">mail2mail.guap.ca (Python)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
@@ -1156,5 +1357,19 @@
   <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
 
+  <script>
+    (function initUnifiedGuapHeader() {
+      const btn = document.querySelector('.guap-menu-toggle');
+      const drawer = document.getElementById('guapMobileDrawer');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        drawer.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    })();
+  </script>
 </body>
 </html>
