@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>robocopy2rust.guap.ca — Native Win32 &amp; Cross-Platform Iced GUI, CLI &amp; MCP Server for Robocopy</title>
+  <meta name="description" content="robocopy2rust: 100% pure-Rust native Win32 (WinSafe 0.0.29) &amp; cross-platform Iced 0.14 GUI wrapper, bidirectional CLI &amp; .rcj orchestrator, streaming telemetry runner, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy. Developed by Andrew Paolucci.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='rc' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2310b981'/><stop offset='55%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%23f97316'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070a10'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23rc)' stroke-width='4'/><path d='M28 32h24l8 8h12v30H28z' fill='none' stroke='url(%23rc)' stroke-width='5' stroke-linejoin='round'/><text x='50%' y='64%' font-family='monospace' font-weight='900' font-size='28' fill='url(%23rc)' text-anchor='middle'>RC</text></svg>">
+  <link rel="canonical" href="https://robocopy2rust.guap.ca/">
+  <meta name="author" content="Andrew Paolucci">
+  <meta name="keywords" content="robocopy2rust, robocopy gui, winsafe win32, iced 0.14, pure rust robocopy, rcj parser, robocopy exit codes, mcp server, windows backup orchestrator, adpaolucci">
+
+  <meta property="og:site_name" content="robocopy2rust">
+  <meta property="og:title" content="robocopy2rust — Native Win32 &amp; Cross-Platform Iced GUI, CLI &amp; MCP Server for Robocopy">
+  <meta property="og:description" content="100% pure-Rust dual-GUI wrapper (WinSafe Win32 + Iced 0.14), bidirectional CLI/.rcj parser, live telemetry runner, air-gapped HTML/JSON/Markdown audit reports, and 9-tool stdio MCP server for Microsoft Robocopy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://robocopy2rust.guap.ca/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="robocopy2rust — Dual Pure-Rust GUI, CLI &amp; MCP Server for Robocopy">
+  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, 11 CLI subcommands, and 9-tool MCP server for Microsoft Robocopy. Developed by Andrew Paolucci.">
+  <meta name="twitter:creator" content="@adpaolucci">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "robocopy2rust",
+    "softwareVersion": "0.1.0",
+    "operatingSystem": "Windows, Linux, macOS",
+    "applicationCategory": "UtilitiesApplication",
+    "programmingLanguage": "Rust",
+    "description": "100% pure-Rust native Win32 (WinSafe) and cross-platform Iced GUI wrapper, bidirectional job orchestrator, live runner, offline auditor, CLI, and MCP server for Microsoft Robocopy.",
+    "url": "https://robocopy2rust.guap.ca/",
+    "codeRepository": "https://github.com/adpaolucci/robocopy2rust",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": {
+      "@type": "Person",
+      "name": "Andrew Paolucci",
+      "jobTitle": "Lead Software Developer & Systems Architect",
+      "url": "https://guap.ca"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #070a10;
+      --bg-secondary: #0c121e;
+      --bg-card: rgba(16, 24, 40, 0.78);
+      --bg-card-hover: rgba(26, 38, 62, 0.88);
+      --bg-card-elevated: #131c2e;
+      --bg-code: #03060a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --text-light: #e2e8f0;
+
+      --robo-emerald: #10b981;
+      --robo-mint: #34d399;
+      --win32-sky: #38bdf8;
+      --rust-color: #f97316;
+      --chrome-cyan: #06b6d4;
+      --accent-purple: #a855f7;
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
+
+      --robo-gradient: linear-gradient(135deg, #10b981 0%, #38bdf8 52%, #f97316 100%);
+      --robo-btn-gradient: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%);
+      --emerald-glow: rgba(16, 185, 129, 0.25);
+      --rust-glow: rgba(249, 115, 22, 0.25);
+      --sky-glow: rgba(56, 189, 248, 0.25);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Outfit', var(--font-sans);
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+      --transition-fast: 0.15s ease;
+      --transition-normal: 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    .bg-glow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.20;
+    }
+
+    .glow-orb-1 {
+      width: 750px;
+      height: 750px;
+      background: radial-gradient(circle, #10b981 0%, transparent 70%);
+      top: -150px;
+      right: -100px;
+    }
+
+    .glow-orb-2 {
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, #f97316 0%, transparent 70%);
+      bottom: 15%;
+      left: -150px;
+    }
+
+    .glow-orb-3 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, #38bdf8 0%, transparent 70%);
+      top: 42%;
+      right: 12%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    a {
+      color: var(--robo-emerald);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover {
+      color: var(--robo-mint);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #a7f3d0;
+    }
+
+    /* Super Header */
+    .super-header {
+      background: rgba(7, 10, 16, 0.95);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+    }
+
+    .super-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .super-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .super-nav-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      transition: color var(--transition-fast);
+    }
+
+    .super-nav-item:hover {
+      color: var(--text-primary);
+    }
+
+    /* Main Navbar */
+    .navbar {
+      background: rgba(12, 18, 30, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 37px;
+      z-index: 999;
+      padding: 14px 0;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--robo-emerald);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .nav-item {
+      color: var(--text-secondary);
+      font-size: 0.89rem;
+      font-weight: 500;
+      transition: color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-robo {
+      background: var(--robo-btn-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--emerald-glow);
+    }
+
+    .btn-robo:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius-pill);
+      color: var(--robo-mint);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: 3.15rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .gradient-robo {
+      background: var(--robo-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      max-width: 880px;
+      margin: 0 auto 36px;
+      color: var(--text-secondary);
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 48px 0 20px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      transition: all var(--transition-normal);
+    }
+
+    .metric-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+    }
+
+    .metric-val {
+      font-family: var(--font-heading);
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .metric-lbl {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .section-alt {
+      background: rgba(12, 18, 30, 0.45);
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+    }
+
+    .section-header.text-center {
+      text-align: center;
+      max-width: 840px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--robo-emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    /* Dual GUI Grid */
+    .dual-gui-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .gui-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      backdrop-filter: blur(8px);
+      transition: all var(--transition-normal);
+    }
+
+    .gui-card.win32 {
+      border-top: 4px solid var(--win32-sky);
+    }
+
+    .gui-card.iced {
+      border-top: 4px solid var(--robo-emerald);
+    }
+
+    .gui-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gui-pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .gui-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .gui-pill.sky {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--win32-sky);
+    }
+
+    .gui-pill.emerald {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--robo-mint);
+    }
+
+    .gui-pill.rust {
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--rust-color);
+    }
+
+    .gui-specs-list {
+      list-style: none;
+      margin: 18px 0 0;
+    }
+
+    .gui-specs-list li {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .gui-specs-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      backdrop-filter: blur(8px);
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--robo-mint);
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Comparison Table */
+    .comparison-wrapper {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin: 28px 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .comparison-table th, .comparison-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .comparison-table th {
+      background: rgba(18, 26, 44, 0.78);
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .comparison-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .win-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--robo-mint);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      margin-right: 6px;
+    }
+
+    /* Workbench Container */
+    .workbench-container {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: 36px 0;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .workbench-nav {
+      display: flex;
+      background: rgba(7, 10, 16, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+    }
+
+    .workbench-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-right: 1px solid var(--border-subtle);
+      background: transparent;
+      border-top: 3px solid transparent;
+      border-bottom: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .workbench-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .workbench-tab.active {
+      color: var(--robo-mint);
+      background: rgba(16, 185, 129, 0.08);
+      border-top-color: var(--robo-emerald);
+    }
+
+    .workbench-pane {
+      display: none;
+      padding: 28px;
+    }
+
+    .workbench-pane.active {
+      display: block;
+    }
+
+    /* Console Window */
+    .console-window {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      box-shadow: var(--shadow-md);
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .console-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .console-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .console-dot.red { background: #ef4444; }
+    .console-dot.yellow { background: #eab308; }
+    .console-dot.green { background: #22c55e; }
+
+    .console-body {
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Crates Grid */
+    .crates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+      margin: 36px 0;
+    }
+
+    .crate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: all var(--transition-normal);
+      border-left: 4px solid var(--robo-emerald);
+    }
+
+    .crate-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+    }
+
+    .crate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .crate-name {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .crate-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .crate-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .crate-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .crate-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: var(--radius-sm);
+      color: var(--robo-mint);
+    }
+
+    /* MCP Tool Table */
+    .mcp-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .mcp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .mcp-table th, .mcp-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .mcp-table th {
+      background: rgba(18, 26, 44, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--robo-mint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Interactive Exit Code Bitmask Decoder */
+    .decoder-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin: 28px 0 36px;
+      backdrop-filter: blur(8px);
+    }
+
+    .exit-code-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .exit-btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .exit-btn:hover {
+      color: #ffffff;
+      border-color: var(--robo-emerald);
+    }
+
+    .exit-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--robo-emerald);
+      color: #ffffff;
+    }
+
+    .exit-btn.err.active {
+      background: rgba(248, 113, 113, 0.2);
+      border-color: var(--accent-red);
+      color: #fecaca;
+    }
+
+    .decoder-output {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    /* CLI Generator */
+    .generator-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin: 36px 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .cmd-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .cmd-option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cmd-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .cmd-select {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .cmd-select:focus {
+      border-color: var(--robo-emerald);
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Downloads Grid */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 36px 0;
+    }
+
+    .download-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all var(--transition-normal);
+    }
+
+    .download-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+    }
+
+    /* Author Card */
+    .author-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin: 20px 0;
+      backdrop-filter: blur(8px);
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .footer {
+      background: rgba(4, 7, 12, 0.95);
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px 0 36px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col h5 {
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-col a:hover {
+      color: var(--robo-mint);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-title { font-size: 2.3rem; }
+      .dual-gui-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow Background -->
+  <div class="bg-glow-container">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+
+  <!-- Super Header (GUAP Ecosystem) -->
+  <div class="super-header">
+    <div class="container super-header-content">
+      <div>
+        <span>Part of the <strong>GUAP</strong> Ecosystem &bull; General Utilities &amp; Application Protocols</span>
+      </div>
+      <div class="super-nav-links">
+        <a href="https://guap.ca" data-local-href="../index.html" class="super-nav-item">
+          <span>&larr;</span> Back to <strong>GUAP.CA</strong>
+        </a>
+        <a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" class="super-nav-item" style="color: var(--rust-color);">
+          Explore <strong>mail2rust.guap.ca (Pure Rust)</strong> &rarr;
+        </a>
+        <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="super-nav-item" style="color: var(--win32-sky);">
+          <strong>mail2mail.guap.ca (Python)</strong> &rarr;
+        </a>
+        <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="super-nav-item" style="color: var(--chrome-cyan);">
+          <strong>chrome2rust.guap.ca (Forensics)</strong> &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="https://robocopy2rust.guap.ca" data-local-href="index.html" class="brand-link">
+        robocopy2rust<span style="color: var(--robo-emerald);">.rs</span>
+        <span class="brand-badge">Pure Rust 1.88+</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#dual-gui" class="nav-item">Dual GUIs</a>
+        <a href="#capabilities" class="nav-item">Switch Engine</a>
+        <a href="#benchmark" class="nav-item">Benchmark</a>
+        <a href="#workbench" class="nav-item">Workbench</a>
+        <a href="#crates" class="nav-item">7 Crates</a>
+        <a href="#mcp" class="nav-item">MCP Server</a>
+        <a href="#exit-codes" class="nav-item">Exit Codes</a>
+        <a href="#downloads" class="nav-item">Downloads</a>
+      </div>
+
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <a href="https://github.com/adpaolucci/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          Wiki
+        </a>
+        <a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          GitHub Repo
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-tag">
+          Dual Pure-Rust Win32 (WinSafe) &amp; Iced 0.14 Consoles &bull; Zero Electron / WebView2 / .NET
+        </div>
+
+        <h1 class="hero-title">
+          Native Win32 &amp; Cross-Platform <span class="gradient-robo">Robocopy Suite</span> &amp; MCP Server
+        </h1>
+
+        <p class="hero-subtitle">
+          A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong> &mdash; developed by <strong>Andrew Paolucci</strong>. Ships both zero-GPU native Win32 (<strong>WinSafe 0.0.29</strong>) for Windows Server RDP and cross-platform <strong>Iced 0.14</strong> for Linux, macOS, and Windows.
+        </p>
+
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+          <a href="#downloads" class="btn btn-robo">
+            Download v0.1.0 Binaries &darr;
+          </a>
+          <a href="#workbench" class="btn btn-secondary">
+            Inspect Dual-GUI Workbench
+          </a>
+          <a href="#mcp" class="btn btn-secondary">
+            Explore 9-Tool MCP Server &rarr;
+          </a>
+          <a href="https://github.com/adpaolucci/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Read Project Wiki &#8599;
+          </a>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--robo-emerald);">Dual GUIs</div>
+            <div class="metric-lbl">WinSafe Win32 + Iced 0.14</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--win32-sky);">2.78 MiB</div>
+            <div class="metric-lbl">Zero-GPU Win32 Release Binary</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--rust-color);">8 Presets</div>
+            <div class="metric-lbl">Complete Win 10/11 Switch Model</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--accent-purple);">9 MCP Tools</div>
+            <div class="metric-lbl">stdio JSON-RPC + Safety Guard</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Desktop Consoles Section -->
+    <section class="section" id="dual-gui">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Two First-Class Pure-Rust Consoles</span>
+          <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Both GUIs share the exact same <code>robocopy2rust-core</code> validation, runner, and audit report libraries &mdash; zero Electron, zero WebView2, zero Node.js, and zero .NET Framework dependencies.
+          </p>
+        </div>
+
+        <div class="dual-gui-grid">
+          <div class="gui-card win32">
+            <div class="gui-pill-row">
+              <span class="gui-pill sky">WinSafe 0.0.29</span>
+              <span class="gui-pill sky">~2.78 MiB Binary</span>
+              <span class="gui-pill rust">Windows Default GUI</span>
+            </div>
+            <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>robocopy2rust-win32.exe</code></h3>
+            <p style="font-size: 0.96rem;">
+              Authentic native Win32 Common Controls built directly on real <code>HWND</code> handles &mdash; designed specifically for Windows desktops, elevated Administrator sessions, Hyper-V/VMware consoles, and <strong>Windows Server over RDP</strong> where GPU drivers may be absent.
+            </p>
+            <ul class="gui-specs-list">
+              <li><strong>ComCtl v6 + Per-Monitor DPI v2:</strong> Embedded app manifests for crisp scaling across MSVC and MinGW toolchains.</li>
+              <li><strong>Zero-GPU GDI Rendering:</strong> Zero OpenGL/DirectX shader crashes in headless VMs or remote desktop sessions.</li>
+              <li><strong>Vista+ COM Dialogs:</strong> Uses native <code>IFileOpenDialog</code> &amp; <code>IFileSaveDialog</code> plus <code>arboard</code> clipboard copy.</li>
+              <li><strong>7 Native TabPages &amp; Relay:</strong> <code>mpsc</code> worker stream marshaled safely onto the UI loop via <code>run_ui_thread</code>, with native OS <code>MessageBox</code> destructive prompts.</li>
+            </ul>
+          </div>
+
+          <div class="gui-card iced">
+            <div class="gui-pill-row">
+              <span class="gui-pill emerald">Iced 0.14 (Elm MVU)</span>
+              <span class="gui-pill emerald">~10.72 MiB Binary</span>
+              <span class="gui-pill sky">Linux / macOS / Windows</span>
+            </div>
+            <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>robocopy2rust-iced</code></h3>
+            <p style="font-size: 0.96rem;">
+              Modern retained-mode desktop workstation built on Elm Model-View-Update architecture, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Linux, macOS, and Windows</strong> (<code>robocopy2rust gui --iced</code>).
+            </p>
+            <ul class="gui-specs-list">
+              <li><strong>Automatic Software Fallback:</strong> Hardware-accelerated <code>wgpu</code> with built-in <code>tiny-skia</code> CPU rasterizer (<code>ICED_BACKEND=tiny-skia</code>).</li>
+              <li><strong>Light &amp; Dark Themes:</strong> One-click <code>Theme::Light</code> / <code>Theme::Dark</code> switcher in the top toolbar with near-0% idle CPU.</li>
+              <li><strong>8 Workspace Tabs + 6 Modals:</strong> Sidebar presets &amp; live error/warning counts, 50,000-line log ring buffer, and modal overlays for imports, Task Scheduler, and exit codes.</li>
+              <li><strong>Cross-OS Job Authoring:</strong> Author, validate, import UTF-8/UTF-16 <code>.rcj</code> files, and inspect archived logs from any OS.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Capabilities Section -->
+    <section class="section section-alt" id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Deterministic Core Architecture</span>
+          <h2 class="section-title">Complete Microsoft Robocopy Control &amp; Safety</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Eliminating brittle batch scripts, 1,000,000-retry hangs, and backslash quoting corruption through formal schema modeling.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-badge">&#9881;</div>
+            <h3 class="feature-title">Full Windows 10/11 Switch Model</h3>
+            <p>
+              Covers every Copy, Selection, Throttle, Retry, Logging, and Job switch including modern Windows 10/11 flags: <code>/IoMaxSize</code>, <code>/IoRate</code>, <code>/Threshold</code>, <code>/LFSM</code>, <code>/COMPRESS</code>, <code>/NOCLONE</code>, <code>/SPARSE:Y|N</code>, <code>/COPY:[DATXSOU]</code>, and <code>/DCOPY:[DATEX]</code>.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-badge">&#128737;</div>
+            <h3 class="feature-title">CommandLineToArgvW &amp; Safe Defaults</h3>
+            <p>
+              Applies sensible defaults (<code>/E /MT:8 /R:3 /W:5 /ETA</code>) instead of raw Robocopy's 1,000,000-retry hang, and automatically escapes trailing backslashes (<code>"C:\Data Src\\"</code>) so Windows never misparses quoted paths.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-badge">&#128260;</div>
+            <h3 class="feature-title">Bidirectional CLI &amp; .rcj Parser</h3>
+            <p>
+              Paste any existing <code>robocopy ...</code> command line or load UTF-8, UTF-8 BOM, and UTF-16LE/BE <code>.rcj</code> job files directly into structured GUI fields or normalized JSON with conflict warnings.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-badge">&#9888;</div>
+            <h3 class="feature-title">16 Validation Rules &amp; Guardrails</h3>
+            <p>
+              Pre-flight diagnostics catch incompatible flags (<code>/MT</code> + <code>/IPG</code>, <code>/MT</code> + <code>/EFSRAW</code>, <code>/MT</code> + <code>/LFSM</code>) and destination-inside-source recursion, while blocking <code>/MIR</code>, <code>/PURGE</code>, <code>/MOVE</code>, and <code>/MOV</code> without explicit confirmation.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-badge">&#128202;</div>
+            <h3 class="feature-title">Live \r Telemetry &amp; Air-Gapped Reports</h3>
+            <p>
+              Executes with <code>CREATE_NO_WINDOW</code> streaming live <code>%</code> progress, filterable diff entries (<code>New File</code>, <code>Newer</code>, <code>*EXTRA File</code>, <code>FAILED</code>), SHA-256 log hashes, and offline HTML/JSON/Markdown bundles.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-badge">&#128197;</div>
+            <h3 class="feature-title">Profiles, Batch Queue &amp; Exports</h3>
+            <p>
+              Maintains persistent <code>profiles.json</code> and a 200-entry run history, multi-job sequential batch execution with <code>Stop on Error (exit &gt;= 8)</code>, and one-click exports to <code>.rcj</code>, <code>.bat</code>, <code>.ps1</code>, and <code>schtasks</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmark Section -->
+    <section class="section" id="benchmark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Workflow Comparison</span>
+          <h2 class="section-title"><code>robocopy2rust</code> vs. Legacy Workflows</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Comparing stability, quoting safety, cross-platform reach, and auditability across Windows transfer workflows.
+          </p>
+        </div>
+
+        <div class="comparison-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Capability / Metric</th>
+                <th style="width: 28%; color: var(--robo-mint);">robocopy2rust (WinSafe + Iced)</th>
+                <th style="width: 16%; color: var(--text-muted);">Raw robocopy.exe</th>
+                <th style="width: 18%; color: var(--text-muted);">Legacy GUIs</th>
+                <th style="width: 16%; color: var(--text-muted);">PowerShell Scripts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Windows Native &amp; RDP Stability</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Authentic Win32 (<code>winsafe</code>) &mdash; zero GPU/OpenGL crash risk</strong></td>
+                <td>Console only</td>
+                <td>.NET Framework / WinForms</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td><strong>Cross-Platform Parity</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Unified Iced 0.14 UI on Linux, macOS, Windows</strong></td>
+                <td>Windows only</td>
+                <td>Windows only</td>
+                <td>PowerShell only</td>
+              </tr>
+              <tr>
+                <td><strong>Win 10/11 Switch Coverage</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Full (<code>/IoMaxSize</code>, <code>/IoRate</code>, <code>/LFSM</code>, <code>/COMPRESS</code>)</strong></td>
+                <td>Manual flag recall</td>
+                <td>Partial / dated switches</td>
+                <td>Manual concatenation</td>
+              </tr>
+              <tr>
+                <td><strong>Quoting &amp; Trailing \ Safety</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Automatic <code>CommandLineToArgvW</code> backslash doubling</strong></td>
+                <td>Breaks on <code>"C:\dir\"</code></td>
+                <td>Basic quoting</td>
+                <td>Error-prone escaping</td>
+              </tr>
+              <tr>
+                <td><strong>Bidirectional .rcj &amp; CLI</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Paste CLI or import UTF-8/UTF-16 <code>.rcj</code> into GUI</strong></td>
+                <td>Separate <code>/JOB:</code> syntax</td>
+                <td>Export only or partial</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td><strong>Destructive Safety Guards</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Mandatory <code>/L</code> preview &amp; confirm gate across UI/CLI/MCP</strong></td>
+                <td>Immediate execution</td>
+                <td>Basic prompt</td>
+                <td>Manual <code>-WhatIf</code></td>
+              </tr>
+              <tr>
+                <td><strong>Live Telemetry &amp; Reports</strong></td>
+                <td><span class="win-tag">WIN</span> <strong><code>\r</code> progress, diff table, offline HTML/JSON/MD + SHA-256</strong></td>
+                <td>Plain text scroll</td>
+                <td>Raw text box</td>
+                <td>Plain log file</td>
+              </tr>
+              <tr>
+                <td><strong>AI Agent Integration</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Native <code>stdio</code> MCP Server (9 structured tools)</strong></td>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workbench Section -->
+    <section class="section section-alt" id="workbench">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Console Walkthrough</span>
+          <h2 class="section-title">Dual-GUI &amp; Orchestration Workbench</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Explore how <code>robocopy2rust-win32</code>, <code>robocopy2rust-iced</code>, the CLI orchestrator, and <code>robocopy2rust-mcp</code> operate end-to-end.
+          </p>
+        </div>
+
+        <div class="workbench-container">
+          <div class="workbench-nav">
+            <button class="workbench-tab active" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
+            <button class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button class="workbench-tab" data-target="tab-dryrun">&#128269; Safe /L Dry-Run &amp; Diff</button>
+            <button class="workbench-tab" data-target="tab-build">&#128196; .rcj &amp; Script Exports</button>
+            <button class="workbench-tab" data-target="tab-mcp">&#129302; MCP Destructive Gate</button>
+          </div>
+
+          <div class="workbench-pane active" id="tab-win32">
+            <h4 style="margin-bottom: 6px;">Zero-GPU Native Win32 7-Tab Console (<code>robocopy2rust-win32.exe</code>)</h4>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Built directly with WinSafe 0.0.29 on ComCtl v6 &amp; Per-Monitor DPI v2 &mdash; zero GPU shader dependencies for elevated Admin and Server RDP sessions.</p>
+            <div class="console-window">
+              <div class="console-header">
+                <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                <span>robocopy2rust-win32.exe &mdash; 7 Native TabPage Views</span>
+                <span style="color: var(--win32-sky);">2.78 MiB &bull; Zero GPU / RDP Safe</span>
+              </div>
+              <div class="console-body">[Menu: &amp;File | &amp;Job | &amp;Execution | &amp;Help]  [Source: "C:\Data Src\\"]  [Dest: "D:\Backup"]  [&lt;--&gt; Swap]
++---------------------------------------------------------------------------------------------------+
+| [1. Designer &amp; Diagnostics] [2. Copy &amp; Transfer] [3. File Selection] [4. Throttle &amp; Retry]        |
+| [5. Logging &amp; Jobs]         [6. Live Console &amp; Diff]                 [7. Batch &amp; History]         |
++---------------------------------------------------------------------------------------------------+
+| Preset: [Safe Incremental Backup (safe-backup)] &bull; Switches: /E /MT:8 /XJ /R:3 /W:5 /ETA          |
+| Command Preview: robocopy "C:\Data Src\\" "D:\Backup" /E /MT:8 /XJ /R:3 /W:5 /ETA                 |
+| Validation ListView: [OK] 0 Errors, 0 Warnings &bull; Trailing backslash normalized for Win32 argvW   |
+| Worker Relay: mpsc::Receiver -> wnd.run_ui_thread(...) &bull; Destructive Guard: Native OS MessageBox  |
++---------------------------------------------------------------------------------------------------+</div>
+            </div>
+          </div>
+
+          <div class="workbench-pane" id="tab-iced">
+            <h4 style="margin-bottom: 6px;">Cross-Platform Iced 0.14 Workstation (<code>robocopy2rust gui --iced</code>)</h4>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> software rendering fallback.</p>
+            <div class="console-window">
+              <div class="console-header">
+                <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                <span>robocopy2rust-iced &mdash; 1360x840 Elm MVU Workbench</span>
+                <span style="color: var(--robo-mint);">wgpu + tiny-skia fallback &bull; Dark/Light</span>
+              </div>
+              <div class="console-body">[Top Toolbar] Source [...] | Dest [...] | [Swap] | [Dry-Run (/L)] | [Execute] | [Queue +] | [Theme]
++-------------------------+-------------------------------------------------------------------------+
+| SIDEBAR (255 px)        | ACTIVE WORKSPACE: Live Console &amp; Diff (Idle poll: 0% CPU)               |
+| &gt; Job Designer          | ----------------------------------------------------------------------- |
+| &gt; Copy &amp; Transfer       | Modals (ActiveModal):                                                   |
+| &gt; File Selection        |   - ConfirmDestructive (blocks /MIR /PURGE /MOVE /MOV + 1-click /L)     |
+| &gt; Throttle &amp; Retry      |   - ImportCommand (paste raw CLI or .rcj directly into GUI state)       |
+| &gt; Logging &amp; Jobs        |   - SaveProfile (writes %APPDATA%\robocopy2rust\profiles.json)          |
+| &gt; Live Console &amp; Diff   |   - TaskScheduler (schtasks /Create Daily/Weekly/Hourly/OnLogon)        |
+| &gt; Batch Queue           |   - ExitCodeReference (live 0..=16 bitmask breakdown tester)            |
+| &gt; History &amp; Reports     |                                                                         |
++-------------------------+-------------------------------------------------------------------------+</div>
+            </div>
+          </div>
+
+          <div class="workbench-pane" id="tab-dryrun">
+            <h4 style="margin-bottom: 6px;">Non-Destructive <code>/L</code> Simulation &amp; SHA-256 Report (<code>robocopy2rust dry-run</code>)</h4>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Forces <code>/L /FP /BYTES</code>, parses every file action, decodes the 0–16 bitmask exit code, and writes an air-gapped HTML report.</p>
+            <div class="console-window">
+              <div class="console-header">
+                <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                <span>robocopy2rust dry-run &mdash; List-Only Preview</span>
+                <span style="color: var(--robo-mint);">ZERO BYTES WRITTEN</span>
+              </div>
+              <div class="console-body"><span style="color: #f97316;">PS&gt; robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --report preview.html</span>
+<span style="color: #34d399;">[PREFLIGHT] 0 Errors, 0 Warnings &bull; Enforcing /L /FP /BYTES dry-run simulation</span>
+[STREAM] 100%  New File         14,820,416  C:\Data Src\Q4_Archive\financial_ledger.xlsx
+[STREAM] 100%  Newer             1,042,900  C:\Data Src\Config\routing_policy.toml
+[STREAM]       *EXTRA File         524,288  D:\Backup\stale_cache.tmp
+<span style="color: #38bdf8;">[SUMMARY] Exit Code: 3 (0x03 = COPIED | EXTRA_DETECTED) -&gt; Status: SUCCESS (&lt; 8)</span>
+[CUSTODY] Log SHA-256: 8f4e2a91c0d73e55...b918c2d0f4e3
+<span style="color: #34d399;">[REPORT] Standalone air-gapped report written to: .\preview.html</span></div>
+            </div>
+          </div>
+
+          <div class="workbench-pane" id="tab-build">
+            <h4 style="margin-bottom: 6px;">Script Export &amp; Bidirectional Parser (<code>robocopy2rust build</code> / <code>parse</code>)</h4>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Generates repeatable Windows <code>.rcj</code> jobs, <code>.bat</code>, <code>.ps1</code>, and elevated <code>schtasks</code> registrations cleanly.</p>
+            <div class="console-window">
+              <div class="console-header">
+                <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                <span>robocopy2rust build &mdash; .rcj / .ps1 / schtasks Export</span>
+                <span style="color: var(--accent-amber);">UTF-8 / UTF-16LE CODEC</span>
+              </div>
+              <div class="console-body"><span style="color: #f97316;">PS&gt; robocopy2rust build --source "C:\Data Src" --dest "D:\Backup" --preset enterprise-migration --export-rcj job.rcj --export-ps1 backup.ps1 --export-schtasks</span>
+[COMMAND] robocopy "C:\Data Src" "D:\Backup" /E /ZB /COPYALL /DCOPY:DAT /MT:16 /XJ /R:5 /W:10 /FP /TS
+[EXPORT] Wrote Robocopy Job file: job.rcj
+[EXPORT] Wrote PowerShell script (decodes 0-7 exit bitmask): backup.ps1
+<span style="color: #38bdf8;">[SCHTASKS] schtasks /Create /TN "Robocopy2Rust_Job" /TR "powershell.exe -ExecutionPolicy Bypass -File \"backup.ps1\"" /SC DAILY /ST 02:00 /RL HIGHEST</span></div>
+            </div>
+          </div>
+
+          <div class="workbench-pane" id="tab-mcp">
+            <h4 style="margin-bottom: 6px;">Model Context Protocol Safety Refusal Gate (<code>robocopy2rust-mcp</code>)</h4>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Destructive runs triggered by AI agents without explicit human confirmation are hard-blocked at the protocol boundary.</p>
+            <div class="console-window">
+              <div class="console-header">
+                <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                <span>robocopy2rust-mcp &mdash; JSON-RPC 2.0 (protocol 2024-11-05)</span>
+                <span style="color: var(--accent-purple);">SAFETY REFUSAL ACTIVE</span>
+              </div>
+              <div class="console-body"><span style="color: #a855f7;">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"robocopy2rust_run","arguments":{"preset":"exact-mirror","source":"C:\\Src","destination":"D:\\Dst"}},"id":4}</span>
+<span style="color: #f87171;">Server &lt;- {</span>
+  "jsonrpc": "2.0",
+  "result": {
+    "isError": true,
+    "content": [{ "type": "text", "text": "<span style="color: #fca5a5;">SAFETY REFUSAL: Job includes destructive flag(s) (/MIR, /PURGE). Re-run with robocopy2rust_dry_run first or set confirm_destructive=true.</span>" }]
+  },
+  "id": 4
+}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Workspace Crates Section -->
+    <section class="section" id="crates">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
+          <h2 class="section-title">The 7 Workspace Crates</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.88</code>) with 23 automated unit and live-Robocopy integration tests.
+          </p>
+        </div>
+
+        <div class="crates-grid">
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">robocopy2rust-core</span><span class="crate-badge">Core Schema</span></div>
+            <p class="crate-desc"><code>RobocopyJob</code> model covering all Win 10/11 switches, <code>CommandLineToArgvW</code> quoting, bidirectional CLI &amp; UTF-8/16 <code>.rcj</code> parser, 16 validation diagnostics, 0–16 bitmask decoder, 8 presets, <code>.bat</code>/<code>.ps1</code>/<code>schtasks</code> exporters, and <code>profiles.json</code> store.</p>
+            <div class="crate-tags"><span class="crate-tag">serde</span><span class="crate-tag">regex</span><span class="crate-tag">dirs</span></div>
+          </div>
+
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">robocopy2rust-runner</span><span class="crate-badge">Streaming Engine</span></div>
+            <p class="crate-desc">Probes host OS &amp; <code>robocopy.exe</code>, executes transfers cleanly with <code>CREATE_NO_WINDOW</code>, parses live <code>\r</code> percentages and <code>Dirs</code>/<code>Files</code>/<code>Bytes</code> summaries, enforces <code>CancelToken</code> kills, and hashes logs with SHA-256.</p>
+            <div class="crate-tags"><span class="crate-tag">sha2</span><span class="crate-tag">ctrlc</span><span class="crate-tag">mpsc</span></div>
+          </div>
+
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">robocopy2rust-report</span><span class="crate-badge">Audit Bundles</span></div>
+            <p class="crate-desc">Generates zero-CDN standalone offline HTML (with interactive action filters and theme toggle), structured JSON, and Markdown audit reports from live runs or imported legacy Robocopy logs.</p>
+            <div class="crate-tags"><span class="crate-tag">html</span><span class="crate-tag">serde_json</span><span class="crate-tag">markdown</span></div>
+          </div>
+
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">robocopy2rust-mcp</span><span class="crate-badge">AI Bridge</span></div>
+            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>robocopy2rust-mcp</code> binary exposing 9 structured tools with destructive refusal enforcement.</p>
+            <div class="crate-tags"><span class="crate-tag">stdio</span><span class="crate-tag">json-rpc 2.0</span><span class="crate-tag">9 tools</span></div>
+          </div>
+
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">robocopy2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
+            <p class="crate-desc">Unified CLI binary (<code>robocopy2rust</code>) delivering 11 subcommands (<code>presets</code>, <code>build</code>, <code>parse</code>, <code>decode</code>, <code>dry-run</code>, <code>run</code>, <code>profile</code>, <code>report</code>, <code>env</code>, <code>mcp</code>, <code>gui</code>), two-stage Ctrl+C cancellation, and automatic GUI dispatch.</p>
+            <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">tracing</span><span class="crate-tag">~3.30 MiB</span></div>
+          </div>
+
+          <div class="crate-card" style="border-left-color: var(--win32-sky);">
+            <div class="crate-header"><span class="crate-name">robocopy2rust-win32</span><span class="crate-badge">Native Win32</span></div>
+            <p class="crate-desc">Zero-GPU native Win32 Common Controls console via WinSafe <code>0.0.29</code> (ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, 7 tabs, native <code>MessageBox</code>) built for Windows desktops &amp; Server RDP.</p>
+            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span><span class="crate-tag">~2.78 MiB</span></div>
+          </div>
+
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">robocopy2rust-iced</span><span class="crate-badge">Cross-Platform GUI</span></div>
+            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Linux, macOS, and Windows.</p>
+            <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.17</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MCP Server Section -->
+    <section class="section section-alt" id="mcp">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
+          <h2 class="section-title">9-Tool stdio MCP Server for AI Agents</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Safe agentic Robocopy orchestration: inspect host binaries, build validated scripts, preview changes with <code>/L</code> dry-runs, and guard destructive flags before execution.
+          </p>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px;">
+          <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h4>
+          <p style="font-size: 0.92rem; margin-bottom: 14px;">Register via <code>robocopy2rust mcp</code> or invoke the standalone <code>robocopy2rust-mcp</code> binary directly (diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> stays clean):</p>
+          <div class="console-window">
+            <div class="code-header">
+              <span>mcp.json</span>
+              <button class="copy-btn" onclick="copyElementText('mcp-config-code', this)">Copy</button>
+            </div>
+            <pre class="console-body" id="mcp-config-code" style="margin: 0; color: #a7f3d0;">{
+  "mcpServers": {
+    "robocopy2rust": {
+      "command": "robocopy2rust",
+      "args": ["mcp"],
+      "env": {
+        "RUST_LOG": "warn"
+      }
+    }
+  }
+}</pre>
+          </div>
+        </div>
+
+        <div class="mcp-table-wrap">
+          <table class="mcp-table">
+            <thead>
+              <tr>
+                <th>MCP Tool Name</th>
+                <th>Key Arguments</th>
+                <th>Behavior &amp; Safety Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>robocopy2rust_environment</code></td><td><code>{}</code></td><td>Probes host OS, <code>robocopy.exe</code> path availability, and <code>ProfileStore</code> directory.</td></tr>
+              <tr><td><code>robocopy2rust_presets</code></td><td><code>{}</code></td><td>Lists all 8 built-in templates with categories, destructive indicators, and full schemas.</td></tr>
+              <tr><td><code>robocopy2rust_build_command</code></td><td><code>job, preset, source, destination, include_scripts</code></td><td>Validates job parameters and optionally emits <code>.rcj</code>, <code>.bat</code>, <code>.ps1</code>, and <code>schtasks</code> commands.</td></tr>
+              <tr><td><code>robocopy2rust_parse_command</code></td><td><code>command</code> | <code>rcj_path</code></td><td>Parses a raw CLI string or UTF-8/UTF-16 <code>.rcj</code> file into normalized command text, warnings, and JSON.</td></tr>
+              <tr><td><code>robocopy2rust_decode_exit_code</code></td><td><code>code: int</code></td><td>Decodes Robocopy bitmask exit code (<code>0..=16</code> or cancelled) into severity, flags, and summary.</td></tr>
+              <tr><td><code>robocopy2rust_profiles</code></td><td><code>action, name, job, store_dir</code></td><td>Performs persistent CRUD (<code>list</code>, <code>get</code>, <code>save</code>, <code>delete</code>) on <code>profiles.json</code>.</td></tr>
+              <tr><td><code>robocopy2rust_dry_run</code></td><td><code>job | command | preset, source, destination</code></td><td>Executes a non-destructive <code>/L</code> simulation after validation and returns parsed counts &amp; SHA-256 log hash.</td></tr>
+              <tr><td><code>robocopy2rust_run</code></td><td><code>..., confirm_destructive: bool</code></td><td>Executes live transfer; <strong>strictly refuses</strong> <code>/MIR</code>, <code>/PURGE</code>, <code>/MOVE</code>, or <code>/MOV</code> unless <code>confirm_destructive: true</code>.</td></tr>
+              <tr><td><code>robocopy2rust_report</code></td><td><code>output, format, log_path | job</code></td><td>Generates standalone offline HTML, JSON, Markdown, or all three audit bundles on disk.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Exit Code Bitmask Decoder -->
+    <section class="section" id="exit-codes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Protocol Specification</span>
+          <h2 class="section-title">Robocopy Exit Code Bitmask Decoder (<code>0–16</code>)</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Unlike conventional tools where <code>1</code> means failure, Robocopy returns a bitmask where <strong>exit codes 0–7 indicate success</strong> and <strong>8 or higher indicate errors</strong>. Test any exit code live below:
+          </p>
+        </div>
+
+        <div class="decoder-card">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+            Interactive Bitmask Tester (Select Exit Code)
+          </div>
+          <div class="exit-code-buttons" id="exit-buttons"></div>
+          <div class="decoder-output" id="decoder-output"></div>
+        </div>
+
+        <div class="comparison-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Exit Code</th>
+                <th>Bitmask</th>
+                <th>Outcome</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0</code></td><td><code>0x00</code></td><td><span class="win-tag">SUCCESS</span></td><td>No files copied, no failures; source and destination are already synchronized.</td></tr>
+              <tr><td><code>1</code></td><td><code>0x01</code></td><td><span class="win-tag">SUCCESS</span></td><td>One or more files were copied successfully (new files added).</td></tr>
+              <tr><td><code>2</code></td><td><code>0x02</code></td><td><span class="win-tag">SUCCESS</span></td><td>Extra files or directories were detected in the destination.</td></tr>
+              <tr><td><code>3</code></td><td><code>0x01 | 0x02</code></td><td><span class="win-tag">SUCCESS</span></td><td>Files were copied and extra files/directories were detected in destination.</td></tr>
+              <tr><td><code>4</code></td><td><code>0x04</code></td><td><span class="win-tag">SUCCESS</span></td><td>Mismatched files or directories were detected.</td></tr>
+              <tr><td><code>5–7</code></td><td><code>0x01..0x04</code></td><td><span class="win-tag">SUCCESS</span></td><td>Bitwise combinations of copied, extra, and mismatched file states.</td></tr>
+              <tr><td><code>8</code></td><td><code>0x08</code></td><td><strong style="color: var(--accent-red);">ERROR</strong></td><td>Some files or directories could not be copied after retries (<code>/R:n</code>).</td></tr>
+              <tr><td><code>16</code></td><td><code>0x10</code></td><td><strong style="color: var(--accent-red);">FATAL</strong></td><td>Serious error: invalid usage, missing path, or access denied (zero files copied).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive CLI Generator -->
+    <section class="section section-alt" id="cli-builder">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive CLI Builder</span>
+          <h2 class="section-title">Command-Line Interface Generator</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Build safe, normalized <code>robocopy2rust</code> commands across all 11 subcommands and 8 built-in presets.
+          </p>
+        </div>
+
+        <div class="generator-card">
+          <div class="cmd-options-grid">
+            <div class="cmd-option-group">
+              <label class="cmd-label" for="r2r-task">Subcommand</label>
+              <select id="r2r-task" class="cmd-select" onchange="updateR2RCommand()">
+                <option value="dry-run">dry-run &mdash; Non-Destructive /L Simulation</option>
+                <option value="build">build &mdash; Validate &amp; Export Scripts</option>
+                <option value="run">run &mdash; Execute Live Job</option>
+                <option value="parse">parse &mdash; Parse Raw CLI / .rcj to JSON</option>
+                <option value="decode">decode &mdash; Decode Exit Bitmask (0–16)</option>
+                <option value="report">report &mdash; Audit Existing Log File</option>
+                <option value="mcp">mcp &mdash; Start stdio MCP Server</option>
+                <option value="gui">gui --iced &mdash; Launch Cross-Platform Iced UI</option>
+              </select>
+            </div>
+
+            <div class="cmd-option-group">
+              <label class="cmd-label" for="r2r-preset">Built-In Preset</label>
+              <select id="r2r-preset" class="cmd-select" onchange="updateR2RCommand()">
+                <option value="safe-backup">safe-backup (/E /MT:8 /XJ)</option>
+                <option value="dry-run-preview">dry-run-preview (/E /L /X /V /FP /BYTES)</option>
+                <option value="enterprise-migration">enterprise-migration (/ZB /COPYALL /DCOPY:DAT)</option>
+                <option value="fast-nvme">fast-nvme (/E /J /MT:32)</option>
+                <option value="wan-sync">wan-sync (/Z /COMPRESS /IPG:20 /FFT)</option>
+                <option value="lfsm-safe">lfsm-safe (/LFSM:1G)</option>
+                <option value="exact-mirror">exact-mirror (/MIR &mdash; Destructive)</option>
+                <option value="move-archive">move-archive (/MOVE &mdash; Destructive)</option>
+              </select>
+            </div>
+
+            <div class="cmd-option-group">
+              <label class="cmd-label" for="r2r-export">Report / Script Export</label>
+              <select id="r2r-export" class="cmd-select" onchange="updateR2RCommand()">
+                <option value="html">Offline HTML Audit Report</option>
+                <option value="all">Full Bundle (HTML + JSON + Markdown)</option>
+                <option value="ps1">Export .rcj + .ps1 + schtasks</option>
+                <option value="json">Structured JSON stdout</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="console-window">
+            <div class="code-header">
+              <span>Generated robocopy2rust Command</span>
+              <button class="copy-btn" onclick="copyElementText('r2r-cmd-output', this)">Copy</button>
+            </div>
+            <pre class="console-body" id="r2r-cmd-output" style="margin: 0; color: #34d399;">robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --preset safe-backup --report preview.html</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads Section -->
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Verified Release v0.1.0</span>
+          <h2 class="section-title">Pre-Compiled Standalone Binaries</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Self-contained native executables with zero external runtime dependencies. Verified via GitHub Actions CI &amp; Release workflows alongside <code>SHA256SUMS.txt</code>.
+          </p>
+        </div>
+
+        <div class="downloads-grid">
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h4 style="font-size: 1.25rem;">Windows (64-Bit)</h4>
+                <span class="gui-pill sky" style="border-radius: 4px;">MSVC</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Includes <code>robocopy2rust.exe</code> (~3.30 MiB), <code>robocopy2rust-win32.exe</code> (~2.78 MiB), <code>robocopy2rust-iced.exe</code> (~10.72 MiB), and <code>robocopy2rust-mcp.exe</code> (~2.67 MiB).
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/robocopy2rust/releases/latest/download/robocopy2rust-x86_64-pc-windows-msvc.zip" class="btn btn-robo btn-sm">
+              Download .ZIP &darr;
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h4 style="font-size: 1.25rem;">Linux (64-Bit)</h4>
+                <span class="gui-pill emerald" style="border-radius: 4px;">GNU</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Native ELF binaries: <code>robocopy2rust</code>, <code>robocopy2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>robocopy2rust-mcp</code>.
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/robocopy2rust/releases/latest/download/robocopy2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-robo btn-sm">
+              Download .TAR.GZ &darr;
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h4 style="font-size: 1.25rem;">macOS Apple Silicon</h4>
+                <span class="gui-pill rust" style="border-radius: 4px;">ARM64</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1–M4)</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Native Mach-O ARM64 binaries for Apple Silicon Mac workstations (author jobs, <code>.rcj</code>/scripts, and audit logs).
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/robocopy2rust/releases/latest/download/robocopy2rust-aarch64-apple-darwin.tar.gz" class="btn btn-robo btn-sm">
+              Download .TAR.GZ &darr;
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h4 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h4>
+                <span class="gui-pill sky" style="border-radius: 4px; color: var(--accent-purple); border-color: rgba(168, 85, 247, 0.35); background: rgba(168, 85, 247, 0.14);">x86_64</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source build instructions via Rust 1.88+.
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/robocopy2rust/releases/latest/download/robocopy2rust-x86_64-apple-darwin.tar.gz" class="btn btn-robo btn-sm">
+              Download .TAR.GZ &darr;
+            </a>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <a href="https://github.com/adpaolucci/robocopy2rust/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Download Checksums (SHA256SUMS.txt) &#8599;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contributors & Attribution -->
+    <section class="section section-alt" id="contributors">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Community &amp; Ecosystem</span>
+          <h2 class="section-title">Contributors &amp; Acknowledgments</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            The developers, maintainers, and open-source foundations behind <code>robocopy2rust</code>.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <h4>Andrew Paolucci (@adpaolucci)</h4>
+            <p>Project creator, systems architect, and lead software developer. Designed the 7-crate workspace, WinSafe/Iced dual-GUI architecture, bidirectional parser, and safety guards.</p>
+          </div>
+          <div class="feature-card">
+            <h4>WinSafe &amp; Iced Rust Ecosystems</h4>
+            <p>Powered by Rodrigo Cesar de Freitas Dias's <code>winsafe</code> for authentic zero-GPU Win32 bindings and Héctor Ramón's <code>iced</code> framework for clean cross-platform Elm MVU rendering.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Open-Source AI Collaboration</h4>
+            <p>Rapid test generation, comprehensive 12-page Project Wiki documentation, and cross-platform CI matrix verification for Windows, Linux, and macOS targets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author & Ecosystem Section -->
+    <section class="section" id="author">
+      <div class="container">
+        <div class="author-card">
+          <div style="flex: 1; min-width: 320px;">
+            <span class="section-eyebrow">Systems Architecture</span>
+            <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
+              Created by <strong>Andrew Paolucci</strong> under <strong>GUAP (General Utilities &amp; Application Protocols)</strong>. Dedicated to replacing fragile legacy wrappers and proprietary black boxes with fast, memory-safe, auditable systems software.
+            </p>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo">
+                robocopy2rust Repository
+              </a>
+              <a href="https://github.com/adpaolucci/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                12-Page Project Wiki
+              </a>
+              <a href="https://guap.ca" data-local-href="../index.html" class="btn btn-secondary">
+                GUAP Ecosystem Hub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 style="font-family: var(--font-heading); font-size: 1.4rem; color: #ffffff; margin-bottom: 12px;">
+            robocopy2rust<span style="color: var(--robo-emerald);">.rs</span>
+          </h4>
+          <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
+            Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 GUI wrapper, bidirectional CLI/.rcj orchestrator, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy.
+          </p>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">
+            Developed by Andrew Paolucci &bull; Ontario, Canada
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>GUAP Ecosystem</h5>
+          <ul>
+            <li><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
+            <li><a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
+            <li><a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
+            <li><a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
+            <li><a href="https://robocopy2rust.guap.ca" data-local-href="index.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Git Repositories</h5>
+          <ul>
+            <li><a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/robocopy2rust</a></li>
+            <li><a href="https://github.com/adpaolucci/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer">robocopy2rust Project Wiki</a></li>
+            <li><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/chrome2rust</a></li>
+            <li><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/mail2rust</a></li>
+            <li><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/mail2mail</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Specifications</h5>
+          <ul>
+            <li><span style="color: var(--text-muted);">Windows 10/11 Robocopy</span></li>
+            <li><span style="color: var(--text-muted);">WinSafe 0.0.29 / ComCtl v6</span></li>
+            <li><span style="color: var(--text-muted);">Iced 0.14 (wgpu + tiny-skia)</span></li>
+            <li><span style="color: var(--text-muted);">Model Context Protocol 2024-11-05</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Andrew Paolucci. Released under the Apache License, Version 2.0 (see NOTICE).
+        </div>
+        <div>
+          Hosted globally on pure static Cloudflare Pages.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Workbench Tabs
+    document.querySelectorAll('.workbench-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.workbench-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.workbench-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.getAttribute('data-target'));
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // Interactive Copy Helper
+    function copyElementText(elId, btn) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText.trim()).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.style.color = '#34d399';
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.style.color = '';
+        }, 1800);
+      });
+    }
+
+    // Interactive Robocopy Exit Code Bitmask Decoder (0..=16)
+    (function initExitDecoder() {
+      const codes = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16];
+      const btnWrap = document.getElementById('exit-buttons');
+      const outEl = document.getElementById('decoder-output');
+      if (!btnWrap || !outEl) return;
+
+      function decode(code) {
+        const hex = '0x' + code.toString(16).padStart(2, '0').toUpperCase();
+        const isSuccess = code >= 0 && code < 8;
+        const severity = code >= 16 ? 'FATAL' : (code >= 8 ? 'ERROR' : 'SUCCESS');
+        const color = isSuccess ? '#34d399' : '#f87171';
+        const bits = [];
+        if (code === 0) bits.push('0x00 NO_CHANGE (Already synchronized)');
+        if (code & 1) bits.push('0x01 COPIED (One or more files copied successfully)');
+        if (code & 2) bits.push('0x02 EXTRA_FILES (Extra files/dirs detected in destination)');
+        if (code & 4) bits.push('0x04 MISMATCHES (Mismatched files/dirs detected)');
+        if (code & 8) bits.push('0x08 COPY_FAILURES (Some files/dirs failed after retries)');
+        if (code & 16) bits.push('0x10 FATAL_ERROR (Serious error / access denied / no files copied)');
+
+        outEl.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;">' +
+          '  <span><strong>Exit Code:</strong> ' + code + ' &bull; <strong>Bitmask:</strong> ' + hex + '</span>' +
+          '  <span style="color:' + color + ';font-weight:800;border:1px solid ' + color + ';padding:2px 10px;border-radius:6px;">' + severity + ' (' + (isSuccess ? 'is_success: true' : 'is_success: false') + ')</span>' +
+          '</div>' +
+          '<div style="color:#cbd5e1;"><strong>Active Flags:</strong><br>' + bits.map(b => '  &bull; ' + b).join('<br>') + '</div>';
+      }
+
+      codes.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'exit-btn' + (c >= 8 ? ' err' : '') + (c === 3 ? ' active' : '');
+        b.textContent = 'Exit ' + c;
+        b.addEventListener('click', () => {
+          btnWrap.querySelectorAll('.exit-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          decode(c);
+        });
+        btnWrap.appendChild(b);
+      });
+      decode(3);
+    })();
+
+    // CLI Generator Logic
+    function updateR2RCommand() {
+      const task = document.getElementById('r2r-task').value;
+      const preset = document.getElementById('r2r-preset').value;
+      const exp = document.getElementById('r2r-export').value;
+      const destructive = (preset === 'exact-mirror' || preset === 'move-archive');
+      let cmd = '';
+
+      if (task === 'dry-run') {
+        cmd = 'robocopy2rust dry-run --source "C:\\Data Src" --dest "D:\\Backup" --preset ' + preset;
+        cmd += exp === 'all' ? ' --report .\\audit --report-format all' : (exp === 'json' ? ' --json' : ' --report preview.html');
+      } else if (task === 'build') {
+        cmd = 'robocopy2rust build --source "C:\\Data Src" --dest "D:\\Backup" --preset ' + preset;
+        if (exp === 'ps1') cmd += ' --export-rcj job.rcj --export-ps1 backup.ps1 --export-schtasks --task-name "NightlyBackup"';
+        else if (exp === 'json') cmd += ' --json';
+        else cmd += ' --export-rcj job.rcj --export-bat backup.bat';
+      } else if (task === 'run') {
+        cmd = 'robocopy2rust run --source "C:\\Data Src" --dest "D:\\Backup" --preset ' + preset + (destructive ? ' --yes' : '');
+        cmd += exp === 'all' ? ' --report .\\audit --report-format all' : ' --report run_audit.html';
+      } else if (task === 'parse') {
+        cmd = 'robocopy2rust parse .\\legacy.rcj --rcj --json';
+      } else if (task === 'decode') {
+        cmd = 'robocopy2rust decode 3' + (exp === 'json' ? ' --json' : '');
+      } else if (task === 'report') {
+        cmd = 'robocopy2rust report --log-file nightly.log --output .\\audit_bundle --format ' + (exp === 'all' ? 'all' : 'html');
+      } else if (task === 'mcp') {
+        cmd = 'robocopy2rust mcp';
+      } else if (task === 'gui') {
+        cmd = 'robocopy2rust gui --iced --source "C:\\Data Src" --dest "D:\\Backup"';
+      }
+      document.getElementById('r2r-cmd-output').innerText = cmd;
+    }
+
+    // Local file preview helper
+    if (window.location.protocol === 'file:') {
+      document.querySelectorAll('a[data-local-href]').forEach(a => {
+        a.setAttribute('href', a.getAttribute('data-local-href'));
+      });
+    }
+  </script>
+
+  <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
+</body>
+</html>

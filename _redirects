@@ -1,5 +1,7 @@
 # Cloudflare Pages Clean Route Redirects
-/python     /mail2mail     302
-/rust       /mail2rust     302
-/chrome     /chrome2rust   302
-/forensics  /chrome2rust   302
+/python     /mail2mail      302
+/rust       /mail2rust      302
+/chrome     /chrome2rust    302
+/forensics  /chrome2rust    302
+/robocopy   /robocopy2rust  302
+/copy       /robocopy2rust  302
