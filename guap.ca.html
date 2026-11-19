@@ -8,6 +8,7 @@
       else if (h.startsWith('mail2rust.')) { window.location.replace('/mail2rust'); }
       else if (h.startsWith('mail2mail.')) { window.location.replace('/mail2mail'); }
       else if (h.startsWith('robocopy2rust.')) { window.location.replace('/robocopy2rust'); }
+      else if (h.startsWith('android2rust.')) { window.location.replace('/android2rust'); }
     })();
   </script>
 
@@ -19,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%236366f1'/><stop offset='100%' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230a0d14'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23g)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='56' fill='url(%23g)' text-anchor='middle'>G</text></svg>">
     <link rel="canonical" href="https://guap.ca/">
   <meta name="author" content="Andrew Paolucci">
-  <meta name="keywords" content="GUAP, mail2mail, mail2rust, chrome2rust, robocopy2rust, robocopy gui, winsafe, iced, email migration, Chromium forensics, MCP server, Andrew Paolucci">
+  <meta name="keywords" content="GUAP, mail2mail, mail2rust, chrome2rust, robocopy2rust, android2rust, adb gui, fastboot gui, android forensics, robocopy gui, winsafe, iced, email migration, Chromium forensics, MCP server, Andrew Paolucci">
   <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
   <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
 
@@ -64,6 +65,9 @@
       --robocopy-color: #10b981;
       --robocopy-gradient: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%);
       --robocopy-glow: rgba(16, 185, 129, 0.25);
+      --android-color: #84cc16;
+      --android-gradient: linear-gradient(135deg, #84cc16 0%, #10b981 55%, #0284c7 100%);
+      --android-glow: rgba(132, 204, 22, 0.25);
 
       --accent-green: #10b981;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -284,6 +288,40 @@
 
     .gradient-emerald {
       background: var(--robocopy-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-lime {
+      background: var(--android-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--android-glow);
+    }
+
+    .btn-lime:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(132, 204, 22, 0.45);
+    }
+
+    .app-card.android-card {
+      border-top: 4px solid var(--android-color);
+    }
+
+    .app-card.android-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(132, 204, 22, 0.18);
+      border-color: rgba(132, 204, 22, 0.4);
+    }
+
+    .badge-lime {
+      background: rgba(132, 204, 22, 0.15);
+      color: var(--android-color);
+      border: 1px solid rgba(132, 204, 22, 0.3);
+    }
+
+    .gradient-lime {
+      background: var(--android-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -748,7 +786,7 @@
       .subdomain-portal-box { flex-direction: column; text-align: center; }
       .portal-text { text-align: center; }
     }
-  
+
     /* === Unified GUAP Ecosystem Header (v2) === */
     section[id] {
       scroll-margin-top: 116px;
@@ -855,6 +893,7 @@
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
     .guap-eco-pill.eco-r2r .guap-eco-dot { background: #10b981; }
+    .guap-eco-pill.eco-a2r .guap-eco-dot { background: #a3e635; }
 
     .guap-eco-pill.eco-hub.active {
       color: #e9d5ff;
@@ -880,6 +919,11 @@
       color: #a7f3d0;
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(16, 185, 129, 0.48);
+    }
+    .guap-eco-pill.eco-a2r.active {
+      color: #d9f99d;
+      background: rgba(163, 230, 53, 0.16);
+      border-color: rgba(163, 230, 53, 0.48);
     }
 
     .guap-nav-bar {
@@ -1060,7 +1104,7 @@
           "https://github.com/adpaolucci"
         ],
         "jobTitle": "Lead Software Developer & Systems Programmer",
-        "knowsAbout": ["Rust", "Python", "Email Forensics", "MS-PST", "MAPI", "Binary Container Formats", "Zero-Data-Loss Migration", "Chromium Forensics", "Model Context Protocol (MCP)", "Simple Cache", "LevelDB", "Microsoft Robocopy Automation", "Win32 Native GUIs (WinSafe & Iced)"]
+        "knowsAbout": ["Rust", "Python", "Email Forensics", "MS-PST", "MAPI", "Binary Container Formats", "Zero-Data-Loss Migration", "Chromium Forensics", "Model Context Protocol (MCP)", "Simple Cache", "LevelDB", "Microsoft Robocopy Automation", "Win32 Native GUIs (WinSafe & Iced)", "Android ADB & Fastboot Forensics"]
       }
     ]
   }
@@ -1074,7 +1118,7 @@
   </div>
   <div class="grid-overlay"></div>
 
-    <!-- Unified GUAP Ecosystem Header -->
+        <!-- Unified GUAP Ecosystem Header -->
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
@@ -1088,6 +1132,7 @@
           <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
@@ -1159,6 +1204,9 @@
             <a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" class="btn btn-emerald">
               <span>robocopy2rust.guap.ca (Robocopy GUI &amp; MCP)</span> &rarr;
             </a>
+            <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="btn btn-lime">
+              <span>android2rust.guap.ca (ADB, Fastboot &amp; Forensics)</span> &rarr;
+            </a>
           </div>
         </div>
       </div>
@@ -1171,7 +1219,7 @@
           <span class="section-eyebrow">Flagship Applications</span>
           <h2 class="section-title">The Evolution from Python Automation to Pure Rust</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            High-performance systems software: pure Rust container generation, universal migration protocols, Chromium forensics, and dual-GUI Robocopy orchestration across four specialized suites.
+            High-performance systems software: pure Rust container generation, universal migration protocols, Chromium forensics, dual-GUI Robocopy orchestration, and ADB/Fastboot Android forensics across five specialized suites.
           </p>
         </div>
 
@@ -1180,14 +1228,14 @@
           <div class="app-card rust-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-rust">Pure Rust 1.80+</span>
+                <span class="badge badge-rust">Pure Rust 1.88+</span>
                 <span class="badge badge-subdomain">mail2rust.guap.ca</span>
-                <span class="badge badge-rust">Zero Outlook</span>
+                <span class="badge badge-rust">Apache-2.0 &bull; MCP</span>
               </div>
 
               <h3>mail2rust</h3>
               <p>
-                An ultra-fast, memory-safe, zero-dependency email migration suite featuring a ground-up pure Rust <strong>[MS-PST]</strong> container engine, conversation thread auto-splitting, and a classic Win32 MMC desktop workbench.
+                An ultra-fast, memory-safe, zero-dependency email migration suite featuring a ground-up pure Rust <strong>[MS-PST]</strong> container engine, conversation thread auto-splitting, dual pure-Rust GUIs (<strong>WinSafe 0.0.29</strong> Win32 &amp; <strong>Iced 0.14</strong>), and a 6-tool <code>stdio</code> MCP server.
               </p>
 
               <div class="stat-pills">
@@ -1212,7 +1260,7 @@
 
             <div>
               <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
-                Runs natively on <strong>Linux</strong>, <strong>macOS Apple Silicon &amp; Intel</strong>, and <strong>Windows</strong> as a single static binary.
+                Includes <strong>mail2rust</strong> (CLI), <strong>mail2rust-win32</strong> (Win32 GUI), <strong>mail2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>mail2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
                 <a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html" class="btn btn-rust">
@@ -1298,7 +1346,7 @@
                   <div class="stat-pill-lbl">WAL &amp; SHM Live Locks Safe</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: #ffffff;">7 Crates</div>
+                  <div class="stat-pill-val" style="color: #ffffff;">8 Crates</div>
                   <div class="stat-pill-lbl">Modular Rust Workspace</div>
                 </div>
                 <div class="stat-pill">
@@ -1310,7 +1358,7 @@
 
             <div>
               <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
-                Includes <strong>chrome2rust</strong> (CLI), <strong>chrome2rust-gui</strong> (Win32 Console), and <strong>chrome2rust-mcp</strong> (AI server).
+                Includes <strong>chrome2rust</strong> (CLI), <strong>chrome2rust-win32</strong> (Win32 GUI), <strong>chrome2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>chrome2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
                 <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="btn btn-cyan">
@@ -1372,6 +1420,55 @@
             </div>
           </div>
 
+          <!-- android2rust Card -->
+          <div class="app-card android-card">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-lime">Pure Rust 1.88+</span>
+                <span class="badge badge-subdomain">android2rust.guap.ca</span>
+                <span class="badge badge-lime">Apache-2.0 &bull; MCP</span>
+              </div>
+
+              <h3>android2rust</h3>
+              <p>
+                Dual pure-Rust desktop GUI wrapper (zero-GPU native Win32 via <strong>WinSafe 0.0.29</strong> &amp; cross-platform <strong>Iced 0.14</strong>), ADB/Fastboot CLI orchestrator, destructive safety guard, offline pure-Rust artifact inspector (<code>.apk</code>, <code>.ab</code>, SQLite, XML), and 10-tool <code>stdio</code> MCP server.
+              </p>
+
+              <div class="stat-pills">
+                <div class="stat-pill">
+                  <div class="stat-pill-val gradient-lime">Dual GUIs</div>
+                  <div class="stat-pill-lbl">WinSafe Win32 + Iced 0.14</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-green);">2.86 MiB</div>
+                  <div class="stat-pill-lbl">Zero-GPU Win32 Binary</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: #ffffff;">APK / .ab / DB</div>
+                  <div class="stat-pill-lbl">Pure-Rust Forensics</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-pill-val" style="color: var(--accent-purple);">10 MCP Tools</div>
+                  <div class="stat-pill-lbl">stdio JSON-RPC + Guard</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+                Includes <strong>android2rust</strong> (CLI), <strong>android2rust-win32</strong> (Native Win32), <strong>android2rust-iced</strong> (Cross-Platform), and <strong>android2rust-mcp</strong> (AI server).
+              </div>
+              <div class="card-actions">
+                <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="btn btn-lime">
+                  <span>Visit android2rust.guap.ca</span> &rarr;
+                </a>
+                <a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener" class="btn btn-secondary">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -1392,7 +1489,7 @@
             <thead>
               <tr>
                 <th style="width: 25%;">Capability / Metric</th>
-                <th style="width: 40%; color: var(--rust-color);">mail2rust (Pure Rust 1.80+)</th>
+                <th style="width: 40%; color: var(--rust-color);">mail2rust (Pure Rust 1.88+)</th>
                 <th style="width: 35%; color: var(--python-color);">mail2mail (Python 3.9+)</th>
               </tr>
             </thead>
@@ -1429,7 +1526,7 @@
               </tr>
               <tr>
                 <td><strong>Desktop GUI</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Native Win32 MMC 3-Pane Console</strong> (egui/Rust)</td>
+                <td><span class="win-tag">WIN</span> <strong>Dual Pure-Rust GUIs: WinSafe Win32 + Iced 0.14 (0 MB Electron)</strong></td>
                 <td>CLI-driven architecture</td>
               </tr>
               <tr>
@@ -1468,6 +1565,7 @@
                 <option value="rust" selected>mail2rust (Pure Rust — Email Migration)</option>
                 <option value="chrome">chrome2rust (Pure Rust — Chromium Forensics &amp; MCP)</option>
                 <option value="robocopy">robocopy2rust (Pure Rust — Robocopy GUI, CLI &amp; MCP)</option>
+                <option value="android">android2rust (Pure Rust — ADB/Fastboot &amp; Forensics)</option>
                 <option value="python">mail2mail (Python 3.9+ — Universal Email)</option>
               </select>
             </div>
@@ -1528,7 +1626,7 @@
             </div>
             <p>
               Software developer and systems programmer specializing in high-performance binary container architectures, zero-data-loss data pipelines, and forensic data processing. 
-              Built <strong>mail2mail</strong>, <strong>mail2rust</strong>, <strong>chrome2rust</strong>, and <strong>robocopy2rust</strong> to replace brittle wrappers with protocol-compliant, memory-safe binary systems and zero-GPU administrative consoles.
+              Built <strong>mail2mail</strong>, <strong>mail2rust</strong>, <strong>chrome2rust</strong>, <strong>robocopy2rust</strong>, and <strong>android2rust</strong> to replace brittle wrappers with protocol-compliant, memory-safe binary systems and zero-GPU administrative consoles.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.9rem;">
@@ -1563,6 +1661,7 @@
               <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html">mail2mail.guap.ca</a></li>
               <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: var(--chrome-color);">chrome2rust.guap.ca</a></li>
               <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: var(--robocopy-color);">robocopy2rust.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: var(--android-color, #84cc16);">android2rust.guap.ca</a></li>
             </ul>
           </div>
           <div>
@@ -1572,6 +1671,7 @@
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">mail2mail (GitHub)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener">chrome2rust (GitHub)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener">robocopy2rust (GitHub)</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener">android2rust (GitHub)</a></li>
             </ul>
           </div>
         </div>
@@ -1622,6 +1722,8 @@
           cmd = `chrome2rust cache extract "C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data" --out "D:\\Evidence\\Cache_Extracted" --mime-filter "image/*" --decompress`;
         } else if (engine === 'robocopy') {
           cmd = `robocopy2rust dry-run --source "C:\\Data Src" --dest "D:\\Backup" --preset safe-backup --threads 16 --report preview.html`;
+        } else if (engine === 'android') {
+          cmd = `android2rust inspect "C:\\Evidence\\backup.ab" --report audit.html`;
         } else {
           cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
           if (split === 'year') cmd += ' --split-by year';
@@ -1658,7 +1760,6 @@
   </script>
   <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
-
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');

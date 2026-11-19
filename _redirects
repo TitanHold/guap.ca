@@ -5,3 +5,5 @@
 /forensics  /chrome2rust    302
 /robocopy   /robocopy2rust  302
 /copy       /robocopy2rust  302
+/android    /android2rust   302
+/adb        /android2rust   302

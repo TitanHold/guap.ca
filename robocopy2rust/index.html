@@ -986,7 +986,7 @@
       .dual-gui-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; gap: 32px; }
     }
-  
+
     /* === Unified GUAP Ecosystem Header (v2) === */
     section[id] {
       scroll-margin-top: 116px;
@@ -1093,6 +1093,7 @@
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
     .guap-eco-pill.eco-r2r .guap-eco-dot { background: #10b981; }
+    .guap-eco-pill.eco-a2r .guap-eco-dot { background: #a3e635; }
 
     .guap-eco-pill.eco-hub.active {
       color: #e9d5ff;
@@ -1118,6 +1119,11 @@
       color: #a7f3d0;
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(16, 185, 129, 0.48);
+    }
+    .guap-eco-pill.eco-a2r.active {
+      color: #d9f99d;
+      background: rgba(163, 230, 53, 0.16);
+      border-color: rgba(163, 230, 53, 0.48);
     }
 
     .guap-nav-bar {
@@ -1285,7 +1291,7 @@
     <div class="glow-orb glow-orb-3"></div>
   </div>
 
-    <!-- Unified GUAP Ecosystem Header -->
+        <!-- Unified GUAP Ecosystem Header -->
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
@@ -1299,6 +1305,7 @@
           <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca" data-local-href="index.html" class="guap-eco-pill eco-r2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
@@ -2134,6 +2141,7 @@ brew test robocopy2rust</pre>
             <li><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
             <li><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
             <li><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
+            <li><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: #84cc16;">android2rust (ADB &amp; Forensics)</a></li>
           </ul>
         </div>
 
@@ -2143,6 +2151,7 @@ brew test robocopy2rust</pre>
             <li><a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/robocopy2rust</a></li>
             <li><a href="https://github.com/adpaolucci/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer">robocopy2rust Project Wiki</a></li>
             <li><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/chrome2rust</a></li>
+            <li><a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/android2rust</a></li>
             <li><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/mail2rust</a></li>
             <li><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/mail2mail</a></li>
           </ul>

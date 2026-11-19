@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mail2rust.guap.ca — Universal High-Fidelity Pure Rust [MS-PST] Migration Suite</title>
-  <meta name="description" content="mail2rust: Pure Rust [MS-PST] container engine, zero Outlook dependency, 5,000 msgs/sec, eDiscovery Bates stamping, and classic Win32 MMC desktop GUI. Developed by Andrew Paolucci.">
+  <meta name="description" content="mail2rust: Pure Rust [MS-PST] container engine, zero Outlook dependency, 5,000 msgs/sec, eDiscovery Bates stamping, dual Win32 (WinSafe) &amp; Iced 0.14 GUIs, and stdio MCP server. Developed by Andrew Paolucci.">
   
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='r' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23f97316'/><stop offset='100%' stop-color='%23ef4444'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%2307090e'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23r)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='52' fill='url(%23r)' text-anchor='middle'>R</text></svg>">
     <link rel="canonical" href="https://mail2rust.guap.ca/">
@@ -547,7 +547,7 @@
       .hero-title { font-size: 2.3rem; }
       .screenshots-grid { grid-template-columns: 1fr; }
     }
-  
+
     /* === Unified GUAP Ecosystem Header (v2) === */
     section[id] {
       scroll-margin-top: 116px;
@@ -654,6 +654,7 @@
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
     .guap-eco-pill.eco-r2r .guap-eco-dot { background: #10b981; }
+    .guap-eco-pill.eco-a2r .guap-eco-dot { background: #a3e635; }
 
     .guap-eco-pill.eco-hub.active {
       color: #e9d5ff;
@@ -679,6 +680,11 @@
       color: #a7f3d0;
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(16, 185, 129, 0.48);
+    }
+    .guap-eco-pill.eco-a2r.active {
+      color: #d9f99d;
+      background: rgba(163, 230, 53, 0.16);
+      border-color: rgba(163, 230, 53, 0.48);
     }
 
     .guap-nav-bar {
@@ -844,10 +850,10 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux, macOS",
     "programmingLanguage": "Rust",
-    "description": "Blazing-fast zero-copy Pure Rust [MS-PST] container engine and email migration suite. 5,000 msgs/sec, zero Outlook dependency, eDiscovery Bates stamping, and classic Win32 MMC desktop GUI.",
+    "description": "Blazing-fast zero-copy Pure Rust [MS-PST] container engine and email migration suite. 5,000 msgs/sec, zero Outlook dependency, eDiscovery Bates stamping, dual Win32/Iced desktop GUIs, and stdio MCP server.",
     "url": "https://mail2rust.guap.ca/",
     "codeRepository": "https://github.com/adpaolucci/mail2rust",
-    "license": "https://opensource.org/licenses/MIT",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
       "@type": "Person",
       "name": "Andrew Paolucci",
@@ -868,7 +874,7 @@
     <div class="glow-orb glow-orb-2"></div>
   </div>
 
-    <!-- Unified GUAP Ecosystem Header -->
+        <!-- Unified GUAP Ecosystem Header -->
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
@@ -882,6 +888,7 @@
           <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
@@ -946,7 +953,7 @@
             Inspect [MS-PST] Specs
           </a>
           <a href="#screenshots" class="btn btn-secondary">
-            View MMC Workbench
+            View Dual GUI Workbench
           </a>
         </div>
 
@@ -1020,14 +1027,14 @@
       </div>
     </section>
 
-    <!-- 10-Crate Workspace -->
+    <!-- 12-Crate Workspace -->
     <section class="section section-alt" id="crates">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Modular Architecture</span>
-          <h2 class="section-title">The 10-Crate Cargo Workspace</h2>
+          <h2 class="section-title">The 12-Crate Cargo Workspace</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Strictly decoupled crates ensuring zero circular dependencies and maximum testability.
+            Strictly decoupled Rust 2024 Edition crates ensuring zero circular dependencies and maximum testability.
           </p>
         </div>
 
@@ -1069,8 +1076,16 @@
             <p>Unified native CLI tool with subcommands (<code>pst</code>, <code>eml</code>, <code>mbox</code>, <code>imap</code>, <code>audit</code>, <code>gui</code>).</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-gui</h4>
-            <p>Classic Win32 / MMC 3-pane administrative workbench built in 100% pure Rust (zero Electron, zero Webview).</p>
+            <h4>mail2rust-win32</h4>
+            <p>Zero-GPU native Win32 desktop studio built on <code>winsafe 0.0.29</code> with ComCtl v6, PerMonitorV2 DPI awareness, and COM dialogs.</p>
+          </div>
+          <div class="feature-card">
+            <h4>mail2rust-iced</h4>
+            <p>Cross-platform desktop GUI for Linux, macOS, and Windows (<code>mail2rust gui --iced</code>) built on pure-Rust <code>iced 0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> fallback.</p>
+          </div>
+          <div class="feature-card">
+            <h4>mail2rust-mcp</h4>
+            <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 6 mailbox sniffing, conversion, PST validation, and audit tools to AI agents.</p>
           </div>
         </div>
       </div>
@@ -1121,14 +1136,14 @@
       </div>
     </section>
 
-    <!-- Screenshots MMC Workbench -->
+    <!-- Screenshots Workbench -->
     <section class="section section-alt" id="screenshots">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Desktop Workbench</span>
-          <h2 class="section-title">Classic Win32 MMC Visual Walkthrough</h2>
+          <h2 class="section-title">Dual Pure-Rust GUI Visual Walkthrough</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            A 100% pure-Rust administrative console (egui/eframe) with zero Electron or WebView overhead. Click any screenshot to enlarge.
+            Zero-GPU native Win32 (<code>mail2rust-win32</code> on <code>winsafe 0.0.29</code>) on Windows and cross-platform <code>iced 0.14</code> (<code>mail2rust-iced</code>) across Linux, macOS, and Windows. Click any screenshot to enlarge.
           </p>
         </div>
 
@@ -1203,12 +1218,12 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/rust-codebase-modal.png" data-title="10-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
+          <div class="screenshot-card" data-img="assets/screenshots/rust-codebase-modal.png" data-title="12-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
             <div class="screenshot-thumb">
               <img loading="lazy" src="assets/screenshots/rust-codebase-modal.png" alt="Rust Workspace">
             </div>
             <div class="screenshot-desc">
-              <h4>10-Crate Rust Workspace Architecture</h4>
+              <h4>12-Crate Rust Workspace Architecture</h4>
               <p>Modular workspace design ensuring testability and cross-platform compilation.</p>
             </div>
           </div>
@@ -1245,7 +1260,7 @@
             <div>
               <h4 style="font-size: 1.2rem; margin-bottom: 4px;">Windows (64-Bit)</h4>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
-              <p style="font-size: 0.9rem;">Includes <code>mail2rust.exe</code> CLI and the <code>mail2rust-gui.exe</code> workbench.</p>
+              <p style="font-size: 0.9rem;">Includes <code>mail2rust.exe</code> (CLI), <code>mail2rust-win32.exe</code> (WinSafe Win32 GUI), <code>mail2rust-iced.exe</code> (Iced GUI), and <code>mail2rust-mcp.exe</code> (MCP).</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-x86_64-pc-windows-msvc.zip" class="btn btn-rust btn-sm">
               Download .ZIP &darr;
@@ -1256,7 +1271,7 @@
             <div>
               <h4 style="font-size: 1.2rem; margin-bottom: 4px;">Linux (64-Bit)</h4>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
-              <p style="font-size: 0.9rem;">Standalone static binary for Ubuntu, Debian, RHEL, and Docker containers.</p>
+              <p style="font-size: 0.9rem;">Includes native ELF binaries for <code>mail2rust</code>, <code>mail2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>mail2rust-mcp</code>.</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-rust btn-sm">
               Download .TAR.GZ &darr;
@@ -1267,7 +1282,7 @@
             <div>
               <h4 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Apple Silicon</h4>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1/M2/M3/M4)</div>
-              <p style="font-size: 0.9rem;">Native ARM64 release optimized for modern Apple Silicon Mac computers.</p>
+              <p style="font-size: 0.9rem;">Native ARM64 binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) optimized for modern Apple Silicon Macs.</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-aarch64-apple-darwin.tar.gz" class="btn btn-rust btn-sm">
               Download .TAR.GZ &darr;
@@ -1278,12 +1293,25 @@
             <div>
               <h4 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Intel (64-Bit)</h4>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
-              <p style="font-size: 0.9rem;">Compiled for Intel-based Mac workstations running macOS Catalina or newer.</p>
+              <p style="font-size: 0.9rem;">Native x86_64 Mach-O binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) for Intel Mac workstations plus Rust 1.88+ source build.</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-x86_64-apple-darwin.tar.gz" class="btn btn-rust btn-sm">
               Download .TAR.GZ &darr;
             </a>
           </div>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 28px;">
+          <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
+          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
+          </p>
+          <pre style="background: var(--bg-code); padding: 14px; border-radius: var(--radius-sm); overflow-x: auto; font-family: var(--font-mono); font-size: 0.84rem; color: #fdba74; margin: 0;"># Windows Package Manager (WinGet) local manifest validation
+winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\mail2rust\3.5.0
+
+# Homebrew (macOS &amp; Linux) local formula test
+brew install --formula ./packaging/homebrew/mail2rust.rb
+brew test mail2rust</pre>
         </div>
       </div>
     </section>
@@ -1305,12 +1333,13 @@
           <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" style="color: var(--python-color);">mail2mail.guap.ca (Python)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
     </div>
     <div class="container" style="margin-top: 32px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
-      &copy; 2026 Andrew Paolucci. Dual-licensed under MIT and Apache-2.0.
+      &copy; 2026 Andrew Paolucci. All rights reserved. Open-source under the Apache License, Version 2.0.
     </div>
   </footer>
 
@@ -1356,7 +1385,6 @@
   </script>
   <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
-
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');

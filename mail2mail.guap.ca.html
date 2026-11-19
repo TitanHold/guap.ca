@@ -417,7 +417,7 @@
     @media (max-width: 768px) {
       .hero-title { font-size: 2.3rem; }
     }
-  
+
     /* === Unified GUAP Ecosystem Header (v2) === */
     section[id] {
       scroll-margin-top: 116px;
@@ -524,6 +524,7 @@
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
     .guap-eco-pill.eco-r2r .guap-eco-dot { background: #10b981; }
+    .guap-eco-pill.eco-a2r .guap-eco-dot { background: #a3e635; }
 
     .guap-eco-pill.eco-hub.active {
       color: #e9d5ff;
@@ -549,6 +550,11 @@
       color: #a7f3d0;
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(16, 185, 129, 0.48);
+    }
+    .guap-eco-pill.eco-a2r.active {
+      color: #d9f99d;
+      background: rgba(163, 230, 53, 0.16);
+      border-color: rgba(163, 230, 53, 0.48);
     }
 
     .guap-nav-bar {
@@ -738,7 +744,7 @@
     <div class="glow-orb glow-orb-2"></div>
   </div>
 
-    <!-- Unified GUAP Ecosystem Header -->
+        <!-- Unified GUAP Ecosystem Header -->
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
@@ -752,6 +758,7 @@
           <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="guap-eco-pill eco-m2m active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
@@ -1155,6 +1162,7 @@
           <li style="margin-bottom: 8px;"><a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html" style="color: var(--rust-color);">mail2rust.guap.ca (Pure Rust)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
@@ -1190,7 +1198,6 @@
   </script>
   <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
-
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');
