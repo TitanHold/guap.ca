@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>robocopy2rust.guap.ca — Native Win32 &amp; Cross-Platform Iced GUI, CLI &amp; MCP Server for Robocopy</title>
-  <meta name="description" content="robocopy2rust: 100% pure-Rust native Win32 (WinSafe 0.0.29) &amp; cross-platform Iced 0.14 GUI wrapper, bidirectional CLI &amp; .rcj orchestrator, streaming telemetry runner, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy. Developed by Andrew Paolucci.">
+  <meta name="description" content="robocopy2rust: 100% pure-Rust native Win32 (WinSafe 0.0.29) &amp; cross-platform Iced 0.14 GUI wrapper, bidirectional CLI &amp; .rcj orchestrator, streaming telemetry runner, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy.">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='rc' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2310b981'/><stop offset='55%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%23f97316'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070a10'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23rc)' stroke-width='4'/><path d='M28 32h24l8 8h12v30H28z' fill='none' stroke='url(%23rc)' stroke-width='5' stroke-linejoin='round'/><text x='50%' y='64%' font-family='monospace' font-weight='900' font-size='28' fill='url(%23rc)' text-anchor='middle'>RC</text></svg>">
   <link rel="canonical" href="https://robocopy2rust.guap.ca/">
-  <meta name="author" content="Andrew Paolucci">
+  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
   <meta name="keywords" content="robocopy2rust, robocopy gui, winsafe win32, iced 0.14, pure rust robocopy, rcj parser, robocopy exit codes, mcp server, windows backup orchestrator, adpaolucci">
 
   <meta property="og:site_name" content="robocopy2rust">
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://robocopy2rust.guap.ca/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="robocopy2rust — Dual Pure-Rust GUI, CLI &amp; MCP Server for Robocopy">
-  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, 11 CLI subcommands, and 9-tool MCP server for Microsoft Robocopy. Developed by Andrew Paolucci.">
+  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, 11 CLI subcommands, and 9-tool MCP server for Microsoft Robocopy.">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,9 +39,8 @@
     "codeRepository": "https://github.com/adpaolucci/robocopy2rust",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
-      "@type": "Person",
-      "name": "Andrew Paolucci",
-      "jobTitle": "Lead Software Developer & Systems Architect",
+      "@type": "Organization",
+      "name": "GUAP — General Utilities & Application Protocols",
       "url": "https://guap.ca"
     },
     "offers": {
@@ -1365,7 +1364,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong> &mdash; developed by <strong>Andrew Paolucci</strong>. Ships both zero-GPU native Win32 (<strong>WinSafe 0.0.29</strong>) for Windows Server RDP and cross-platform <strong>Iced 0.14</strong> for Linux, macOS, and Windows.
+          A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong>. Ships both zero-GPU native Win32 (<strong>WinSafe 0.0.29</strong>) for Windows Server RDP and cross-platform <strong>Iced 0.14</strong> for Linux, macOS, and Windows.
         </p>
 
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
@@ -1737,7 +1736,7 @@
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
           <h2 class="section-title">The 7 Workspace Crates</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.88</code>) with 23 automated unit and live-Robocopy integration tests, backed by <code>cargo-deny</code> supply-chain and license auditing.
+            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.88</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 28 automated unit and live-Robocopy integration tests, backed by <code>cargo-deny</code> supply-chain and license auditing.
           </p>
         </div>
 
@@ -1756,7 +1755,7 @@
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">robocopy2rust-report</span><span class="crate-badge">Audit Bundles</span></div>
-            <p class="crate-desc">Generates zero-CDN standalone offline HTML (with interactive action filters and theme toggle), structured JSON, and Markdown audit reports from live runs or imported legacy Robocopy logs.</p>
+            <p class="crate-desc">Generates zero-CDN standalone offline HTML with strict <code>Content-Security-Policy</code> (<code>default-src 'none'</code>), interactive action filters and theme toggle, structured JSON, and Markdown audit reports from live runs or imported legacy Robocopy logs.</p>
             <div class="crate-tags"><span class="crate-tag">html</span><span class="crate-tag">serde_json</span><span class="crate-tag">markdown</span></div>
           </div>
 
@@ -2044,7 +2043,7 @@
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;">
           <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
           <p style="font-size: 0.92rem; margin-bottom: 16px;">
-            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
+            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
           </p>
           <div class="console-window">
             <div class="code-header">
@@ -2075,8 +2074,8 @@ brew test robocopy2rust</pre>
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>Andrew Paolucci (@adpaolucci)</h4>
-            <p>Project creator, systems architect, and lead software developer. Designed the 7-crate workspace, WinSafe/Iced dual-GUI architecture, bidirectional parser, and safety guards.</p>
+            <h4>robocopy2rust Maintainers (@adpaolucci)</h4>
+            <p>Core workspace architecture and maintenance, covering the 7-crate workspace, WinSafe/Iced dual-GUI implementation, bidirectional parser, and safety guards.</p>
           </div>
           <div class="feature-card">
             <h4>WinSafe &amp; Iced Rust Ecosystems</h4>
@@ -2098,7 +2097,7 @@ brew test robocopy2rust</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
             <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
-              Created by <strong>Andrew Paolucci</strong> under <strong>GUAP (General Utilities &amp; Application Protocols)</strong>. Dedicated to replacing fragile legacy wrappers and proprietary black boxes with fast, memory-safe, auditable systems software.
+              Part of the <strong>GUAP (General Utilities &amp; Application Protocols)</strong> open-source systems suite. Dedicated to replacing fragile legacy wrappers and proprietary black boxes with fast, memory-safe, auditable systems software.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo">
@@ -2107,7 +2106,7 @@ brew test robocopy2rust</pre>
               <a href="https://github.com/adpaolucci/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                 12-Page Project Wiki
               </a>
-              <a href="https://guap.ca" data-local-href="index.html" class="btn btn-secondary">
+              <a href="https://guap.ca" data-local-href="../index.html" class="btn btn-secondary">
                 GUAP Ecosystem Hub
               </a>
             </div>
@@ -2129,19 +2128,19 @@ brew test robocopy2rust</pre>
             Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 GUI wrapper, bidirectional CLI/.rcj orchestrator, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy.
           </p>
           <div style="font-size: 0.82rem; color: var(--text-muted);">
-            Developed by Andrew Paolucci &bull; Ontario, Canada
+            Part of the GUAP (General Utilities &amp; Application Protocols) open-source suite
           </div>
         </div>
 
         <div class="footer-col">
           <h5>GUAP Ecosystem</h5>
           <ul>
-            <li><a href="https://guap.ca" data-local-href="index.html">GUAP.CA (Hub)</a></li>
-            <li><a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
-            <li><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
-            <li><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
-            <li><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
-            <li><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: #84cc16;">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
+            <li><a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
+            <li><a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
+            <li><a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
+            <li><a href="https://robocopy2rust.guap.ca" data-local-href="index.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
+            <li><a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" style="color: #84cc16;">android2rust (ADB &amp; Forensics)</a></li>
           </ul>
         </div>
 
@@ -2170,7 +2169,7 @@ brew test robocopy2rust</pre>
 
       <div class="footer-bottom">
         <div>
-          &copy; 2026 Andrew Paolucci. Released under the Apache License, Version 2.0 (see NOTICE).
+          &copy; 2026 adpaolucci / Robocopy2Rust Contributors. Released under the Apache License, Version 2.0 (see NOTICE).
         </div>
         <div>
           Hosted globally on pure static Cloudflare Pages.

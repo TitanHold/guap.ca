@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>android2rust.guap.ca — Native Win32 &amp; Iced ADB/Fastboot GUI, Offline Forensics &amp; MCP Server</title>
-  <meta name="description" content="android2rust: 100% pure-Rust native Win32 (WinSafe 0.0.29) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, pure-Rust APK/.ab/SQLite offline forensics workstation, bidirectional CLI &amp; .a2r orchestrator, offline audit reporter, and 10-tool MCP server. Developed by Andrew Paolucci.">
+  <meta name="description" content="android2rust: 100% pure-Rust native Win32 (WinSafe 0.0.29) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, pure-Rust APK/.ab/SQLite offline forensics workstation, bidirectional CLI &amp; .a2r orchestrator, offline audit reporter, and 10-tool MCP server.">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='a2r' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23a3e635'/><stop offset='55%' stop-color='%2322c55e'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070b12'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23a2r)' stroke-width='4'/><text x='50%' y='62%' font-family='monospace' font-weight='900' font-size='30' fill='url(%23a2r)' text-anchor='middle'>A2R</text></svg>">
   <link rel="canonical" href="https://android2rust.guap.ca/">
-  <meta name="author" content="Andrew Paolucci">
+  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
   <meta name="keywords" content="android2rust, adb gui, fastboot gui, android forensics rust, apk manifest parser, android backup ab parser, sqlite wal forensics, winsafe win32, iced 0.14, mcp server, adpaolucci">
 
   <meta property="og:site_name" content="android2rust">
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://android2rust.guap.ca/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="android2rust — Dual Pure-Rust ADB/Fastboot GUI, Offline Forensics &amp; MCP Server">
-  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, offline APK/.ab/SQLite forensic inspector, 12 CLI subcommands, and 10-tool MCP server. Developed by Andrew Paolucci.">
+  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, offline APK/.ab/SQLite forensic inspector, 12 CLI subcommands, and 10-tool MCP server.">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,9 +39,8 @@
     "codeRepository": "https://github.com/adpaolucci/android2rust",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
-      "@type": "Person",
-      "name": "Andrew Paolucci",
-      "jobTitle": "Lead Software Developer & Systems Architect",
+      "@type": "Organization",
+      "name": "GUAP — General Utilities & Application Protocols",
       "url": "https://guap.ca"
     },
     "offers": {
@@ -565,7 +564,7 @@
       <div class="guap-header-inner">
         <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="guap-brand">
           <span>android2rust<span style="color: #a3e635;">.rs</span></span>
-          <span class="guap-brand-badge" style="background:rgba(163,230,53,0.15);border:1px solid rgba(163,230,53,0.35);color:#a3e635;">Pure Rust 1.88+</span>
+          <span class="guap-brand-badge" style="background:rgba(163,230,53,0.15);border:1px solid rgba(163,230,53,0.35);color:#a3e635;">Pure Rust 1.89+</span>
         </a>
 
         <div class="guap-page-links">
@@ -610,7 +609,7 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.88) &bull; Dual Native GUIs (Win32 + Iced 0.14) &bull; 10-Tool MCP Server
+          v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; Dual Native GUIs (Win32 + Iced 0.14) &bull; 10-Tool MCP Server
         </div>
 
         <h1 class="hero-title">
@@ -618,7 +617,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          A 100% pure-Rust desktop GUI wrapper, bidirectional ADB/Fastboot command &amp; <code>.a2r</code> recipe orchestrator, <strong>offline <code>.apk</code> / <code>.ab</code> / SQLite <code>.db</code> / XML forensic inspector</strong> with SHA-256 chain-of-custody, air-gapped HTML/JSON/Markdown audit reporter, 12-subcommand CLI, and 10-tool Model Context Protocol (MCP) server &mdash; developed by <strong>Andrew Paolucci</strong>.
+          A 100% pure-Rust desktop GUI wrapper, bidirectional ADB/Fastboot command &amp; <code>.a2r</code> recipe orchestrator, <strong>offline <code>.apk</code> / encrypted <code>.ab</code> / <code>ABX\0</code> / <code>bugreport.zip</code> / SQLite <code>.db</code> / XML forensic inspector</strong> with dual SHA-256 + SHA-512 custody, air-gapped HTML/JSON/Markdown/Timeline reporters, 12-subcommand CLI, and 10-tool Model Context Protocol (MCP) server.
         </p>
 
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
@@ -672,7 +671,7 @@
           <div class="gui-card win32">
             <div class="gui-pill-row">
               <span class="gui-pill sky">WinSafe 0.0.29</span>
-              <span class="gui-pill sky">~2.86 MiB Binary</span>
+              <span class="gui-pill sky">~3.14 MiB Binary</span>
               <span class="gui-pill rust">Windows Default GUI</span>
             </div>
             <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>android2rust-win32.exe</code></h3>
@@ -690,7 +689,7 @@
           <div class="gui-card iced">
             <div class="gui-pill-row">
               <span class="gui-pill lime">Iced 0.14 (Elm MVU)</span>
-              <span class="gui-pill lime">~10.77 MiB Binary</span>
+              <span class="gui-pill lime">~11.03 MiB Binary</span>
               <span class="gui-pill sky">Linux / macOS / Windows</span>
             </div>
             <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>android2rust-iced</code></h3>
@@ -740,7 +739,7 @@
             <div class="feature-icon-badge">&#128270;</div>
             <h3 class="feature-title">Pure-Rust Offline Forensics Engine</h3>
             <p>
-              <code>android2rust inspect</code> parses <code>.apk</code> ZIP Central Directories, <code>AndroidManifest.xml</code> permissions, DEX headers, native <code>.so</code> ABIs, v1 signatures, <code>.ab</code> backups via zlib + POSIX TAR, SQLite 3 schemas/WAL flags, <code>shared_prefs</code> XML, and logs with SHA-256 chain-of-custody &mdash; zero <code>adb</code>, <code>aapt2</code>, or <code>abe.jar</code> required.
+              <code>android2rust inspect</code> parses <code>.apk</code> (binary AXML security flags, <code>APK Sig Block 42</code> v2/v3/v3.1/SourceStamp, Janus &amp; Zip-Slip/mismatch checks), Android 12+ <code>ABX\0</code> binary XML, <code>adb bugreport</code> ZIPs, plain &amp; PBKDF2/AES-256-CBC encrypted <code>.ab</code> backups, SQLite 3 schemas + <code>-wal</code>/<code>-shm</code>/<code>-journal</code> streams, and logs with dual SHA-256 + SHA-512 custody &mdash; zero <code>adb</code>, <code>aapt2</code>, or <code>abe.jar</code> required.
             </p>
           </div>
 
@@ -764,7 +763,7 @@
             <div class="feature-icon-badge">&#128202;</div>
             <h3 class="feature-title">Air-Gapped HTML, JSON &amp; MD Reports</h3>
             <p>
-              <code>android2rust-report</code> produces zero-CDN offline dark/light HTML reports (with interactive record search), structured JSON envelopes, and Markdown summaries embedding SHA-256 evidence hashes and decoded status badges.
+              <code>android2rust-report</code> produces zero-CDN offline dark/light HTML reports (with strict CSP &amp; record search), structured JSON envelopes, chronological CSV/JSONL DFIR timelines (with CWE-1236 formula neutralization), and Markdown summaries embedding dual SHA-256/SHA-512 hashes and case provenance.
             </p>
           </div>
         </div>
@@ -796,14 +795,14 @@
             <tbody>
               <tr>
                 <td><strong>Windows Native &amp; RDP Stability</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Zero-GPU Win32 (~2.86 MiB) &mdash; zero OpenGL crash risk</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Zero-GPU Win32 (~3.14 MiB) &mdash; zero OpenGL crash risk</strong></td>
                 <td>Heavy JVM IDE (~2 GB+ RAM)</td>
                 <td>Chromium process overhead</td>
                 <td>Console CLI only</td>
               </tr>
               <tr>
                 <td><strong>Offline Artifact Forensics</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Single binary parses <code>.apk</code>, <code>.ab</code> zlib TAR, SQLite <code>.db</code>, XML</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Single binary parses <code>.apk</code> AXML/v2–v3.1, plain &amp; encrypted <code>.ab</code>, <code>ABX</code>, <code>bugreport.zip</code>, SQLite + WAL</strong></td>
                 <td>APK Analyzer only (JVM)</td>
                 <td>None or subprocess shells</td>
                 <td>Requires Java / Python envs</td>
@@ -824,7 +823,7 @@
               </tr>
               <tr>
                 <td><strong>Chain-of-Custody Auditability</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>SHA-256 digests + offline HTML/JSON/MD reports</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Dual SHA-256 + SHA-512 digests, provenance &amp; offline HTML/JSON/MD/Timeline reports</strong></td>
                 <td>None</td>
                 <td>Plain log pane</td>
                 <td>Manual <code>sha256sum</code> piping</td>
@@ -869,7 +868,7 @@
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>android2rust-win32.exe &mdash; 7 Native TabPage Views</span>
-                <span style="color: var(--win32-sky);">~2.86 MiB &bull; Zero GPU / RDP Safe</span>
+                <span style="color: var(--win32-sky);">~3.14 MiB &bull; Zero GPU / RDP Safe</span>
               </div>
               <div class="console-body">[Menu: &amp;File | &amp;Job | &amp;Execution | &amp;Help]  [Op: adb install]  [Serial: R58M123]  [Src: "C:\Builds\app.apk"]
 +---------------------------------------------------------------------------------------------------+
@@ -909,7 +908,7 @@
 
           <div class="workbench-pane" id="tab-forensics">
             <h4 style="margin-bottom: 6px;">Pure-Rust Offline Forensic Inspection (<code>android2rust inspect</code>)</h4>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Inspects local <code>.apk</code> packages, <code>.ab</code> zlib backups, and SQLite <code>.db</code> WAL databases offline with SHA-256 chain-of-custody &mdash; zero external tools required.</p>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Inspects local <code>.apk</code> packages (AXML &amp; APK Sig Block), plain or encrypted <code>.ab</code> backups, Android 12+ <code>ABX</code>, <code>bugreport.zip</code>, and SQLite <code>.db</code> (+ <code>-wal</code>/<code>-shm</code>) offline with dual SHA-256/SHA-512 custody &amp; timelines &mdash; zero external tools required.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
@@ -981,14 +980,14 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
           <h2 class="section-title">The 7 Workspace Crates</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.88</code>) with 24 automated unit tests across all crates and <code>cargo-deny</code> supply-chain and license auditing.
+            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.89</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 47 automated unit tests, and <code>cargo-deny</code> supply-chain and license auditing.
           </p>
         </div>
 
         <div class="crates-grid">
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-core</span><span class="crate-badge">Core &amp; Forensics</span></div>
-            <p class="crate-desc"><code>AndroidJob</code> schema covering 27 ADB/Fastboot/Forensic operations, Windows/POSIX quoting, bidirectional CLI &amp; <code>.a2r</code> parser, 15 validation rules, status decoder, pure-Rust <code>.apk</code>/<code>.ab</code>/SQLite/XML forensic inspector, 8 presets, and <code>profiles.json</code> store.</p>
+            <p class="crate-desc"><code>AndroidJob</code> schema covering 27 ADB/Fastboot/Forensic operations, Windows/POSIX/batch quoting, bidirectional CLI &amp; <code>.a2r</code> parser, 15 validation rules, hardened pure-Rust <code>.apk</code> (AXML/v1–v3.1/Janus)/<code>.ab</code> (PBKDF2/AES-256-CBC)/<code>ABX</code>/<code>bugreport.zip</code>/SQLite inspector, 8 presets, and <code>profiles.json</code> store.</p>
             <div class="crate-tags"><span class="crate-tag">flate2 1.1</span><span class="crate-tag">sha2 0.11</span><span class="crate-tag">walkdir 2.5</span></div>
           </div>
 
@@ -1000,31 +999,31 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-report</span><span class="crate-badge">Audit Bundles</span></div>
-            <p class="crate-desc">Emits zero-CDN standalone offline HTML (with interactive record filters and light/dark toggle), structured JSON (<code>android2rust.audit.v1</code>), and Markdown reports from live runs, logs, or raw artifacts.</p>
+            <p class="crate-desc">Emits zero-CDN standalone offline HTML with strict <code>Content-Security-Policy</code> (<code>default-src 'none'</code>), interactive record filters and light/dark toggle, structured JSON (<code>android2rust.audit.v1</code>), Markdown, and CWE-1236-safe CSV/JSONL DFIR timelines with provenance headers.</p>
             <div class="crate-tags"><span class="crate-tag">html</span><span class="crate-tag">serde_json</span><span class="crate-tag">markdown</span></div>
           </div>
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-mcp</span><span class="crate-badge">AI Bridge</span></div>
-            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~2.73 MiB) exposing 10 structured tools with strict destructive refusal enforcement.</p>
+            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~3.03 MiB) exposing 10 structured tools with strict destructive refusal enforcement.</p>
             <div class="crate-tags"><span class="crate-tag">stdio</span><span class="crate-tag">json-rpc 2.0</span><span class="crate-tag">10 tools</span></div>
           </div>
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
-            <p class="crate-desc">Unified CLI binary (<code>android2rust</code>, ~3.38 MiB) delivering 12 subcommands (<code>presets</code>, <code>build</code>, <code>parse</code>, <code>decode</code>, <code>inspect</code>, <code>dry-run</code>, <code>run</code>, <code>profile</code>, <code>report</code>, <code>env</code>, <code>mcp</code>, <code>gui</code>), two-stage Ctrl+C cancellation, and automatic GUI dispatch.</p>
+            <p class="crate-desc">Unified CLI binary (<code>android2rust</code>, ~3.70 MiB) delivering 12 subcommands (<code>presets</code>, <code>build</code>, <code>parse</code>, <code>decode</code>, <code>inspect</code>, <code>dry-run</code>, <code>run</code>, <code>profile</code>, <code>report</code>, <code>env</code>, <code>mcp</code>, <code>gui</code>), two-stage Ctrl+C cancellation, and automatic GUI dispatch.</p>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">ctrlc 3.4</span><span class="crate-tag">tracing</span></div>
           </div>
 
           <div class="crate-card" style="border-left-color: var(--win32-sky);">
             <div class="crate-header"><span class="crate-name">android2rust-win32</span><span class="crate-badge">Native Win32</span></div>
-            <p class="crate-desc">Zero-GPU native Win32 Common Controls console via WinSafe <code>0.0.29</code> (ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, 7 tabs, native <code>MessageBox</code>) built for Windows desktops &amp; Server RDP (~2.86 MiB).</p>
-            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span><span class="crate-tag">~2.86 MiB</span></div>
+            <p class="crate-desc">Zero-GPU native Win32 Common Controls console via WinSafe <code>0.0.29</code> (ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, 7 tabs, native <code>MessageBox</code>) built for Windows desktops &amp; Server RDP (~3.14 MiB).</p>
+            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span><span class="crate-tag">~3.14 MiB</span></div>
           </div>
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-iced</span><span class="crate-badge">Cross-Platform GUI</span></div>
-            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Linux, macOS, and Windows (~10.77 MiB).</p>
+            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Linux, macOS, and Windows (~11.03 MiB).</p>
             <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.18</span></div>
           </div>
         </div>
@@ -1080,10 +1079,10 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               <tr><td><code>android2rust_parse_command</code></td><td><code>command</code> | <code>recipe_path</code></td><td>Parses a raw CLI command or <code>.a2r</code> recipe file into normalized command text, warnings, and JSON.</td></tr>
               <tr><td><code>android2rust_decode_status</code></td><td><code>code</code></td><td>Decodes numeric exit codes and Android/ADB/Fastboot errors (e.g. <code>INSTALL_FAILED_*</code>).</td></tr>
               <tr><td><code>android2rust_profiles</code></td><td><code>action, name, job, store_dir</code></td><td>Performs persistent CRUD (<code>list</code>, <code>get</code>, <code>save</code>, <code>delete</code>) on <code>profiles.json</code>.</td></tr>
-              <tr><td><code>android2rust_inspect_artifact</code></td><td><code>path, max_entries</code></td><td>Pure-Rust offline inspection of <code>.apk</code>, <code>.ab</code>, SQLite <code>.db</code>, <code>shared_prefs</code> XML, or logs.</td></tr>
-              <tr><td><code>android2rust_dry_run</code></td><td><code>job | command | preset, source, target</code></td><td>Runs non-destructive pre-flight validation and local artifact verification without touching devices.</td></tr>
-              <tr><td><code>android2rust_run</code></td><td><code>..., confirm_destructive: bool</code></td><td>Executes job; <strong>strictly refuses</strong> <code>flash</code>/<code>erase</code>/<code>format</code>/<code>unlock</code>/<code>uninstall</code>/<code>restore</code>/<code>sideload</code> unless <code>confirm_destructive: true</code>.</td></tr>
-              <tr><td><code>android2rust_report</code></td><td><code>output, format, log_path | job</code></td><td>Generates standalone offline HTML, JSON, Markdown, or full audit bundles on disk.</td></tr>
+              <tr><td><code>android2rust_inspect_artifact</code></td><td><code>path, max_entries, ab_password?, case_id?</code></td><td>Pure-Rust offline DFIR inspection of <code>.apk</code>, plain/encrypted <code>.ab</code>, <code>ABX\0</code>, <code>bugreport.zip</code>, SQLite (+ WAL), XML, or logs.</td></tr>
+              <tr><td><code>android2rust_dry_run</code></td><td><code>job | command | preset, ab_password?, case_id?</code></td><td>Runs non-destructive pre-flight validation and local artifact inspection without touching devices.</td></tr>
+              <tr><td><code>android2rust_run</code></td><td><code>..., case_id?, confirm_destructive: bool</code></td><td>Executes job with optional provenance; <strong>strictly refuses</strong> <code>flash</code>/<code>erase</code>/<code>format</code>/<code>unlock</code>/<code>uninstall</code>/<code>restore</code>/<code>sideload</code> unless <code>confirm_destructive: true</code>.</td></tr>
+              <tr><td><code>android2rust_report</code></td><td><code>output, format, timeline?, case_id?, log_path | job</code></td><td>Generates standalone offline HTML (strict CSP), JSON, Markdown, or CSV/JSONL DFIR timelines on disk.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1203,7 +1202,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
               <p style="font-size: 0.92rem; margin-bottom: 18px;">
-                Includes <code>android2rust.exe</code> (~3.38 MiB), <code>android2rust-win32.exe</code> (~2.86 MiB), <code>android2rust-iced.exe</code> (~10.77 MiB), and <code>android2rust-mcp.exe</code> (~2.73 MiB).
+                Includes <code>android2rust.exe</code> (~3.70 MiB), <code>android2rust-win32.exe</code> (~3.14 MiB), <code>android2rust-iced.exe</code> (~11.03 MiB), and <code>android2rust-mcp.exe</code> (~3.03 MiB).
               </p>
             </div>
             <a href="https://github.com/adpaolucci/android2rust/releases/latest/download/android2rust-x86_64-pc-windows-msvc.zip" class="btn btn-android btn-sm">
@@ -1251,7 +1250,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
               <p style="font-size: 0.92rem; margin-bottom: 18px;">
-                Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source compilation via Rust <code>1.88+</code>.
+                Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source compilation via Rust <code>1.89+</code>.
               </p>
             </div>
             <a href="https://github.com/adpaolucci/android2rust/releases/latest/download/android2rust-x86_64-apple-darwin.tar.gz" class="btn btn-android btn-sm">
@@ -1275,7 +1274,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;">
           <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
           <p style="font-size: 0.92rem; margin-bottom: 16px;">
-            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
+            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
           </p>
           <div class="console-window">
             <div class="code-header">
@@ -1289,7 +1288,7 @@ winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\android2rus
 brew install --formula ./packaging/homebrew/android2rust.rb
 brew test android2rust
 
-# Build all 7 crates from source (Rust 1.88+ / 2024 edition)
+# Build all 7 crates from source (Rust 1.89+ / 2024 edition)
 cargo test --workspace
 cargo build --workspace --release</pre>
           </div>
@@ -1310,8 +1309,8 @@ cargo build --workspace --release</pre>
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>Andrew Paolucci (@adpaolucci)</h4>
-            <p>Creator, systems architect, and lead software developer. Designed the 7-crate workspace, WinSafe/Iced dual-GUI architecture, offline APK/.ab/SQLite forensics scanner, and safety gates.</p>
+            <h4>android2rust Maintainers (@adpaolucci)</h4>
+            <p>Core workspace architecture and maintenance, covering the 7-crate workspace, WinSafe/Iced dual-GUI implementation, offline APK/.ab/SQLite forensics scanner, and safety gates.</p>
           </div>
           <div class="feature-card">
             <h4>WinSafe &amp; Iced Rust Ecosystems</h4>
@@ -1319,7 +1318,7 @@ cargo build --workspace --release</pre>
           </div>
           <div class="feature-card">
             <h4>Open-Source Tooling &amp; QA</h4>
-            <p>24 unit tests, <code>cargo-deny</code> dependency &amp; license policy auditing (Apache-2.0), comprehensive wiki documentation, and multi-target GitHub Actions CI matrices.</p>
+            <p>47 unit tests, <code>#![forbid(unsafe_code)]</code> core/tooling enforcement, <code>cargo-deny</code> dependency &amp; license policy auditing (Apache-2.0), comprehensive wiki documentation, and multi-target GitHub Actions CI matrices.</p>
           </div>
         </div>
       </div>
@@ -1333,7 +1332,7 @@ cargo build --workspace --release</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
             <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
-              Created by <strong>Andrew Paolucci</strong> under <strong>GUAP (General Utilities &amp; Application Protocols)</strong>. Dedicated to replacing heavy runtime wrappers and proprietary black boxes with fast, memory-safe, auditable systems software.
+              Part of the <strong>GUAP (General Utilities &amp; Application Protocols)</strong> open-source systems suite. Dedicated to replacing heavy runtime wrappers and proprietary black boxes with fast, memory-safe, auditable systems software.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android">
@@ -1364,7 +1363,7 @@ cargo build --workspace --release</pre>
             Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensics workstation, and 10-tool MCP server.
           </p>
           <div style="font-size: 0.82rem; color: var(--text-muted);">
-            Developed by Andrew Paolucci &bull; Ontario, Canada
+            Part of the GUAP (General Utilities &amp; Application Protocols) open-source suite
           </div>
         </div>
 
@@ -1404,7 +1403,7 @@ cargo build --workspace --release</pre>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 Andrew Paolucci. Released under the Apache License, Version 2.0 (see NOTICE).</div>
+        <div>&copy; 2026 adpaolucci / Android2Rust Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
         <div>Hosted globally on pure static Cloudflare Pages.</div>
       </div>
     </div>

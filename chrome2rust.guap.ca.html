@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>chrome2rust.guap.ca — Google Chrome Forensic Engine &amp; MCP Server</title>
-  <meta name="description" content="chrome2rust: High-fidelity Google Chrome cache inspection &amp; User Data forensic workstation in 100% pure Rust. Dual Simple/Blockfile cache parser, read-only WAL snapshots, air-gapped reports, and native Model Context Protocol (MCP) server. Developed by Andrew Paolucci.">
+  <meta name="description" content="chrome2rust: High-fidelity Google Chrome cache inspection &amp; User Data forensic workstation in 100% pure Rust. Dual Simple/Blockfile cache parser, read-only WAL snapshots, air-gapped reports, and native Model Context Protocol (MCP) server.">
   
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='c' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='50%' stop-color='%2334d399'/><stop offset='100%' stop-color='%23f97316'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070a10'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23c)' stroke-width='4'/><circle cx='50' cy='50' r='24' fill='none' stroke='url(%23c)' stroke-width='4'/><circle cx='50' cy='50' r='12' fill='url(%23c)'/></svg>">
   <link rel="canonical" href="https://chrome2rust.guap.ca/">
-  <meta name="author" content="Andrew Paolucci">
+  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
   <meta name="keywords" content="chrome2rust, google chrome forensics, simple cache parser, blockfile cache, chromium user data, mcp server, model context protocol, pure rust forensics, wal snapshot, leveldb rust, bates stamping, Merkle custody">
   
   <meta property="og:site_name" content="chrome2rust">
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://chrome2rust.guap.ca/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="chrome2rust — Google Chrome Forensic Engine &amp; MCP Server in Pure Rust">
-  <meta name="twitter:description" content="High-fidelity Google Chrome cache inspection and User Data forensic suite. 100% pure Rust, zero Electron/WebView, and stdio MCP server for AI agents. Developed by Andrew Paolucci.">
+  <meta name="twitter:description" content="High-fidelity Google Chrome cache inspection and User Data forensic suite. 100% pure Rust, zero Electron/WebView, and stdio MCP server for AI agents.">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,14 +30,16 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "chrome2rust",
+    "softwareVersion": "0.2.2",
     "operatingSystem": "Windows, Linux, macOS",
     "applicationCategory": "SecurityApplication",
     "description": "High-fidelity Google Chrome cache inspector, User Data forensic suite, and Model Context Protocol (MCP) server written in 100% pure Rust.",
     "url": "https://chrome2rust.guap.ca",
+    "codeRepository": "https://github.com/adpaolucci/chrome2rust",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
-      "@type": "Person",
-      "name": "Andrew Paolucci",
-      "jobTitle": "Lead Software Developer & Architect",
+      "@type": "Organization",
+      "name": "GUAP — General Utilities & Application Protocols",
       "url": "https://guap.ca"
     },
     "offers": {
@@ -1160,8 +1162,8 @@
           <a href="#cache-engine" class="guap-page-link">Cache Engine</a>
           <a href="#forensics" class="guap-page-link">User Data</a>
           <a href="#benchmark" class="guap-page-link">Benchmark</a>
-          <a href="#workbench" class="guap-page-link">MMC GUI</a>
-          <a href="#crates" class="guap-page-link">7 Crates</a>
+          <a href="#workbench" class="guap-page-link">Dual GUIs</a>
+          <a href="#crates" class="guap-page-link">8 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#cli-builder" class="guap-page-link">CLI</a>
           <a href="#downloads" class="guap-page-link">Downloads</a>
@@ -1179,8 +1181,8 @@
         <a href="#cache-engine" class="guap-mobile-link">Cache Engine</a>
         <a href="#forensics" class="guap-mobile-link">User Data</a>
         <a href="#benchmark" class="guap-mobile-link">Benchmark</a>
-        <a href="#workbench" class="guap-mobile-link">MMC GUI</a>
-        <a href="#crates" class="guap-mobile-link">7 Crates</a>
+        <a href="#workbench" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#crates" class="guap-mobile-link">8 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#cli-builder" class="guap-mobile-link">CLI</a>
         <a href="#downloads" class="guap-mobile-link">Downloads</a>
@@ -1202,7 +1204,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          The clean-room, memory-safe forensic suite and Model Context Protocol (MCP) server for the Chromium ecosystem &mdash; developed by <strong>Andrew Paolucci</strong>. Inspects modern Simple Cache and legacy Blockfile streams, snapshots locked SQLite profiles with WAL/SHM sidecars, recovers LevelDB site storage, and generates air-gapped cryptographic custody bundles for AI agents and human analysts.
+          A clean-room, memory-safe forensic suite and Model Context Protocol (MCP) server for the Chromium ecosystem. Inspects modern Simple Cache and legacy Blockfile streams, snapshots locked SQLite profiles with WAL/SHM sidecars, recovers LevelDB site storage, and generates air-gapped cryptographic custody bundles for AI agents and human analysts.
         </p>
 
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
@@ -1523,7 +1525,7 @@
                 <span style="color: var(--chrome-cyan);">STDOUT &bull; SIMD Decompression</span>
               </div>
               <div class="console-body">
-<span style="color: var(--rust-color);">$ chrome2rust cache --path "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --sniff</span>
+<span style="color: var(--rust-color);">$ chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes</span>
 <span style="color: #34d399;">[OK] Cache Backend Identified: Chromium Simple Cache (Stream 0 EOF Metadata + Stream 1 Payloads)</span>
 <span style="color: #cbd5e1;">Traversing 14,892 cache index entries...</span>
 <span style="color: #cbd5e1;">[Entry 0481b2] Key Hash: 4a72e81... &bull; CRC-32: 0x9f2a41d0 [MATCH] &bull; Key SHA-256 [VERIFIED]</span>
@@ -1557,7 +1559,7 @@
                 <span style="color: var(--rust-color);">100% READ-ONLY</span>
               </div>
               <div class="console-body">
-<span style="color: var(--rust-color);">$ chrome2rust analyze --profile "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --include-history --gap-audit</span>
+<span style="color: var(--rust-color);">$ chrome2rust analyze "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --hashes --json</span>
 <span style="color: #38bdf8;">[1/5] Creating atomic read-only snapshot in ephemeral sandbox...</span>
 <span style="color: #cbd5e1;">  Copied: History (24.8 MB) &bull; History-wal (4.2 MB) &bull; History-shm (32 KB)</span>
 <span style="color: #34d399;">[2/5] SQLite Replay: WAL merged into memory database. Live browser unaffected.</span>
@@ -1591,7 +1593,7 @@
                 <span style="color: var(--accent-purple);">JSON-RPC 2.0 &bull; stdio</span>
               </div>
               <div class="console-body">
-<span style="color: #a855f7;">Agent Request: {"jsonrpc":"2.0","method":"tools/call","params":{"name":"analyze_user_data","arguments":{"profile_path":"C:/Users/Forensic/Chrome/Default"}},"id":1}</span>
+<span style="color: #a855f7;">Agent Request: {"jsonrpc":"2.0","method":"tools/call","params":{"name":"chrome2rust_analyze","arguments":{"path":"C:/Users/Forensic/Chrome/Default","hashes":true}},"id":1}</span>
 <span style="color: #38bdf8;">MCP Server &rarr; Client:</span>
 <span style="color: #cbd5e1;">{</span>
 <span style="color: #cbd5e1;">  "jsonrpc": "2.0",</span>
@@ -1631,7 +1633,7 @@
                 <span style="color: #34d399;">RFC 6234 VALIDATED</span>
               </div>
               <div class="console-body">
-<span style="color: var(--rust-color);">$ chrome2rust custody --manifest "report/manifest.json" --verify</span>
+<span style="color: var(--rust-color);">$ chrome2rust custody "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --output-manifest ./report/manifest.json</span>
 <span style="color: #34d399;">[OK] Balanced Binary Merkle Tree Verification: PASSED</span>
 <span style="color: #cbd5e1;">+-- Leaf 00: History.sqlite &bull; SHA-256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069</span>
 <span style="color: #cbd5e1;">+-- Leaf 01: Cookies.sqlite &bull; SHA-256: 9b2d89b940989bf4f9712d3127818e38d7c0f1e8a6e8f498f828a2b53b8b8098</span>
@@ -1807,8 +1809,8 @@
             <pre class="console-body" style="margin: 0; color: #a5f3fc;"><code>{
   "mcpServers": {
     "chrome2rust": {
-      "command": "chrome2rust-mcp",
-      "args": ["--stdio"]
+      "command": "chrome2rust",
+      "args": ["mcp"]
     }
   }
 }</code></pre>
@@ -1826,44 +1828,44 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>discover_profiles</code></td>
-                <td><code>browsers: string[]</code></td>
-                <td>Auto-detects installed Chrome, Edge, Brave, and Opera profile paths across Windows, macOS, and Linux.</td>
+                <td><code>chrome2rust_profiles</code></td>
+                <td><code>{}</code></td>
+                <td>Discover local Chromium-family browsers, User Data directories, profiles, and HTTP caches.</td>
               </tr>
               <tr>
-                <td><code>sniff_cache</code></td>
-                <td><code>cache_path: string</code></td>
-                <td>Identifies cache backend (Simple vs Blockfile), version, index health, and entry counts.</td>
+                <td><code>chrome2rust_sniff</code></td>
+                <td><code>path: string</code></td>
+                <td>Inspect file magic headers, container structures, missing/mismatched extensions, or directory layout to identify Chrome artifacts.</td>
               </tr>
               <tr>
-                <td><code>inspect_cache</code></td>
-                <td><code>path, filter_url, limit</code></td>
-                <td>Queries cached HTTP requests, decompresses payloads, and decodes pickled HttpResponseInfo headers.</td>
+                <td><code>chrome2rust_cache_list</code></td>
+                <td><code>path, url?, content_type?, filter?, hashes?, limit?</code></td>
+                <td>Scan Simple Cache / Blockfile entries matching filters and return structured JSON metadata.</td>
               </tr>
               <tr>
-                <td><code>extract_cache</code></td>
-                <td><code>cache_path, output_dir</code></td>
-                <td>Extracts cached files to disk with magic-byte extension recovery and timestamp preservation.</td>
+                <td><code>chrome2rust_cache_inspect</code></td>
+                <td><code>path, url?, preview?</code></td>
+                <td>Inspect headers, TLS/ALPN info, X.509 certificates, SHA-256 digest, and optional UTF-8 payload preview of a cached resource.</td>
               </tr>
               <tr>
-                <td><code>analyze_user_data</code></td>
-                <td><code>profile_path, categories</code></td>
-                <td>Executes non-destructive WAL snapshots for History, Cookies, Logins, Web Data, Extensions, and LevelDB.</td>
+                <td><code>chrome2rust_cache_extract</code></td>
+                <td><code>path, output_dir, website_dirs?, prefer_detected_ext?</code></td>
+                <td>Extract cached payloads into an output directory with decompression, extension recovery, and timestamp preservation.</td>
               </tr>
               <tr>
-                <td><code>generate_report</code></td>
-                <td><code>profile_path, format, output</code></td>
-                <td>Generates self-contained, air-gapped HTML, JSON, or Markdown forensic report bundles.</td>
+                <td><code>chrome2rust_analyze</code></td>
+                <td><code>path, decrypt?, hashes?</code></td>
+                <td>Run comprehensive read-only forensic analysis across Chrome User Data artifacts (history, downloads, cookies, logins, extensions, sessions, storage, timeline).</td>
               </tr>
               <tr>
-                <td><code>verify_custody</code></td>
-                <td><code>manifest_path: string</code></td>
-                <td>Validates SHA-256 Merkle tree roots to prove evidence has remained untampered since acquisition.</td>
+                <td><code>chrome2rust_report</code></td>
+                <td><code>path, output, format?, decrypt?</code></td>
+                <td>Generate standalone HTML, JSON, Markdown, or bundled forensic reports from a Chrome User Data directory.</td>
               </tr>
               <tr>
-                <td><code>launch_gui</code></td>
-                <td><code>profile_path?: string</code></td>
-                <td>Spawns the desktop forensic console (<code>chrome2rust-win32</code> on Windows or <code>chrome2rust-iced</code> on Linux/macOS).</td>
+                <td><code>chrome2rust_custody</code></td>
+                <td><code>path, output_manifest?</code></td>
+                <td>Compute deterministic SHA-256 hashes and balanced Merkle root over artifacts in a Chrome User Data directory.</td>
               </tr>
             </tbody>
           </table>
@@ -1909,10 +1911,10 @@
             <div class="cmd-option-group">
               <label class="cmd-label" for="cmd-flags">Forensic Modifiers</label>
               <select id="cmd-flags" class="cmd-select" onchange="updateCommand()">
-                <option value="--decompress --sniff-magic">Decompress &amp; Sniff Magic Bytes</option>
-                <option value="--gap-audit --include-wal">WAL Snapshots &amp; Deletion Gaps</option>
-                <option value="--audit-manifest --verify-merkle">Merkle Chain-of-Custody Manifest</option>
-                <option value="--website-dirs">Mirror Host/Path Website Directories</option>
+                <option value="hashes">Compute SHA-256 Digests (--hashes)</option>
+                <option value="decrypt">Best-Effort Decryption (--decrypt)</option>
+                <option value="custody">Write Custody Manifest (--audit-manifest)</option>
+                <option value="website-dirs">Extract Website Dirs (--website-dirs --use-detected-ext)</option>
               </select>
             </div>
           </div>
@@ -1922,7 +1924,7 @@
               <span>Terminal Command Preview</span>
               <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('cmd-output').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
             </div>
-            <pre class="console-body" style="margin: 0; color: #38bdf8;"><code id="cmd-output">chrome2rust cache --path "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --decompress --sniff-magic --format table</code></pre>
+            <pre class="console-body" style="margin: 0; color: #38bdf8;"><code id="cmd-output">chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes --format table</code></pre>
           </div>
         </div>
       </div>
@@ -2005,7 +2007,19 @@
           </div>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;">
+        <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://github.com/adpaolucci/chrome2rust/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            View Releases &#8599;
+          </a>
+          <a href="https://github.com/adpaolucci/chrome2rust/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Download Checksums (SHA256SUMS.txt) &#8599;
+          </a>
+          <a href="https://github.com/adpaolucci/chrome2rust/tree/main/packaging" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Browse packaging/ Manifests &#8599;
+          </a>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
           <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
           <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
@@ -2039,8 +2053,8 @@ brew test chrome2rust</pre>
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>Andrew Paolucci (@adpaolucci)</h4>
-            <p>Project creator, architect, and lead systems software developer. Designed the clean-room dual-cache parser, locked profile snapshotting, Merkle custody engine, and dual Win32 / Iced GUIs.</p>
+            <h4>chrome2rust Maintainers (@adpaolucci)</h4>
+            <p>Core workspace architecture and maintenance, covering the clean-room dual-cache parser, locked profile snapshotting, Merkle custody engine, and dual Win32 / Iced GUIs.</p>
           </div>
           <div class="feature-card">
             <h4>Antigravity (Google DeepMind)</h4>
@@ -2066,7 +2080,7 @@ brew test chrome2rust</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Built for Forensic Precision</h2>
             <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
-              Developed by <strong>Andrew Paolucci</strong> as part of the <strong>GUAP (General Utilities &amp; Application Protocols)</strong> open-source systems suite. Dedicated to creating high-performance, memory-safe, and mathematically verifiable tools that replace brittle scripting with robust binary implementations.
+              Part of the <strong>GUAP (General Utilities &amp; Application Protocols)</strong> open-source systems suite. Dedicated to creating high-performance, memory-safe, and mathematically verifiable tools that replace brittle scripting with robust binary implementations.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer" class="btn btn-chrome">
@@ -2094,7 +2108,7 @@ brew test chrome2rust</pre>
             High-fidelity Google Chrome cache inspector &amp; User Data forensic workstation in pure Rust. Air-gapped report bundles, Merkle chain-of-custody, dual Win32 / Iced GUIs, and Model Context Protocol (MCP) server.
           </p>
           <div style="font-size: 0.82rem; color: var(--text-muted);">
-            Developed by Andrew Paolucci &bull; Ontario, Canada
+            Part of the GUAP (General Utilities &amp; Application Protocols) open-source suite
           </div>
         </div>
 
@@ -2135,7 +2149,7 @@ brew test chrome2rust</pre>
 
       <div class="footer-bottom">
         <div>
-          &copy; 2026 Andrew Paolucci. All rights reserved. Open-source under the Apache License, Version 2.0.
+          &copy; 2026 adpaolucci / Chrome2Rust Contributors. Open-source under the Apache License, Version 2.0.
         </div>
         <div>
           Hosted globally on pure static Cloudflare Pages.
@@ -2164,22 +2178,37 @@ brew test chrome2rust</pre>
       const task = document.getElementById('cmd-subcommand').value;
       const format = document.getElementById('cmd-format').value;
       const flags = document.getElementById('cmd-flags').value;
-      
-      let cmd = 'chrome2rust ' + task;
+
+      let cmd = '';
       if (task === 'cache') {
-        cmd += ' --path "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" ' + flags + ' --format ' + format;
+        if (flags === 'website-dirs') {
+          cmd = 'chrome2rust cache extract "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --output-dir ./extracted_cache --website-dirs --use-detected-ext';
+        } else {
+          const cacheFlag = flags === 'decrypt'
+            ? '--no-zero-length'
+            : (flags === 'custody' ? '--audit-manifest ./audit_manifest.csv' : '--hashes');
+          cmd = 'chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" ' + cacheFlag + ' --format ' + format;
+        }
       } else if (task === 'analyze') {
-        cmd += ' --profile "%LOCALAPPDATA%/Google/Chrome/User Data/Default" ' + flags + ' --format ' + format;
+        const anaFlag = flags === 'decrypt'
+          ? '--decrypt --hashes'
+          : (flags === 'custody' ? '--audit-manifest ./audit_manifest.csv --hashes' : '--hashes');
+        cmd = 'chrome2rust analyze "%LOCALAPPDATA%/Google/Chrome/User Data/Default" ' + anaFlag + (format === 'json' ? ' --json' : '');
       } else if (task === 'report') {
-        cmd += ' --profile "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --format ' + format + ' --out ./forensic-report';
+        const rptFmt = format === 'json' ? 'json' : (format === 'csv' || format === 'table' ? 'all' : 'html');
+        const rptOut = rptFmt === 'json' ? './forensic_report.json' : (rptFmt === 'all' ? './forensic_bundle' : './forensic_report.html');
+        const rptFlag = flags === 'decrypt'
+          ? ' --decrypt'
+          : (flags === 'custody' ? ' --audit-manifest ./audit_manifest.csv' : '');
+        cmd = 'chrome2rust report "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --format ' + rptFmt + ' --output ' + rptOut + rptFlag;
       } else if (task === 'custody') {
-        cmd += ' --manifest ./report/manifest.json --verify';
+        cmd = 'chrome2rust custody "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --output-manifest ./audit_manifest.csv' + (format === 'json' ? ' --json' : '');
       } else if (task === 'mcp') {
-        cmd = 'chrome2rust-mcp --stdio';
+        cmd = 'chrome2rust mcp';
       } else if (task === 'gui') {
-        cmd = 'chrome2rust gui "%LOCALAPPDATA%/Google/Chrome/User Data/Default"';
+        cmd = 'chrome2rust gui "%LOCALAPPDATA%/Google/Chrome/User Data/Default"' + (flags === 'decrypt' ? ' --decrypt' : '');
       }
-      
+
       document.getElementById('cmd-output').innerText = cmd;
     }
 

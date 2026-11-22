@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mail2rust.guap.ca — Universal High-Fidelity Pure Rust [MS-PST] Migration Suite</title>
-  <meta name="description" content="mail2rust: Pure Rust [MS-PST] container engine, zero Outlook dependency, 5,000 msgs/sec, eDiscovery Bates stamping, dual Win32 (WinSafe) &amp; Iced 0.14 GUIs, and stdio MCP server. Developed by Andrew Paolucci.">
+  <meta name="description" content="mail2rust: Pure Rust [MS-PST] container engine, zero Outlook dependency, 5,000 msgs/sec, eDiscovery Bates stamping, dual Win32 (WinSafe) &amp; Iced 0.14 GUIs, and stdio MCP server.">
   
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='r' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23f97316'/><stop offset='100%' stop-color='%23ef4444'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%2307090e'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23r)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='52' fill='url(%23r)' text-anchor='middle'>R</text></svg>">
     <link rel="canonical" href="https://mail2rust.guap.ca/">
-  <meta name="author" content="Andrew Paolucci">
+  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
   <meta name="keywords" content="mail2rust, pure rust pst, ms-pst parser, zero-copy mime, bates stamping, forensic email migration, rust maildir, imap to pst, outlook pst builder">
   <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
   <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
 
   <meta property="og:site_name" content="mail2rust">
   <meta property="og:title" content="mail2rust — Pure Rust [MS-PST] Container Engine">
-  <meta property="og:description" content="Pure-Rust zero-copy MAPI/PST migration suite. Zero Outlook dependency, 5,000 msgs/sec, eDiscovery Bates stamping. Developed by Andrew Paolucci.">
+  <meta property="og:description" content="Pure-Rust zero-copy MAPI/PST migration suite. Zero Outlook dependency, 5,000 msgs/sec, and eDiscovery Bates stamping.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mail2rust.guap.ca">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="mail2rust — Pure Rust [MS-PST] Container Engine">
-  <meta name="twitter:description" content="Pure-Rust zero-copy MAPI/PST migration suite. Zero Outlook dependency, 5,000 msgs/sec. Developed by Andrew Paolucci.">
+  <meta name="twitter:description" content="Pure-Rust zero-copy MAPI/PST migration suite. Zero Outlook dependency and 5,000 msgs/sec throughput.">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -847,6 +847,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "mail2rust",
+    "softwareVersion": "3.5.0",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux, macOS",
     "programmingLanguage": "Rust",
@@ -855,9 +856,9 @@
     "codeRepository": "https://github.com/adpaolucci/mail2rust",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
-      "@type": "Person",
-      "name": "Andrew Paolucci",
-      "url": "https://github.com/adpaolucci"
+      "@type": "Organization",
+      "name": "GUAP — General Utilities & Application Protocols",
+      "url": "https://guap.ca"
     },
     "offers": {
       "@type": "Offer",
@@ -897,15 +898,15 @@
       <div class="guap-header-inner">
         <a href="https://mail2rust.guap.ca" data-local-href="index.html" class="guap-brand">
           <span>mail2rust<span style="color: #f97316;">.rs</span></span>
-          <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Pure Rust 1.80+</span>
+          <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Pure Rust 1.88+</span>
         </a>
 
         <div class="guap-page-links">
           <a href="#leap" class="guap-page-link">The Leap</a>
           <a href="#ms-pst" class="guap-page-link">[MS-PST]</a>
-          <a href="#crates" class="guap-page-link">10 Crates</a>
+          <a href="#crates" class="guap-page-link">12 Crates</a>
           <a href="#innovations" class="guap-page-link">Innovations</a>
-          <a href="#screenshots" class="guap-page-link">MMC GUI</a>
+          <a href="#screenshots" class="guap-page-link">Dual GUIs</a>
           <a href="#downloads" class="guap-page-link">Downloads</a>
         </div>
 
@@ -920,9 +921,9 @@
       <div class="guap-mobile-grid">
         <a href="#leap" class="guap-mobile-link">The Leap</a>
         <a href="#ms-pst" class="guap-mobile-link">[MS-PST]</a>
-        <a href="#crates" class="guap-mobile-link">10 Crates</a>
+        <a href="#crates" class="guap-mobile-link">12 Crates</a>
         <a href="#innovations" class="guap-mobile-link">Innovations</a>
-        <a href="#screenshots" class="guap-mobile-link">MMC GUI</a>
+        <a href="#screenshots" class="guap-mobile-link">Dual GUIs</a>
         <a href="#downloads" class="guap-mobile-link">Downloads</a>
         <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#f97316;">GitHub Repo &#8599;</a>
       </div>
@@ -995,8 +996,8 @@
           PST files could not be created on Linux servers, in macOS workstations, or within Docker cutover containers. Furthermore, Python's GIL and COM IPC marshaling capped throughput at ~150 emails/sec with up to 2 GB of memory usage.
         </p>
         <p>
-          <strong>Andrew Paolucci</strong> set out to achieve what was widely considered impractical: 
-          <strong>write a complete, clean-room Microsoft [MS-PST] binary container writer and reader entirely in 100% pure Rust</strong>, adhering strictly to Microsoft Open Specifications.
+          <code>mail2rust</code> addresses this directly with a
+          <strong>complete, clean-room Microsoft [MS-PST] binary container writer and reader written in 100% pure Rust</strong>, adhering strictly to Microsoft Open Specifications.
         </p>
       </div>
     </section>
@@ -1148,9 +1149,9 @@
         </div>
 
         <div class="screenshots-grid">
-          <div class="screenshot-card" data-img="assets/screenshots/desktop-main.png" data-title="Classic MMC 3-Pane Main Workbench" data-desc="Sunken TreeView with folder item counters, sortable ListView, and tabbed Property Sheet.">
+          <div class="screenshot-card" data-img="../assets/screenshots/desktop-main.png" data-title="Classic MMC 3-Pane Main Workbench" data-desc="Sunken TreeView with folder item counters, sortable ListView, and tabbed Property Sheet.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/desktop-main.png" alt="Desktop Main View">
+              <img loading="lazy" src="../assets/screenshots/desktop-main.png" alt="Desktop Main View">
             </div>
             <div class="screenshot-desc">
               <h4>Classic MMC 3-Pane Main Workbench</h4>
@@ -1158,9 +1159,9 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/imap-modal.png" data-title="Live IMAP/TLS Ingestion" data-desc="Direct streaming from Gmail/Exchange over TLS with non-destructive BODY.PEEK[].">
+          <div class="screenshot-card" data-img="../assets/screenshots/imap-modal.png" data-title="Live IMAP/TLS Ingestion" data-desc="Direct streaming from Gmail/Exchange over TLS with non-destructive BODY.PEEK[].">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/imap-modal.png" alt="Live IMAP Ingestion">
+              <img loading="lazy" src="../assets/screenshots/imap-modal.png" alt="Live IMAP Ingestion">
             </div>
             <div class="screenshot-desc">
               <h4>Live IMAP/TLS Ingestion</h4>
@@ -1168,9 +1169,9 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/direct-pst-modal.png" data-title="Universal Scope &amp; Target Export" data-desc="Selective export for checked items, active queries, or full mailboxes into PST, MBOX, or EML.">
+          <div class="screenshot-card" data-img="../assets/screenshots/direct-pst-modal.png" data-title="Universal Scope &amp; Target Export" data-desc="Selective export for checked items, active queries, or full mailboxes into PST, MBOX, or EML.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/direct-pst-modal.png" alt="Direct PST Export">
+              <img loading="lazy" src="../assets/screenshots/direct-pst-modal.png" alt="Direct PST Export">
             </div>
             <div class="screenshot-desc">
               <h4>Universal Scope &amp; Target Export</h4>
@@ -1178,9 +1179,9 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/auto-split-modal.png" data-title="Thread-Clustering Auto-Splitter" data-desc="Preserves conversation threads intact inside the same volume when auto-splitting.">
+          <div class="screenshot-card" data-img="../assets/screenshots/auto-split-modal.png" data-title="Thread-Clustering Auto-Splitter" data-desc="Preserves conversation threads intact inside the same volume when auto-splitting.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/auto-split-modal.png" alt="Thread Splitter">
+              <img loading="lazy" src="../assets/screenshots/auto-split-modal.png" alt="Thread Splitter">
             </div>
             <div class="screenshot-desc">
               <h4>Thread-Clustering Auto-Splitter</h4>
@@ -1188,9 +1189,9 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/mapi-inspector.png" data-title="Raw MAPI &amp; Hex Stream Inspector" data-desc="Inspect low-level MAPI tags, transport headers, and binary stream payloads.">
+          <div class="screenshot-card" data-img="../assets/screenshots/mapi-inspector.png" data-title="Raw MAPI &amp; Hex Stream Inspector" data-desc="Inspect low-level MAPI tags, transport headers, and binary stream payloads.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/mapi-inspector.png" alt="MAPI Inspector">
+              <img loading="lazy" src="../assets/screenshots/mapi-inspector.png" alt="MAPI Inspector">
             </div>
             <div class="screenshot-desc">
               <h4>Raw MAPI &amp; Hex Stream Inspector</h4>
@@ -1198,9 +1199,9 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/forensics-modal.png" data-title="eDiscovery Forensics &amp; Bates Stamping" data-desc="Apply sequential alphanumeric Bates stamps and cryptographic SHA-256 digests.">
+          <div class="screenshot-card" data-img="../assets/screenshots/forensics-modal.png" data-title="eDiscovery Forensics &amp; Bates Stamping" data-desc="Apply sequential alphanumeric Bates stamps and cryptographic SHA-256 digests.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/forensics-modal.png" alt="Forensics Modal">
+              <img loading="lazy" src="../assets/screenshots/forensics-modal.png" alt="Forensics Modal">
             </div>
             <div class="screenshot-desc">
               <h4>eDiscovery Forensics &amp; Bates Stamping</h4>
@@ -1208,9 +1209,9 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/export-report-modal.png" data-title="Chain-of-Custody Compliance Certificate" data-desc="Courtroom-ready audit certificates detailing root Merkle tree hashes and byte counts.">
+          <div class="screenshot-card" data-img="../assets/screenshots/export-report-modal.png" data-title="Chain-of-Custody Compliance Certificate" data-desc="Courtroom-ready audit certificates detailing root Merkle tree hashes and byte counts.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/export-report-modal.png" alt="Compliance Certificate">
+              <img loading="lazy" src="../assets/screenshots/export-report-modal.png" alt="Compliance Certificate">
             </div>
             <div class="screenshot-desc">
               <h4>Chain-of-Custody Compliance Certificate</h4>
@@ -1218,9 +1219,9 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="assets/screenshots/rust-codebase-modal.png" data-title="12-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
+          <div class="screenshot-card" data-img="../assets/screenshots/rust-codebase-modal.png" data-title="12-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="assets/screenshots/rust-codebase-modal.png" alt="Rust Workspace">
+              <img loading="lazy" src="../assets/screenshots/rust-codebase-modal.png" alt="Rust Workspace">
             </div>
             <div class="screenshot-desc">
               <h4>12-Crate Rust Workspace Architecture</h4>
@@ -1301,7 +1302,19 @@
           </div>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 28px;">
+        <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://github.com/adpaolucci/mail2rust/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            View Releases &#8599;
+          </a>
+          <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Download Checksums (SHA256SUMS.txt) &#8599;
+          </a>
+          <a href="https://github.com/adpaolucci/mail2rust/tree/main/packaging" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Browse packaging/ Manifests &#8599;
+          </a>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
           <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
           <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px;">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
@@ -1323,23 +1336,23 @@ brew test mail2rust</pre>
       <div>
         <h4 style="font-size: 1.3rem; margin-bottom: 8px;">mail2rust<span style="color: var(--rust-color);">.rs</span></h4>
         <p style="font-size: 0.92rem; color: var(--text-muted); max-width: 400px;">
-          Part of the <strong>GUAP</strong> (General Utilities &amp; Application Protocols) software collection by Andrew Paolucci.
+          Part of the <strong>GUAP</strong> (General Utilities &amp; Application Protocols) open-source software collection.
         </p>
       </div>
       <div>
         <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h5>
         <ul style="list-style: none;">
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca" data-local-href="index.html">GUAP.CA Home</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" style="color: var(--python-color);">mail2mail.guap.ca (Python)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA Home</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" style="color: var(--python-color);">mail2mail.guap.ca (Python)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
     </div>
     <div class="container" style="margin-top: 32px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
-      &copy; 2026 Andrew Paolucci. All rights reserved. Open-source under the Apache License, Version 2.0.
+      &copy; 2026 adpaolucci / Mail2Rust Contributors. Open-source under the Apache License, Version 2.0.
     </div>
   </footer>
 

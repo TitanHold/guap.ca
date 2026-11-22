@@ -14,24 +14,24 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GUAP.CA — General Utilities &amp; Application Protocols | Andrew Paolucci</title>
-  <meta name="description" content="GUAP: General Utilities &amp; Application Protocols. Systems architecture, high-fidelity data migration, and open-source applications developed by Andrew Paolucci (@adpaolucci).">
+  <title>GUAP.CA — General Utilities &amp; Application Protocols</title>
+  <meta name="description" content="GUAP: General Utilities &amp; Application Protocols. Open-source systems architecture, high-fidelity data migration, and memory-safe applications (@adpaolucci).">
   
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%236366f1'/><stop offset='100%' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230a0d14'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23g)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='56' fill='url(%23g)' text-anchor='middle'>G</text></svg>">
     <link rel="canonical" href="https://guap.ca/">
-  <meta name="author" content="Andrew Paolucci">
-  <meta name="keywords" content="GUAP, mail2mail, mail2rust, chrome2rust, robocopy2rust, android2rust, adb gui, fastboot gui, android forensics, robocopy gui, winsafe, iced, email migration, Chromium forensics, MCP server, Andrew Paolucci">
+  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
+  <meta name="keywords" content="GUAP, mail2mail, mail2rust, chrome2rust, robocopy2rust, android2rust, adb gui, fastboot gui, android forensics, robocopy gui, winsafe, iced, email migration, Chromium forensics, MCP server">
   <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
   <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
 
   <meta property="og:site_name" content="GUAP.CA">
-  <meta property="og:title" content="GUAP.CA — General Utilities &amp; Application Protocols | Andrew Paolucci">
-  <meta property="og:description" content="Systems architecture, high-fidelity email and binary migration, and open-source applications developed by Andrew Paolucci.">
+  <meta property="og:title" content="GUAP.CA — General Utilities &amp; Application Protocols">
+  <meta property="og:description" content="Open-source systems architecture, high-fidelity email and binary migration, and memory-safe applications.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GUAP.CA — General Utilities &amp; Application Protocols">
-  <meta name="twitter:description" content="Systems architecture, high-fidelity email and binary migration, and open-source applications developed by Andrew Paolucci.">
+  <meta name="twitter:description" content="Open-source systems architecture, high-fidelity email and binary migration, and memory-safe applications.">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1090,21 +1090,19 @@
         "@id": "https://guap.ca/#website",
         "url": "https://guap.ca/",
         "name": "GUAP.CA — General Utilities & Application Protocols",
-        "description": "High-fidelity systems architecture, zero-data-loss email migration, and open-source applications developed by Andrew Paolucci.",
+        "description": "High-fidelity systems architecture, zero-data-loss email migration, and open-source utilities under GUAP (General Utilities & Application Protocols).",
         "publisher": {
-          "@id": "https://guap.ca/#author"
+          "@id": "https://guap.ca/#org"
         }
       },
       {
-        "@type": "Person",
-        "@id": "https://guap.ca/#author",
-        "name": "Andrew Paolucci",
+        "@type": "Organization",
+        "@id": "https://guap.ca/#org",
+        "name": "GUAP — General Utilities & Application Protocols",
         "url": "https://guap.ca/",
         "sameAs": [
           "https://github.com/adpaolucci"
-        ],
-        "jobTitle": "Lead Software Developer & Systems Programmer",
-        "knowsAbout": ["Rust", "Python", "Email Forensics", "MS-PST", "MAPI", "Binary Container Formats", "Zero-Data-Loss Migration", "Chromium Forensics", "Model Context Protocol (MCP)", "Simple Cache", "LevelDB", "Microsoft Robocopy Automation", "Win32 Native GUIs (WinSafe & Iced)", "Android ADB & Fastboot Forensics"]
+        ]
       }
     ]
   }
@@ -1182,7 +1180,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          The developer portal of <strong>Andrew Paolucci</strong>. Dedicated to building resilient, cross-platform container parsers, forensic-grade email migration toolkits, and memory-safe systems software.
+          An open-source collection of resilient, cross-platform container parsers, forensic-grade migration toolkits, and memory-safe systems utilities.
         </p>
 
         <!-- Subdomain Direct Routing Box -->
@@ -1279,12 +1277,12 @@
               <div class="card-badge-row">
                 <span class="badge badge-python">Python 3.9+</span>
                 <span class="badge badge-subdomain">mail2mail.guap.ca</span>
-                <span class="badge badge-python">Windows MAPI</span>
+                <span class="badge badge-python">MIT &bull; MCP &amp; JMAP</span>
               </div>
 
               <h3>mail2mail</h3>
               <p>
-                The universal multi-format email and mailbox migration toolkit that cured the infamous Outlook COM <code>MSGFLAG_UNSENT</code> draft bug, resolved PST flush corruption, and established the Zero-Data-Loss Standard.
+                The universal multi-format email and mailbox migration toolkit that cured the Outlook COM <code>MSGFLAG_UNSENT</code> draft bug, resolved PST flush corruption, and integrates JMAP (RFC 8620/8621) sync, native OS pickers, and a 5-tool <code>stdio</code> MCP server.
               </p>
 
               <div class="stat-pills">
@@ -1293,23 +1291,23 @@
                   <div class="stat-pill-lbl">MBOX, EMLX, OLM, MSG, PST</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-green);">100%</div>
-                  <div class="stat-pill-lbl">Zero-Data-Loss Spooling</div>
+                  <div class="stat-pill-val" style="color: var(--accent-green);">5 MCP Tools</div>
+                  <div class="stat-pill-lbl">JSON-RPC 2.0 + JMAP</div>
                 </div>
                 <div class="stat-pill">
                   <div class="stat-pill-val" style="color: #ffffff;">SQLite WAL</div>
                   <div class="stat-pill-lbl">Incremental Delta Cache</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-purple);">Ctrl+C Pause</div>
-                  <div class="stat-pill-lbl">Interactive TTY Controller</div>
+                  <div class="stat-pill-val" style="color: var(--accent-purple);">Native Pickers</div>
+                  <div class="stat-pill-lbl">Win / macOS / Linux + Pause</div>
                 </div>
               </div>
             </div>
 
             <div>
               <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
-                Production-hardened against 36 GB+ live enterprise archives with complete RFC compliance documentation.
+                Includes <strong>mail2mail</strong> (CLI), <strong>mail2jmap</strong> (RFC 8620/8621), <strong>mail2mcp</strong> (5-tool stdio MCP server), and native OS file/folder pickers.
               </div>
               <div class="card-actions">
                 <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="btn btn-python">
@@ -1328,7 +1326,7 @@
               <div class="card-badge-row">
                 <span class="badge badge-cyan">Pure Rust 1.88+</span>
                 <span class="badge badge-subdomain">chrome2rust.guap.ca</span>
-                <span class="badge badge-cyan">Model Context Protocol (MCP)</span>
+                <span class="badge badge-cyan">Apache-2.0 &bull; MCP</span>
               </div>
 
               <h3>chrome2rust</h3>
@@ -1424,14 +1422,14 @@
           <div class="app-card android-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-lime">Pure Rust 1.88+</span>
+                <span class="badge badge-lime">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">android2rust.guap.ca</span>
                 <span class="badge badge-lime">Apache-2.0 &bull; MCP</span>
               </div>
 
               <h3>android2rust</h3>
               <p>
-                Dual pure-Rust desktop GUI wrapper (zero-GPU native Win32 via <strong>WinSafe 0.0.29</strong> &amp; cross-platform <strong>Iced 0.14</strong>), ADB/Fastboot CLI orchestrator, destructive safety guard, offline pure-Rust artifact inspector (<code>.apk</code>, <code>.ab</code>, SQLite, XML), and 10-tool <code>stdio</code> MCP server.
+                Dual pure-Rust desktop GUI wrapper (zero-GPU native Win32 via <strong>WinSafe 0.0.29</strong> &amp; cross-platform <strong>Iced 0.14</strong>), ADB/Fastboot CLI orchestrator, destructive safety guard, offline pure-Rust DFIR inspector (<code>.apk</code> AXML, encrypted/plain <code>.ab</code>, <code>ABX</code>, <code>bugreport.zip</code>, SQLite, dual SHA-256/SHA-512, timelines), and 10-tool <code>stdio</code> MCP server.
               </p>
 
               <div class="stat-pills">
@@ -1440,12 +1438,12 @@
                   <div class="stat-pill-lbl">WinSafe Win32 + Iced 0.14</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-green);">2.86 MiB</div>
+                  <div class="stat-pill-val" style="color: var(--accent-green);">3.14 MiB</div>
                   <div class="stat-pill-lbl">Zero-GPU Win32 Binary</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: #ffffff;">APK / .ab / DB</div>
-                  <div class="stat-pill-lbl">Pure-Rust Forensics</div>
+                  <div class="stat-pill-val" style="color: #ffffff;">APK / .ab / ABX</div>
+                  <div class="stat-pill-lbl">Pure-Rust DFIR + Timelines</div>
                 </div>
                 <div class="stat-pill">
                   <div class="stat-pill-val" style="color: var(--accent-purple);">10 MCP Tools</div>
@@ -1605,35 +1603,32 @@
             Generated Terminal Command
           </div>
           <div class="cli-preview">
-            <div id="cmd-output" class="cli-code">mail2rust pst "D:\Archive\GoogleTakeout.zip" "D:\Migration\Output.pst" --cluster-threads --max-pst-gb 20 --dedup auto</div>
+            <div id="cmd-output" class="cli-code">mail2rust pst "D:\Archive\Takeout.zip" "D:\Migration\Output.pst" --cluster-threads --max-pst-gb 20 --dedup sha256</div>
             <button id="copy-btn" class="copy-btn">Copy Command</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Author Section -->
+    <!-- About GUAP Section -->
     <section class="section" id="about">
       <div class="container">
         <div class="author-card">
           <div class="author-avatar">
-            <div class="author-avatar-inner">AP</div>
+            <div class="author-avatar-inner">G</div>
           </div>
           <div>
-            <h3>Andrew Paolucci</h3>
+            <h3>About GUAP</h3>
             <div style="color: var(--rust-color); font-weight: 600; font-size: 1.05rem; margin-bottom: 12px;">
-              Creator &amp; Lead Developer &bull; @adpaolucci
+              General Utilities &amp; Application Protocols &bull; @adpaolucci
             </div>
             <p>
-              Software developer and systems programmer specializing in high-performance binary container architectures, zero-data-loss data pipelines, and forensic data processing. 
-              Built <strong>mail2mail</strong>, <strong>mail2rust</strong>, <strong>chrome2rust</strong>, <strong>robocopy2rust</strong>, and <strong>android2rust</strong> to replace brittle wrappers with protocol-compliant, memory-safe binary systems and zero-GPU administrative consoles.
+              An open-source software collection focused on high-performance binary container parsers, zero-data-loss migration pipelines, and forensic data processing.
+              Brings together <strong>mail2mail</strong>, <strong>mail2rust</strong>, <strong>chrome2rust</strong>, <strong>robocopy2rust</strong>, and <strong>android2rust</strong> as protocol-compliant, memory-safe binary systems, zero-GPU administrative consoles, and MCP servers.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.9rem;">
-                GitHub Profile
-              </a>
-              <a href="mailto:andrew@paolucci.ca" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.9rem;">
-                andrew@paolucci.ca
+                GitHub (@adpaolucci)
               </a>
             </div>
           </div>
@@ -1649,7 +1644,7 @@
         <div>
           <h4 style="font-size: 1.4rem; margin-bottom: 8px;">GUAP<span style="color: var(--rust-color);">.CA</span></h4>
           <p style="max-width: 420px; font-size: 0.92rem; color: var(--text-muted);">
-            General Utilities &amp; Application Protocols. Open-source systems software and binary container development by Andrew Paolucci.
+            General Utilities &amp; Application Protocols. Open-source systems software and binary container utilities.
           </p>
         </div>
 
@@ -1678,7 +1673,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 GUAP.CA &bull; Andrew Paolucci. Released under MIT &amp; Apache-2.0 Licenses.</div>
+        <div>&copy; 2026 GUAP.CA Contributors. Released under MIT &amp; Apache-2.0 Licenses.</div>
         <div>Zero-Data-Loss Standards</div>
       </div>
     </div>
@@ -1715,11 +1710,13 @@
           } else {
             cmd = `mail2rust ${target} "${src}" "${dst}"`;
           }
-          if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
-          if (split === 'year') cmd += ' --split-by year';
-          cmd += ' --dedup auto';
+          if (target === 'pst' && source !== 'imap') {
+            if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
+            if (split === 'year') cmd += ' --split-by year';
+          }
+          cmd += ' --dedup sha256';
         } else if (engine === 'chrome') {
-          cmd = `chrome2rust cache extract "C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data" --out "D:\\Evidence\\Cache_Extracted" --mime-filter "image/*" --decompress`;
+          cmd = `chrome2rust cache extract "C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data" --output-dir "D:\\Evidence\\Cache_Extracted" --content-type "image/" --use-detected-ext`;
         } else if (engine === 'robocopy') {
           cmd = `robocopy2rust dry-run --source "C:\\Data Src" --dest "D:\\Backup" --preset safe-backup --threads 16 --report preview.html`;
         } else if (engine === 'android') {

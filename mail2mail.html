@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mail2mail.guap.ca — Universal Python Email &amp; Mailbox Migration Suite</title>
-  <meta name="description" content="mail2mail: Universal RFC-compliant email and mailbox converter in Python (mail2eml, mail2mbox, mail2pst). Cured the Outlook MAPI draft bug, established zero-data-loss standard, developed by Andrew Paolucci.">
+  <meta name="description" content="mail2mail v2.3.0: Universal RFC-compliant email and mailbox converter in Python (mail2eml, mail2mbox, mail2pst, mail2jmap, mail2mcp). Cures the Outlook MAPI draft bug, adds native OS file pickers and a 5-tool MCP server, and enforces a zero-data-loss standard.">
   
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='p' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%23facc15'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23080c14'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23p)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='52' fill='url(%23p)' text-anchor='middle'>M</text></svg>">
     <link rel="canonical" href="https://mail2mail.guap.ca/">
-  <meta name="author" content="Andrew Paolucci">
-  <meta name="keywords" content="mail2mail, python email converter, mbox to pst, eml to pst, outlook mapi bug, thunderbird to outlook, email forensics, zero data loss">
+  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
+  <meta name="keywords" content="mail2mail, python email converter, mbox to pst, eml to pst, outlook mapi bug, thunderbird to outlook, email forensics, jmap rfc 8620 8621, mcp server, native file picker, zero data loss">
   <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
   <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
 
   <meta property="og:site_name" content="mail2mail">
   <meta property="og:title" content="mail2mail — Universal Python Email &amp; Mailbox Migration Suite">
-  <meta property="og:description" content="Universal RFC-compliant email converter in Python. Bit-exact MBOX, EML, PST conversions with zero data loss. Developed by Andrew Paolucci.">
+  <meta property="og:description" content="Universal RFC-compliant email converter in Python (v2.3.0). Bit-exact MBOX, EML, PST, JMAP, and OLM conversions, 5-tool MCP server, native OS pickers, and zero data loss.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mail2mail.guap.ca">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="mail2mail — Universal Python Email &amp; Mailbox Migration Suite">
-  <meta name="twitter:description" content="Universal RFC-compliant email converter in Python. Developed by Andrew Paolucci.">
+  <meta name="twitter:description" content="Universal RFC-compliant email converter in Python (v2.3.0) with JMAP (RFC 8620/8621), 5-tool MCP server, and native OS file pickers.">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -717,17 +717,18 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "mail2mail",
+    "softwareVersion": "2.3.0",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux, macOS",
     "programmingLanguage": "Python",
-    "description": "Universal RFC-compliant offline email and mailbox migration suite in Python. Solves Outlook MAPI draft bugs, provides bit-exact MBOX, EML, PST, OLM conversions with zero data loss.",
+    "description": "Universal RFC-compliant offline email and mailbox migration suite in Python. Solves Outlook MAPI draft bugs, provides bit-exact MBOX, EML, PST, OLM, and JMAP conversions with native OS file pickers, a 5-tool MCP server, and zero data loss.",
     "url": "https://mail2mail.guap.ca/",
     "codeRepository": "https://github.com/adpaolucci/mail2mail",
     "license": "https://opensource.org/licenses/MIT",
     "author": {
-      "@type": "Person",
-      "name": "Andrew Paolucci",
-      "url": "https://github.com/adpaolucci"
+      "@type": "Organization",
+      "name": "GUAP — General Utilities & Application Protocols",
+      "url": "https://guap.ca"
     },
     "offers": {
       "@type": "Offer",
@@ -771,7 +772,7 @@
         </a>
 
         <div class="guap-page-links">
-          <a href="#history" class="guap-page-link">History &amp; Forks</a>
+          <a href="#history" class="guap-page-link">Upstream Audit</a>
           <a href="#bugs-solved" class="guap-page-link">MAPI Bugs</a>
           <a href="#architecture" class="guap-page-link">Architecture</a>
           <a href="#formats" class="guap-page-link">15+ Formats</a>
@@ -780,7 +781,8 @@
         </div>
 
         <div class="guap-nav-actions">
-          <a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener noreferrer" class="guap-action-btn">GitHub Repo</a>
+          <a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener noreferrer" class="guap-action-btn guap-action-hide-xs">Wiki</a>
+          <a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener noreferrer" class="guap-action-btn">v2.3.0 &bull; GitHub</a>
           <button type="button" class="guap-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="guapMobileDrawer">&#9776;</button>
         </div>
       </div>
@@ -788,13 +790,14 @@
 
     <div class="guap-mobile-drawer" id="guapMobileDrawer">
       <div class="guap-mobile-grid">
-        <a href="#history" class="guap-mobile-link">History &amp; Forks</a>
+        <a href="#history" class="guap-mobile-link">Upstream Audit</a>
         <a href="#bugs-solved" class="guap-mobile-link">MAPI Bugs</a>
         <a href="#architecture" class="guap-mobile-link">Architecture</a>
         <a href="#formats" class="guap-mobile-link">15+ Formats</a>
         <a href="#usage" class="guap-mobile-link">CLI Reference</a>
         <a href="#contributors" class="guap-mobile-link">Contributors</a>
-        <a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#38bdf8;">GitHub Repo &#8599;</a>
+        <a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#38bdf8;">Wiki &#8599;</a>
+        <a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#38bdf8;">v2.3.0 &bull; GitHub &#8599;</a>
       </div>
     </div>
   </header>
@@ -812,7 +815,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          The comprehensive story, technical audit, and modular architecture of <strong>mail2mail</strong> — developed by <strong>Andrew Paolucci</strong> to cure decades of broken Outlook COM automation and provide bit-exact email conversions.
+          Universal Python 3.9+ email and mailbox migration toolkit (<strong>v2.3.0</strong>) unifying <code>mail2eml</code>, <code>mail2mbox</code>, <code>mail2pst</code>, <code>mail2jmap</code>, a 5-tool <code>stdio</code> MCP server, and native OS file pickers with hardened Outlook MAPI COM bugfixes and zero-data-loss forensic auditing.
         </p>
 
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
@@ -837,11 +840,11 @@
             <div class="metric-lbl">Zero-Data-Loss Standard</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">36 GB+</div>
-            <div class="metric-lbl">Live Mailbox Validation</div>
+            <div class="metric-val">5 MCP Tools</div>
+            <div class="metric-lbl">JSON-RPC 2.0 + JMAP</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">RFC 5322</div>
+            <div class="metric-val" style="color: var(--accent-purple);">RFC 5322 / 8621</div>
             <div class="metric-lbl">Full Spec Compliance</div>
           </div>
         </div>
@@ -852,17 +855,15 @@
     <section class="section section-alt" id="history">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">The Origin Story</span>
+          <span class="section-eyebrow">Upstream Lineage</span>
           <h2 class="section-title">The Exhaustive Upstream Fork Audit</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            How inspecting Rick Madson's original open-source tool and seven community forks led to the birth of mail2mail.
+            How inspecting Rick Madson's original open-source tool and seven community forks informed the architecture of mail2mail.
           </p>
         </div>
 
         <p>
-          In late 2026, Andrew Paolucci needed to migrate over 36 gigabytes of disparate corporate and personal email archives into clean, year-partitioned Microsoft Outlook PST files. 
-          The search for an open-source solution led to <code>madsonrick/mbox-to-pst-toolkit</code>. While promising, the repository had been inactive for years and was surrounded by a fragmented web of community forks. 
-          Andrew undertook a forensic audit of every major fork in the network:
+          <code>mail2mail</code> builds on a forensic audit of <code>madsonrick/mbox-to-pst-toolkit</code> and seven community forks in its repository network, consolidating isolated Outlook COM, MAPI, and MIME fixes into a single unified, RFC-compliant Python codebase:
         </p>
 
         <div class="features-grid">
@@ -968,7 +969,7 @@
         <div class="features-grid">
           <div class="feature-card">
             <h4>mail2mail.py</h4>
-            <p>Unified master entry point CLI that auto-detects targets or routes to <code>eml</code>, <code>mbox</code>, or <code>pst</code> subcommands.</p>
+            <p>Unified master entry point CLI auto-detecting targets or routing to <code>eml</code>, <code>mbox</code>, <code>pst</code>, <code>jmap</code>, <code>mcp</code>, and <code>pick</code> subcommands.</p>
           </div>
           <div class="feature-card">
             <h4>mail2eml.py</h4>
@@ -976,15 +977,35 @@
           </div>
           <div class="feature-card">
             <h4>mail2mbox.py</h4>
-            <p>Standard RFC 4155 / mboxrd exporter with byte-exact <code>>From </code> line escaping and compressed <code>.mbox.gz</code> streaming.</p>
+            <p>Standard RFC 4155 / mboxrd exporter with byte-exact <code>>From </code> line escaping and compressed <code>.mbox.gz</code> / <code>.bz2</code> / <code>.xz</code> streaming.</p>
           </div>
           <div class="feature-card">
             <h4>mail2pst.py</h4>
-            <p>MAPI PST router supporting year splitting, N-way splitting, and capacity auto-rotation (<code>--max-pst-gb 15</code>).</p>
+            <p>MAPI PST router supporting year splitting, N-way splitting, and capacity auto-rotation (<code>--max-pst-gb 15</code> / <code>--split-pst 15GB</code>).</p>
+          </div>
+          <div class="feature-card">
+            <h4>mail2jmap.py</h4>
+            <p>Zero-dependency Python RFC 8620 / RFC 8621 JMAP client for Fastmail &amp; modern JMAP servers, plus static <code>.jmap</code> / <code>.jmap.json</code> ingestion.</p>
+          </div>
+          <div class="feature-card">
+            <h4>mail2mcp.py</h4>
+            <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 5 tools (<code>info</code>, <code>sniff</code>, <code>convert</code>, <code>audit</code>, <code>split</code>) to AI agents.</p>
+          </div>
+          <div class="feature-card">
+            <h4>file_picker.py</h4>
+            <p>Cross-platform native host OS file, folder, and save dialogs (<code>--pick</code> / <code>--browse</code>) across Windows, macOS, and Linux portals.</p>
           </div>
           <div class="feature-card">
             <h4>mail_formats.py</h4>
-            <p>Shared format sniffer and streaming generator decoding 10+ formats, IMAP Modified UTF-7, and Apple Mail plist bitmasks.</p>
+            <p>Shared format sniffer and streaming generator decoding 15+ formats, IMAP Modified UTF-7, and Apple Mail plist bitmasks.</p>
+          </div>
+          <div class="feature-card">
+            <h4>mail_audit.py</h4>
+            <p>Pre-flight <code>--dry-run</code> inspection, formula-safe CSV/JSONL audit manifests, failure logging, and SHA-256 chain-of-custody verification.</p>
+          </div>
+          <div class="feature-card">
+            <h4>mail_filter.py</h4>
+            <p>Timezone-aware date filtering (<code>--since</code>/<code>--until</code>), folder glob inclusion/exclusion, human size parsing, and SQLite WAL delta state tracking.</p>
           </div>
           <div class="feature-card">
             <h4>mail_shutdown.py</h4>
@@ -997,7 +1018,7 @@
           <h4 style="font-size: 1.15rem; margin-bottom: 8px;">Incremental Delta Sync via SQLite WAL (--state-file)</h4>
           <p style="margin-bottom: 0;">
             For large cutovers, <code>mail2mail</code> tracks processed Message-IDs and SHA-256 digests in a persistent SQLite Write-Ahead Logging (WAL) database. 
-            Pass 1 performs historical migration; Pass 2 performs cutover delta syncing by fast-skipping already imported items in $O(1)$ time.
+            Pass 1 performs historical migration; Pass 2 performs cutover delta syncing by fast-skipping already imported items in <code>O(1)</code> time.
           </p>
         </div>
       </div>
@@ -1064,6 +1085,16 @@
               <td><code>.mh_sequences</code> flag translation</td>
             </tr>
             <tr>
+              <td><strong>MMDF &amp; Emacs Babyl</strong></td>
+              <td><code>\x01\x01\x01\x01</code> MMDF, <code>BABYL OPTIONS:</code> Rmail</td>
+              <td>Streaming attribute headers (<code>unseen</code>, <code>answered</code>, <code>flagged</code>, <code>deleted</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Fastmail / JMAP (RFC 8620/8621)</strong></td>
+              <td>Live JMAP Bearer-token sync, static <code>.jmap</code> / <code>.jmap.json</code></td>
+              <td><code>$seen</code>, <code>$flagged</code>, <code>$answered</code>, <code>$draft</code>, threads &amp; JSON checkpoints</td>
+            </tr>
+            <tr>
               <td><strong>Archives (ZIP/GZ/TGZ)</strong></td>
               <td><code>.zip</code>, <code>.tar.gz</code>, <code>.mbox.gz</code></td>
               <td>Direct streaming extraction without disk extraction</td>
@@ -1110,6 +1141,28 @@
           </div>
           <pre><code>python mail2mbox.py "Archive.olm" "Archive.mbox.gz" --layout folder</code></pre>
         </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Fastmail / JMAP (RFC 8620/8621) Delta Sync</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <pre><code>python mail2jmap.py --token "fmu1-xxxx-xxxx" --folders "Inbox,Archive" \
+  --checkpoint "fastmail_sync.json" --out "D:\Migration\Fastmail.mbox.gz"</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>MCP Server (AI Agents) &amp; Native Host OS File Pickers</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <pre><code># Launch the 5-tool JSON-RPC 2.0 stdio MCP server or inspect schemas
+python mail2mail.py mcp
+python mail2mail.py mcp --tools
+
+# Launch guided native OS source/destination file pickers
+python mail2mail.py pick</code></pre>
+        </div>
       </div>
     </section>
 
@@ -1126,8 +1179,8 @@
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>Andrew Paolucci (@adpaolucci)</h4>
-            <p>Project creator, architect, and lead maintainer. Directed the unified CLI suite, established the Zero-Data-Loss Standard, and cured the Outlook MAPI draft bugs.</p>
+            <h4>mail2mail Maintainers (@adpaolucci)</h4>
+            <p>Project architecture and maintenance. Directed the unified CLI suite, established the Zero-Data-Loss Standard, and resolved Outlook MAPI draft bugs.</p>
           </div>
           <div class="feature-card">
             <h4>Antigravity (Google DeepMind)</h4>
@@ -1152,7 +1205,7 @@
       <div>
         <h4 style="font-size: 1.3rem; margin-bottom: 8px;">mail2mail<span style="color: var(--python-color);">.py</span></h4>
         <p style="font-size: 0.92rem; color: var(--text-muted); max-width: 400px;">
-          Part of the <strong>GUAP</strong> (General Utilities &amp; Application Protocols) software collection by Andrew Paolucci.
+          Part of the <strong>GUAP</strong> (General Utilities &amp; Application Protocols) open-source software collection.
         </p>
       </div>
       <div>
@@ -1163,12 +1216,13 @@
           <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener">Protocol Engineering Wiki</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
     </div>
     <div class="container" style="margin-top: 32px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
-      &copy; 2026 Andrew Paolucci. Released under the open-source MIT License.
+      &copy; 2026 mail2mail Contributors. Released under the open-source MIT License.
     </div>
   </footer>
 

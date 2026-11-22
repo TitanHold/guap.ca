@@ -1,6 +1,6 @@
 /**
  * GUAP.CA — Interactive Scripts & CLI Tool
- * Developed by Andrew Paolucci (@adpaolucci)
+ * GUAP.CA (@adpaolucci)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
