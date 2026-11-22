@@ -1,9 +1,9 @@
 # Cloudflare Pages Clean Route Redirects
-/python     /mail2mail      302
-/rust       /mail2rust      302
-/chrome     /chrome2rust    302
-/forensics  /chrome2rust    302
-/robocopy   /robocopy2rust  302
-/copy       /robocopy2rust  302
-/android    /android2rust   302
-/adb        /android2rust   302
+/python     https://mail2mail.guap.ca/      301
+/rust       https://mail2rust.guap.ca/      301
+/chrome     https://chrome2rust.guap.ca/    301
+/forensics  https://chrome2rust.guap.ca/    301
+/robocopy   https://robocopy2rust.guap.ca/  301
+/copy       https://robocopy2rust.guap.ca/  301
+/android    https://android2rust.guap.ca/   301
+/adb        https://android2rust.guap.ca/   301

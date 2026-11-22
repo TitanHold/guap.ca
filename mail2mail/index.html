@@ -3,29 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mail2mail.guap.ca — Universal Python Email &amp; Mailbox Migration Suite</title>
-  <meta name="description" content="mail2mail v2.3.0: Universal RFC-compliant email and mailbox converter in Python (mail2eml, mail2mbox, mail2pst, mail2jmap, mail2mcp). Cures the Outlook MAPI draft bug, adds native OS file pickers and a 5-tool MCP server, and enforces a zero-data-loss standard.">
-  
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='p' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%23facc15'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23080c14'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23p)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='52' fill='url(%23p)' text-anchor='middle'>M</text></svg>">
-    <link rel="canonical" href="https://mail2mail.guap.ca/">
+  <title>mail2mail — Python Email, MBOX, PST &amp; JMAP Converter</title>
+  <meta name="description" content="RFC-compliant Python email converter (v2.3.0) for MBOX, EML, PST, OLM, and JMAP. Fixes Outlook MAPI bugs with native pickers, MCP server, and zero loss.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="canonical" href="https://mail2mail.guap.ca/">
   <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
-  <meta name="keywords" content="mail2mail, python email converter, mbox to pst, eml to pst, outlook mapi bug, thunderbird to outlook, email forensics, jmap rfc 8620 8621, mcp server, native file picker, zero data loss">
-  <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
-  <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
 
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="mail2mail">
-  <meta property="og:title" content="mail2mail — Universal Python Email &amp; Mailbox Migration Suite">
-  <meta property="og:description" content="Universal RFC-compliant email converter in Python (v2.3.0). Bit-exact MBOX, EML, PST, JMAP, and OLM conversions, 5-tool MCP server, native OS pickers, and zero data loss.">
+  <meta property="og:title" content="mail2mail — Python Email, MBOX, PST &amp; JMAP Converter">
+  <meta property="og:description" content="Universal RFC-compliant email converter in Python (v2.3.0). Bit-exact MBOX, EML, PST, JMAP, and OLM conversions, 5-tool MCP server, and zero data loss.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mail2mail.guap.ca">
+  <meta property="og:url" content="https://mail2mail.guap.ca/">
+  <meta property="og:image" content="https://guap.ca/assets/og/mail2mail.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="mail2mail Python email, MBOX, PST, and JMAP migration suite">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="mail2mail — Universal Python Email &amp; Mailbox Migration Suite">
-  <meta name="twitter:description" content="Universal RFC-compliant email converter in Python (v2.3.0) with JMAP (RFC 8620/8621), 5-tool MCP server, and native OS file pickers.">
+  <meta name="twitter:title" content="mail2mail — Python Email, MBOX, PST &amp; JMAP Converter">
+  <meta name="twitter:description" content="RFC-compliant Python email converter (v2.3.0) with JMAP (RFC 8620/8621), 5-tool MCP server, and native OS file pickers.">
+  <meta name="twitter:image" content="https://guap.ca/assets/og/mail2mail.png">
+  <meta name="twitter:image:alt" content="mail2mail Python email, MBOX, PST, and JMAP migration suite">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "SoftwareSourceCode"
+    ],
+    "name": "mail2mail",
+    "softwareVersion": "2.3.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "programmingLanguage": "Python",
+    "description": "Universal RFC-compliant offline email and mailbox migration suite in Python. Solves Outlook MAPI draft bugs, provides bit-exact MBOX, EML, PST, OLM, and JMAP conversions with native OS file pickers, a 5-tool MCP server, and zero data loss.",
+    "url": "https://mail2mail.guap.ca/",
+    "image": "https://guap.ca/assets/og/mail2mail.png",
+    "codeRepository": "https://github.com/adpaolucci/mail2mail",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://guap.ca/#org",
+      "name": "GUAP — General Utilities & Application Protocols",
+      "url": "https://guap.ca/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   
   <style>
     :root {
@@ -321,7 +361,7 @@
       border-color: var(--border-medium);
     }
 
-    .feature-card h4 {
+    .feature-card h3 {
       font-size: 1.2rem;
       margin-bottom: 10px;
       color: #ffffff;
@@ -712,31 +752,6 @@
     }
 
   </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "mail2mail",
-    "softwareVersion": "2.3.0",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows, Linux, macOS",
-    "programmingLanguage": "Python",
-    "description": "Universal RFC-compliant offline email and mailbox migration suite in Python. Solves Outlook MAPI draft bugs, provides bit-exact MBOX, EML, PST, OLM, and JMAP conversions with native OS file pickers, a 5-tool MCP server, and zero data loss.",
-    "url": "https://mail2mail.guap.ca/",
-    "codeRepository": "https://github.com/adpaolucci/mail2mail",
-    "license": "https://opensource.org/licenses/MIT",
-    "author": {
-      "@type": "Organization",
-      "name": "GUAP — General Utilities & Application Protocols",
-      "url": "https://guap.ca"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
 
 </head>
 <body>
@@ -749,24 +764,24 @@
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
-        <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-brand">
+        <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-brand">
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
-          <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
-          <a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
-          <a href="https://mail2mail.guap.ca" data-local-href="index.html" class="guap-eco-pill eco-m2m active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
-          <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
-          <a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
-          <a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://mail2mail.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-m2m active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
 
     <nav class="guap-nav-bar" aria-label="Primary Page Navigation">
       <div class="guap-header-inner">
-        <a href="https://mail2mail.guap.ca" data-local-href="index.html" class="guap-brand">
+        <a href="https://mail2mail.guap.ca/" data-local-href="index.html" class="guap-brand">
           <span>mail2mail<span style="color: #38bdf8;">.py</span></span>
           <span class="guap-brand-badge" style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;">Python 3.9+</span>
         </a>
@@ -868,27 +883,27 @@
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>Guillaume Bordier (@gbordier) &bull; PR #4</h4>
+            <h3>Guillaume Bordier (@gbordier) &bull; PR #4</h3>
             <p>First identified that Outlook COM <code>Items.Add(0)</code> sets <code>MSGFLAG_UNSENT</code>, causing converted messages to display script run dates. Introduced the first basic MAPI bitmask clearing.</p>
           </div>
           <div class="feature-card">
-            <h4>HTCGS (@HTCGS) &bull; Master Branch</h4>
+            <h3>HTCGS (@HTCGS) &bull; Master Branch</h3>
             <p>Identified the requirement to stamp <code>PR_CREATION_TIME</code> (<code>0x30070040</code>) and <code>PR_LAST_MODIFICATION_TIME</code> for Outlook column sorting, alongside timezone stripping for COM marshaling.</p>
           </div>
           <div class="feature-card">
-            <h4>enthusedamateur &bull; Bugfixes Branch</h4>
+            <h3>enthusedamateur &bull; Bugfixes Branch</h3>
             <p>Discovered a silent data loss bug during periodic PST buffer flushes where detaching stores leaked COM pointers, and resolved header crashes during Subject sanitization.</p>
           </div>
           <div class="feature-card">
-            <h4>dianlight &bull; PR #1</h4>
+            <h3>dianlight &bull; PR #1</h3>
             <p>Demonstrated Google Takeout <code>.zip</code> extraction and basic directory-level batch MBOX scanning.</p>
           </div>
           <div class="feature-card">
-            <h4>icmaa &bull; Main Branch</h4>
+            <h3>icmaa &bull; Main Branch</h3>
             <p>Demonstrated recursive nested folder hierarchy generation from source directory paths during PST import.</p>
           </div>
           <div class="feature-card">
-            <h4>Erzmaster &bull; PR #2</h4>
+            <h3>Erzmaster &bull; PR #2</h3>
             <p>Patched regex filename crashes when Subject headers contained RFC 2047 encoded words.</p>
           </div>
         </div>
@@ -913,7 +928,7 @@
 
         <div class="features-grid">
           <div class="feature-card" style="border-left: 4px solid var(--python-color);">
-            <h4>1. The MSGFLAG_UNSENT "Draft Bug"</h4>
+            <h3>1. The MSGFLAG_UNSENT "Draft Bug"</h3>
             <p>
               When Outlook creates a message item via COM automation, it automatically assigns <code>MSGFLAG_UNSENT</code> (<code>0x08</code>). This caused all imported emails to appear as unread compose drafts stamped with the current execution time instead of their real historical dates.
             </p>
@@ -923,7 +938,7 @@
           </div>
 
           <div class="feature-card" style="border-left: 4px solid var(--accent-green);">
-            <h4>2. The PST Flush Corruption Bug</h4>
+            <h3>2. The PST Flush Corruption Bug</h3>
             <p>
               To force Windows Explorer to update the displayed file size of an active PST, scripts would detach and re-attach the store. Community forks contained a critical bug where detaching left the router holding detached COM pointers, silently corrupting or deleting active PST volumes.
             </p>
@@ -933,7 +948,7 @@
           </div>
 
           <div class="feature-card" style="border-left: 4px solid var(--rust-color);">
-            <h4>3. The 20 MB Attachment Trap</h4>
+            <h3>3. The 20 MB Attachment Trap</h3>
             <p>
               Classic Outlook desktop enforces a hard 20–25 MB attachment threshold, throwing COM error <code>4096</code>. <code>mail2mail</code> introduced automated Windows registry unblocking (<code>MaximumAttachmentSize = 0</code> in <code>HKCU</code>) and emergency unattached spools so no file is ever lost.
             </p>
@@ -943,7 +958,7 @@
           </div>
 
           <div class="feature-card" style="border-left: 4px solid var(--accent-purple);">
-            <h4>4. 32-Bit Memory Leaks &amp; RPC Rejections</h4>
+            <h3>4. 32-Bit Memory Leaks &amp; RPC Rejections</h3>
             <p>
               Walking 50,000+ messages routinely triggered <code>RPC_E_CALL_REJECTED</code> COM errors and memory exhaustion. <code>mail2mail</code> integrated <code>@com_retry</code> backoff decorators, proactive garbage collection, and explicit <code>CoFreeUnusedLibraries</code> calls.
             </p>
@@ -968,54 +983,54 @@
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>mail2mail.py</h4>
+            <h3>mail2mail.py</h3>
             <p>Unified master entry point CLI auto-detecting targets or routing to <code>eml</code>, <code>mbox</code>, <code>pst</code>, <code>jmap</code>, <code>mcp</code>, and <code>pick</code> subcommands.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2eml.py</h4>
+            <h3>mail2eml.py</h3>
             <p>High-speed exporter generating <code>.eml</code> files with <code>folder</code>, <code>year</code>, <code>month</code>, or <code>flat</code> layout options and index/subject naming.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2mbox.py</h4>
+            <h3>mail2mbox.py</h3>
             <p>Standard RFC 4155 / mboxrd exporter with byte-exact <code>>From </code> line escaping and compressed <code>.mbox.gz</code> / <code>.bz2</code> / <code>.xz</code> streaming.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2pst.py</h4>
+            <h3>mail2pst.py</h3>
             <p>MAPI PST router supporting year splitting, N-way splitting, and capacity auto-rotation (<code>--max-pst-gb 15</code> / <code>--split-pst 15GB</code>).</p>
           </div>
           <div class="feature-card">
-            <h4>mail2jmap.py</h4>
+            <h3>mail2jmap.py</h3>
             <p>Zero-dependency Python RFC 8620 / RFC 8621 JMAP client for Fastmail &amp; modern JMAP servers, plus static <code>.jmap</code> / <code>.jmap.json</code> ingestion.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2mcp.py</h4>
+            <h3>mail2mcp.py</h3>
             <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 5 tools (<code>info</code>, <code>sniff</code>, <code>convert</code>, <code>audit</code>, <code>split</code>) to AI agents.</p>
           </div>
           <div class="feature-card">
-            <h4>file_picker.py</h4>
+            <h3>file_picker.py</h3>
             <p>Cross-platform native host OS file, folder, and save dialogs (<code>--pick</code> / <code>--browse</code>) across Windows, macOS, and Linux portals.</p>
           </div>
           <div class="feature-card">
-            <h4>mail_formats.py</h4>
+            <h3>mail_formats.py</h3>
             <p>Shared format sniffer and streaming generator decoding 15+ formats, IMAP Modified UTF-7, and Apple Mail plist bitmasks.</p>
           </div>
           <div class="feature-card">
-            <h4>mail_audit.py</h4>
+            <h3>mail_audit.py</h3>
             <p>Pre-flight <code>--dry-run</code> inspection, formula-safe CSV/JSONL audit manifests, failure logging, and SHA-256 chain-of-custody verification.</p>
           </div>
           <div class="feature-card">
-            <h4>mail_filter.py</h4>
+            <h3>mail_filter.py</h3>
             <p>Timezone-aware date filtering (<code>--since</code>/<code>--until</code>), folder glob inclusion/exclusion, human size parsing, and SQLite WAL delta state tracking.</p>
           </div>
           <div class="feature-card">
-            <h4>mail_shutdown.py</h4>
+            <h3>mail_shutdown.py</h3>
             <p>Interruption controller coordinating graceful stops on <code>SIGINT</code> (Ctrl+C), interactive terminal pause/resume (<code>p</code>/<code>Space</code>), and exit code <code>130</code>.</p>
           </div>
         </div>
 
         <!-- SQLite WAL & Delta Sync Callout -->
         <div class="callout-box">
-          <h4 style="font-size: 1.15rem; margin-bottom: 8px;">Incremental Delta Sync via SQLite WAL (--state-file)</h4>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Incremental Delta Sync via SQLite WAL (--state-file)</h3>
           <p style="margin-bottom: 0;">
             For large cutovers, <code>mail2mail</code> tracks processed Message-IDs and SHA-256 digests in a persistent SQLite Write-Ahead Logging (WAL) database. 
             Pass 1 performs historical migration; Pass 2 performs cutover delta syncing by fast-skipping already imported items in <code>O(1)</code> time.
@@ -1179,19 +1194,19 @@ python mail2mail.py pick</code></pre>
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>mail2mail Maintainers (@adpaolucci)</h4>
+            <h3>mail2mail Maintainers (@adpaolucci)</h3>
             <p>Project architecture and maintenance. Directed the unified CLI suite, established the Zero-Data-Loss Standard, and resolved Outlook MAPI draft bugs.</p>
           </div>
           <div class="feature-card">
-            <h4>Antigravity (Google DeepMind)</h4>
+            <h3>Antigravity (Google DeepMind)</h3>
             <p>Agentic AI technical collaborator. Implemented MAPI draft flag resolution, zero-data-loss fallback spools, Takeout X-Gmail-Labels parser, and deduplication engine.</p>
           </div>
           <div class="feature-card">
-            <h4>Argon 4 (Anthropic)</h4>
+            <h3>Argon 4 (Anthropic)</h3>
             <p>Predecessor AI collaborator. Authored the initial architectural foundation, multi-format streaming engine, and comprehensive RFC compliance specifications.</p>
           </div>
           <div class="feature-card">
-            <h4>Rick Madson (@madsonrick)</h4>
+            <h3>Rick Madson (@madsonrick)</h3>
             <p>Author of the original upstream <code>mbox-to-pst-toolkit</code> demonstrating early Outlook MAPI COM automation from Python.</p>
           </div>
         </div>
@@ -1203,19 +1218,19 @@ python mail2mail.py pick</code></pre>
   <footer class="footer">
     <div class="container footer-content">
       <div>
-        <h4 style="font-size: 1.3rem; margin-bottom: 8px;">mail2mail<span style="color: var(--python-color);">.py</span></h4>
+        <h2 style="font-size: 1.3rem; margin-bottom: 8px;">mail2mail<span style="color: var(--python-color);">.py</span></h2>
         <p style="font-size: 0.92rem; color: var(--text-muted); max-width: 400px;">
           Part of the <strong>GUAP</strong> (General Utilities &amp; Application Protocols) open-source software collection.
         </p>
       </div>
       <div>
-        <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h5>
+        <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h3>
         <ul style="list-style: none;">
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA Home</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" style="color: var(--rust-color);">mail2rust.guap.ca (Pure Rust)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust.guap.ca (Pure Rust)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener">Protocol Engineering Wiki</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
@@ -1250,8 +1265,6 @@ python mail2mail.py pick</code></pre>
       });
     }
   </script>
-  <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');
@@ -1266,5 +1279,6 @@ python mail2mail.py pick</code></pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
+  <script defer src="/assets/guap-analytics.js?v=1"></script>
 </body>
 </html>

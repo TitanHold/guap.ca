@@ -3,29 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mail2rust.guap.ca — Universal High-Fidelity Pure Rust [MS-PST] Migration Suite</title>
-  <meta name="description" content="mail2rust: Pure Rust [MS-PST] container engine, zero Outlook dependency, 5,000 msgs/sec, eDiscovery Bates stamping, dual Win32 (WinSafe) &amp; Iced 0.14 GUIs, and stdio MCP server.">
-  
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='r' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23f97316'/><stop offset='100%' stop-color='%23ef4444'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%2307090e'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23r)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='52' fill='url(%23r)' text-anchor='middle'>R</text></svg>">
-    <link rel="canonical" href="https://mail2rust.guap.ca/">
+  <title>mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite</title>
+  <meta name="description" content="Pure-Rust [MS-PST] engine and email migration suite with zero Outlook dependency, 5,000 msgs/sec speed, Bates stamping, Win32/Iced GUIs, and MCP server.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="canonical" href="https://mail2rust.guap.ca/">
   <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
-  <meta name="keywords" content="mail2rust, pure rust pst, ms-pst parser, zero-copy mime, bates stamping, forensic email migration, rust maildir, imap to pst, outlook pst builder">
-  <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
-  <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
 
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="mail2rust">
-  <meta property="og:title" content="mail2rust — Pure Rust [MS-PST] Container Engine">
-  <meta property="og:description" content="Pure-Rust zero-copy MAPI/PST migration suite. Zero Outlook dependency, 5,000 msgs/sec, and eDiscovery Bates stamping.">
+  <meta property="og:title" content="mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite">
+  <meta property="og:description" content="Pure-Rust zero-copy MAPI/PST migration suite with zero Outlook dependency, 5,000 msgs/sec speed, Bates stamping, Win32/Iced GUIs, and MCP server.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mail2rust.guap.ca">
+  <meta property="og:url" content="https://mail2rust.guap.ca/">
+  <meta property="og:image" content="https://guap.ca/assets/og/mail2rust.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="mail2rust pure-Rust MS-PST engine and email migration suite">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="mail2rust — Pure Rust [MS-PST] Container Engine">
-  <meta name="twitter:description" content="Pure-Rust zero-copy MAPI/PST migration suite. Zero Outlook dependency and 5,000 msgs/sec throughput.">
+  <meta name="twitter:title" content="mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite">
+  <meta name="twitter:description" content="Pure-Rust zero-copy MAPI/PST migration suite with zero Outlook dependency, 5,000 msgs/sec throughput, and MCP server.">
+  <meta name="twitter:image" content="https://guap.ca/assets/og/mail2rust.png">
+  <meta name="twitter:image:alt" content="mail2rust pure-Rust MS-PST engine and email migration suite">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "SoftwareSourceCode"
+    ],
+    "name": "mail2rust",
+    "softwareVersion": "3.5.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "programmingLanguage": "Rust",
+    "description": "Blazing-fast zero-copy Pure Rust [MS-PST] container engine and email migration suite. 5,000 msgs/sec, zero Outlook dependency, eDiscovery Bates stamping, dual Win32/Iced desktop GUIs, and stdio MCP server.",
+    "url": "https://mail2rust.guap.ca/",
+    "image": "https://guap.ca/assets/og/mail2rust.png",
+    "codeRepository": "https://github.com/adpaolucci/mail2rust",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://guap.ca/#org",
+      "name": "GUAP — General Utilities & Application Protocols",
+      "url": "https://guap.ca/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   
   <style>
     :root {
@@ -323,7 +363,7 @@
       border-color: var(--border-medium);
     }
 
-    .feature-card h4 {
+    .feature-card h3 {
       font-size: 1.2rem;
       margin-bottom: 10px;
       color: #ffffff;
@@ -423,7 +463,7 @@
       padding: 18px;
     }
 
-    .screenshot-desc h4 {
+    .screenshot-desc h3 {
       font-size: 1.05rem;
       margin-bottom: 6px;
     }
@@ -842,31 +882,6 @@
     }
 
   </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "mail2rust",
-    "softwareVersion": "3.5.0",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows, Linux, macOS",
-    "programmingLanguage": "Rust",
-    "description": "Blazing-fast zero-copy Pure Rust [MS-PST] container engine and email migration suite. 5,000 msgs/sec, zero Outlook dependency, eDiscovery Bates stamping, dual Win32/Iced desktop GUIs, and stdio MCP server.",
-    "url": "https://mail2rust.guap.ca/",
-    "codeRepository": "https://github.com/adpaolucci/mail2rust",
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "author": {
-      "@type": "Organization",
-      "name": "GUAP — General Utilities & Application Protocols",
-      "url": "https://guap.ca"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
 
 </head>
 <body>
@@ -879,24 +894,24 @@
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
-        <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-brand">
+        <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-brand">
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
-          <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
-          <a href="https://mail2rust.guap.ca" data-local-href="index.html" class="guap-eco-pill eco-m2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
-          <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
-          <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
-          <a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
-          <a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://mail2rust.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-m2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
 
     <nav class="guap-nav-bar" aria-label="Primary Page Navigation">
       <div class="guap-header-inner">
-        <a href="https://mail2rust.guap.ca" data-local-href="index.html" class="guap-brand">
+        <a href="https://mail2rust.guap.ca/" data-local-href="index.html" class="guap-brand">
           <span>mail2rust<span style="color: #f97316;">.rs</span></span>
           <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Pure Rust 1.88+</span>
         </a>
@@ -1014,7 +1029,7 @@
         </div>
 
         <div class="callout-box">
-          <h4 style="font-size: 1.25rem; margin-bottom: 12px; color: #ffffff;">The Physical MS-PST Anatomy in Rust</h4>
+          <h3 style="font-size: 1.25rem; margin-bottom: 12px; color: #ffffff;">The Physical MS-PST Anatomy in Rust</h3>
           <p>
             <code>mail2rust-pst</code> implements the complete Microsoft 64-bit Unicode PST specification:
           </p>
@@ -1041,51 +1056,51 @@
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>mail2rust-core</h4>
+            <h3>mail2rust-core</h3>
             <p>RFC 5322 MIME decoder, vCard (RFC 6350) and iCalendar (RFC 5545) parsers, and magic byte file sniffers.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-pst</h4>
+            <h3>mail2rust-pst</h3>
             <p>Pure-Rust MS-PST writer/reader, NBT/BBT B-Trees, mpbbR/cyclic ciphers, and container validator.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-eml</h4>
+            <h3>mail2rust-eml</h3>
             <p>Zero-copy EML file hierarchy exporter supporting <code>folder</code>, <code>year</code>, <code>month</code>, and <code>flat</code> layout modes.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-mbox</h4>
+            <h3>mail2rust-mbox</h3>
             <p>High-throughput RFC 4155 / mboxrd exporter with byte-exact <code>>From </code> escaping and direct gzip streaming.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-filter</h4>
+            <h3>mail2rust-filter</h3>
             <p>Case-insensitive folder glob matching, timezone-aware date range filtering, and multi-mode deduplication.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-forensics</h4>
+            <h3>mail2rust-forensics</h3>
             <p>Legal hold compliance, sequential Bates stamping, and RFC 6234 root Merkle tree hash digests.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-sync</h4>
+            <h3>mail2rust-sync</h3>
             <p>ACID JSON sync checkpoints and folder high-watermark UID tracking for instant incremental delta cutovers.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-imap</h4>
+            <h3>mail2rust-imap</h3>
             <p>Pure-Rust direct IMAP client over TLS/SSL with non-destructive <code>BODY.PEEK[]</code> live mailbox ingestion.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-cli</h4>
+            <h3>mail2rust-cli</h3>
             <p>Unified native CLI tool with subcommands (<code>pst</code>, <code>eml</code>, <code>mbox</code>, <code>imap</code>, <code>audit</code>, <code>gui</code>).</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-win32</h4>
+            <h3>mail2rust-win32</h3>
             <p>Zero-GPU native Win32 desktop studio built on <code>winsafe 0.0.29</code> with ComCtl v6, PerMonitorV2 DPI awareness, and COM dialogs.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-iced</h4>
+            <h3>mail2rust-iced</h3>
             <p>Cross-platform desktop GUI for Linux, macOS, and Windows (<code>mail2rust gui --iced</code>) built on pure-Rust <code>iced 0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> fallback.</p>
           </div>
           <div class="feature-card">
-            <h4>mail2rust-mcp</h4>
+            <h3>mail2rust-mcp</h3>
             <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 6 mailbox sniffing, conversion, PST validation, and audit tools to AI agents.</p>
           </div>
         </div>
@@ -1105,32 +1120,32 @@
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>Conversation Thread Auto-Splitter</h4>
+            <h3>Conversation Thread Auto-Splitter</h3>
             <p>Instead of blindly cutting PSTs at 15 GB and severing active discussions, <code>mail2rust</code> groups replies by <code>Thread-Index</code> and <code>References</code> so threads remain in the same volume.</p>
           </div>
 
           <div class="feature-card">
-            <h4>Forensic eDiscovery &amp; Bates Stamping</h4>
+            <h3>Forensic eDiscovery &amp; Bates Stamping</h3>
             <p>Applies sequential alphanumeric Bates stamps (e.g. <code>CASE-2026-000100</code>) and generates RFC 6234 Merkle root digests for cryptographic courtroom chain-of-custody.</p>
           </div>
 
           <div class="feature-card">
-            <h4>Direct Live IMAP/TLS Streaming</h4>
+            <h3>Direct Live IMAP/TLS Streaming</h3>
             <p>Ingests mail directly from live Gmail, Exchange, or Fastmail servers over TLS with <code>BODY.PEEK[]</code>, preserving unread status on the server without side effects.</p>
           </div>
 
           <div class="feature-card">
-            <h4>Contacts &amp; Calendars Ingestion</h4>
+            <h3>Contacts &amp; Calendars Ingestion</h3>
             <p>Converts vCard (<code>.vcf</code>) and iCalendar (<code>.ics</code>) files into native Outlook <code>IPM.Contact</code> and <code>IPM.Appointment</code> items inside dedicated PST folders.</p>
           </div>
 
           <div class="feature-card">
-            <h4>70,000+ Mutational Fuzz Tests</h4>
+            <h3>70,000+ Mutational Fuzz Tests</h3>
             <p>Deterministic PRNG fuzzing running 70,000+ iterations across malformed MIME headers, truncated CFB sectors, and corrupt B-Trees with 0 panics or crashes.</p>
           </div>
 
           <div class="feature-card">
-            <h4>Single Standalone Static Binary</h4>
+            <h3>Single Standalone Static Binary</h3>
             <p>Compiles down to an independent static executable with no external runtimes. Ready to drop onto any server or workstation.</p>
           </div>
         </div>
@@ -1149,82 +1164,82 @@
         </div>
 
         <div class="screenshots-grid">
-          <div class="screenshot-card" data-img="../assets/screenshots/desktop-main.png" data-title="Classic MMC 3-Pane Main Workbench" data-desc="Sunken TreeView with folder item counters, sortable ListView, and tabbed Property Sheet.">
+          <div class="screenshot-card" data-img="/assets/screenshots/desktop-main.png" data-local-img="../assets/screenshots/desktop-main.png" data-title="Classic MMC 3-Pane Main Workbench" data-desc="Sunken TreeView with folder item counters, sortable ListView, and tabbed Property Sheet.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/desktop-main.png" alt="Desktop Main View">
+              <img loading="lazy" decoding="async" width="1200" height="800" src="/assets/screenshots/desktop-main.png" data-local-src="../assets/screenshots/desktop-main.png" alt="Desktop Main View">
             </div>
             <div class="screenshot-desc">
-              <h4>Classic MMC 3-Pane Main Workbench</h4>
+              <h3>Classic MMC 3-Pane Main Workbench</h3>
               <p>Sunken TreeView with folder item counters, sortable ListView, and tabbed Property Sheet.</p>
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="../assets/screenshots/imap-modal.png" data-title="Live IMAP/TLS Ingestion" data-desc="Direct streaming from Gmail/Exchange over TLS with non-destructive BODY.PEEK[].">
+          <div class="screenshot-card" data-img="/assets/screenshots/imap-modal.png" data-local-img="../assets/screenshots/imap-modal.png" data-title="Live IMAP/TLS Ingestion" data-desc="Direct streaming from Gmail/Exchange over TLS with non-destructive BODY.PEEK[].">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/imap-modal.png" alt="Live IMAP Ingestion">
+              <img loading="lazy" decoding="async" width="850" height="620" src="/assets/screenshots/imap-modal.png" data-local-src="../assets/screenshots/imap-modal.png" alt="Live IMAP Ingestion">
             </div>
             <div class="screenshot-desc">
-              <h4>Live IMAP/TLS Ingestion</h4>
+              <h3>Live IMAP/TLS Ingestion</h3>
               <p>Direct streaming from Gmail/Exchange over TLS with non-destructive BODY.PEEK[].</p>
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="../assets/screenshots/direct-pst-modal.png" data-title="Universal Scope &amp; Target Export" data-desc="Selective export for checked items, active queries, or full mailboxes into PST, MBOX, or EML.">
+          <div class="screenshot-card" data-img="/assets/screenshots/direct-pst-modal.png" data-local-img="../assets/screenshots/direct-pst-modal.png" data-title="Universal Scope &amp; Target Export" data-desc="Selective export for checked items, active queries, or full mailboxes into PST, MBOX, or EML.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/direct-pst-modal.png" alt="Direct PST Export">
+              <img loading="lazy" decoding="async" width="850" height="620" src="/assets/screenshots/direct-pst-modal.png" data-local-src="../assets/screenshots/direct-pst-modal.png" alt="Direct PST Export">
             </div>
             <div class="screenshot-desc">
-              <h4>Universal Scope &amp; Target Export</h4>
+              <h3>Universal Scope &amp; Target Export</h3>
               <p>Selective export for checked items, active queries, or full mailboxes into PST, MBOX, or EML.</p>
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="../assets/screenshots/auto-split-modal.png" data-title="Thread-Clustering Auto-Splitter" data-desc="Preserves conversation threads intact inside the same volume when auto-splitting.">
+          <div class="screenshot-card" data-img="/assets/screenshots/auto-split-modal.png" data-local-img="../assets/screenshots/auto-split-modal.png" data-title="Thread-Clustering Auto-Splitter" data-desc="Preserves conversation threads intact inside the same volume when auto-splitting.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/auto-split-modal.png" alt="Thread Splitter">
+              <img loading="lazy" decoding="async" width="850" height="620" src="/assets/screenshots/auto-split-modal.png" data-local-src="../assets/screenshots/auto-split-modal.png" alt="Thread Splitter">
             </div>
             <div class="screenshot-desc">
-              <h4>Thread-Clustering Auto-Splitter</h4>
+              <h3>Thread-Clustering Auto-Splitter</h3>
               <p>Preserves conversation threads intact inside the same volume when auto-splitting.</p>
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="../assets/screenshots/mapi-inspector.png" data-title="Raw MAPI &amp; Hex Stream Inspector" data-desc="Inspect low-level MAPI tags, transport headers, and binary stream payloads.">
+          <div class="screenshot-card" data-img="/assets/screenshots/mapi-inspector.png" data-local-img="../assets/screenshots/mapi-inspector.png" data-title="Raw MAPI &amp; Hex Stream Inspector" data-desc="Inspect low-level MAPI tags, transport headers, and binary stream payloads.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/mapi-inspector.png" alt="MAPI Inspector">
+              <img loading="lazy" decoding="async" width="1200" height="800" src="/assets/screenshots/mapi-inspector.png" data-local-src="../assets/screenshots/mapi-inspector.png" alt="MAPI Inspector">
             </div>
             <div class="screenshot-desc">
-              <h4>Raw MAPI &amp; Hex Stream Inspector</h4>
+              <h3>Raw MAPI &amp; Hex Stream Inspector</h3>
               <p>Inspect low-level MAPI tags, transport headers, and binary stream payloads.</p>
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="../assets/screenshots/forensics-modal.png" data-title="eDiscovery Forensics &amp; Bates Stamping" data-desc="Apply sequential alphanumeric Bates stamps and cryptographic SHA-256 digests.">
+          <div class="screenshot-card" data-img="/assets/screenshots/forensics-modal.png" data-local-img="../assets/screenshots/forensics-modal.png" data-title="eDiscovery Forensics &amp; Bates Stamping" data-desc="Apply sequential alphanumeric Bates stamps and cryptographic SHA-256 digests.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/forensics-modal.png" alt="Forensics Modal">
+              <img loading="lazy" decoding="async" width="850" height="620" src="/assets/screenshots/forensics-modal.png" data-local-src="../assets/screenshots/forensics-modal.png" alt="Forensics Modal">
             </div>
             <div class="screenshot-desc">
-              <h4>eDiscovery Forensics &amp; Bates Stamping</h4>
+              <h3>eDiscovery Forensics &amp; Bates Stamping</h3>
               <p>Apply sequential alphanumeric Bates stamps and cryptographic SHA-256 digests.</p>
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="../assets/screenshots/export-report-modal.png" data-title="Chain-of-Custody Compliance Certificate" data-desc="Courtroom-ready audit certificates detailing root Merkle tree hashes and byte counts.">
+          <div class="screenshot-card" data-img="/assets/screenshots/export-report-modal.png" data-local-img="../assets/screenshots/export-report-modal.png" data-title="Chain-of-Custody Compliance Certificate" data-desc="Courtroom-ready audit certificates detailing root Merkle tree hashes and byte counts.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/export-report-modal.png" alt="Compliance Certificate">
+              <img loading="lazy" decoding="async" width="850" height="620" src="/assets/screenshots/export-report-modal.png" data-local-src="../assets/screenshots/export-report-modal.png" alt="Compliance Certificate">
             </div>
             <div class="screenshot-desc">
-              <h4>Chain-of-Custody Compliance Certificate</h4>
+              <h3>Chain-of-Custody Compliance Certificate</h3>
               <p>Courtroom-ready audit certificates detailing root Merkle tree hashes and byte counts.</p>
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="../assets/screenshots/rust-codebase-modal.png" data-title="12-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
+          <div class="screenshot-card" data-img="/assets/screenshots/rust-codebase-modal.png" data-local-img="../assets/screenshots/rust-codebase-modal.png" data-title="12-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
             <div class="screenshot-thumb">
-              <img loading="lazy" src="../assets/screenshots/rust-codebase-modal.png" alt="Rust Workspace">
+              <img loading="lazy" decoding="async" width="850" height="620" src="/assets/screenshots/rust-codebase-modal.png" data-local-src="../assets/screenshots/rust-codebase-modal.png" alt="Rust Workspace">
             </div>
             <div class="screenshot-desc">
-              <h4>12-Crate Rust Workspace Architecture</h4>
+              <h3>12-Crate Rust Workspace Architecture</h3>
               <p>Modular workspace design ensuring testability and cross-platform compilation.</p>
             </div>
           </div>
@@ -1237,7 +1252,7 @@
       <div class="lightbox-content">
         <button id="lightbox-close" class="lightbox-close">&times;</button>
         <div class="lightbox-img-wrap">
-          <img id="lightbox-image" src="" alt="Enlarged screenshot">
+          <img id="lightbox-image" alt="Enlarged screenshot">
         </div>
         <div class="lightbox-footer">
           <div id="lightbox-caption" style="font-size: 0.95rem; color: var(--text-light);"></div>
@@ -1259,7 +1274,7 @@
         <div class="downloads-grid">
           <div class="download-card">
             <div>
-              <h4 style="font-size: 1.2rem; margin-bottom: 4px;">Windows (64-Bit)</h4>
+              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">Windows (64-Bit)</h3>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
               <p style="font-size: 0.9rem;">Includes <code>mail2rust.exe</code> (CLI), <code>mail2rust-win32.exe</code> (WinSafe Win32 GUI), <code>mail2rust-iced.exe</code> (Iced GUI), and <code>mail2rust-mcp.exe</code> (MCP).</p>
             </div>
@@ -1270,7 +1285,7 @@
 
           <div class="download-card">
             <div>
-              <h4 style="font-size: 1.2rem; margin-bottom: 4px;">Linux (64-Bit)</h4>
+              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">Linux (64-Bit)</h3>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
               <p style="font-size: 0.9rem;">Includes native ELF binaries for <code>mail2rust</code>, <code>mail2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>mail2rust-mcp</code>.</p>
             </div>
@@ -1281,7 +1296,7 @@
 
           <div class="download-card">
             <div>
-              <h4 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Apple Silicon</h4>
+              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Apple Silicon</h3>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1/M2/M3/M4)</div>
               <p style="font-size: 0.9rem;">Native ARM64 binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) optimized for modern Apple Silicon Macs.</p>
             </div>
@@ -1292,7 +1307,7 @@
 
           <div class="download-card">
             <div>
-              <h4 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Intel (64-Bit)</h4>
+              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Intel (64-Bit)</h3>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
               <p style="font-size: 0.9rem;">Native x86_64 Mach-O binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) for Intel Mac workstations plus Rust 1.88+ source build.</p>
             </div>
@@ -1315,7 +1330,7 @@
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
-          <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px;">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
           </p>
@@ -1334,19 +1349,19 @@ brew test mail2rust</pre>
   <footer class="footer">
     <div class="container footer-content">
       <div>
-        <h4 style="font-size: 1.3rem; margin-bottom: 8px;">mail2rust<span style="color: var(--rust-color);">.rs</span></h4>
+        <h2 style="font-size: 1.3rem; margin-bottom: 8px;">mail2rust<span style="color: var(--rust-color);">.rs</span></h2>
         <p style="font-size: 0.92rem; color: var(--text-muted); max-width: 400px;">
           Part of the <strong>GUAP</strong> (General Utilities &amp; Application Protocols) open-source software collection.
         </p>
       </div>
       <div>
-        <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h5>
+        <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h3>
         <ul style="list-style: none;">
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA Home</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" style="color: var(--python-color);">mail2mail.guap.ca (Python)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" style="color: var(--python-color);">mail2mail.guap.ca (Python)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
@@ -1377,6 +1392,7 @@ brew test mail2rust</pre>
 
     function closeModal() {
       modal.classList.remove('active');
+      modalImg.removeAttribute('src');
       document.body.style.overflow = '';
     }
 
@@ -1394,10 +1410,14 @@ brew test mail2rust</pre>
       document.querySelectorAll('a[data-local-href]').forEach(a => {
         a.setAttribute('href', a.getAttribute('data-local-href'));
       });
+      document.querySelectorAll('img[data-local-src]').forEach(img => {
+        img.setAttribute('src', img.getAttribute('data-local-src'));
+      });
+      document.querySelectorAll('[data-local-img]').forEach(el => {
+        el.setAttribute('data-img', el.getAttribute('data-local-img'));
+      });
     }
   </script>
-  <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');
@@ -1412,5 +1432,6 @@ brew test mail2rust</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
+  <script defer src="/assets/guap-analytics.js?v=1"></script>
 </body>
 </html>

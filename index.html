@@ -1,42 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>
+  <script data-cfasync="false">
     (function() {
       var h = window.location.hostname.toLowerCase();
-      if (h.startsWith('chrome2rust.')) { window.location.replace('/chrome2rust'); }
-      else if (h.startsWith('mail2rust.')) { window.location.replace('/mail2rust'); }
-      else if (h.startsWith('mail2mail.')) { window.location.replace('/mail2mail'); }
-      else if (h.startsWith('robocopy2rust.')) { window.location.replace('/robocopy2rust'); }
-      else if (h.startsWith('android2rust.')) { window.location.replace('/android2rust'); }
+      if (h.startsWith('chrome2rust.')) { window.location.replace('/chrome2rust/'); }
+      else if (h.startsWith('mail2rust.')) { window.location.replace('/mail2rust/'); }
+      else if (h.startsWith('mail2mail.')) { window.location.replace('/mail2mail/'); }
+      else if (h.startsWith('robocopy2rust.')) { window.location.replace('/robocopy2rust/'); }
+      else if (h.startsWith('android2rust.')) { window.location.replace('/android2rust/'); }
     })();
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GUAP.CA — General Utilities &amp; Application Protocols</title>
-  <meta name="description" content="GUAP: General Utilities &amp; Application Protocols. Open-source systems architecture, high-fidelity data migration, and memory-safe applications (@adpaolucci).">
-  
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%236366f1'/><stop offset='100%' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230a0d14'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23g)' stroke-width='4'/><text x='50%' y='68%' font-family='system-ui,sans-serif' font-weight='900' font-size='56' fill='url(%23g)' text-anchor='middle'>G</text></svg>">
-    <link rel="canonical" href="https://guap.ca/">
+  <meta name="description" content="GUAP (General Utilities &amp; Application Protocols): open-source Rust &amp; Python utilities for email migration, forensics, Robocopy, and Android tooling.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="canonical" href="https://guap.ca/">
   <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
-  <meta name="keywords" content="GUAP, mail2mail, mail2rust, chrome2rust, robocopy2rust, android2rust, adb gui, fastboot gui, android forensics, robocopy gui, winsafe, iced, email migration, Chromium forensics, MCP server">
-  <meta property="og:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
-  <meta name="twitter:image" content="https://guap.ca/assets/screenshots/desktop-main.png">
 
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="GUAP.CA">
   <meta property="og:title" content="GUAP.CA — General Utilities &amp; Application Protocols">
-  <meta property="og:description" content="Open-source systems architecture, high-fidelity email and binary migration, and memory-safe applications.">
+  <meta property="og:description" content="Open-source Rust &amp; Python utilities for zero-data-loss email migration, browser forensics, Robocopy, and Android tooling.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://guap.ca">
+  <meta property="og:url" content="https://guap.ca/">
+  <meta property="og:image" content="https://guap.ca/assets/og/guap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="GUAP.CA open-source systems portfolio showcase card">
+
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GUAP.CA — General Utilities &amp; Application Protocols">
-  <meta name="twitter:description" content="Open-source systems architecture, high-fidelity email and binary migration, and memory-safe applications.">
+  <meta name="twitter:description" content="Open-source Rust &amp; Python utilities for zero-data-loss email migration, forensics, Robocopy, and Android tooling.">
+  <meta name="twitter:image" content="https://guap.ca/assets/og/guap.png">
+  <meta name="twitter:image:alt" content="GUAP.CA open-source systems portfolio showcase card">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://guap.ca/#website",
+        "url": "https://guap.ca/",
+        "name": "GUAP.CA — General Utilities & Application Protocols",
+        "description": "Open-source Rust and Python utilities for high-fidelity data migration, browser forensics, Robocopy orchestration, and Android tooling.",
+        "publisher": {
+          "@id": "https://guap.ca/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://guap.ca/#org",
+        "name": "GUAP — General Utilities & Application Protocols",
+        "url": "https://guap.ca/",
+        "logo": "https://guap.ca/assets/icons/icon-512.png",
+        "sameAs": [
+          "https://github.com/adpaolucci"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://guap.ca/#projects",
+        "name": "GUAP Open-Source Systems Utilities",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "mail2rust",
+            "url": "https://mail2rust.guap.ca/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "mail2mail",
+            "url": "https://mail2mail.guap.ca/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "chrome2rust",
+            "url": "https://chrome2rust.guap.ca/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "robocopy2rust",
+            "url": "https://robocopy2rust.guap.ca/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "android2rust",
+            "url": "https://android2rust.guap.ca/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   
   <style>
     :root {
@@ -418,7 +492,7 @@
       text-align: left;
     }
 
-    .portal-text h4 {
+    .portal-text h2 {
       font-size: 1.15rem;
       margin-bottom: 4px;
     }
@@ -1081,32 +1155,6 @@
     }
 
   </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://guap.ca/#website",
-        "url": "https://guap.ca/",
-        "name": "GUAP.CA — General Utilities & Application Protocols",
-        "description": "High-fidelity systems architecture, zero-data-loss email migration, and open-source utilities under GUAP (General Utilities & Application Protocols).",
-        "publisher": {
-          "@id": "https://guap.ca/#org"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://guap.ca/#org",
-        "name": "GUAP — General Utilities & Application Protocols",
-        "url": "https://guap.ca/",
-        "sameAs": [
-          "https://github.com/adpaolucci"
-        ]
-      }
-    ]
-  }
-  </script>
 
 </head>
 <body>
@@ -1120,24 +1168,24 @@
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
-        <a href="https://guap.ca" data-local-href="index.html" class="guap-eco-brand">
+        <a href="https://guap.ca/" data-local-href="index.html" class="guap-eco-brand">
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
-          <a href="https://guap.ca" data-local-href="index.html" class="guap-eco-pill eco-hub active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
-          <a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
-          <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
-          <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
-          <a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
-          <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-hub active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
 
     <nav class="guap-nav-bar" aria-label="Primary Page Navigation">
       <div class="guap-header-inner">
-        <a href="https://guap.ca" data-local-href="index.html" class="guap-brand">
+        <a href="https://guap.ca/" data-local-href="index.html" class="guap-brand">
           <span>GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Apps &amp; Protocols</span>
         </a>
@@ -1186,23 +1234,23 @@
         <!-- Subdomain Direct Routing Box -->
         <div class="subdomain-portal-box">
           <div class="portal-text">
-            <h4>Explore the Dedicated Application Portals</h4>
+            <h2>Explore the Dedicated Application Portals</h2>
             <p>Full developmental histories, RFC compliance matrices, and downloadable binaries.</p>
           </div>
           <div class="portal-buttons">
-            <a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html" class="btn btn-rust">
+            <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="btn btn-rust">
               <span>mail2rust.guap.ca (Pure Rust)</span> &rarr;
             </a>
-            <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="btn btn-python">
+            <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="btn btn-python">
               <span>mail2mail.guap.ca (Python)</span> &rarr;
             </a>
-            <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="btn btn-cyan">
+            <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="btn btn-cyan">
               <span>chrome2rust.guap.ca (Forensics &amp; MCP)</span> &rarr;
             </a>
-            <a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" class="btn btn-emerald">
+            <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="btn btn-emerald">
               <span>robocopy2rust.guap.ca (Robocopy GUI &amp; MCP)</span> &rarr;
             </a>
-            <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="btn btn-lime">
+            <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="btn btn-lime">
               <span>android2rust.guap.ca (ADB, Fastboot &amp; Forensics)</span> &rarr;
             </a>
           </div>
@@ -1261,7 +1309,7 @@
                 Includes <strong>mail2rust</strong> (CLI), <strong>mail2rust-win32</strong> (Win32 GUI), <strong>mail2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>mail2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html" class="btn btn-rust">
+                <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="btn btn-rust">
                   <span>Visit mail2rust.guap.ca</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener" class="btn btn-secondary">
@@ -1310,7 +1358,7 @@
                 Includes <strong>mail2mail</strong> (CLI), <strong>mail2jmap</strong> (RFC 8620/8621), <strong>mail2mcp</strong> (5-tool stdio MCP server), and native OS file/folder pickers.
               </div>
               <div class="card-actions">
-                <a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html" class="btn btn-python">
+                <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="btn btn-python">
                   <span>Visit mail2mail.guap.ca</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener" class="btn btn-secondary">
@@ -1359,7 +1407,7 @@
                 Includes <strong>chrome2rust</strong> (CLI), <strong>chrome2rust-win32</strong> (Win32 GUI), <strong>chrome2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>chrome2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" class="btn btn-cyan">
+                <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="btn btn-cyan">
                   <span>Visit chrome2rust.guap.ca</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener" class="btn btn-secondary">
@@ -1408,7 +1456,7 @@
                 Includes <strong>robocopy2rust</strong> (CLI), <strong>robocopy2rust-win32</strong> (Native Win32), <strong>robocopy2rust-iced</strong> (Cross-Platform), and <strong>robocopy2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" class="btn btn-emerald">
+                <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="btn btn-emerald">
                   <span>Visit robocopy2rust.guap.ca</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener" class="btn btn-secondary">
@@ -1457,7 +1505,7 @@
                 Includes <strong>android2rust</strong> (CLI), <strong>android2rust-win32</strong> (Native Win32), <strong>android2rust-iced</strong> (Cross-Platform), and <strong>android2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://android2rust.guap.ca" data-local-href="android2rust.html" class="btn btn-lime">
+                <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="btn btn-lime">
                   <span>Visit android2rust.guap.ca</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener" class="btn btn-secondary">
@@ -1642,7 +1690,7 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <h4 style="font-size: 1.4rem; margin-bottom: 8px;">GUAP<span style="color: var(--rust-color);">.CA</span></h4>
+          <h2 style="font-size: 1.4rem; margin-bottom: 8px;">GUAP<span style="color: var(--rust-color);">.CA</span></h2>
           <p style="max-width: 420px; font-size: 0.92rem; color: var(--text-muted);">
             General Utilities &amp; Application Protocols. Open-source systems software and binary container utilities.
           </p>
@@ -1650,17 +1698,17 @@
 
         <div style="display: flex; gap: 48px; flex-wrap: wrap;">
           <div>
-            <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Subdomains</h5>
+            <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Subdomains</h3>
             <ul style="list-style: none;">
-              <li style="margin-bottom: 8px;"><a href="https://mail2rust.guap.ca" data-local-href="mail2rust.html">mail2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca" data-local-href="mail2mail.html">mail2mail.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca" data-local-href="chrome2rust.html" style="color: var(--chrome-color);">chrome2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca" data-local-href="robocopy2rust.html" style="color: var(--robocopy-color);">robocopy2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca" data-local-href="android2rust.html" style="color: var(--android-color, #84cc16);">android2rust.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html">mail2rust.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html">mail2mail.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" style="color: var(--chrome-color);">chrome2rust.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" style="color: var(--robocopy-color);">robocopy2rust.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" style="color: var(--android-color, #84cc16);">android2rust.guap.ca</a></li>
             </ul>
           </div>
           <div>
-            <h5 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Repositories</h5>
+            <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Repositories</h3>
             <ul style="list-style: none;">
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">mail2rust (GitHub)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">mail2mail (GitHub)</a></li>
@@ -1755,8 +1803,6 @@
       });
     }
   </script>
-  <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');
@@ -1771,5 +1817,6 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
+  <script defer src="/assets/guap-analytics.js?v=1"></script>
 </body>
 </html>

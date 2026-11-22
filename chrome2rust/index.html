@@ -3,44 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>chrome2rust.guap.ca — Google Chrome Forensic Engine &amp; MCP Server</title>
-  <meta name="description" content="chrome2rust: High-fidelity Google Chrome cache inspection &amp; User Data forensic workstation in 100% pure Rust. Dual Simple/Blockfile cache parser, read-only WAL snapshots, air-gapped reports, and native Model Context Protocol (MCP) server.">
-  
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='c' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='50%' stop-color='%2334d399'/><stop offset='100%' stop-color='%23f97316'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070a10'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23c)' stroke-width='4'/><circle cx='50' cy='50' r='24' fill='none' stroke='url(%23c)' stroke-width='4'/><circle cx='50' cy='50' r='12' fill='url(%23c)'/></svg>">
+  <title>chrome2rust — Pure-Rust Chrome Forensics &amp; MCP Server</title>
+  <meta name="description" content="Pure-Rust Google Chrome cache inspector and User Data forensic suite. Parses Simple/Blockfile caches, WAL snapshots, air-gapped reports, and MCP tools.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0a0d14">
   <link rel="canonical" href="https://chrome2rust.guap.ca/">
   <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
-  <meta name="keywords" content="chrome2rust, google chrome forensics, simple cache parser, blockfile cache, chromium user data, mcp server, model context protocol, pure rust forensics, wal snapshot, leveldb rust, bates stamping, Merkle custody">
-  
+
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="chrome2rust">
-  <meta property="og:title" content="chrome2rust — Google Chrome Forensic Engine &amp; MCP Server in Pure Rust">
-  <meta property="og:description" content="High-fidelity Google Chrome cache inspection and User Data forensic suite. 100% pure Rust, zero Electron/WebView, read-only WAL snapshots, and stdio Model Context Protocol (MCP) server for AI agents.">
+  <meta property="og:title" content="chrome2rust — Pure-Rust Chrome Forensics &amp; MCP Server">
+  <meta property="og:description" content="High-fidelity Google Chrome cache inspection and User Data forensic suite. 100% pure Rust, read-only WAL snapshots, and stdio MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chrome2rust.guap.ca/">
+  <meta property="og:image" content="https://guap.ca/assets/og/chrome2rust.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="chrome2rust pure-Rust Chrome cache inspector and forensic suite">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="chrome2rust — Google Chrome Forensic Engine &amp; MCP Server in Pure Rust">
-  <meta name="twitter:description" content="High-fidelity Google Chrome cache inspection and User Data forensic suite. 100% pure Rust, zero Electron/WebView, and stdio MCP server for AI agents.">
+  <meta name="twitter:title" content="chrome2rust — Pure-Rust Chrome Forensics &amp; MCP Server">
+  <meta name="twitter:description" content="High-fidelity Google Chrome cache inspection and User Data forensic suite in 100% pure Rust with stdio MCP server.">
+  <meta name="twitter:image" content="https://guap.ca/assets/og/chrome2rust.png">
+  <meta name="twitter:image:alt" content="chrome2rust pure-Rust Chrome cache inspector and forensic suite">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": [
+      "SoftwareApplication",
+      "SoftwareSourceCode"
+    ],
     "name": "chrome2rust",
     "softwareVersion": "0.2.2",
     "operatingSystem": "Windows, Linux, macOS",
     "applicationCategory": "SecurityApplication",
+    "programmingLanguage": "Rust",
     "description": "High-fidelity Google Chrome cache inspector, User Data forensic suite, and Model Context Protocol (MCP) server written in 100% pure Rust.",
-    "url": "https://chrome2rust.guap.ca",
+    "url": "https://chrome2rust.guap.ca/",
+    "image": "https://guap.ca/assets/og/chrome2rust.png",
     "codeRepository": "https://github.com/adpaolucci/chrome2rust",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
       "@type": "Organization",
+      "@id": "https://guap.ca/#org",
       "name": "GUAP — General Utilities & Application Protocols",
-      "url": "https://guap.ca"
+      "url": "https://guap.ca/"
     },
     "offers": {
       "@type": "Offer",
@@ -786,7 +803,7 @@
       margin-bottom: 48px;
     }
 
-    .footer-col h5 {
+    .footer-col h3 {
       color: var(--text-primary);
       font-size: 0.88rem;
       font-weight: 700;
@@ -1136,24 +1153,24 @@
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
-        <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-brand">
+        <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-brand">
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
-          <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
-          <a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
-          <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
-          <a href="https://chrome2rust.guap.ca" data-local-href="index.html" class="guap-eco-pill eco-c2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
-          <a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
-          <a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://chrome2rust.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-c2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
 
     <nav class="guap-nav-bar" aria-label="Primary Page Navigation">
       <div class="guap-header-inner">
-        <a href="https://chrome2rust.guap.ca" data-local-href="index.html" class="guap-brand">
+        <a href="https://chrome2rust.guap.ca/" data-local-href="index.html" class="guap-brand">
           <span>chrome2rust<span style="color: #38bdf8;">.rs</span></span>
           <span class="guap-brand-badge" style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;">Pure Rust 1.88+</span>
         </a>
@@ -1471,9 +1488,9 @@
           <!-- Tab 1: Dual Win32 / Iced GUI Console -->
           <div class="workbench-pane active" id="tab-gui">
             <div style="margin-bottom: 16px;">
-              <h4 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
                 Dual Pure-Rust Forensic Consoles (<code style="color: var(--chrome-cyan);">chrome2rust-win32</code> &amp; <code style="color: var(--chrome-cyan);">chrome2rust-iced</code>)
-              </h4>
+              </h3>
               <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
                 Zero-GPU native Win32 ComCtl v6 + PerMonitorV2 UI built on <code>winsafe 0.0.29</code> on Windows, paired with the cross-platform <code>iced 0.14</code> GUI (<code>wgpu</code> + <code>tiny-skia</code> CPU fallback) on Linux, macOS, and Windows (<code>chrome2rust gui --iced</code>).
               </p>
@@ -1506,9 +1523,9 @@
           <!-- Tab 2: HTTP Cache Inspector -->
           <div class="workbench-pane" id="tab-cache">
             <div style="margin-bottom: 16px;">
-              <h4 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
                 Simple Cache &amp; Blockfile Decompression Stream Inspector (<code style="color: var(--chrome-cyan);">chrome2rust cache</code>)
-              </h4>
+              </h3>
               <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
                 Sub-millisecond index traversal, CRC-32/SHA-256 stream integrity validation, and transparent multi-codec decompression.
               </p>
@@ -1540,9 +1557,9 @@
           <!-- Tab 3: WAL/SHM SQLite Snapshotter -->
           <div class="workbench-pane" id="tab-sqlite">
             <div style="margin-bottom: 16px;">
-              <h4 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
                 Locked Profile Non-Destructive WAL/SHM Atomic Snapshotter (<code style="color: var(--chrome-cyan);">chrome2rust analyze</code>)
-              </h4>
+              </h3>
               <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
                 Forensic isolation copying locked databases with active write-ahead logs, recovering deletion gaps without triggering write locks.
               </p>
@@ -1574,9 +1591,9 @@
           <!-- Tab 4: Model Context Protocol (MCP) -->
           <div class="workbench-pane" id="tab-mcp">
             <div style="margin-bottom: 16px;">
-              <h4 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
                 Model Context Protocol (stdio MCP) AI Agent Integration (<code style="color: var(--chrome-cyan);">chrome2rust mcp</code>)
-              </h4>
+              </h3>
               <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
                 Exposing 8 structured forensic tools to Claude Desktop, Google Antigravity, and autonomous agent workflows over JSON-RPC 2.0.
               </p>
@@ -1614,9 +1631,9 @@
           <!-- Tab 5: Merkle Chain-of-Custody -->
           <div class="workbench-pane" id="tab-merkle">
             <div style="margin-bottom: 16px;">
-              <h4 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
+              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
                 RFC 6234 Balanced Merkle Chain-of-Custody Manifest (<code style="color: var(--chrome-cyan);">chrome2rust custody</code>)
-              </h4>
+              </h3>
               <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
                 Deterministic balanced binary Merkle tree root hashes certifying cryptographic integrity for legal eDiscovery proceedings.
               </p>
@@ -1795,9 +1812,9 @@
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 32px;">
-          <h4 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary);">
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary);">
             Claude Desktop Configuration (<code style="color: var(--chrome-cyan);">claude_desktop_config.json</code>)
-          </h4>
+          </h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px;">
             Add <code style="color: var(--chrome-cyan);">chrome2rust-mcp</code> to your local MCP server manifest:
           </p>
@@ -1945,7 +1962,7 @@
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">Windows (64-Bit)</h4>
+                <h3 style="font-size: 1.25rem;">Windows (64-Bit)</h3>
                 <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: var(--chrome-cyan); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">MSVC</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
@@ -1961,7 +1978,7 @@
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">Linux (64-Bit)</h4>
+                <h3 style="font-size: 1.25rem;">Linux (64-Bit)</h3>
                 <span class="badge" style="background: rgba(52, 211, 153, 0.15); color: var(--chrome-green); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">GLIBC</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
@@ -1977,7 +1994,7 @@
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">macOS Apple Silicon</h4>
+                <h3 style="font-size: 1.25rem;">macOS Apple Silicon</h3>
                 <span class="badge" style="background: rgba(249, 115, 22, 0.15); color: var(--rust-color); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">ARM64</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1–M4)</div>
@@ -1993,7 +2010,7 @@
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h4>
+                <h3 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h3>
                 <span class="badge" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">x86_64</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
@@ -2020,7 +2037,7 @@
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
-          <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
           </p>
@@ -2053,19 +2070,19 @@ brew test chrome2rust</pre>
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>chrome2rust Maintainers (@adpaolucci)</h4>
+            <h3>chrome2rust Maintainers (@adpaolucci)</h3>
             <p>Core workspace architecture and maintenance, covering the clean-room dual-cache parser, locked profile snapshotting, Merkle custody engine, and dual Win32 / Iced GUIs.</p>
           </div>
           <div class="feature-card">
-            <h4>Antigravity (Google DeepMind)</h4>
+            <h3>Antigravity (Google DeepMind)</h3>
             <p>Agentic AI technical collaborator. Assisted in implementing the Model Context Protocol (MCP) server, Simple Cache CRC-32 &amp; SHA-256 verification, and transparent multi-codec decompression pipeline.</p>
           </div>
           <div class="feature-card">
-            <h4>Chromium Open Source Project</h4>
+            <h3>Chromium Open Source Project</h3>
             <p>The global Chromium developer community behind the Simple Cache, Blockfile, and User Data profile specifications powering Google Chrome, Microsoft Edge, and Brave.</p>
           </div>
           <div class="feature-card">
-            <h4>Rust Ecosystem &amp; Community</h4>
+            <h3>Rust Ecosystem &amp; Community</h3>
             <p>The maintainers of <code>winsafe</code>, <code>iced</code>, <code>rusqlite</code>, <code>brotli</code>, <code>ruzstd</code>, and <code>clap</code> enabling safe, zero-cost systems software.</p>
           </div>
         </div>
@@ -2086,7 +2103,7 @@ brew test chrome2rust</pre>
               <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer" class="btn btn-chrome">
                 chrome2rust Repository
               </a>
-              <a href="https://guap.ca" data-local-href="../index.html" class="btn btn-secondary">
+              <a href="https://guap.ca/" data-local-href="../index.html" class="btn btn-secondary">
                 GUAP Ecosystem Hub
               </a>
             </div>
@@ -2101,9 +2118,9 @@ brew test chrome2rust</pre>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4 style="font-family: var(--font-heading); font-size: 1.4rem; color: #ffffff; margin-bottom: 12px;">
+          <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: #ffffff; margin-bottom: 12px;">
             chrome2rust<span style="color: var(--chrome-cyan);">.rs</span>
-          </h4>
+          </h2>
           <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
             High-fidelity Google Chrome cache inspector &amp; User Data forensic workstation in pure Rust. Air-gapped report bundles, Merkle chain-of-custody, dual Win32 / Iced GUIs, and Model Context Protocol (MCP) server.
           </p>
@@ -2113,19 +2130,19 @@ brew test chrome2rust</pre>
         </div>
 
         <div class="footer-col">
-          <h5>GUAP Ecosystem</h5>
+          <h3>GUAP Ecosystem</h3>
           <ul>
-            <li><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
-            <li><a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
-            <li><a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" style="color: #38bdf8;">mail2mail (Python)</a></li>
-            <li><a href="https://chrome2rust.guap.ca" data-local-href="index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
-            <li><a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" style="color: #10b981;">robocopy2rust (Robocopy GUI)</a></li>
-            <li><a href="https://android2rust.guap.ca" data-local-href="../android2rust.html" style="color: #84cc16;">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
+            <li><a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
+            <li><a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" style="color: #38bdf8;">mail2mail (Python)</a></li>
+            <li><a href="https://chrome2rust.guap.ca/" data-local-href="index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
+            <li><a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">robocopy2rust (Robocopy GUI)</a></li>
+            <li><a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" style="color: #84cc16;">android2rust (ADB &amp; Forensics)</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Git Repositories</h5>
+          <h3>Git Repositories</h3>
           <ul>
             <li><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/chrome2rust</a></li>
             <li><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/mail2rust</a></li>
@@ -2137,7 +2154,7 @@ brew test chrome2rust</pre>
         </div>
 
         <div class="footer-col">
-          <h5>Specifications</h5>
+          <h3>Specifications</h3>
           <ul>
             <li><span style="color: var(--text-muted);">Simple Cache (Chromium)</span></li>
             <li><span style="color: var(--text-muted);">Blockfile Cache (v2.0)</span></li>
@@ -2219,9 +2236,6 @@ brew test chrome2rust</pre>
       });
     }
   </script>
-
-  <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');
@@ -2236,5 +2250,6 @@ brew test chrome2rust</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
+  <script defer src="/assets/guap-analytics.js?v=1"></script>
 </body>
 </html>

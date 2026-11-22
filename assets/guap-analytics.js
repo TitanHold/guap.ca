@@ -1,0 +1,132 @@
+/**
+ * GUAP.CA — Privacy-Preserving Event Instrumentation (Cloudflare Zaraz)
+ */
+(function () {
+  'use strict';
+
+  if (window.location.protocol === 'file:' || window.location.hostname.endsWith('.pages.dev')) {
+    return;
+  }
+
+  function currentProject() {
+    var host = window.location.hostname.toLowerCase();
+    var sub = host.split('.')[0];
+    if (['mail2rust', 'mail2mail', 'chrome2rust', 'robocopy2rust', 'android2rust'].indexOf(sub) !== -1) {
+      return sub;
+    }
+    var seg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
+    if (['mail2rust', 'mail2mail', 'chrome2rust', 'robocopy2rust', 'android2rust'].indexOf(seg) !== -1) {
+      return seg;
+    }
+    return 'guap';
+  }
+
+  function track(eventName, props) {
+    if (window.zaraz && typeof window.zaraz.track === 'function') {
+      try {
+        window.zaraz.track(eventName, props || {});
+      } catch (_) {
+        // Ignore telemetry failures
+      }
+    }
+  }
+
+  var project = currentProject();
+
+  if (document.documentElement.getAttribute('data-page') === '404') {
+    var fire404 = function () {
+      track('not_found', {
+        path: window.location.pathname,
+        host: window.location.hostname,
+        referrer: document.referrer || 'direct'
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fire404, { once: true });
+    } else {
+      fire404();
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    var tab = target.closest('.workbench-tab');
+    if (tab) {
+      var tabLabel = (tab.textContent || '').trim().slice(0, 80);
+      track('workbench_tab', {
+        project: project,
+        tab: tab.getAttribute('data-tab') || tabLabel
+      });
+      return;
+    }
+
+    var shot = target.closest('.screenshot-card');
+    if (shot) {
+      track('screenshot_view', {
+        project: project,
+        title: shot.getAttribute('data-title') || 'screenshot'
+      });
+      return;
+    }
+
+    var copyBtn = target.closest('.copy-btn, #copy-cmd-btn, [id*="copy"]');
+    if (copyBtn) {
+      track('code_copy', {
+        project: project,
+        target: copyBtn.id || copyBtn.getAttribute('data-target') || (copyBtn.textContent || '').trim().slice(0, 40)
+      });
+      return;
+    }
+
+    var link = target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#') return;
+
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (_) {
+      return;
+    }
+
+    var pathname = url.pathname.toLowerCase();
+    var label = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+    if (
+      pathname.indexOf('/releases/latest/download/') !== -1 ||
+      /\.(zip|tar\.gz|exe|msi)$/i.test(pathname) ||
+      pathname.endsWith('/sha256sums.txt')
+    ) {
+      var asset = url.pathname.split('/').filter(Boolean).pop() || url.pathname;
+      track('binary_download', {
+        project: project,
+        asset: asset,
+        url: url.href
+      });
+      return;
+    }
+
+    if (url.hostname === 'github.com' || url.hostname.endsWith('.github.com')) {
+      track('github_click', {
+        project: project,
+        url: url.href,
+        label: label
+      });
+      return;
+    }
+
+    if (
+      (url.hostname === 'guap.ca' || url.hostname.endsWith('.guap.ca')) &&
+      url.hostname !== window.location.hostname
+    ) {
+      track('ecosystem_nav', {
+        from_project: project,
+        to_host: url.hostname,
+        label: label
+      });
+    }
+  });
+})();

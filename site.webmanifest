@@ -1,0 +1,23 @@
+{
+  "name": "GUAP.CA — General Utilities & Application Protocols",
+  "short_name": "GUAP.CA",
+  "description": "Open-source Rust & Python systems utilities for email migration, browser forensics, Robocopy orchestration, and Android tooling.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0d14",
+  "theme_color": "#0a0d14",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

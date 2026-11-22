@@ -3,32 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>android2rust.guap.ca — Native Win32 &amp; Iced ADB/Fastboot GUI, Offline Forensics &amp; MCP Server</title>
-  <meta name="description" content="android2rust: 100% pure-Rust native Win32 (WinSafe 0.0.29) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, pure-Rust APK/.ab/SQLite offline forensics workstation, bidirectional CLI &amp; .a2r orchestrator, offline audit reporter, and 10-tool MCP server.">
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='a2r' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23a3e635'/><stop offset='55%' stop-color='%2322c55e'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070b12'/><rect x='4' y='4' width='92' height='92' rx='18' fill='none' stroke='url(%23a2r)' stroke-width='4'/><text x='50%' y='62%' font-family='monospace' font-weight='900' font-size='30' fill='url(%23a2r)' text-anchor='middle'>A2R</text></svg>">
+  <title>android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI</title>
+  <meta name="description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/SQLite forensics engine, .a2r job orchestrator, air-gapped audit reports, and 10-tool MCP.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0a0d14">
   <link rel="canonical" href="https://android2rust.guap.ca/">
   <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
-  <meta name="keywords" content="android2rust, adb gui, fastboot gui, android forensics rust, apk manifest parser, android backup ab parser, sqlite wal forensics, winsafe win32, iced 0.14, mcp server, adpaolucci">
 
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="android2rust">
-  <meta property="og:title" content="android2rust — Native Win32 &amp; Iced ADB/Fastboot GUI, Offline Forensics &amp; MCP Server">
-  <meta property="og:description" content="100% pure-Rust dual-GUI wrapper (WinSafe Win32 + Iced 0.14), offline APK/.ab/SQLite forensics engine, bidirectional CLI/.a2r parser, air-gapped HTML/JSON/Markdown audit reports, and 10-tool stdio MCP server.">
+  <meta property="og:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI">
+  <meta property="og:description" content="100% pure-Rust dual-GUI wrapper (WinSafe Win32 + Iced 0.14), offline APK/.ab/SQLite forensics engine, .a2r orchestrator, and 10-tool stdio MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://android2rust.guap.ca/">
+  <meta property="og:image" content="https://guap.ca/assets/og/android2rust.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="android2rust pure-Rust ADB, Fastboot, and offline forensics GUI">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="android2rust — Dual Pure-Rust ADB/Fastboot GUI, Offline Forensics &amp; MCP Server">
-  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, offline APK/.ab/SQLite forensic inspector, 12 CLI subcommands, and 10-tool MCP server.">
+  <meta name="twitter:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI">
+  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, offline APK/.ab/SQLite forensic inspector, 12 CLI subcommands, and 10-tool MCP.">
+  <meta name="twitter:image" content="https://guap.ca/assets/og/android2rust.png">
+  <meta name="twitter:image:alt" content="android2rust pure-Rust ADB, Fastboot, and offline forensics GUI">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": [
+      "SoftwareApplication",
+      "SoftwareSourceCode"
+    ],
     "name": "android2rust",
     "softwareVersion": "0.1.0",
     "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
@@ -36,12 +50,14 @@
     "programmingLanguage": "Rust",
     "description": "100% pure-Rust native Win32 (WinSafe) and cross-platform Iced ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensic workstation, bidirectional job orchestrator, CLI, and 10-tool MCP server.",
     "url": "https://android2rust.guap.ca/",
+    "image": "https://guap.ca/assets/og/android2rust.png",
     "codeRepository": "https://github.com/adpaolucci/android2rust",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
       "@type": "Organization",
+      "@id": "https://guap.ca/#org",
       "name": "GUAP — General Utilities & Application Protocols",
-      "url": "https://guap.ca"
+      "url": "https://guap.ca/"
     },
     "offers": {
       "@type": "Offer",
@@ -226,7 +242,7 @@
     .author-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 36px; margin: 20px 0; backdrop-filter: blur(8px); display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
     .footer { background: rgba(4, 7, 12, 0.95); border-top: 1px solid var(--border-subtle); padding: 60px 0 36px; font-size: 0.9rem; color: var(--text-muted); }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
-    .footer-col h5 { color: var(--text-primary); font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .footer-col h3 { color: var(--text-primary); font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 10px; }
     .footer-col a { color: var(--text-muted); transition: color var(--transition-fast); }
@@ -545,24 +561,24 @@
   <header class="guap-header">
     <div class="guap-eco-bar">
       <div class="guap-header-inner">
-        <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-brand">
+        <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-brand">
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
-          <a href="https://guap.ca" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
-          <a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
-          <a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
-          <a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
-          <a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
-          <a href="https://android2rust.guap.ca" data-local-href="index.html" class="guap-eco-pill eco-a2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-a2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
         </nav>
       </div>
     </div>
 
     <nav class="guap-nav-bar" aria-label="Primary Page Navigation">
       <div class="guap-header-inner">
-        <a href="https://android2rust.guap.ca" data-local-href="index.html" class="guap-brand">
+        <a href="https://android2rust.guap.ca/" data-local-href="index.html" class="guap-brand">
           <span>android2rust<span style="color: #a3e635;">.rs</span></span>
           <span class="guap-brand-badge" style="background:rgba(163,230,53,0.15);border:1px solid rgba(163,230,53,0.35);color:#a3e635;">Pure Rust 1.89+</span>
         </a>
@@ -862,7 +878,7 @@
           </div>
 
           <div class="workbench-pane active" id="tab-win32">
-            <h4 style="margin-bottom: 6px;">Zero-GPU Native Win32 7-Tab Console (<code>android2rust-win32.exe</code>)</h4>
+            <h3 style="margin-bottom: 6px;">Zero-GPU Native Win32 7-Tab Console (<code>android2rust-win32.exe</code>)</h3>
             <p style="font-size: 0.92rem; margin-bottom: 16px;">Native Win32 Common Controls via WinSafe 0.0.29 with ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, and <code>run_ui_thread</code> telemetry relay.</p>
             <div class="console-window">
               <div class="console-header">
@@ -883,7 +899,7 @@
           </div>
 
           <div class="workbench-pane" id="tab-iced">
-            <h4 style="margin-bottom: 6px;">Cross-Platform Iced 0.14 Workstation (<code>android2rust gui --iced</code>)</h4>
+            <h3 style="margin-bottom: 6px;">Cross-Platform Iced 0.14 Workstation (<code>android2rust gui --iced</code>)</h3>
             <p style="font-size: 0.92rem; margin-bottom: 16px;">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> CPU rendering fallback.</p>
             <div class="console-window">
               <div class="console-header">
@@ -907,7 +923,7 @@
           </div>
 
           <div class="workbench-pane" id="tab-forensics">
-            <h4 style="margin-bottom: 6px;">Pure-Rust Offline Forensic Inspection (<code>android2rust inspect</code>)</h4>
+            <h3 style="margin-bottom: 6px;">Pure-Rust Offline Forensic Inspection (<code>android2rust inspect</code>)</h3>
             <p style="font-size: 0.92rem; margin-bottom: 16px;">Inspects local <code>.apk</code> packages (AXML &amp; APK Sig Block), plain or encrypted <code>.ab</code> backups, Android 12+ <code>ABX</code>, <code>bugreport.zip</code>, and SQLite <code>.db</code> (+ <code>-wal</code>/<code>-shm</code>) offline with dual SHA-256/SHA-512 custody &amp; timelines &mdash; zero external tools required.</p>
             <div class="console-window">
               <div class="console-header">
@@ -930,7 +946,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           </div>
 
           <div class="workbench-pane" id="tab-fastboot">
-            <h4 style="margin-bottom: 6px;">Safe Fastboot Dry-Run &amp; Script Exports (<code>android2rust dry-run</code> / <code>build</code>)</h4>
+            <h3 style="margin-bottom: 6px;">Safe Fastboot Dry-Run &amp; Script Exports (<code>android2rust dry-run</code> / <code>build</code>)</h3>
             <p style="font-size: 0.92rem; margin-bottom: 16px;">Pre-flight diagnostics warn on critical bootloader partitions and generate repeatable <code>.a2r</code>, <code>.ps1</code>, <code>.sh</code>, and <code>schtasks</code> scripts.</p>
             <div class="console-window">
               <div class="console-header">
@@ -950,7 +966,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           </div>
 
           <div class="workbench-pane" id="tab-mcp">
-            <h4 style="margin-bottom: 6px;">Model Context Protocol Safety Refusal Gate (<code>android2rust-mcp</code>)</h4>
+            <h3 style="margin-bottom: 6px;">Model Context Protocol Safety Refusal Gate (<code>android2rust-mcp</code>)</h3>
             <p style="font-size: 0.92rem; margin-bottom: 16px;">Destructive agent calls lacking <code>confirm_destructive: true</code> are rejected at the JSON-RPC boundary while steering callers toward <code>android2rust_dry_run</code>.</p>
             <div class="console-window">
               <div class="console-header">
@@ -1042,7 +1058,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px;">
-          <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h4>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
           <p style="font-size: 0.92rem; margin-bottom: 14px;">Register via <code>android2rust mcp</code> or invoke the standalone <code>android2rust-mcp</code> binary directly (diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> remains uncorrupted):</p>
           <div class="console-window">
             <div class="code-header">
@@ -1197,7 +1213,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">Windows (64-Bit)</h4>
+                <h3 style="font-size: 1.25rem;">Windows (64-Bit)</h3>
                 <span class="gui-pill sky" style="border-radius: 4px;">MSVC</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
@@ -1213,7 +1229,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">Linux (64-Bit)</h4>
+                <h3 style="font-size: 1.25rem;">Linux (64-Bit)</h3>
                 <span class="gui-pill lime" style="border-radius: 4px;">GNU</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
@@ -1229,7 +1245,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">macOS Apple Silicon</h4>
+                <h3 style="font-size: 1.25rem;">macOS Apple Silicon</h3>
                 <span class="gui-pill amber" style="border-radius: 4px;">ARM64</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1–M4)</div>
@@ -1245,7 +1261,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="download-card">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h4>
+                <h3 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h3>
                 <span class="gui-pill sky" style="border-radius: 4px; color: var(--accent-purple); border-color: rgba(168, 85, 247, 0.35); background: rgba(168, 85, 247, 0.14);">x86_64</span>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
@@ -1272,7 +1288,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;">
-          <h4 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h4>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
           <p style="font-size: 0.92rem; margin-bottom: 16px;">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
           </p>
@@ -1309,15 +1325,15 @@ cargo build --workspace --release</pre>
 
         <div class="features-grid">
           <div class="feature-card">
-            <h4>android2rust Maintainers (@adpaolucci)</h4>
+            <h3>android2rust Maintainers (@adpaolucci)</h3>
             <p>Core workspace architecture and maintenance, covering the 7-crate workspace, WinSafe/Iced dual-GUI implementation, offline APK/.ab/SQLite forensics scanner, and safety gates.</p>
           </div>
           <div class="feature-card">
-            <h4>WinSafe &amp; Iced Rust Ecosystems</h4>
+            <h3>WinSafe &amp; Iced Rust Ecosystems</h3>
             <p>Powered by Rodrigo Cesar de Freitas Dias's <code>winsafe</code> for authentic zero-GPU Win32 bindings and H&eacute;ctor Ram&oacute;n's <code>iced</code> framework for clean cross-platform Elm MVU rendering.</p>
           </div>
           <div class="feature-card">
-            <h4>Open-Source Tooling &amp; QA</h4>
+            <h3>Open-Source Tooling &amp; QA</h3>
             <p>47 unit tests, <code>#![forbid(unsafe_code)]</code> core/tooling enforcement, <code>cargo-deny</code> dependency &amp; license policy auditing (Apache-2.0), comprehensive wiki documentation, and multi-target GitHub Actions CI matrices.</p>
           </div>
         </div>
@@ -1341,7 +1357,7 @@ cargo build --workspace --release</pre>
               <a href="https://github.com/adpaolucci/android2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                 Project Wiki
               </a>
-              <a href="https://guap.ca" data-local-href="../index.html" class="btn btn-secondary">
+              <a href="https://guap.ca/" data-local-href="../index.html" class="btn btn-secondary">
                 GUAP Ecosystem Hub
               </a>
             </div>
@@ -1356,9 +1372,9 @@ cargo build --workspace --release</pre>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4 style="font-family: var(--font-heading); font-size: 1.4rem; color: #ffffff; margin-bottom: 12px;">
+          <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: #ffffff; margin-bottom: 12px;">
             android2rust<span style="color: var(--android-lime);">.rs</span>
-          </h4>
+          </h2>
           <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
             Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensics workstation, and 10-tool MCP server.
           </p>
@@ -1368,19 +1384,19 @@ cargo build --workspace --release</pre>
         </div>
 
         <div class="footer-col">
-          <h5>GUAP Ecosystem</h5>
+          <h3>GUAP Ecosystem</h3>
           <ul>
-            <li><a href="https://guap.ca" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
-            <li><a href="https://mail2rust.guap.ca" data-local-href="../mail2rust.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
-            <li><a href="https://mail2mail.guap.ca" data-local-href="../mail2mail.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
-            <li><a href="https://chrome2rust.guap.ca" data-local-href="../chrome2rust.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
-            <li><a href="https://robocopy2rust.guap.ca" data-local-href="../robocopy2rust.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
-            <li><a href="https://android2rust.guap.ca" data-local-href="index.html" style="color: var(--android-lime);">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
+            <li><a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
+            <li><a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
+            <li><a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
+            <li><a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
+            <li><a href="https://android2rust.guap.ca/" data-local-href="index.html" style="color: var(--android-lime);">android2rust (ADB &amp; Forensics)</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Git Repositories</h5>
+          <h3>Git Repositories</h3>
           <ul>
             <li><a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/android2rust</a></li>
             <li><a href="https://github.com/adpaolucci/android2rust/wiki" target="_blank" rel="noopener noreferrer">android2rust Project Wiki</a></li>
@@ -1392,7 +1408,7 @@ cargo build --workspace --release</pre>
         </div>
 
         <div class="footer-col">
-          <h5>Specifications</h5>
+          <h3>Specifications</h3>
           <ul>
             <li><span style="color: var(--text-muted);">Android Platform-Tools (ADB/Fastboot)</span></li>
             <li><span style="color: var(--text-muted);">WinSafe 0.0.29 / ComCtl v6</span></li>
@@ -1525,9 +1541,6 @@ cargo build --workspace --release</pre>
       });
     }
   </script>
-
-  <!-- Cloudflare Web Analytics (Privacy-preserving, zero cookies, Core Web Vitals) -->
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9476d92b40af4993a038bcb9ef47ea81"}'></script>
   <script>
     (function initUnifiedGuapHeader() {
       const btn = document.querySelector('.guap-menu-toggle');
@@ -1542,5 +1555,6 @@ cargo build --workspace --release</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
+  <script defer src="/assets/guap-analytics.js?v=1"></script>
 </body>
 </html>
