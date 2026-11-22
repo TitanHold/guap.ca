@@ -1,0 +1,9 @@
+# mail2mail — Python Email, MBOX, PST & JMAP Converter
+
+> Universal RFC-compliant Python 3.9+ email and mailbox converter (`v2.3.0`, MIT License).
+
+- **Portal**: https://mail2mail.guap.ca/
+- **Repository**: https://github.com/adpaolucci/mail2mail
+- **Highlights**: Converts across Google Takeout (`.zip`), MBOX, EML, Maildir++, Outlook PST/MSG, Outlook for Mac (`.olm`), Apple Mail (`.emlx`), and JMAP (RFC 8620/8621), with native OS file pickers, SHA-256 CSV/JSONL forensic audit manifests, resumable checkpoints, and `stdio` MCP server.
+- **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
+- **Security Contact**: https://guap.ca/.well-known/security.txt

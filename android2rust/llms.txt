@@ -1,0 +1,9 @@
+# android2rust — Pure-Rust ADB, Fastboot & Forensics GUI
+
+> Pure-Rust native Win32 (WinSafe) and Iced 0.14 ADB/Fastboot GUI, offline APK/`.ab`/SQLite/ABX forensics engine, `.a2r` job orchestrator, air-gapped audit reports, and 10-tool MCP server (`v0.1.0`, Apache-2.0).
+
+- **Portal**: https://android2rust.guap.ca/
+- **Repository**: https://github.com/adpaolucci/android2rust
+- **Highlights**: 27 typed ADB, Fastboot & Forensic operations with destructive safety guards, offline APK binary `AndroidManifest.xml` (AXML) + permission risk scorer, Android `.ab` backup inspector, SQLite WAL/SHM & Android 12+ `ABX` analyzer, status/error code decoder, `.a2r` TOML/JSON job manifests, and 10-tool `stdio` MCP server.
+- **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
+- **Security Contact**: https://guap.ca/.well-known/security.txt

@@ -1,0 +1,9 @@
+# mail2rust — Pure-Rust [MS-PST] & Email Migration Suite
+
+> Blazing-fast zero-copy Pure-Rust `[MS-PST]` container engine and email migration suite (`v3.5.0`, Apache-2.0).
+
+- **Portal**: https://mail2rust.guap.ca/
+- **Repository**: https://github.com/adpaolucci/mail2rust
+- **Highlights**: 1,500–5,000 msgs/sec throughput, zero Outlook/MAPI dependency, conversation thread auto-splitter (`--cluster-threads`), eDiscovery Bates stamping & RFC 6234 Merkle root digests, direct live IMAP/TLS `BODY.PEEK[]` streaming, vCard/iCalendar ingestion, dual native Win32 (`winsafe`) & cross-platform (`iced 0.14`) GUIs, and 6-tool `stdio` MCP server.
+- **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
+- **Security Contact**: https://guap.ca/.well-known/security.txt

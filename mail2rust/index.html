@@ -865,13 +865,36 @@
       color: #ffffff;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1220px) {
+      .guap-brand-badge { display: none; }
+      .guap-page-links { gap: 12px; }
+      .guap-page-link { font-size: 0.83rem; }
+    }
+
+    @media (max-width: 1120px) {
       .guap-eco-tagline { display: none; }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1060px) {
       .guap-page-links { display: none; }
       .guap-menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 760px) {
+      .guap-eco-bar .guap-header-inner {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .guap-eco-nav {
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow-x: visible;
+        gap: 5px;
+      }
+      .guap-eco-pill {
+        font-size: 0.72rem;
+        padding: 2px 8px;
+      }
     }
 
     @media (max-width: 600px) {
@@ -1248,11 +1271,11 @@
     </section>
 
     <!-- Lightbox Modal -->
-    <div id="lightbox" class="lightbox-modal">
+    <div id="lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Screenshot preview">
       <div class="lightbox-content">
-        <button id="lightbox-close" class="lightbox-close">&times;</button>
+        <button id="lightbox-close" class="lightbox-close" aria-label="Close screenshot preview">&times;</button>
         <div class="lightbox-img-wrap">
-          <img id="lightbox-image" alt="Enlarged screenshot">
+          <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Enlarged screenshot">
         </div>
         <div class="lightbox-footer">
           <div id="lightbox-caption" style="font-size: 0.95rem; color: var(--text-light);"></div>
@@ -1379,7 +1402,9 @@ brew test mail2rust</pre>
     const closeBtn = document.getElementById('lightbox-close');
 
     document.querySelectorAll('.screenshot-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      const openCard = () => {
         const src = card.getAttribute('data-img');
         const title = card.getAttribute('data-title');
         const desc = card.getAttribute('data-desc');
@@ -1387,12 +1412,19 @@ brew test mail2rust</pre>
         modalCaption.innerHTML = `<strong>${title}</strong> &mdash; ${desc}`;
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
+      };
+      card.addEventListener('click', openCard);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
       });
     });
 
     function closeModal() {
       modal.classList.remove('active');
-      modalImg.removeAttribute('src');
+      modalImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
       document.body.style.overflow = '';
     }
 

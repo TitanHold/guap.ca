@@ -67,8 +67,15 @@
         "name": "GUAP — General Utilities & Application Protocols",
         "url": "https://guap.ca/",
         "logo": "https://guap.ca/assets/icons/icon-512.png",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://andrew.paolucci.ca/#person",
+          "name": "Andrew D. Paolucci",
+          "url": "https://andrew.paolucci.ca/"
+        },
         "sameAs": [
-          "https://github.com/adpaolucci"
+          "https://github.com/adpaolucci",
+          "https://paolucci.ca/"
         ]
       },
       {
@@ -80,31 +87,76 @@
             "@type": "ListItem",
             "position": 1,
             "name": "mail2rust",
-            "url": "https://mail2rust.guap.ca/"
+            "url": "https://mail2rust.guap.ca/",
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "mail2rust",
+              "url": "https://mail2rust.guap.ca/",
+              "codeRepository": "https://github.com/adpaolucci/mail2rust",
+              "programmingLanguage": "Rust",
+              "runtimePlatform": "Windows, Linux, macOS",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "mail2mail",
-            "url": "https://mail2mail.guap.ca/"
+            "url": "https://mail2mail.guap.ca/",
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "mail2mail",
+              "url": "https://mail2mail.guap.ca/",
+              "codeRepository": "https://github.com/adpaolucci/mail2mail",
+              "programmingLanguage": "Python",
+              "runtimePlatform": "Windows, Linux, macOS",
+              "license": "https://opensource.org/licenses/MIT"
+            }
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "chrome2rust",
-            "url": "https://chrome2rust.guap.ca/"
+            "url": "https://chrome2rust.guap.ca/",
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "chrome2rust",
+              "url": "https://chrome2rust.guap.ca/",
+              "codeRepository": "https://github.com/adpaolucci/chrome2rust",
+              "programmingLanguage": "Rust",
+              "runtimePlatform": "Windows, Linux, macOS",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
           },
           {
             "@type": "ListItem",
             "position": 4,
             "name": "robocopy2rust",
-            "url": "https://robocopy2rust.guap.ca/"
+            "url": "https://robocopy2rust.guap.ca/",
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "robocopy2rust",
+              "url": "https://robocopy2rust.guap.ca/",
+              "codeRepository": "https://github.com/adpaolucci/robocopy2rust",
+              "programmingLanguage": "Rust",
+              "runtimePlatform": "Windows",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
           },
           {
             "@type": "ListItem",
             "position": 5,
             "name": "android2rust",
-            "url": "https://android2rust.guap.ca/"
+            "url": "https://android2rust.guap.ca/",
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "android2rust",
+              "url": "https://android2rust.guap.ca/",
+              "codeRepository": "https://github.com/adpaolucci/android2rust",
+              "programmingLanguage": "Rust",
+              "runtimePlatform": "Windows, Linux, macOS",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
           }
         ]
       }
@@ -759,7 +811,10 @@
       border: 1px solid var(--border-medium);
       border-radius: var(--radius-md);
       padding: 18px;
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .cli-code {
@@ -767,17 +822,18 @@
       font-size: 0.95rem;
       color: #38bdf8;
       word-break: break-all;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .copy-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
+      flex-shrink: 0;
+      white-space: nowrap;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border-subtle);
       color: var(--text-light);
       font-size: 0.78rem;
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: var(--radius-sm);
       cursor: pointer;
     }
@@ -1138,13 +1194,36 @@
       color: #ffffff;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1220px) {
+      .guap-brand-badge { display: none; }
+      .guap-page-links { gap: 12px; }
+      .guap-page-link { font-size: 0.83rem; }
+    }
+
+    @media (max-width: 1120px) {
       .guap-eco-tagline { display: none; }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1060px) {
       .guap-page-links { display: none; }
       .guap-menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 760px) {
+      .guap-eco-bar .guap-header-inner {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .guap-eco-nav {
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow-x: visible;
+        gap: 5px;
+      }
+      .guap-eco-pill {
+        font-size: 0.72rem;
+        padding: 2px 8px;
+      }
     }
 
     @media (max-width: 600px) {
@@ -1152,6 +1231,9 @@
       .guap-brand { font-size: 1.15rem; gap: 7px; }
       .guap-brand-badge { font-size: 0.64rem; padding: 2px 6px; }
       .guap-action-hide-xs { display: none; }
+      .comparison-table th, .comparison-table td { padding: 10px 8px; font-size: 0.82rem; }
+      .cli-preview { flex-direction: column; align-items: stretch; }
+      .copy-btn { align-self: flex-end; }
     }
 
   </style>
@@ -1606,7 +1688,7 @@
         <div class="cli-box">
           <div class="cli-grid">
             <div class="form-group">
-              <label class="form-label">Select Engine</label>
+              <label class="form-label" for="engine-select">Select Engine</label>
               <select id="engine-select" class="form-select">
                 <option value="rust" selected>mail2rust (Pure Rust — Email Migration)</option>
                 <option value="chrome">chrome2rust (Pure Rust — Chromium Forensics &amp; MCP)</option>
@@ -1617,7 +1699,7 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Source Format</label>
+              <label class="form-label" id="label-source" for="source-select">Source Format</label>
               <select id="source-select" class="form-select">
                 <option value="takeout" selected>Google Takeout (.zip)</option>
                 <option value="thunderbird">Thunderbird (ImapMail/Mail)</option>
@@ -1629,7 +1711,7 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Target Container</label>
+              <label class="form-label" id="label-target" for="target-select">Target Container</label>
               <select id="target-select" class="form-select">
                 <option value="pst" selected>Outlook PST (.pst)</option>
                 <option value="eml">EML Folder Tree</option>
@@ -1638,7 +1720,7 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Splitting Mode</label>
+              <label class="form-label" id="label-split" for="split-select">Splitting Mode</label>
               <select id="split-select" class="form-select">
                 <option value="none">Single Container</option>
                 <option value="threads" selected>Thread Clustering (20 GB)</option>
@@ -1722,7 +1804,15 @@
 
       <div class="footer-bottom">
         <div>&copy; 2026 GUAP.CA Contributors. Released under MIT &amp; Apache-2.0 Licenses.</div>
-        <div>Zero-Data-Loss Standards</div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <span>Zero-Data-Loss Standards</span>
+          <span>&bull;</span>
+          <a href="https://paolucci.ca/" style="color: var(--text-secondary);">paolucci.ca</a>
+          <span>&bull;</span>
+          <a href="/.well-known/security.txt" style="color: var(--text-secondary);">security.txt</a>
+          <span>&bull;</span>
+          <a href="/llms.txt" style="color: var(--text-secondary);">llms.txt</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -1733,46 +1823,172 @@
       const sourceEl = document.getElementById('source-select');
       const targetEl = document.getElementById('target-select');
       const splitEl = document.getElementById('split-select');
+      const labelSource = document.getElementById('label-source');
+      const labelTarget = document.getElementById('label-target');
+      const labelSplit = document.getElementById('label-split');
       const outputEl = document.getElementById('cmd-output');
       const copyBtn = document.getElementById('copy-btn');
 
+      const ENGINE_PRESETS = {
+        email: {
+          labels: ['Source Format', 'Target Container', 'Splitting Mode'],
+          source: [
+            ['takeout', 'Google Takeout (.zip)'],
+            ['thunderbird', 'Thunderbird (ImapMail/Mail)'],
+            ['apple', 'Apple Mail (.emlx bundle)'],
+            ['olm', 'Outlook for Mac (.olm)'],
+            ['maildir', 'Maildir++ (cur/new/tmp)'],
+            ['imap', 'Live IMAP Server (TLS)']
+          ],
+          target: [
+            ['pst', 'Outlook PST (.pst)'],
+            ['eml', 'EML Folder Tree'],
+            ['mbox', 'Standard MBOX (.mbox.gz)']
+          ],
+          split: [
+            ['none', 'Single Container'],
+            ['threads', 'Thread Clustering (20 GB)'],
+            ['year', 'Split by Year (YYYY)']
+          ],
+          defaults: ['takeout', 'pst', 'threads']
+        },
+        chrome: {
+          labels: ['Forensic Task', 'Output Format', 'Forensic Modifiers'],
+          source: [
+            ['cache-extract', 'Cache Payload Extraction'],
+            ['userdata-timeline', 'User Data Unified Timeline'],
+            ['cookies-audit', 'Cookies & Session Audit']
+          ],
+          target: [
+            ['dir', 'Extracted Files + Manifest'],
+            ['html', 'Air-Gapped HTML Report'],
+            ['json', 'Structured JSONL / CSV']
+          ],
+          split: [
+            ['detect-ext', 'MIME Magic-Byte Extension'],
+            ['merkle', 'SHA-256 Merkle Custody'],
+            ['wal', 'Include SQLite WAL/SHM']
+          ],
+          defaults: ['cache-extract', 'dir', 'detect-ext']
+        },
+        robocopy: {
+          labels: ['Subcommand', 'Built-In Preset', 'Report / Script Export'],
+          source: [
+            ['dry-run', 'dry-run (/L Preview)'],
+            ['run', 'run (Live Telemetry)'],
+            ['parse-rcj', 'parse-rcj (.rcj Job Audit)']
+          ],
+          target: [
+            ['safe-backup', 'safe-backup (Non-Destructive)'],
+            ['exact-mirror', 'exact-mirror (/MIR Guarded)'],
+            ['audit-only', 'audit-only (Metadata Diff)']
+          ],
+          split: [
+            ['html', 'HTML Audit Report (--report)'],
+            ['rcj', 'Export .rcj Job (--export-rcj)'],
+            ['ps1', 'PowerShell Script (--export-ps1)']
+          ],
+          defaults: ['dry-run', 'safe-backup', 'html']
+        },
+        android: {
+          labels: ['Subcommand', 'Operation / Artifact', 'Output / Flags'],
+          source: [
+            ['inspect', 'inspect (Offline Artifact)'],
+            ['dry-run', 'dry-run (Pre-Flight Plan)'],
+            ['run', 'run (Guarded Execution)']
+          ],
+          target: [
+            ['backup-ab', 'Android Backup (backup.ab)'],
+            ['apk-manifest', 'APK Binary Manifest + Perms'],
+            ['device-dossier', 'ADB Device Dossier Preset']
+          ],
+          split: [
+            ['html', 'HTML Forensic Report (--report)'],
+            ['a2r', 'Export .a2r Job (--export-a2r)'],
+            ['json', 'JSON SHA-256 Manifest']
+          ],
+          defaults: ['inspect', 'backup-ab', 'html']
+        }
+      };
+
+      let activeSchemaKey = '';
+
+      function setSelectOptions(selectEl, items, defaultVal) {
+        selectEl.innerHTML = '';
+        items.forEach(([val, text]) => {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = text;
+          if (val === defaultVal) opt.selected = true;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function syncEngineSchema() {
+        const engine = engineEl.value;
+        const schemaKey = (engine === 'rust' || engine === 'python') ? 'email' : engine;
+        if (schemaKey === activeSchemaKey) return;
+        activeSchemaKey = schemaKey;
+        const cfg = ENGINE_PRESETS[schemaKey];
+        if (labelSource) labelSource.textContent = cfg.labels[0];
+        if (labelTarget) labelTarget.textContent = cfg.labels[1];
+        if (labelSplit) labelSplit.textContent = cfg.labels[2];
+        setSelectOptions(sourceEl, cfg.source, cfg.defaults[0]);
+        setSelectOptions(targetEl, cfg.target, cfg.defaults[1]);
+        setSelectOptions(splitEl, cfg.split, cfg.defaults[2]);
+      }
+
       function updateCmd() {
+        syncEngineSchema();
         const engine = engineEl.value;
         const source = sourceEl.value;
         const target = targetEl.value;
         const split = splitEl.value;
 
-        let src = 'D:\\Archive\\Takeout.zip';
-        if (source === 'thunderbird') src = 'C:\\Users\\User\\AppData\\Roaming\\Thunderbird\\...\\ImapMail';
-        if (source === 'apple') src = '/Users/user/Library/Mail/...';
-        if (source === 'olm') src = 'D:\\Archive\\MacMail.olm';
-        if (source === 'maildir') src = '/var/mail/vhosts/user';
-        if (source === 'imap') src = 'imap://imap.gmail.com:993';
-
-        let dst = target === 'pst' ? 'D:\\Migration\\Output.pst' : (target === 'eml' ? 'D:\\Migration\\EML_Tree' : 'D:\\Migration\\Archive.mbox.gz');
-
         let cmd = '';
-        if (engine === 'rust') {
-          if (source === 'imap') {
-            cmd = `mail2rust imap --host "imap.gmail.com" --port 993 --username "user@gmail.com" --output "${dst}"`;
+        if (engine === 'rust' || engine === 'python') {
+          let src = 'D:\\Archive\\Takeout.zip';
+          if (source === 'thunderbird') src = 'C:\\Users\\User\\AppData\\Roaming\\Thunderbird\\...\\ImapMail';
+          if (source === 'apple') src = '/Users/user/Library/Mail/...';
+          if (source === 'olm') src = 'D:\\Archive\\MacMail.olm';
+          if (source === 'maildir') src = '/var/mail/vhosts/user';
+          if (source === 'imap') src = 'imap://imap.gmail.com:993';
+
+          let dst = target === 'pst' ? 'D:\\Migration\\Output.pst' : (target === 'eml' ? 'D:\\Migration\\EML_Tree' : 'D:\\Migration\\Archive.mbox.gz');
+
+          if (engine === 'rust') {
+            if (source === 'imap') {
+              cmd = `mail2rust imap --host "imap.gmail.com" --port 993 --username "user@gmail.com" --output "${dst}"`;
+            } else {
+              cmd = `mail2rust ${target} "${src}" "${dst}"`;
+            }
+            if (target === 'pst' && source !== 'imap') {
+              if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
+              if (split === 'year') cmd += ' --split-by year';
+            }
+            cmd += ' --dedup sha256';
           } else {
-            cmd = `mail2rust ${target} "${src}" "${dst}"`;
-          }
-          if (target === 'pst' && source !== 'imap') {
-            if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
+            cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
             if (split === 'year') cmd += ' --split-by year';
+            cmd += ' --audit-log "audit.csv" --resume';
           }
-          cmd += ' --dedup sha256';
         } else if (engine === 'chrome') {
-          cmd = `chrome2rust cache extract "C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data" --output-dir "D:\\Evidence\\Cache_Extracted" --content-type "image/" --use-detected-ext`;
+          const base = 'C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default';
+          const flag = split === 'merkle' ? '--verify-merkle' : (split === 'wal' ? '--include-wal' : '--use-detected-ext');
+          if (source === 'cache-extract') {
+            cmd = `chrome2rust cache extract "${base}\\Cache\\Cache_Data" --output-dir "D:\\Evidence\\Cache_Extracted" --format ${target} ${flag}`;
+          } else if (source === 'userdata-timeline') {
+            cmd = `chrome2rust userdata timeline "${base}" --output "D:\\Evidence\\timeline.${target === 'json' ? 'jsonl' : 'html'}" ${flag}`;
+          } else {
+            cmd = `chrome2rust userdata cookies "${base}" --output "D:\\Evidence\\cookies.${target === 'json' ? 'json' : 'html'}" ${flag}`;
+          }
         } else if (engine === 'robocopy') {
-          cmd = `robocopy2rust dry-run --source "C:\\Data Src" --dest "D:\\Backup" --preset safe-backup --threads 16 --report preview.html`;
+          const outFlag = split === 'rcj' ? '--export-rcj "D:\\Jobs\\backup.rcj"' : (split === 'ps1' ? '--export-ps1 "D:\\Jobs\\run.ps1"' : '--report "D:\\Audit\\preview.html"');
+          cmd = `robocopy2rust ${source} --source "C:\\Data Src" --dest "D:\\Backup" --preset ${target} --threads 16 ${outFlag}`;
         } else if (engine === 'android') {
-          cmd = `android2rust inspect "C:\\Evidence\\backup.ab" --report audit.html`;
-        } else {
-          cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
-          if (split === 'year') cmd += ' --split-by year';
-          cmd += ' --audit-log "audit.csv" --resume';
+          const artifact = target === 'apk-manifest' ? '"C:\\Evidence\\app-release.apk"' : (target === 'device-dossier' ? '--preset adb-device-dossier --serial R58M123456A' : '"C:\\Evidence\\backup.ab"');
+          const outFlag = split === 'a2r' ? '--export-a2r "D:\\Jobs\\forensics.a2r"' : (split === 'json' ? '--manifest "D:\\Evidence\\sha256.json"' : '--report "D:\\Evidence\\audit.html"');
+          cmd = `android2rust ${source} ${artifact} ${outFlag}`;
         }
         outputEl.textContent = cmd;
       }
