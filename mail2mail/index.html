@@ -735,13 +735,36 @@
       color: #ffffff;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1220px) {
+      .guap-brand-badge { display: none; }
+      .guap-page-links { gap: 12px; }
+      .guap-page-link { font-size: 0.83rem; }
+    }
+
+    @media (max-width: 1120px) {
       .guap-eco-tagline { display: none; }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1060px) {
       .guap-page-links { display: none; }
       .guap-menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 760px) {
+      .guap-eco-bar .guap-header-inner {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .guap-eco-nav {
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow-x: visible;
+        gap: 5px;
+      }
+      .guap-eco-pill {
+        font-size: 0.72rem;
+        padding: 2px 8px;
+      }
     }
 
     @media (max-width: 600px) {

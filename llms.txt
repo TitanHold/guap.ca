@@ -1,0 +1,34 @@
+# GUAP.CA — General Utilities & Application Protocols
+
+> Open-source systems software collection by Andrew D. Paolucci (`@adpaolucci`) focused on high-performance Rust & Python binary container parsers, zero-data-loss migration pipelines, forensic data processing, zero-GPU native Win32 (WinSafe) & Iced 0.14 desktop GUIs, and Model Context Protocol (MCP) servers.
+
+## Dedicated Application Portals & Repositories
+
+- [mail2rust](https://mail2rust.guap.ca/): Pure-Rust `[MS-PST]` container engine and email migration suite (v3.5.0, Apache-2.0) supporting Google Takeout (`.zip`), MBOX, EML, Maildir, and Outlook PST/OST containers with 1,500–5,000 msgs/sec throughput, zero Outlook dependency, thread-clustered auto-splitting, Bates stamping, Merkle root digests, Win32/Iced GUIs, and 6-tool stdio MCP server.
+  - Repository: https://github.com/adpaolucci/mail2rust
+  - AI Summary: https://mail2rust.guap.ca/llms.txt
+  - Sitemap: https://mail2rust.guap.ca/sitemap.xml
+- [mail2mail](https://mail2mail.guap.ca/): Python 3.9+ universal offline email and mailbox converter (v2.3.0, MIT) supporting MBOX, EML, PST, MSG, OLM, JMAP, and Google Takeout with native OS file pickers, deterministic SHA-256 CSV audit manifests, and MCP server.
+  - Repository: https://github.com/adpaolucci/mail2mail
+  - AI Summary: https://mail2mail.guap.ca/llms.txt
+  - Sitemap: https://mail2mail.guap.ca/sitemap.xml
+- [chrome2rust](https://chrome2rust.guap.ca/): Pure-Rust Chromium cache inspector and User Data forensic suite (v0.2.2, Apache-2.0) supporting Simple/Blockfile cache decoding, read-only SQLite WAL/SHM & LevelDB snapshots, Merkle chain-of-custody reports, Win32/Iced GUIs, and 8-tool stdio MCP server.
+  - Repository: https://github.com/adpaolucci/chrome2rust
+  - AI Summary: https://chrome2rust.guap.ca/llms.txt
+  - Sitemap: https://chrome2rust.guap.ca/sitemap.xml
+- [robocopy2rust](https://robocopy2rust.guap.ca/): Pure-Rust native Win32 (WinSafe) and Iced 0.14 Robocopy GUI, bidirectional `.rcj`/CLI parser, exit-code bitmask decoder, live telemetry runner, offline audit reports, and 9-tool stdio MCP server (v0.1.0, Apache-2.0).
+  - Repository: https://github.com/adpaolucci/robocopy2rust
+  - AI Summary: https://robocopy2rust.guap.ca/llms.txt
+  - Sitemap: https://robocopy2rust.guap.ca/sitemap.xml
+- [android2rust](https://android2rust.guap.ca/): Pure-Rust native Win32 (WinSafe) and Iced 0.14 ADB/Fastboot GUI, offline APK/`.ab`/SQLite/ABX forensics engine, `.a2r` job orchestrator, air-gapped audit reports, and 10-tool stdio MCP server (v0.1.0, Apache-2.0).
+  - Repository: https://github.com/adpaolucci/android2rust
+  - AI Summary: https://android2rust.guap.ca/llms.txt
+  - Sitemap: https://android2rust.guap.ca/sitemap.xml
+
+## Discovery, Author & Security
+
+- Full Technical Catalog (`llms-full.txt`): https://guap.ca/llms-full.txt
+- Author: Andrew D. Paolucci (https://andrew.paolucci.ca/ | https://github.com/adpaolucci)
+- Parent Gateway: https://paolucci.ca/
+- Security Contact (RFC 9116): https://guap.ca/.well-known/security.txt
+- Sitemap Index: https://guap.ca/sitemap.xml
