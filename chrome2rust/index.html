@@ -1210,7 +1210,7 @@
         </div>
 
         <div class="guap-nav-actions">
-          <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer" class="guap-action-btn">GitHub Repo</a>
+          <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer" class="guap-action-btn">v0.2.2 &bull; GitHub</a>
           <button type="button" class="guap-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="guapMobileDrawer">&#9776;</button>
         </div>
       </div>
@@ -1226,7 +1226,7 @@
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#cli-builder" class="guap-mobile-link">CLI</a>
         <a href="#downloads" class="guap-mobile-link">Downloads</a>
-        <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#38bdf8;">GitHub Repo &#8599;</a>
+        <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#38bdf8;">v0.2.2 &bull; GitHub &#8599;</a>
       </div>
     </div>
   </header>
@@ -1236,7 +1236,7 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          High-Fidelity Chromium Forensics &amp; stdio MCP Engine &bull; Zero Electron / WebView
+          v0.2.2 &bull; High-Fidelity Chromium Forensics &amp; stdio MCP Engine &bull; Zero Electron / WebView
         </div>
 
         <h1 class="hero-title">
@@ -1490,20 +1490,20 @@
         </div>
 
         <div class="workbench-container">
-          <div class="workbench-nav">
-            <button class="workbench-tab active" data-target="tab-gui">
+          <div class="workbench-nav" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-gui">
               <span>&#128187;</span> Dual Win32 / Iced GUI
             </button>
-            <button class="workbench-tab" data-target="tab-cache">
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-cache">
               <span>&#128451;</span> HTTP Cache Inspector
             </button>
-            <button class="workbench-tab" data-target="tab-sqlite">
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-sqlite">
               <span>&#128274;</span> WAL/SHM SQLite Snapshotter
             </button>
-            <button class="workbench-tab" data-target="tab-mcp">
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-mcp">
               <span>&#129302;</span> Model Context Protocol (MCP)
             </button>
-            <button class="workbench-tab" data-target="tab-merkle">
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-merkle">
               <span>&#128391;</span> Merkle Chain-of-Custody
             </button>
           </div>
@@ -1680,7 +1680,7 @@
 <span style="color: #cbd5e1;">+-- Leaf 02: Login Data.db  &bull; SHA-256: 185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</span>
 <span style="color: #cbd5e1;">+-- Leaf 03: Simple_Cache/* &bull; SHA-256: 3a2c91837a4b2c1d84e9f3b7a1e0c4d28e7f1a3b5c7d9e1f3a5b7c9d1e3f5a7b</span>
 <span style="color: #38bdf8;">Root Merkle Digest (RFC 6234): 4d6a9f1c7e8b2a3d0f5e7c9b1a3d5f7e9c1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f</span>
-<span style="color: #34d399;">Chain-of-Custody Certificate generated: ./report/custody-certificate.pdf (10-Year Archival Stamp)</span>
+<span style="color: #34d399;">Chain-of-Custody Manifest generated: ./report/custody-manifest.json (10-Year Archival Stamp)</span>
               </div>
             </div>
           </div>
@@ -1844,7 +1844,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>claude_desktop_config.json</span>
-              <button class="copy-btn" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="mcp-config" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
             </div>
             <pre class="console-body" style="margin: 0; color: #a5f3fc;"><code>{
   "mcpServers": {
@@ -1962,7 +1962,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>Terminal Command Preview</span>
-              <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('cmd-output').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="cli-command" onclick="navigator.clipboard.writeText(document.getElementById('cmd-output').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
             </div>
             <pre class="console-body" style="margin: 0; color: #38bdf8;"><code id="cmd-output">chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes --format table</code></pre>
           </div>
@@ -2067,7 +2067,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>WinGet &amp; Homebrew Package Manifests</span>
-              <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('pkg-install-code').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="pkg-install" onclick="navigator.clipboard.writeText(document.getElementById('pkg-install-code').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
             </div>
             <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #a7f3d0;"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\chrome2rust\0.2.2
@@ -2203,10 +2203,14 @@ brew test chrome2rust</pre>
     // Tabbed Workbench Console Controller
     document.querySelectorAll('.workbench-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('.workbench-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.workbench-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
         document.querySelectorAll('.workbench-pane').forEach(p => p.classList.remove('active'));
         
         tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
         const targetId = tab.getAttribute('data-target');
         const targetPane = document.getElementById(targetId);
         if (targetPane) targetPane.classList.add('active');

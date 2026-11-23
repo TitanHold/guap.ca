@@ -892,12 +892,12 @@
         </div>
 
         <div class="workbench-container">
-          <div class="workbench-nav">
-            <button class="workbench-tab active" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
-            <button class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
-            <button class="workbench-tab" data-target="tab-forensics">&#128270; Pure-Rust Offline Forensics</button>
-            <button class="workbench-tab" data-target="tab-fastboot">&#128196; Fastboot Dry-Run &amp; Exports</button>
-            <button class="workbench-tab" data-target="tab-mcp">&#129302; MCP Destructive Safety Gate</button>
+          <div class="workbench-nav" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-forensics">&#128270; Pure-Rust Offline Forensics</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-fastboot">&#128196; Fastboot Dry-Run &amp; Exports</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; MCP Destructive Safety Gate</button>
           </div>
 
           <div class="workbench-pane active" id="tab-win32">
@@ -1452,9 +1452,13 @@ cargo build --workspace --release</pre>
   <script>
     document.querySelectorAll('.workbench-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('.workbench-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.workbench-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
         document.querySelectorAll('.workbench-pane').forEach(p => p.classList.remove('active'));
         tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
         const target = document.getElementById(tab.getAttribute('data-target'));
         if (target) target.classList.add('active');
       });
@@ -1521,23 +1525,34 @@ cargo build --workspace --release</pre>
       const exp = document.getElementById('a2r-export').value;
       const serialArg = serial ? (' --serial ' + serial) : '';
       const destructive = (preset === 'fastboot-flash-image');
+      let presetPathArgs = '';
+      if (preset === 'apk-install-grant') {
+        presetPathArgs = ' --source "C:\\Apps\\sample.apk"';
+      } else if (preset === 'adb-pull-evidence') {
+        presetPathArgs = ' --source "/sdcard/Download" --target "C:\\Evidence\\Pull"';
+      } else if (preset === 'fastboot-flash-image') {
+        presetPathArgs = ' --source "C:\\Images\\boot.img" --target boot';
+      } else if (preset === 'forensic-artifact-inspect') {
+        presetPathArgs = ' --source "C:\\Evidence\\backup.ab"';
+      }
       let cmd = '';
 
       if (task === 'inspect') {
         cmd = 'android2rust inspect "C:\\Evidence\\backup.ab"';
         cmd += exp === 'all' ? ' --report .\\audit --format all' : (exp === 'json' ? ' --json' : ' --report audit.html');
       } else if (task === 'dry-run') {
-        cmd = 'android2rust dry-run --preset ' + preset + ' --source "C:\\Apps\\sample.apk"' + serialArg;
+        cmd = 'android2rust dry-run --preset ' + preset + presetPathArgs + serialArg;
         cmd += exp === 'all' ? ' --report .\\audit --report-format all' : (exp === 'json' ? ' --json' : ' --report preview.html');
       } else if (task === 'build') {
-        cmd = 'android2rust build --preset ' + preset + ' --source "C:\\Apps\\sample.apk"' + serialArg;
+        cmd = 'android2rust build --preset ' + preset + presetPathArgs + serialArg;
         if (exp === 'ps1') cmd += ' --export-recipe job.a2r --export-ps1 job.ps1 --export-sh job.sh';
         else if (exp === 'json') cmd += ' --json';
         else cmd += ' --export-recipe job.a2r --export-bat job.bat';
       } else if (task === 'run') {
-        cmd = 'android2rust run --preset ' + preset + serialArg + (destructive ? ' --source boot.img --target boot --yes' : '');
+        cmd = 'android2rust run --preset ' + preset + presetPathArgs + serialArg + (destructive ? ' --yes' : '');
         if (exp === 'html') cmd += ' --report run_audit.html';
         else if (exp === 'all') cmd += ' --report .\\audit --report-format all';
+        else if (exp === 'json') cmd += ' --json';
       } else if (task === 'parse') {
         cmd = 'android2rust parse "adb' + (serial ? ' -s ' + serial : '') + ' install -r -g app.apk" --json';
       } else if (task === 'decode') {

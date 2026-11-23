@@ -8,13 +8,13 @@
 
 GUAP brings together five protocol-compliant, zero-data-loss binary container parsers, forensic inspection suites, native desktop GUIs (Win32 `winsafe` + cross-platform `iced 0.14` with zero Electron/WebView overhead), and JSON-RPC 2.0 `stdio` Model Context Protocol (MCP) servers:
 
-| Utility | Subdomain Portal | GitHub Repository | Version | Language | License | MCP Tools |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **mail2rust** | https://mail2rust.guap.ca/ | https://github.com/adpaolucci/mail2rust | `v3.5.0` | Rust (2024 Ed.) | Apache-2.0 | 6 tools |
-| **mail2mail** | https://mail2mail.guap.ca/ | https://github.com/adpaolucci/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 5 tools |
-| **chrome2rust** | https://chrome2rust.guap.ca/ | https://github.com/adpaolucci/chrome2rust | `v0.2.2` | Rust | Apache-2.0 | 8 tools |
-| **robocopy2rust** | https://robocopy2rust.guap.ca/ | https://github.com/adpaolucci/robocopy2rust | `v0.1.0` | Rust | Apache-2.0 | 9 tools |
-| **android2rust** | https://android2rust.guap.ca/ | https://github.com/adpaolucci/android2rust | `v0.1.0` | Rust | Apache-2.0 | 10 tools |
+| Utility | Subdomain Portal | GitHub Repository | Project Wiki | Version | Language | License | MCP Tools |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **mail2rust** | https://mail2rust.guap.ca/ | https://github.com/adpaolucci/mail2rust | https://github.com/adpaolucci/mail2rust/wiki | `v3.5.0` | Rust (2024 Ed.) | Apache-2.0 | 6 tools |
+| **mail2mail** | https://mail2mail.guap.ca/ | https://github.com/adpaolucci/mail2mail | https://github.com/adpaolucci/mail2mail/wiki | `v2.3.0` | Python 3.9+ | MIT | 5 tools |
+| **chrome2rust** | https://chrome2rust.guap.ca/ | https://github.com/adpaolucci/chrome2rust | https://github.com/adpaolucci/chrome2rust/wiki | `v0.2.2` | Rust (2024 Ed.) | Apache-2.0 | 8 tools |
+| **robocopy2rust** | https://robocopy2rust.guap.ca/ | https://github.com/adpaolucci/robocopy2rust | https://github.com/adpaolucci/robocopy2rust/wiki | `v0.1.0` | Rust (2024 Ed.) | Apache-2.0 | 9 tools |
+| **android2rust** | https://android2rust.guap.ca/ | https://github.com/adpaolucci/android2rust | https://github.com/adpaolucci/android2rust/wiki | `v0.1.0` | Rust (2024 Ed.) | Apache-2.0 | 10 tools |
 
 ---
 
@@ -32,7 +32,7 @@ GUAP brings together five protocol-compliant, zero-data-loss binary container pa
   ```bash
   mail2rust pst "D:\Archive\Takeout.zip" "D:\Migration\Output.pst" --cluster-threads --max-pst-gb 20 --dedup sha256
   mail2rust imap --host "imap.gmail.com" --port 993 --username "user@gmail.com" --output "D:\Migration\Output.pst" --dedup sha256
-  mail2rust audit "D:\Migration\Output.pst" --verify-merkle --report "D:\Migration\audit_certificate.json"
+  mail2rust audit "D:\Migration\Output.pst" --output-csv "D:\Migration\audit_manifest.csv" --output-json "D:\Migration\audit_certificate.json"
   ```
 
 ---
@@ -46,14 +46,14 @@ GUAP brings together five protocol-compliant, zero-data-loss binary container pa
 - **Canonical CLI Examples**:
   ```bash
   python mail2mail.py pst "D:\Archive\Takeout.zip" "D:\Migration\Output.pst" --split-by year --audit-log "audit.csv" --resume
-  python mail2mail.py jmap "D:\Archive\Mailbox.mbox" --jmap-url "https://api.fastmail.com/jmap/session" --audit-log "audit.csv"
+  python mail2mail.py jmap --session-url "https://api.fastmail.com/jmap/session" --token "fmu1-xxxx-xxxx" --folders "Inbox,Archive" --checkpoint "fastmail_sync.json" --out "D:\Migration\Fastmail.mbox.gz"
   ```
 
 ---
 
 ## 4. `chrome2rust` — Pure-Rust Chrome Forensics & MCP Server (`https://chrome2rust.guap.ca/`)
 
-- **Architecture**: 7-crate Cargo workspace (`chrome2rust-core`, `chrome2rust-cache`, `chrome2rust-userdata`, `chrome2rust-report`, `chrome2rust-cli`, `chrome2rust-win32`, `chrome2rust-iced`, `chrome2rust-mcp`).
+- **Architecture**: 8-crate Cargo workspace (`chrome2rust-core`, `chrome2rust-cache`, `chrome2rust-forensics`, `chrome2rust-report`, `chrome2rust-cli`, `chrome2rust-win32`, `chrome2rust-iced`, `chrome2rust-mcp`).
 - **Key Capabilities**:
   - Decodes both Chromium **Simple Cache** (`index-dir/the-real-index`, `*_0`/`*_1`/`*_s` stream entries) and **Blockfile Cache** (`index`, `data_0`..`data_3`, `f_000001+`), with automatic Brotli/Gzip/Deflate decompression and magic-byte MIME sniffing.
   - Non-destructive read-only SQLite + WAL/SHM staging parser for Chromium `History`, `Downloads`, `Cookies`, `Login Data`, `Web Data`, `Bookmarks`, `Preferences`, `Favicons`, `Top Sites`, `Shortcuts`, and LevelDB `Local Storage` / `Sessions` (SNSS).
@@ -61,7 +61,7 @@ GUAP brings together five protocol-compliant, zero-data-loss binary container pa
 - **Canonical CLI Examples**:
   ```bash
   chrome2rust cache extract "C:\Users\User\AppData\Local\Google\Chrome\User Data\Default\Cache\Cache_Data" --output-dir "D:\Evidence\Cache_Extracted" --content-type "image/" --use-detected-ext
-  chrome2rust userdata timeline "C:\Users\User\AppData\Local\Google\Chrome\User Data\Default" --format html --output "D:\Evidence\timeline.html"
+  chrome2rust report "C:\Users\User\AppData\Local\Google\Chrome\User Data\Default" --format html --output "D:\Evidence\forensic_report.html"
   ```
 
 ---
@@ -77,7 +77,7 @@ GUAP brings together five protocol-compliant, zero-data-loss binary container pa
 - **Canonical CLI Examples**:
   ```bash
   robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --preset safe-backup --threads 16 --report preview.html
-  robocopy2rust run --source "C:\Data Src" --dest "D:\Mirror" --preset exact-mirror --export-rcj backup.rcj --yes
+  robocopy2rust run --source "C:\Data Src" --dest "D:\Mirror" --preset exact-mirror --report backup_report.html --yes
   ```
 
 ---
@@ -92,7 +92,7 @@ GUAP brings together five protocol-compliant, zero-data-loss binary container pa
 - **Canonical CLI Examples**:
   ```bash
   android2rust inspect "C:\Evidence\backup.ab" --report audit.html
-  android2rust dry-run --preset adb-device-dossier --serial R58M123456A --export-a2r dossier.a2r
+  android2rust dry-run --preset device-triage --serial R58M123456A --report triage_report.html
   ```
 
 ---

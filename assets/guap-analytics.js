@@ -57,7 +57,7 @@
       var tabLabel = (tab.textContent || '').trim().slice(0, 80);
       track('workbench_tab', {
         project: project,
-        tab: tab.getAttribute('data-tab') || tabLabel
+        tab: tab.getAttribute('data-tab') || tab.getAttribute('data-target') || tabLabel
       });
       return;
     }
@@ -75,7 +75,7 @@
     if (copyBtn) {
       track('code_copy', {
         project: project,
-        target: copyBtn.id || copyBtn.getAttribute('data-target') || (copyBtn.textContent || '').trim().slice(0, 40)
+        target: (copyBtn.getAttribute('data-copy-label') || copyBtn.getAttribute('data-target') || copyBtn.id || (copyBtn.textContent || '').trim()).slice(0, 40)
       });
       return;
     }
