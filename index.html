@@ -139,7 +139,7 @@
               "url": "https://robocopy2rust.guap.ca/",
               "codeRepository": "https://github.com/adpaolucci/robocopy2rust",
               "programmingLanguage": "Rust",
-              "runtimePlatform": "Windows",
+              "runtimePlatform": "Windows, Linux, macOS",
               "license": "https://www.apache.org/licenses/LICENSE-2.0"
             }
           },
@@ -909,8 +909,6 @@
       .author-card { flex-direction: column; text-align: center; }
     }
 
-    @media (max-width: 1120px) { }
-
     @media (max-width: 768px) {
       .hero-title { font-size: 2.2rem; }
       .subdomain-portal-box { flex-direction: column; text-align: center; }
@@ -1608,7 +1606,7 @@
           <span class="section-eyebrow">Technical Specifications</span>
           <h2 class="section-title">Head-to-Head Architectural Comparison</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Evaluating performance, portability, and container capabilities across our flagship mail migration engines (see chrome2rust.guap.ca and robocopy2rust.guap.ca for dedicated forensics and dual-GUI Robocopy benchmarks).
+            Evaluating performance, portability, and container capabilities across our flagship mail migration engines (see chrome2rust.guap.ca, robocopy2rust.guap.ca, and android2rust.guap.ca for dedicated Chromium forensics, dual-GUI Robocopy, and ADB/Fastboot Android DFIR benchmarks).
           </p>
         </div>
 
@@ -1734,7 +1732,7 @@
           </div>
           <div class="cli-preview">
             <div id="cmd-output" class="cli-code">mail2rust pst "D:\Archive\Takeout.zip" "D:\Migration\Output.pst" --cluster-threads --max-pst-gb 20 --dedup sha256</div>
-            <button id="copy-btn" class="copy-btn">Copy Command</button>
+            <button type="button" id="copy-btn" class="copy-btn">Copy Command</button>
           </div>
         </div>
       </div>
@@ -1855,59 +1853,75 @@
         chrome: {
           labels: ['Forensic Task', 'Output Format', 'Forensic Modifiers'],
           source: [
-            ['cache-extract', 'Cache Payload Extraction'],
-            ['userdata-timeline', 'User Data Unified Timeline'],
-            ['cookies-audit', 'Cookies & Session Audit']
+            ['cache-extract', 'cache extract (Payload Extraction)'],
+            ['cache-list', 'cache list (Index & Stream Audit)'],
+            ['analyze', 'analyze (User Data Snapshot)'],
+            ['report', 'report (Air-Gapped Bundle)'],
+            ['custody', 'custody (SHA-256 Merkle Manifest)']
           ],
           target: [
-            ['dir', 'Extracted Files + Manifest'],
             ['html', 'Air-Gapped HTML Report'],
-            ['json', 'Structured JSONL / CSV']
+            ['json', 'Structured JSON'],
+            ['csv', 'RFC 4180 CSV Manifest'],
+            ['table', 'ANSI Terminal Table']
           ],
           split: [
-            ['detect-ext', 'MIME Magic-Byte Extension'],
-            ['merkle', 'SHA-256 Merkle Custody'],
-            ['wal', 'Include SQLite WAL/SHM']
+            ['detect-ext', 'Website Dirs + Detected Ext (--website-dirs --use-detected-ext)'],
+            ['hashes', 'SHA-256 Stream Digests (--hashes)'],
+            ['decrypt', 'Best-Effort Decryption (--decrypt)']
           ],
-          defaults: ['cache-extract', 'dir', 'detect-ext']
+          defaults: ['cache-extract', 'html', 'detect-ext']
         },
         robocopy: {
           labels: ['Subcommand', 'Built-In Preset', 'Report / Script Export'],
           source: [
             ['dry-run', 'dry-run (/L Preview)'],
             ['run', 'run (Live Telemetry)'],
-            ['parse-rcj', 'parse-rcj (.rcj Job Audit)']
+            ['build', 'build (Validate & Export Scripts)'],
+            ['parse', 'parse (.rcj Job Audit)']
           ],
           target: [
-            ['safe-backup', 'safe-backup (Non-Destructive)'],
+            ['safe-backup', 'safe-backup (/E /MT:8 /XJ)'],
+            ['dry-run-preview', 'dry-run-preview (/L /V /FP /BYTES)'],
+            ['enterprise-migration', 'enterprise-migration (/ZB /COPYALL)'],
+            ['fast-nvme', 'fast-nvme (/E /J /MT:32)'],
+            ['wan-sync', 'wan-sync (/Z /COMPRESS /IPG:20)'],
+            ['lfsm-safe', 'lfsm-safe (/LFSM:1G)'],
             ['exact-mirror', 'exact-mirror (/MIR Guarded)'],
-            ['audit-only', 'audit-only (Metadata Diff)']
+            ['move-archive', 'move-archive (/MOVE Guarded)']
           ],
           split: [
             ['html', 'HTML Audit Report (--report)'],
             ['rcj', 'Export .rcj Job (--export-rcj)'],
-            ['ps1', 'PowerShell Script (--export-ps1)']
+            ['ps1', 'PowerShell Script (--export-ps1)'],
+            ['json', 'Structured JSON (--json)']
           ],
           defaults: ['dry-run', 'safe-backup', 'html']
         },
         android: {
-          labels: ['Subcommand', 'Operation / Artifact', 'Output / Flags'],
+          labels: ['Subcommand', 'Built-In Preset', 'Output / Flags'],
           source: [
             ['inspect', 'inspect (Offline Artifact)'],
             ['dry-run', 'dry-run (Pre-Flight Plan)'],
-            ['run', 'run (Guarded Execution)']
+            ['run', 'run (Guarded Execution)'],
+            ['build', 'build (Export .a2r & Scripts)']
           ],
           target: [
-            ['backup-ab', 'Android Backup (backup.ab)'],
-            ['apk-manifest', 'APK Binary Manifest + Perms'],
-            ['device-dossier', 'ADB Device Dossier Preset']
+            ['forensic-artifact-inspect', 'forensic-artifact-inspect (Offline)'],
+            ['device-triage', 'device-triage (adb devices -l)'],
+            ['props-fingerprint', 'props-fingerprint (getprop)'],
+            ['third-party-packages', 'third-party-packages (-3 -f -i)'],
+            ['apk-install-grant', 'apk-install-grant (-r -g)'],
+            ['logcat-crash-snapshot', 'logcat-crash-snapshot (-d -t 500)'],
+            ['adb-pull-evidence', 'adb-pull-evidence (-a)'],
+            ['fastboot-flash-image', 'fastboot-flash-image (Guarded)']
           ],
           split: [
             ['html', 'HTML Forensic Report (--report)'],
-            ['a2r', 'Export .a2r Job (--export-a2r)'],
-            ['json', 'JSON SHA-256 Manifest']
+            ['recipe', 'Export .a2r Recipe (--export-recipe)'],
+            ['json', 'Structured JSON (--json)']
           ],
-          defaults: ['inspect', 'backup-ab', 'html']
+          defaults: ['inspect', 'forensic-artifact-inspect', 'html']
         }
       };
 
@@ -1952,7 +1966,6 @@
           if (source === 'apple') src = '/Users/user/Library/Mail/...';
           if (source === 'olm') src = 'D:\\Archive\\MacMail.olm';
           if (source === 'maildir') src = '/var/mail/vhosts/user';
-          if (source === 'imap') src = 'imap://imap.gmail.com:993';
 
           let dst = target === 'pst' ? 'D:\\Migration\\Output.pst' : (target === 'eml' ? 'D:\\Migration\\EML_Tree' : 'D:\\Migration\\Archive.mbox.gz');
 
@@ -1961,6 +1974,7 @@
               cmd = `mail2rust imap --host "imap.gmail.com" --port 993 --username "user@gmail.com" --output "${dst}"`;
             } else {
               cmd = `mail2rust ${target} "${src}" "${dst}"`;
+              if (target === 'mbox') cmd += ' --compress';
             }
             if (target === 'pst' && source !== 'imap') {
               if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
@@ -1968,27 +1982,70 @@
             }
             cmd += ' --dedup sha256';
           } else {
-            cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
-            if (split === 'year') cmd += ' --split-by year';
-            cmd += ' --audit-log "audit.csv" --resume';
+            if (source === 'imap') {
+              cmd = `python mail2mail.py jmap --session-url "https://api.fastmail.com/jmap/session" --token "$JMAP_TOKEN" --folders "Inbox,Archive" --checkpoint "fastmail_sync.json" --out "${dst}"`;
+            } else {
+              cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
+              if (split === 'year') cmd += (target === 'pst' ? ' --split-by year' : ' --layout year');
+              cmd += ' --audit-log "audit.csv" --resume';
+            }
           }
         } else if (engine === 'chrome') {
           const base = 'C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default';
-          const flag = split === 'merkle' ? '--verify-merkle' : (split === 'wal' ? '--include-wal' : '--use-detected-ext');
           if (source === 'cache-extract') {
-            cmd = `chrome2rust cache extract "${base}\\Cache\\Cache_Data" --output-dir "D:\\Evidence\\Cache_Extracted" --format ${target} ${flag}`;
-          } else if (source === 'userdata-timeline') {
-            cmd = `chrome2rust userdata timeline "${base}" --output "D:\\Evidence\\timeline.${target === 'json' ? 'jsonl' : 'html'}" ${flag}`;
+            const extFlags = split === 'detect-ext' ? '--website-dirs --use-detected-ext' : '--use-detected-ext';
+            cmd = `chrome2rust cache extract "${base}\\Cache\\Cache_Data" --output-dir "D:\\Evidence\\Cache_Extracted" ${extFlags}`;
+          } else if (source === 'cache-list') {
+            const listFmt = ['html', 'json', 'csv', 'table'].includes(target) ? target : 'table';
+            const listFlags = split === 'hashes' ? ' --hashes' : '';
+            cmd = `chrome2rust cache list "${base}\\Cache\\Cache_Data" --format ${listFmt}${listFlags}`;
+          } else if (source === 'analyze') {
+            const anaFlags = split === 'decrypt' ? '--decrypt --hashes' : '--hashes';
+            const jsonFlag = target === 'json' ? ' --json' : '';
+            cmd = `chrome2rust analyze "${base}" ${anaFlags}${jsonFlag}`;
+          } else if (source === 'report') {
+            const rptFmt = target === 'json' ? 'json' : (target === 'html' ? 'html' : 'all');
+            const rptOut = rptFmt === 'json' ? 'D:\\Evidence\\forensic_report.json' : (rptFmt === 'html' ? 'D:\\Evidence\\forensic_report.html' : 'D:\\Evidence\\forensic_bundle');
+            const decFlag = split === 'decrypt' ? ' --decrypt' : '';
+            cmd = `chrome2rust report "${base}" --format ${rptFmt} --output "${rptOut}"${decFlag}`;
           } else {
-            cmd = `chrome2rust userdata cookies "${base}" --output "D:\\Evidence\\cookies.${target === 'json' ? 'json' : 'html'}" ${flag}`;
+            const custExt = target === 'csv' ? 'csv' : 'json';
+            const jsonFlag = target === 'json' ? ' --json' : '';
+            cmd = `chrome2rust custody "${base}" --output-manifest "D:\\Evidence\\custody_manifest.${custExt}"${jsonFlag}`;
           }
         } else if (engine === 'robocopy') {
-          const outFlag = split === 'rcj' ? '--export-rcj "D:\\Jobs\\backup.rcj"' : (split === 'ps1' ? '--export-ps1 "D:\\Jobs\\run.ps1"' : '--report "D:\\Audit\\preview.html"');
-          cmd = `robocopy2rust ${source} --source "C:\\Data Src" --dest "D:\\Backup" --preset ${target} --threads 16 ${outFlag}`;
+          if (source === 'parse') {
+            cmd = 'robocopy2rust parse "D:\\Jobs\\backup.rcj" --rcj --json';
+          } else if (source === 'build') {
+            const buildOut = split === 'rcj'
+              ? '--export-rcj "D:\\Jobs\\backup.rcj"'
+              : (split === 'ps1'
+                ? '--export-rcj "D:\\Jobs\\backup.rcj" --export-ps1 "D:\\Jobs\\run.ps1"'
+                : (split === 'json' ? '--json' : '--export-rcj "D:\\Jobs\\backup.rcj" --export-bat "D:\\Jobs\\run.bat"'));
+            cmd = `robocopy2rust build --source "C:\\Data Src" --dest "D:\\Backup" --preset ${target} ${buildOut}`;
+          } else {
+            const isDestructive = (target === 'exact-mirror' || target === 'move-archive');
+            const yesFlag = (source === 'run' && isDestructive) ? ' --yes' : '';
+            const runOut = split === 'json' ? '--json' : '--report "D:\\Audit\\preview.html"';
+            cmd = `robocopy2rust ${source} --source "C:\\Data Src" --dest "D:\\Backup" --preset ${target}${yesFlag} ${runOut}`;
+          }
         } else if (engine === 'android') {
-          const artifact = target === 'apk-manifest' ? '"C:\\Evidence\\app-release.apk"' : (target === 'device-dossier' ? '--preset adb-device-dossier --serial R58M123456A' : '"C:\\Evidence\\backup.ab"');
-          const outFlag = split === 'a2r' ? '--export-a2r "D:\\Jobs\\forensics.a2r"' : (split === 'json' ? '--manifest "D:\\Evidence\\sha256.json"' : '--report "D:\\Evidence\\audit.html"');
-          cmd = `android2rust ${source} ${artifact} ${outFlag}`;
+          let presetArgs = '';
+          if (target === 'apk-install-grant') presetArgs = ' --source "C:\\Apps\\sample.apk"';
+          else if (target === 'adb-pull-evidence') presetArgs = ' --source "/sdcard/Download" --target "C:\\Evidence\\Pull"';
+          else if (target === 'fastboot-flash-image') presetArgs = ' --source "C:\\Images\\boot.img" --target boot';
+          else if (target === 'forensic-artifact-inspect') presetArgs = ' --source "C:\\Evidence\\backup.ab"';
+
+          if (source === 'inspect') {
+            cmd = 'android2rust inspect "C:\\Evidence\\backup.ab" --report "D:\\Audit\\inspect_report.html" --timeline "D:\\Audit\\timeline.csv"' + (split === 'json' ? ' --json' : '');
+          } else if (source === 'build') {
+            const buildOut = split === 'json' ? ' --json' : ' --export-recipe "D:\\Jobs\\forensics.a2r"';
+            cmd = `android2rust build --preset ${target}${presetArgs} --serial R58M123456A${buildOut}`;
+          } else {
+            const yesFlag = (source === 'run' && target === 'fastboot-flash-image') ? ' --yes' : '';
+            const runOut = split === 'json' ? ' --json' : ' --report "D:\\Audit\\audit_report.html"';
+            cmd = `android2rust ${source} --preset ${target}${presetArgs} --serial R58M123456A${yesFlag}${runOut}`;
+          }
         }
         outputEl.textContent = cmd;
       }

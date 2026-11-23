@@ -993,9 +993,6 @@
       font-size: 0.82rem;
     }
 
-    @media (max-width: 1024px) {
-    }
-
     @media (max-width: 900px) {
       .hero-title { font-size: 2.3rem; }
       .dual-gui-grid { grid-template-columns: 1fr; }
@@ -1363,6 +1360,7 @@
           <a href="#crates" class="guap-page-link">7 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#exit-codes" class="guap-page-link">Exit Codes</a>
+          <a href="#cli-builder" class="guap-page-link">CLI</a>
           <a href="#downloads" class="guap-page-link">Downloads</a>
         </div>
 
@@ -1383,6 +1381,7 @@
         <a href="#crates" class="guap-mobile-link">7 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#exit-codes" class="guap-mobile-link">Exit Codes</a>
+        <a href="#cli-builder" class="guap-mobile-link">CLI</a>
         <a href="#downloads" class="guap-mobile-link">Downloads</a>
         <a href="https://github.com/adpaolucci/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#10b981;">Wiki &#8599;</a>
         <a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#10b981;">GitHub Repo &#8599;</a>
@@ -1653,12 +1652,12 @@
         </div>
 
         <div class="workbench-container">
-          <div class="workbench-nav">
-            <button class="workbench-tab active" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
-            <button class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
-            <button class="workbench-tab" data-target="tab-dryrun">&#128269; Safe /L Dry-Run &amp; Diff</button>
-            <button class="workbench-tab" data-target="tab-build">&#128196; .rcj &amp; Script Exports</button>
-            <button class="workbench-tab" data-target="tab-mcp">&#129302; MCP Destructive Gate</button>
+          <div class="workbench-nav" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-dryrun">&#128269; Safe /L Dry-Run &amp; Diff</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-build">&#128196; .rcj &amp; Script Exports</button>
+            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; MCP Destructive Gate</button>
           </div>
 
           <div class="workbench-pane active" id="tab-win32">
@@ -2222,9 +2221,13 @@ brew test robocopy2rust</pre>
     // Workbench Tabs
     document.querySelectorAll('.workbench-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('.workbench-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.workbench-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
         document.querySelectorAll('.workbench-pane').forEach(p => p.classList.remove('active'));
         tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
         const target = document.getElementById(tab.getAttribute('data-target'));
         if (target) target.classList.add('active');
       });

@@ -814,6 +814,7 @@
           <a href="#bugs-solved" class="guap-page-link">MAPI Bugs</a>
           <a href="#architecture" class="guap-page-link">Architecture</a>
           <a href="#formats" class="guap-page-link">15+ Formats</a>
+          <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#usage" class="guap-page-link">CLI Reference</a>
           <a href="#contributors" class="guap-page-link">Contributors</a>
         </div>
@@ -832,6 +833,7 @@
         <a href="#bugs-solved" class="guap-mobile-link">MAPI Bugs</a>
         <a href="#architecture" class="guap-mobile-link">Architecture</a>
         <a href="#formats" class="guap-mobile-link">15+ Formats</a>
+        <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#usage" class="guap-mobile-link">CLI Reference</a>
         <a href="#contributors" class="guap-mobile-link">Contributors</a>
         <a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#38bdf8;">Wiki &#8599;</a>
@@ -1142,8 +1144,73 @@
       </div>
     </section>
 
+    <!-- MCP Server Integration -->
+    <section class="section section-alt" id="mcp">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Model Context Protocol</span>
+          <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing mailbox sniffing, conversion, forensic auditing, and volume splitting to AI agents.
+          </p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>mcp.json / claude_desktop_config.json</span>
+            <button type="button" class="copy-btn" data-copy-label="mail2mail-mcp-config">Copy</button>
+          </div>
+          <pre><code>{
+  "mcpServers": {
+    "mail2mail": {
+      "command": "python",
+      "args": ["-m", "mail2mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+
+        <table class="formats-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">MCP Tool</th>
+              <th style="width: 34%;">Inputs</th>
+              <th style="width: 42%;">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>mail2mail_info</code></td>
+              <td><code>{}</code></td>
+              <td>Inspect Python runtime, OS platform, pywin32 COM status, Outlook availability, and supported formats.</td>
+            </tr>
+            <tr>
+              <td><code>mail2mail_sniff</code></td>
+              <td><code>path: string</code></td>
+              <td>Inspect magic bytes and classify mailbox format across 15+ formats (PST, MSG, MBOX, EML, EMLX, OLM, Maildir, Thunderbird).</td>
+            </tr>
+            <tr>
+              <td><code>mail2mail_convert</code></td>
+              <td><code>source, destination, target_format?, dedup?, since?, until?, audit_log?</code></td>
+              <td>Convert mailboxes between EML, MBOX, and PST with optional deduplication, date filtering, and audit logging.</td>
+            </tr>
+            <tr>
+              <td><code>mail2mail_audit</code></td>
+              <td><code>path, output_csv?, case_number?, examiner?, bates_prefix?</code></td>
+              <td>Compute SHA-256 item hashes, apply sequential Bates numbering, and export tamper-evident CSV manifests.</td>
+            </tr>
+            <tr>
+              <td><code>mail2mail_split</code></td>
+              <td><code>source, destination_dir, max_volume_mb?, split_by?, target_format?</code></td>
+              <td>Split large mailboxes into volumes by size or year while preserving folder hierarchies.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- CLI Usage Section -->
-    <section class="section section-alt" id="usage">
+    <section class="section" id="usage">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Practical Guide</span>
@@ -1156,7 +1223,7 @@
         <div class="code-block">
           <div class="code-header">
             <span>Thunderbird to Year-Split PST</span>
-            <button class="copy-btn">Copy</button>
+            <button type="button" class="copy-btn">Copy</button>
           </div>
           <pre><code>python mail2mail.py pst "C:\Users\User\AppData\Roaming\Thunderbird\...\ImapMail" \
   "D:\Migration\01_Output_PST" --split-by year --max-pst-gb 15 \
@@ -1166,7 +1233,7 @@
         <div class="code-block">
           <div class="code-header">
             <span>Google Takeout .zip to EML Folder Hierarchy</span>
-            <button class="copy-btn">Copy</button>
+            <button type="button" class="copy-btn">Copy</button>
           </div>
           <pre><code>python mail2eml.py "D:\Archive\Takeout.zip" "D:\Migration\EML_Export" \
   --layout folder --naming index --max-per-dir 50000</code></pre>
@@ -1175,7 +1242,7 @@
         <div class="code-block">
           <div class="code-header">
             <span>Mac Outlook .olm to Compressed RFC 4155 MBOX</span>
-            <button class="copy-btn">Copy</button>
+            <button type="button" class="copy-btn">Copy</button>
           </div>
           <pre><code>python mail2mbox.py "Archive.olm" "Archive.mbox.gz" --layout folder</code></pre>
         </div>
@@ -1183,7 +1250,7 @@
         <div class="code-block">
           <div class="code-header">
             <span>Fastmail / JMAP (RFC 8620/8621) Delta Sync</span>
-            <button class="copy-btn">Copy</button>
+            <button type="button" class="copy-btn">Copy</button>
           </div>
           <pre><code>python mail2jmap.py --token "fmu1-xxxx-xxxx" --folders "Inbox,Archive" \
   --checkpoint "fastmail_sync.json" --out "D:\Migration\Fastmail.mbox.gz"</code></pre>
@@ -1192,7 +1259,7 @@
         <div class="code-block">
           <div class="code-header">
             <span>MCP Server (AI Agents) &amp; Native Host OS File Pickers</span>
-            <button class="copy-btn">Copy</button>
+            <button type="button" class="copy-btn">Copy</button>
           </div>
           <pre><code># Launch the 5-tool JSON-RPC 2.0 stdio MCP server or inspect schemas
 python mail2mail.py mcp
@@ -1205,7 +1272,7 @@ python mail2mail.py pick</code></pre>
     </section>
 
     <!-- Contributors & Attribution -->
-    <section class="section" id="contributors">
+    <section class="section section-alt" id="contributors">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Community &amp; AI</span>

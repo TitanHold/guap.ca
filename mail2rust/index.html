@@ -421,6 +421,32 @@
       color: #ffffff;
     }
 
+    .mcp-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin: 24px 0;
+    }
+
+    .mcp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .mcp-table th, .mcp-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+    }
+
+    .mcp-table th {
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+    }
+
     /* Screenshots Grid */
     .screenshots-grid {
       display: grid;
@@ -944,12 +970,14 @@
           <a href="#ms-pst" class="guap-page-link">[MS-PST]</a>
           <a href="#crates" class="guap-page-link">12 Crates</a>
           <a href="#innovations" class="guap-page-link">Innovations</a>
+          <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#screenshots" class="guap-page-link">Dual GUIs</a>
           <a href="#downloads" class="guap-page-link">Downloads</a>
         </div>
 
         <div class="guap-nav-actions">
-          <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-action-btn">GitHub Repo</a>
+          <a href="https://github.com/adpaolucci/mail2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-action-btn guap-action-hide-xs">Wiki</a>
+          <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-action-btn">v3.5.0 &bull; GitHub</a>
           <button type="button" class="guap-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="guapMobileDrawer">&#9776;</button>
         </div>
       </div>
@@ -961,9 +989,11 @@
         <a href="#ms-pst" class="guap-mobile-link">[MS-PST]</a>
         <a href="#crates" class="guap-mobile-link">12 Crates</a>
         <a href="#innovations" class="guap-mobile-link">Innovations</a>
+        <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#screenshots" class="guap-mobile-link">Dual GUIs</a>
         <a href="#downloads" class="guap-mobile-link">Downloads</a>
-        <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#f97316;">GitHub Repo &#8599;</a>
+        <a href="https://github.com/adpaolucci/mail2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#f97316;">Wiki &#8599;</a>
+        <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#f97316;">v3.5.0 &bull; GitHub &#8599;</a>
       </div>
     </div>
   </header>
@@ -973,7 +1003,7 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          Pure Rust MS-PST Container Engine &bull; Zero Outlook Dependency
+          v3.5.0 &bull; Pure Rust MS-PST Container Engine &bull; Zero Outlook Dependency
         </div>
 
         <h1 class="hero-title">
@@ -993,6 +1023,9 @@
           </a>
           <a href="#screenshots" class="btn btn-secondary">
             View Dual GUI Workbench
+          </a>
+          <a href="https://github.com/adpaolucci/mail2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Read Project Wiki &#8599;
           </a>
         </div>
 
@@ -1112,7 +1145,7 @@
           </div>
           <div class="feature-card">
             <h3>mail2rust-cli</h3>
-            <p>Unified native CLI tool with subcommands (<code>pst</code>, <code>eml</code>, <code>mbox</code>, <code>imap</code>, <code>audit</code>, <code>gui</code>).</p>
+            <p>Unified native CLI tool with subcommands (<code>convert</code>, <code>pst</code>, <code>eml</code>, <code>mbox</code>, <code>search</code>, <code>split</code>, <code>merge</code>, <code>audit</code>, <code>validate-pst</code>, <code>imap</code>, <code>imap-sync</code>, <code>jmap</code>, <code>sniff</code>, <code>pick</code>, <code>gui</code>, <code>mcp</code>).</p>
           </div>
           <div class="feature-card">
             <h3>mail2rust-win32</h3>
@@ -1171,6 +1204,81 @@
             <h3>Single Standalone Static Binary</h3>
             <p>Compiles down to an independent static executable with no external runtimes. Ready to drop onto any server or workstation.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MCP Integration Section -->
+    <section class="section section-alt" id="mcp">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Model Context Protocol</span>
+          <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Expose pure-Rust mailbox sniffing, MS-PST validation, format conversion, forensic auditing, volume splitting, and merging to AI agents over JSON-RPC 2.0 <code>stdio</code>.
+          </p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>mcp.json / claude_desktop_config.json</span>
+            <button type="button" class="copy-btn" data-copy-label="mail2rust-mcp-config">Copy</button>
+          </div>
+          <pre><code>{
+  "mcpServers": {
+    "mail2rust": {
+      "command": "mail2rust",
+      "args": ["mcp"],
+      "env": {
+        "RUST_LOG": "warn"
+      }
+    }
+  }
+}</code></pre>
+        </div>
+
+        <div class="mcp-table-wrap">
+          <table class="mcp-table">
+            <thead>
+              <tr>
+                <th>MCP Tool Name</th>
+                <th>Arguments</th>
+                <th>Description &amp; Returned Artifacts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>mail2rust_sniff</code></td>
+                <td><code>path: string</code></td>
+                <td>Inspect magic bytes and identify mailbox format (PST, OST, MBOX, EML, EMLX, MSG, OLM, Maildir).</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_validate_pst</code></td>
+                <td><code>path: string</code></td>
+                <td>Validate 64-bit Unicode MS-PST binary integrity, CRC-32 header, and NBT/BBT B-Trees without Outlook.</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_convert</code></td>
+                <td><code>source, destination, target_format?, dedup?, checkpoint_file?, resume?</code></td>
+                <td>Convert mailboxes between PST, MBOX, and EML with optional SHA-256 deduplication and checkpoint resumption.</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_audit</code></td>
+                <td><code>path, case_number?, examiner?, bates_prefix?, output_csv?</code></td>
+                <td>Perform forensic eDiscovery auditing with SHA-256 Merkle root calculation, sequential Bates stamping, and CSV manifest output.</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_split</code></td>
+                <td><code>source, destination_dir, max_volume_mb?, strategy?, target_format?</code></td>
+                <td>Split oversized archives into chunked PST, MBOX, or EML volumes by size or year while preserving folder hierarchies.</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_merge</code></td>
+                <td><code>sources: string[], destination, dedup?</code></td>
+                <td>Consolidate multiple disparate mailbox containers into one archive with cross-archive deduplication.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1287,7 +1395,7 @@
     <section class="section" id="downloads">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Zero Runtime Dependencies</span>
+          <span class="section-eyebrow">v3.5.0 &bull; Zero Runtime Dependencies</span>
           <h2 class="section-title">Pre-Compiled Release Packages</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
             Self-contained native executables compiled for all major operating systems.
@@ -1357,12 +1465,18 @@
           <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px;">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
           </p>
-          <pre style="background: var(--bg-code); padding: 14px; border-radius: var(--radius-sm); overflow-x: auto; font-family: var(--font-mono); font-size: 0.84rem; color: #fdba74; margin: 0;"># Windows Package Manager (WinGet) local manifest validation
+          <div class="code-block" style="margin: 0;">
+            <div class="code-header">
+              <span>WinGet &amp; Homebrew Verification</span>
+              <button type="button" class="copy-btn" data-copy-label="mail2rust-install">Copy</button>
+            </div>
+            <pre style="margin: 0; color: #fdba74;"><code># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\mail2rust\3.5.0
 
 # Homebrew (macOS &amp; Linux) local formula test
 brew install --formula ./packaging/homebrew/mail2rust.rb
-brew test mail2rust</pre>
+brew test mail2rust</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -1385,6 +1499,7 @@ brew test mail2rust</pre>
           <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" style="color: #06b6d4;">chrome2rust.guap.ca (Forensics &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">robocopy2rust.guap.ca (Robocopy &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" style="color: #84cc16;">android2rust.guap.ca (ADB &amp; Forensics)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust/wiki" target="_blank" rel="noopener">Project Wiki</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
@@ -1438,6 +1553,21 @@ brew test mail2rust</pre>
   </script>
 
   <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pre = btn.closest('.code-block').querySelector('pre');
+        navigator.clipboard.writeText(pre.innerText.trim()).then(() => {
+          const original = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.style.color = '#f97316';
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.style.color = '';
+          }, 1800);
+        });
+      });
+    });
+
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
         a.setAttribute('href', a.getAttribute('data-local-href'));

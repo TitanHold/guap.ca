@@ -129,33 +129,40 @@
   <p>The requested route, binary object, or mailbox container does not exist in the <strong>guap.ca</strong> namespace.</p>
 
   <div class="actions-grid">
-    <a href="https://guap.ca/" class="action-card">
+    <a href="https://guap.ca/" data-local-href="index.html" class="action-card">
       <div class="card-label">Main Ecosystem</div>
       <div class="card-title">GUAP.CA Hub <span>&rarr;</span></div>
     </a>
-    <a href="https://mail2rust.guap.ca/" class="action-card rust">
+    <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="action-card rust">
       <div class="card-label">Pure Rust Suite</div>
       <div class="card-title">mail2rust <span>&rarr;</span></div>
     </a>
-    <a href="https://mail2mail.guap.ca/" class="action-card python">
+    <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="action-card python">
       <div class="card-label">Python Converter</div>
       <div class="card-title">mail2mail <span>&rarr;</span></div>
     </a>
-    <a href="https://chrome2rust.guap.ca/" class="action-card chrome">
+    <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="action-card chrome">
       <div class="card-label">Chromium Forensics &amp; MCP</div>
       <div class="card-title">chrome2rust <span>&rarr;</span></div>
     </a>
-    <a href="https://robocopy2rust.guap.ca/" class="action-card robocopy">
+    <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="action-card robocopy">
       <div class="card-label">Robocopy GUI &amp; MCP</div>
       <div class="card-title">robocopy2rust <span>&rarr;</span></div>
     </a>
-    <a href="https://android2rust.guap.ca/" class="action-card android">
+    <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="action-card android">
       <div class="card-label">ADB, Fastboot &amp; Forensics</div>
       <div class="card-title">android2rust <span>&rarr;</span></div>
     </a>
   </div>
 
   <div class="footer-note">General Utilities &amp; Application Protocols &bull; @adpaolucci</div>
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.querySelectorAll('a[data-local-href]').forEach(a => {
+        a.setAttribute('href', a.getAttribute('data-local-href'));
+      });
+    }
+  </script>
   <script defer src="/assets/guap-analytics.js?v=1"></script>
 </body>
 </html>
