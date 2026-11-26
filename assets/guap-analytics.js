@@ -8,14 +8,27 @@
     return;
   }
 
+  var PROJECTS = [
+    'mail2rust',
+    'mail2mail',
+    'chrome2rust',
+    'robocopy2rust',
+    'android2rust',
+    'forensics2rust',
+    'winctl2rust',
+    'net2rust',
+    'sys2rust',
+    'fs2rust'
+  ];
+
   function currentProject() {
     var host = window.location.hostname.toLowerCase();
     var sub = host.split('.')[0];
-    if (['mail2rust', 'mail2mail', 'chrome2rust', 'robocopy2rust', 'android2rust'].indexOf(sub) !== -1) {
+    if (PROJECTS.indexOf(sub) !== -1) {
       return sub;
     }
     var seg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
-    if (['mail2rust', 'mail2mail', 'chrome2rust', 'robocopy2rust', 'android2rust'].indexOf(seg) !== -1) {
+    if (PROJECTS.indexOf(seg) !== -1) {
       return seg;
     }
     return 'guap';
@@ -75,7 +88,7 @@
     if (copyBtn) {
       track('code_copy', {
         project: project,
-        target: (copyBtn.getAttribute('data-copy-label') || copyBtn.getAttribute('data-target') || copyBtn.id || (copyBtn.textContent || '').trim()).slice(0, 40)
+        target: (copyBtn.getAttribute('data-copy-label') || copyBtn.getAttribute('data-target') || copyBtn.getAttribute('commandfor') || copyBtn.id || (copyBtn.textContent || '').trim()).slice(0, 40)
       });
       return;
     }

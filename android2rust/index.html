@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI</title>
-  <meta name="description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/SQLite forensics engine, .a2r job orchestrator, air-gapped audit reports, and 10-tool MCP.">
+  <meta name="description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/SQLite forensics engine, .a2r job orchestrator, air-gapped audit reports, WPD/MTP mobile search, and 13-tool MCP.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="android2rust">
   <meta property="og:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI">
-  <meta property="og:description" content="100% pure-Rust dual-GUI wrapper (WinSafe Win32 + Iced 0.14), offline APK/.ab/SQLite forensics engine, .a2r orchestrator, and 10-tool stdio MCP server.">
+  <meta property="og:description" content="100% pure-Rust dual-GUI wrapper (WinSafe Win32 + Iced 0.14), offline APK/.ab/SQLite forensics engine, .a2r orchestrator, WPD/MTP file search, and 13-tool stdio MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://android2rust.guap.ca/">
   <meta property="og:image" content="https://guap.ca/assets/og/android2rust.png">
@@ -27,7 +27,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI">
-  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, offline APK/.ab/SQLite forensic inspector, 12 CLI subcommands, and 10-tool MCP.">
+  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, offline APK/.ab/SQLite forensic inspector, 12 CLI subcommands, WPD/MTP mobile search, and 13-tool MCP.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/android2rust.png">
   <meta name="twitter:image:alt" content="android2rust pure-Rust ADB, Fastboot, and offline forensics GUI">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -48,7 +48,7 @@
     "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
     "applicationCategory": "DeveloperApplication",
     "programmingLanguage": "Rust",
-    "description": "100% pure-Rust native Win32 (WinSafe) and cross-platform Iced ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensic workstation, bidirectional job orchestrator, CLI, and 10-tool MCP server.",
+    "description": "100% pure-Rust native Win32 (WinSafe) and cross-platform Iced ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensic workstation, bidirectional job orchestrator, CLI, WPD/MTP file search, and 13-tool MCP server.",
     "url": "https://android2rust.guap.ca/",
     "image": "https://guap.ca/assets/og/android2rust.png",
     "codeRepository": "https://github.com/adpaolucci/android2rust",
@@ -394,6 +394,20 @@
       border-color: rgba(163, 230, 53, 0.48);
     }
 
+        .guap-eco-pill[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+    .guap-eco-pill.eco-f2r .guap-eco-dot { background: #f43f5e; }
+    .guap-eco-pill.eco-w2r .guap-eco-dot { background: #f59e0b; }
+    .guap-eco-pill.eco-n2r .guap-eco-dot { background: #818cf8; }
+    .guap-eco-pill.eco-s2r .guap-eco-dot { background: #2dd4bf; }
+    .guap-eco-pill.eco-fs2r .guap-eco-dot { background: #e879f9; }
+    .guap-eco-pill.eco-f2r.active { color: #fecdd3; background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); }
+    .guap-eco-pill.eco-w2r.active { color: #fde68a; background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.48); }
+    .guap-eco-pill.eco-n2r.active { color: #e0e7ff; background: rgba(129, 140, 248, 0.16); border-color: rgba(129, 140, 248, 0.48); }
+    .guap-eco-pill.eco-s2r.active { color: #ccfbf1; background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.48); }
+    .guap-eco-pill.eco-fs2r.active { color: #fae8ff; background: rgba(232, 121, 249, 0.16); border-color: rgba(232, 121, 249, 0.48); }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
     .guap-nav-bar {
       background: rgba(10, 15, 25, 0.84);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -588,13 +602,18 @@
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
-        <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
+                <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
           <a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
           <a href="https://android2rust.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-a2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://forensics2rust.guap.ca/" data-local-href="../forensics2rust/index.html" class="guap-eco-pill eco-f2r"><span class="guap-eco-dot" aria-hidden="true"></span>forensics2rust</a>
+          <a href="https://winctl2rust.guap.ca/" data-local-href="../winctl2rust/index.html" class="guap-eco-pill eco-w2r"><span class="guap-eco-dot" aria-hidden="true"></span>winctl2rust</a>
+          <a href="https://net2rust.guap.ca/" data-local-href="../net2rust/index.html" class="guap-eco-pill eco-n2r"><span class="guap-eco-dot" aria-hidden="true"></span>net2rust</a>
+          <a href="https://sys2rust.guap.ca/" data-local-href="../sys2rust/index.html" class="guap-eco-pill eco-s2r"><span class="guap-eco-dot" aria-hidden="true"></span>sys2rust</a>
+          <a href="https://fs2rust.guap.ca/" data-local-href="../fs2rust/index.html" class="guap-eco-pill eco-fs2r"><span class="guap-eco-dot" aria-hidden="true"></span>fs2rust</a>
         </nav>
       </div>
     </div>
@@ -611,7 +630,7 @@
           <a href="#capabilities" class="guap-page-link">Capabilities</a>
           <a href="#benchmarks" class="guap-page-link">Comparison</a>
           <a href="#preview" class="guap-page-link">Workbench</a>
-          <a href="#architecture" class="guap-page-link">7 Crates</a>
+          <a href="#architecture" class="guap-page-link">8 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#decoder" class="guap-page-link">Decoder</a>
           <a href="#cli" class="guap-page-link">CLI</a>
@@ -632,7 +651,7 @@
         <a href="#capabilities" class="guap-mobile-link">Capabilities</a>
         <a href="#benchmarks" class="guap-mobile-link">Comparison</a>
         <a href="#preview" class="guap-mobile-link">Workbench</a>
-        <a href="#architecture" class="guap-mobile-link">7 Crates</a>
+        <a href="#architecture" class="guap-mobile-link">8 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#decoder" class="guap-mobile-link">Decoder</a>
         <a href="#cli" class="guap-mobile-link">CLI</a>
@@ -648,7 +667,7 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; Dual Native GUIs (Win32 + Iced 0.14) &bull; 10-Tool MCP Server
+          v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; Dual Native GUIs (Win32 + Iced 0.14) &bull; 13-Tool MCP Server
         </div>
 
         <h1 class="hero-title">
@@ -667,7 +686,7 @@
             Inspect Dual-GUI &amp; Forensics Workbench
           </a>
           <a href="#mcp" class="btn btn-secondary">
-            Explore 10-Tool MCP Server &rarr;
+            Explore 13-Tool MCP Server &rarr;
           </a>
           <a href="https://github.com/adpaolucci/android2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             Read Project Wiki &#8599;
@@ -684,7 +703,7 @@
             <div class="metric-lbl">ADB, Fastboot &amp; Offline Forensics</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--fastboot-amber);">10 MCP Tools</div>
+            <div class="metric-val" style="color: var(--fastboot-amber);">13 MCP Tools</div>
             <div class="metric-lbl">stdio JSON-RPC + Destructive Guard</div>
           </div>
           <div class="metric-card">
@@ -869,11 +888,14 @@
               </tr>
               <tr>
                 <td><strong>AI Agent Integration</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Built-in 10-tool <code>stdio</code> MCP Server + safety gate</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Built-in 13-tool <code>stdio</code> MCP Server + WPD/MTP + safety gate</strong></td>
                 <td>None</td>
                 <td>None</td>
                 <td>None</td>
               </tr>
+              <tr><td><code>android2rust_wpd_devices</code></td><td><code>{offline?, fixture_dir?}</code></td><td>Enumerates connected Windows Portable Devices (WPD/MTP) and storage roots (<code>readOnlyHint: true</code>).</td></tr>
+              <tr><td><code>android2rust_mobile_file_search</code></td><td><code>{pattern?, regex?, min_bytes?, fixture_dir?}</code></td><td>Searches WPD/MTP device storage or offline JSON fixtures without mutating files (<code>readOnlyHint: true</code>).</td></tr>
+              <tr><td><code>android2rust_wpd_delete</code></td><td><code>{object_id, dry_run?, confirm_destructive: bool}</code></td><td>Policy-gated MTP object deletion enforcing <code>ReadOnlyOnly</code> (<code>-32003</code>) unless confirmed.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1017,7 +1039,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
-          <h2 class="section-title">The 7 Workspace Crates</h2>
+          <h2 class="section-title">The 8 Workspace Crates</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
             Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.89</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 47 automated unit tests, and <code>cargo-deny</code> supply-chain and license auditing.
           </p>
@@ -1037,6 +1059,12 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           </div>
 
           <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">android2rust-wpd</span><span class="crate-badge">WPD / MTP Search</span></div>
+            <p class="crate-desc">Enumerates Windows Portable Devices (WPD/MTP) storages, searches mobile files by wildcard/regex/size/date (or deterministic offline <code>--source-dir</code> fixtures), safely copies out evidence, and exports via <code>guap-table</code> / <code>guap-export</code>.</p>
+            <div class="crate-tags"><span class="crate-tag">WPD / MTP</span><span class="crate-tag">guap-table</span><span class="crate-tag">offline fixtures</span></div>
+          </div>
+
+          <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-report</span><span class="crate-badge">Audit Bundles</span></div>
             <p class="crate-desc">Emits zero-CDN standalone offline HTML with strict <code>Content-Security-Policy</code> (<code>default-src 'none'</code>), interactive record filters and light/dark toggle, structured JSON (<code>android2rust.audit.v1</code>), Markdown, and CWE-1236-safe CSV/JSONL DFIR timelines with provenance headers.</p>
             <div class="crate-tags"><span class="crate-tag">html</span><span class="crate-tag">serde_json</span><span class="crate-tag">markdown</span></div>
@@ -1044,13 +1072,13 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-mcp</span><span class="crate-badge">AI Bridge</span></div>
-            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~3.03 MiB) exposing 10 structured tools with strict destructive refusal enforcement.</p>
+            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~3.03 MiB) exposing 13 structured tools (including WPD/MTP search &amp; policy-gated delete) with strict `-32003` refusal enforcement.</p>
             <div class="crate-tags"><span class="crate-tag">stdio</span><span class="crate-tag">json-rpc 2.0</span><span class="crate-tag">10 tools</span></div>
           </div>
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
-            <p class="crate-desc">Unified CLI binary (<code>android2rust</code>, ~3.70 MiB) delivering 12 subcommands (<code>presets</code>, <code>build</code>, <code>parse</code>, <code>decode</code>, <code>inspect</code>, <code>dry-run</code>, <code>run</code>, <code>profile</code>, <code>report</code>, <code>env</code>, <code>mcp</code>, <code>gui</code>), two-stage Ctrl+C cancellation, and automatic GUI dispatch.</p>
+            <p class="crate-desc">Unified CLI binary (<code>android2rust</code>, ~3.70 MiB) delivering 14 subcommands adding <code>mtp</code> (WPD/MTP Mobile File Search) &amp; <code>diff</code> alongside <code>presets</code>, <code>build</code>, <code>parse</code>, <code>decode</code>, <code>inspect</code>, <code>dry-run</code>, <code>run</code>, <code>profile</code>, <code>report</code>, <code>env</code>, <code>mcp</code>, <code>gui</code>, two-stage Ctrl+C cancellation, and automatic GUI dispatch.</p>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">ctrlc 3.4</span><span class="crate-tag">tracing</span></div>
           </div>
 
@@ -1074,7 +1102,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
-          <h2 class="section-title">10-Tool stdio MCP Server for AI Agents</h2>
+          <h2 class="section-title">13-Tool stdio MCP Server for AI Agents</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
             Safe agentic Android administration and offline artifact forensics: probe SDK tools, inspect <code>.apk</code>/<code>.ab</code>/<code>.db</code> files locally, run non-destructive pre-flight checks, and require <code>confirm_destructive: true</code> for state-mutating operations.
           </p>
@@ -1156,7 +1184,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <span class="section-eyebrow">Interactive CLI Builder</span>
           <h2 class="section-title">Command-Line Interface Generator</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Build normalized <code>android2rust</code> commands across all 12 subcommands and 8 built-in presets.
+            Build normalized <code>android2rust</code> commands across all 14 subcommands and 8 built-in presets.
           </p>
         </div>
 
@@ -1175,6 +1203,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
                 <option value="presets">presets &mdash; List All 8 Built-In Presets</option>
                 <option value="env">env &mdash; Probe ADB/Fastboot &amp; SDK</option>
                 <option value="profile">profile &mdash; Manage profiles.json</option>
+                <option value="mtp">mtp search &mdash; WPD/MTP Mobile File Search</option>
                 <option value="mcp">mcp &mdash; Start stdio MCP Server</option>
                 <option value="gui">gui --iced &mdash; Launch Cross-Platform Iced UI</option>
               </select>
@@ -1327,7 +1356,7 @@ winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\android2rus
 brew install --formula ./packaging/homebrew/android2rust.rb
 brew test android2rust
 
-# Build all 7 crates from source (Rust 1.89+ / 2024 edition)
+# Build all 8 crates from source (Rust 1.89+ / 2024 edition)
 cargo test --workspace
 cargo build --workspace --release</pre>
           </div>
@@ -1349,7 +1378,7 @@ cargo build --workspace --release</pre>
         <div class="features-grid">
           <div class="feature-card">
             <h3>android2rust Maintainers (@adpaolucci)</h3>
-            <p>Core workspace architecture and maintenance, covering the 7-crate workspace, WinSafe/Iced dual-GUI implementation, offline APK/.ab/SQLite forensics scanner, and safety gates.</p>
+            <p>Core workspace architecture and maintenance, covering the 8-crate workspace, WinSafe/Iced dual-GUI implementation, offline APK/.ab/SQLite forensics scanner, and safety gates.</p>
           </div>
           <div class="feature-card">
             <h3>WinSafe &amp; Iced Rust Ecosystems</h3>
@@ -1565,6 +1594,8 @@ cargo build --workspace --release</pre>
         cmd = 'android2rust env' + (exp === 'json' ? ' --json' : '');
       } else if (task === 'profile') {
         cmd = 'android2rust profile list';
+      } else if (task === 'mtp') {
+        cmd = 'android2rust mtp search --source-dir .\\wpd_fixture --format ' + (exp === 'json' ? 'json' : 'csv --output .\\mobile_files.csv');
       } else if (task === 'mcp') {
         cmd = 'android2rust mcp';
       } else if (task === 'gui') {
@@ -1593,6 +1624,6 @@ cargo build --workspace --release</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=1"></script>
+  <script defer src="/assets/guap-analytics.js?v=2"></script>
 </body>
 </html>

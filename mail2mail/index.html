@@ -597,6 +597,20 @@
       border-color: rgba(163, 230, 53, 0.48);
     }
 
+        .guap-eco-pill[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+    .guap-eco-pill.eco-f2r .guap-eco-dot { background: #f43f5e; }
+    .guap-eco-pill.eco-w2r .guap-eco-dot { background: #f59e0b; }
+    .guap-eco-pill.eco-n2r .guap-eco-dot { background: #818cf8; }
+    .guap-eco-pill.eco-s2r .guap-eco-dot { background: #2dd4bf; }
+    .guap-eco-pill.eco-fs2r .guap-eco-dot { background: #e879f9; }
+    .guap-eco-pill.eco-f2r.active { color: #fecdd3; background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); }
+    .guap-eco-pill.eco-w2r.active { color: #fde68a; background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.48); }
+    .guap-eco-pill.eco-n2r.active { color: #e0e7ff; background: rgba(129, 140, 248, 0.16); border-color: rgba(129, 140, 248, 0.48); }
+    .guap-eco-pill.eco-s2r.active { color: #ccfbf1; background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.48); }
+    .guap-eco-pill.eco-fs2r.active { color: #fae8ff; background: rgba(232, 121, 249, 0.16); border-color: rgba(232, 121, 249, 0.48); }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
     .guap-nav-bar {
       background: rgba(10, 15, 25, 0.84);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -791,13 +805,18 @@
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
-        <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
+                <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
           <a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://mail2mail.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-m2m active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
           <a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://forensics2rust.guap.ca/" data-local-href="../forensics2rust/index.html" class="guap-eco-pill eco-f2r"><span class="guap-eco-dot" aria-hidden="true"></span>forensics2rust</a>
+          <a href="https://winctl2rust.guap.ca/" data-local-href="../winctl2rust/index.html" class="guap-eco-pill eco-w2r"><span class="guap-eco-dot" aria-hidden="true"></span>winctl2rust</a>
+          <a href="https://net2rust.guap.ca/" data-local-href="../net2rust/index.html" class="guap-eco-pill eco-n2r"><span class="guap-eco-dot" aria-hidden="true"></span>net2rust</a>
+          <a href="https://sys2rust.guap.ca/" data-local-href="../sys2rust/index.html" class="guap-eco-pill eco-s2r"><span class="guap-eco-dot" aria-hidden="true"></span>sys2rust</a>
+          <a href="https://fs2rust.guap.ca/" data-local-href="../fs2rust/index.html" class="guap-eco-pill eco-fs2r"><span class="guap-eco-dot" aria-hidden="true"></span>fs2rust</a>
         </nav>
       </div>
     </div>
@@ -1369,6 +1388,6 @@ python mail2mail.py pick</code></pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=1"></script>
+  <script defer src="/assets/guap-analytics.js?v=2"></script>
 </body>
 </html>

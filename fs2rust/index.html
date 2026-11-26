@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fs2rust — 24-Tool Pure-Rust Filesystem Search, NTFS/USN/SMART &amp; Structured Data Suite</title>
+  <meta name="description" content="100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="canonical" href="https://fs2rust.guap.ca/">
+  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
+
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="fs2rust">
+  <meta property="og:title" content="fs2rust — 24-Tool Pure-Rust Filesystem Search, NTFS/USN/SMART &amp; Structured Data Suite">
+  <meta property="og:description" content="100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fs2rust.guap.ca/">
+  <meta property="og:image" content="https://guap.ca/assets/og/fs2rust.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="fs2rust 24-tool pure-Rust filesystem search NTFS and structured data suite">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fs2rust — 24-Tool Pure-Rust Filesystem Search, NTFS/USN/SMART &amp; Structured Data Suite">
+  <meta name="twitter:description" content="100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.">
+  <meta name="twitter:image" content="https://guap.ca/assets/og/fs2rust.png">
+  <meta name="twitter:image:alt" content="fs2rust 24-tool pure-Rust filesystem search NTFS and structured data suite">
+  <meta name="twitter:creator" content="@adpaolucci">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+    ],
+    "name": "fs2rust",
+    "softwareVersion": "0.1.0",
+    "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+    "applicationCategory": "UtilitiesApplication",
+    "programmingLanguage": "Rust",
+    "description": "100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.",
+    "url": "https://fs2rust.guap.ca/",
+    "image": "https://guap.ca/assets/og/fs2rust.png",
+    "codeRepository": "https://github.com/adpaolucci/fs2rust",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": {
+        "@type": "Organization",
+        "@id": "https://guap.ca/#org",
+        "name": "GUAP \u2014 General Utilities & Application Protocols",
+        "url": "https://guap.ca/"
+    },
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #070b12;
+      --bg-secondary: #0c131f;
+      --bg-card: rgba(16, 24, 40, 0.78);
+      --bg-card-hover: rgba(26, 38, 62, 0.88);
+      --bg-card-elevated: #131c2e;
+      --bg-code: #03060a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --text-light: #e2e8f0;
+
+      --accent: #e879f9;
+      --accent-light: #fae8ff;
+      --accent-secondary: #a855f7;
+      --accent-green: #22c55e;
+      --win32-sky: #38bdf8;
+      --accent-purple: #a855f7;
+      --accent-red: #f87171;
+
+      --suite-gradient: linear-gradient(135deg, #e879f9 0%, #c084fc 50%, #38bdf8 100%);
+      --suite-btn-gradient: linear-gradient(135deg, #c026d3 0%, #a855f7 52%, #2563eb 100%);
+      --suite-glow: rgba(232, 121, 249, 0.25);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-heading: 'Outfit', var(--font-sans);
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+      --transition-fast: 0.15s ease;
+      --transition-normal: 0.25s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg-primary); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { min-height: 100vh; overflow-x: hidden; line-height: 1.65; position: relative; }
+
+    .bg-glow-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .glow-orb { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.20; }
+    .glow-orb-1 { width: 750px; height: 750px; background: radial-gradient(circle, var(--accent) 0%, transparent 70%); top: -150px; right: -100px; }
+    .glow-orb-2 { width: 650px; height: 650px; background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%); bottom: 15%; left: -150px; }
+    .glow-orb-3 { width: 520px; height: 520px; background: radial-gradient(circle, #a855f7 0%, transparent 70%); top: 42%; right: 12%; }
+
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    h1, h2, h3, h4, h5 { font-family: var(--font-heading); font-weight: 700; color: var(--text-primary); line-height: 1.25; text-wrap: balance; }
+    p, li { color: var(--text-secondary); text-wrap: pretty; }
+    p { font-size: 1.05rem; margin-bottom: 1.25rem; }
+    a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
+    a:hover { color: var(--accent-light); }
+    code { font-family: var(--font-mono); font-size: 0.9em; background: rgba(255, 255, 255, 0.06); padding: 2px 6px; border-radius: 4px; color: var(--accent-light); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius-md); font-size: 0.95rem; font-weight: 600; transition: all var(--transition-fast); cursor: pointer; border: none; text-decoration: none; white-space: nowrap; }
+    .btn-accent { background: var(--suite-btn-gradient); color: #ffffff; box-shadow: 0 4px 16px var(--suite-glow); }
+    .btn-accent:hover { color: #ffffff; transform: translateY(-2px); box-shadow: 0 8px 24px var(--suite-glow); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); border: 1px solid var(--border-medium); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); color: var(--text-primary); transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.3); }
+    .btn-sm { padding: 6px 14px; font-size: 0.85rem; }
+
+    .hero-section { padding: 80px 0 60px; text-align: center; position: relative; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-medium); border-radius: var(--radius-pill); color: var(--accent-light); font-size: 0.84rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 24px; }
+    .hero-title { font-size: 3.1rem; letter-spacing: -0.03em; margin-bottom: 20px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+    .gradient-accent { background: var(--suite-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-subtitle { font-size: 1.2rem; line-height: 1.7; max-width: 880px; margin: 0 auto 36px; color: var(--text-secondary); }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 48px 0 20px; }
+    .metric-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px 20px; text-align: center; backdrop-filter: blur(8px); transition: all var(--transition-normal); }
+    .metric-card:hover { background: var(--bg-card-hover); border-color: var(--border-medium); transform: translateY(-2px); }
+    .metric-val { font-family: var(--font-heading); font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
+    .metric-lbl { font-size: 0.86rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+
+    .section { padding: 80px 0; border-top: 1px solid var(--border-subtle); position: relative; }
+    .section-alt { background: rgba(12, 19, 31, 0.45); }
+    .section-header { margin-bottom: 44px; }
+    .section-header.text-center { text-align: center; max-width: 840px; margin-left: auto; margin-right: auto; }
+    .section-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .section-title { font-size: 2.3rem; letter-spacing: -0.02em; margin-bottom: 14px; }
+
+    .dual-gui-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 28px; margin-bottom: 36px; }
+    .gui-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; backdrop-filter: blur(8px); transition: all var(--transition-normal); }
+    .gui-card.win32 { border-top: 4px solid var(--win32-sky); }
+    .gui-card.iced { border-top: 4px solid var(--accent); }
+    .gui-card:hover { background: var(--bg-card-hover); border-color: var(--border-medium); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .gui-pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .gui-pill { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.04em; }
+    .gui-pill.sky { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--win32-sky); }
+    .gui-pill.accent { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-medium); color: var(--accent-light); }
+    .gui-pill.emerald { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; }
+    .gui-specs-list { list-style: none; margin: 18px 0 0; }
+    .gui-specs-list li { color: var(--text-secondary); font-size: 0.94rem; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    .gui-specs-list li:last-child { border-bottom: none; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px; }
+    .feature-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 30px; backdrop-filter: blur(8px); transition: all var(--transition-normal); display: flex; flex-direction: column; }
+    .feature-card:hover { background: var(--bg-card-hover); border-color: var(--border-medium); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .feature-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-medium); color: var(--accent-light); font-size: 1.25rem; margin-bottom: 18px; }
+    .feature-title { font-size: 1.25rem; margin-bottom: 12px; color: var(--text-primary); }
+    .feature-card p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0; line-height: 1.6; }
+
+    /* Responsive tables (modern-web-guidance: sticky headers + @container stacked cards) */
+    .comparison-wrapper, .mcp-table-wrap {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 75vh);
+      container-type: inline-size;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin: 24px 0;
+      backdrop-filter: blur(8px);
+    }
+    .comparison-table, .mcp-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-size: 0.92rem; }
+    .comparison-table thead, .mcp-table thead { position: sticky; inset-block-start: 0; z-index: 2; }
+    .comparison-table th, .comparison-table td, .mcp-table th, .mcp-table td { padding: 14px 18px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    .comparison-table thead th { background: #101828; font-family: var(--font-heading); font-size: 0.96rem; font-weight: 700; color: var(--text-primary); }
+    .mcp-table thead th { background: #101828; font-family: var(--font-mono); font-size: 0.80rem; color: var(--accent-light); text-transform: uppercase; letter-spacing: 0.05em; }
+    .comparison-table tbody th, .mcp-table tbody th { font-weight: 600; color: var(--text-primary); background: rgba(13, 19, 31, 0.96); }
+    .comparison-table tr:hover td, .mcp-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .win-tag { display: inline-block; padding: 2px 8px; background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; border-radius: var(--radius-sm); margin-right: 6px; }
+
+    @container (width < 600px) {
+      .responsive-stacked, .responsive-stacked thead, .responsive-stacked tbody, .responsive-stacked tr, .responsive-stacked th, .responsive-stacked td { display: block; }
+      .responsive-stacked thead { display: none; }
+      .responsive-stacked tbody tr { margin-block-end: 1rem; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); background: rgba(10, 15, 25, 0.75); }
+      .responsive-stacked tbody th { position: sticky; inset-block-start: 0; z-index: 1; border-bottom: 1px solid var(--border-medium); }
+      .responsive-stacked td:nth-child(2)::before { content: var(--label-2) ": "; color: var(--text-muted); font-weight: 600; }
+      .responsive-stacked td:nth-child(3)::before { content: var(--label-3) ": "; color: var(--text-muted); font-weight: 600; }
+      .responsive-stacked td:nth-child(4)::before { content: var(--label-4) ": "; color: var(--text-muted); font-weight: 600; }
+    }
+
+    /* Tabs + hidden=until-found */
+    .workbench-container { background: var(--bg-card-elevated); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); overflow: hidden; margin: 36px 0; box-shadow: var(--shadow-lg); }
+    .workbench-nav { display: flex; flex-wrap: nowrap; background: rgba(7, 10, 16, 0.9); border-bottom: 1px solid var(--border-subtle); overflow-x: auto; scroll-snap-type: inline proximity; }
+    .workbench-tab { flex: none; position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 14px 20px; font-family: var(--font-mono); font-size: 0.83rem; font-weight: 600; color: var(--text-muted); border-right: 1px solid var(--border-subtle); background: transparent; border-top: none; border-bottom: none; border-left: none; cursor: pointer; transition: color var(--transition-fast), background var(--transition-fast); white-space: nowrap; scroll-snap-align: start; }
+    .workbench-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.03); }
+    .workbench-tab[aria-selected="true"] { color: var(--accent-light); background: rgba(255, 255, 255, 0.04); }
+    .workbench-tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 0; border-block-end: 3px solid var(--accent); }
+    .workbench-pane { margin: 0; padding: 0; border: 0; background: transparent; }
+    .workbench-pane-inner { padding: 28px; }
+
+    .console-window { background: var(--bg-code); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; font-family: var(--font-mono); box-shadow: var(--shadow-md); }
+    .console-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-muted); gap: 12px; flex-wrap: wrap; }
+    .console-dots { display: flex; gap: 6px; }
+    .console-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .console-dot.red { background: #ef4444; }
+    .console-dot.yellow { background: #eab308; }
+    .console-dot.green { background: #22c55e; }
+    .console-body { padding: 18px 20px; font-size: 0.85rem; line-height: 1.65; color: #cbd5e1; overflow-x: auto; white-space: pre; }
+
+    .crates-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; margin: 36px 0; }
+    .crate-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; transition: all var(--transition-normal); border-left: 4px solid var(--accent); }
+    .crate-card:hover { background: var(--bg-card-hover); border-color: var(--border-medium); transform: translateY(-2px); }
+    .crate-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .crate-name { font-family: var(--font-mono); font-size: 1.02rem; font-weight: 700; color: var(--text-primary); }
+    .crate-badge { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
+    .crate-desc { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.55; }
+    .crate-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .crate-tag { font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 7px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); color: var(--accent-light); }
+
+    .tool-disclosure { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: 16px; overflow: hidden; }
+    .tool-disclosure summary { cursor: pointer; list-style: none; padding: 16px 20px; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255, 255, 255, 0.02); }
+    .tool-disclosure summary::-webkit-details-marker { display: none; }
+    .tool-disclosure summary:hover { background: rgba(255, 255, 255, 0.05); }
+    .tool-disclosure .mcp-table-wrap { margin: 0; border: 0; border-top: 1px solid var(--border-subtle); border-radius: 0; }
+    .tool-count-badge { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-medium); color: var(--accent-light); }
+
+    .generator-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin: 36px 0; backdrop-filter: blur(8px); }
+    .cmd-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .cmd-option-group { display: flex; flex-direction: column; gap: 8px; }
+    .cmd-label { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+    .cmd-select, .cmd-input { background: var(--bg-secondary); border: 1px solid var(--border-medium); color: var(--text-primary); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.92rem; font-family: var(--font-sans); outline: none; transition: border-color var(--transition-fast); }
+    .cmd-select:focus, .cmd-input:focus { border-color: var(--accent); }
+    .code-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Copy button + non-layout-shifting live region */
+    .copy-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .copy-btn { min-inline-size: 24px; min-block-size: 24px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); color: var(--text-secondary); padding: 4px 12px; border-radius: var(--radius-sm); font-size: 0.78rem; cursor: pointer; transition: all var(--transition-fast); }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .copy-btn[data-copied] { border-color: var(--accent-green); color: #86efac; }
+    .copy-btn[data-failed] { border-color: var(--accent-red); color: #fecaca; }
+    .copy-tip { font-family: var(--font-mono); font-size: 0.75rem; color: #86efac; opacity: 0; transition: opacity 0.15s ease; }
+    .copy-btn[data-copied] + .copy-tip, .copy-btn[data-failed] + .copy-tip { opacity: 1; }
+    .copy-btn[data-failed] + .copy-tip { color: #fecaca; }
+
+    .downloads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 36px 0; }
+    .download-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: all var(--transition-normal); }
+    .download-card:hover { background: var(--bg-card-hover); border-color: var(--border-medium); transform: translateY(-2px); }
+
+    .author-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 36px; margin: 20px 0; backdrop-filter: blur(8px); display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+    .footer { background: rgba(4, 7, 12, 0.95); border-top: 1px solid var(--border-subtle); padding: 60px 0 36px; font-size: 0.9rem; color: var(--text-muted); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .footer-col h3 { color: var(--text-primary); font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { color: var(--text-muted); transition: color var(--transition-fast); }
+    .footer-col a:hover { color: var(--accent-light); }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; }
+
+    @media (max-width: 900px) {
+      .hero-title { font-size: 2.3rem; }
+      .dual-gui-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* === Unified GUAP Ecosystem Header (v3) === */
+    section[id] { scroll-margin-top: 116px; }
+    .guap-header { position: sticky; top: 0; left: 0; width: 100%; z-index: 1000; }
+    .guap-header-inner { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .guap-eco-bar { background: rgba(5, 8, 13, 0.94); border-bottom: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 7px 0; font-size: 0.78rem; color: var(--text-muted); }
+    .guap-eco-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; flex-shrink: 0; font-weight: 500; }
+    .guap-eco-brand:hover { color: #ffffff; }
+    .guap-eco-wordmark { font-family: var(--font-heading); font-weight: 800; color: #ffffff; letter-spacing: -0.02em; }
+    .guap-eco-nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; white-space: nowrap; max-width: 100%; }
+    .guap-eco-nav::-webkit-scrollbar { display: none; }
+    .guap-eco-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 9999px; font-size: 0.76rem; font-weight: 600; font-family: var(--font-mono); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); text-decoration: none; transition: all 0.15s ease; flex-shrink: 0; }
+    .guap-eco-pill:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); }
+    .guap-eco-pill[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+    .guap-eco-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-hub.active { color: #e9d5ff; background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.48); }
+    .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
+    .guap-eco-pill.eco-m2r.active { color: #fed7aa; background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.48); }
+    .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
+    .guap-eco-pill.eco-m2m.active { color: #bae6fd; background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.48); }
+    .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
+    .guap-eco-pill.eco-c2r.active { color: #a5f3fc; background: rgba(6, 182, 212, 0.16); border-color: rgba(6, 182, 212, 0.48); }
+    .guap-eco-pill.eco-r2r .guap-eco-dot { background: #10b981; }
+    .guap-eco-pill.eco-r2r.active { color: #a7f3d0; background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.48); }
+    .guap-eco-pill.eco-a2r .guap-eco-dot { background: #a3e635; }
+    .guap-eco-pill.eco-a2r.active { color: #d9f99d; background: rgba(163, 230, 53, 0.16); border-color: rgba(163, 230, 53, 0.48); }
+    .guap-eco-pill.eco-f2r .guap-eco-dot { background: #f43f5e; }
+    .guap-eco-pill.eco-f2r.active { color: #fecdd3; background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); }
+    .guap-eco-pill.eco-w2r .guap-eco-dot { background: #f59e0b; }
+    .guap-eco-pill.eco-w2r.active { color: #fde68a; background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.48); }
+    .guap-eco-pill.eco-n2r .guap-eco-dot { background: #818cf8; }
+    .guap-eco-pill.eco-n2r.active { color: #e0e7ff; background: rgba(129, 140, 248, 0.16); border-color: rgba(129, 140, 248, 0.48); }
+    .guap-eco-pill.eco-s2r .guap-eco-dot { background: #2dd4bf; }
+    .guap-eco-pill.eco-s2r.active { color: #ccfbf1; background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.48); }
+    .guap-eco-pill.eco-fs2r .guap-eco-dot { background: #e879f9; }
+    .guap-eco-pill.eco-fs2r.active { color: #fae8ff; background: rgba(232, 121, 249, 0.16); border-color: rgba(232, 121, 249, 0.48); }
+
+    .guap-nav-bar { background: rgba(10, 15, 25, 0.84); border-bottom: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 12px 0; }
+    .guap-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-size: 1.32rem; font-weight: 800; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+    .guap-brand:hover { color: var(--text-primary); }
+    .guap-brand-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; font-family: var(--font-mono); padding: 3px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .guap-page-links { display: flex; align-items: center; gap: 15px; min-width: 0; }
+    .guap-page-link { color: var(--text-secondary); font-size: 0.87rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
+    .guap-page-link:hover { color: #ffffff; }
+    .guap-nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .guap-action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; color: var(--text-light); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); text-decoration: none; white-space: nowrap; transition: all 0.15s ease; }
+    .guap-action-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); color: #ffffff; }
+    .guap-menu-toggle { display: none; align-items: center; justify-content: center; width: 36px; height: 34px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-primary); font-size: 1.05rem; cursor: pointer; }
+    .guap-mobile-drawer { display: none; background: rgba(7, 10, 16, 0.98); border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding: 14px 0 18px; }
+    .guap-mobile-drawer.open { display: block; }
+    .guap-mobile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .guap-mobile-link { display: block; padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-light); font-size: 0.86rem; font-weight: 500; text-decoration: none; }
+    .guap-mobile-link:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+
+    @media (max-width: 1220px) { .guap-brand-badge { display: none; } .guap-page-links { gap: 12px; } .guap-page-link { font-size: 0.83rem; } }
+    @media (max-width: 1120px) { .guap-eco-tagline { display: none; } }
+    @media (max-width: 1060px) { .guap-page-links { display: none; } .guap-menu-toggle { display: inline-flex; } }
+    @media (max-width: 760px) {
+      .guap-eco-bar .guap-header-inner { flex-wrap: wrap; gap: 6px 10px; }
+      .guap-eco-nav { flex-wrap: wrap; white-space: normal; overflow-x: visible; gap: 5px; }
+      .guap-eco-pill { font-size: 0.72rem; padding: 2px 8px; }
+    }
+    @media (max-width: 600px) {
+      .guap-header-inner { padding: 0 14px; gap: 10px; }
+      .guap-brand { font-size: 1.15rem; gap: 7px; }
+      .guap-action-hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow-container" aria-hidden="true">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+
+  <!-- Unified GUAP Ecosystem Header -->
+  <header class="guap-header">
+    <div class="guap-eco-bar">
+      <div class="guap-header-inner">
+        <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-brand">
+          <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
+          <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
+        </a>
+        <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
+          <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://forensics2rust.guap.ca/" data-local-href="../forensics2rust/index.html" class="guap-eco-pill eco-f2r"><span class="guap-eco-dot" aria-hidden="true"></span>forensics2rust</a>
+          <a href="https://winctl2rust.guap.ca/" data-local-href="../winctl2rust/index.html" class="guap-eco-pill eco-w2r"><span class="guap-eco-dot" aria-hidden="true"></span>winctl2rust</a>
+          <a href="https://net2rust.guap.ca/" data-local-href="../net2rust/index.html" class="guap-eco-pill eco-n2r"><span class="guap-eco-dot" aria-hidden="true"></span>net2rust</a>
+          <a href="https://sys2rust.guap.ca/" data-local-href="../sys2rust/index.html" class="guap-eco-pill eco-s2r"><span class="guap-eco-dot" aria-hidden="true"></span>sys2rust</a>
+          <a href="https://fs2rust.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-fs2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>fs2rust</a>
+        </nav>
+      </div>
+    </div>
+
+    <nav class="guap-nav-bar" aria-label="Primary Page Navigation">
+      <div class="guap-header-inner">
+        <a href="https://fs2rust.guap.ca/" data-local-href="index.html" class="guap-brand">
+          <span>fs2rust<span style="color: #e879f9;">.rs</span></span>
+          <span class="guap-brand-badge" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);color:#fae8ff;">Pure Rust 1.88+</span>
+        </a>
+
+        <div class="guap-page-links">
+          <a href="#guis" class="guap-page-link">Dual GUIs</a>
+          <a href="#capabilities" class="guap-page-link">Capabilities</a>
+          <a href="#benchmarks" class="guap-page-link">Comparison</a>
+          <a href="#preview" class="guap-page-link">Workbench</a>
+          <a href="#architecture" class="guap-page-link">9 Crates</a>
+          <a href="#mcp" class="guap-page-link">MCP</a>
+          <a href="#cli" class="guap-page-link">CLI</a>
+          <a href="#downloads" class="guap-page-link">Downloads</a>
+        </div>
+
+        <div class="guap-nav-actions">
+          <a href="https://github.com/adpaolucci/fs2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-action-btn guap-action-hide-xs">Wiki</a>
+          <a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener noreferrer" class="guap-action-btn">v0.1.0 &bull; GitHub</a>
+          <button type="button" class="guap-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="guapMobileDrawer">&#9776;</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="guap-mobile-drawer" id="guapMobileDrawer">
+      <div class="guap-mobile-grid">
+        <a href="#guis" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#capabilities" class="guap-mobile-link">Capabilities</a>
+        <a href="#benchmarks" class="guap-mobile-link">Comparison</a>
+        <a href="#preview" class="guap-mobile-link">Workbench</a>
+        <a href="#architecture" class="guap-mobile-link">9 Crates</a>
+        <a href="#mcp" class="guap-mobile-link">MCP</a>
+        <a href="#cli" class="guap-mobile-link">CLI</a>
+        <a href="#downloads" class="guap-mobile-link">Downloads</a>
+        <a href="https://github.com/adpaolucci/fs2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#fae8ff;">Wiki &#8599;</a>
+        <a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link" style="color:#fae8ff;">v0.1.0 &bull; GitHub &#8599;</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-tag">v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.88) &bull; 9 Crates &bull; 32-Endpoint Policy-Gated MCP</div>
+        <h1 class="hero-title">24-Tool Pure-Rust <span class="gradient-accent">Search, NTFS/USN &amp; Data</span> Suite.</h1>
+        <p class="hero-subtitle">100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.</p>
+
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+          <a href="#downloads" class="btn btn-accent">Download Native Binaries &darr;</a>
+          <a href="#mcp" class="btn btn-secondary">Explore 32 (24 RO + 8 Mut) MCP Catalog &rarr;</a>
+          <a href="https://github.com/adpaolucci/fs2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Project Wiki &#8599;</a>
+          <a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Source &#8599;</a>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--accent);">24 Tools</div>
+            <div class="metric-lbl">Search (6), NTFS (11), Data (7)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--accent-purple);">32 MCP Tools</div>
+            <div class="metric-lbl">24 Read-Only + 8 Gated Mut</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--win32-sky);">Single-Pass Hash</div>
+            <div class="metric-lbl">MD5 + SHA-1/256/512 + CRC32</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" style="color: var(--accent-green);">$UsnJrnl + SMART</div>
+            <div class="metric-lbl">Pure-Rust USN V2/V3 &amp; ATA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Native GUIs -->
+    <section class="section" id="guis">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Dual Pure-Rust Desktop Interfaces</span>
+          <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Built on <a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing zero-copy binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
+          </p>
+        </div>
+
+        <div class="dual-gui-grid">
+          <div class="gui-card win32">
+            <div class="gui-pill-row">
+              <span class="gui-pill sky">WinSafe 0.0.29</span>
+              <span class="gui-pill emerald">Zero GPU / RDP Safe</span>
+              <span class="gui-pill accent">fs2rust-win32.exe</span>
+            </div>
+            <h3 style="font-size: 1.45rem; margin-bottom: 10px;">Native Win32 Virtual Grid Console</h3>
+            <p style="font-size: 0.96rem;">Authentic Windows Common Controls v6 interface powered by <code>LVS_OWNERDATA</code> virtual <code>SysListView32</code> rendering &mdash; handles tens of thousands of rows smoothly over Windows Server RDP and headless VMs.</p>
+            <ul class="gui-specs-list">
+              <li><strong>Zero Electron / WebView2:</strong> No Chromium processes, zero GPU/OpenGL crashes</li>
+              <li><strong>DPI &amp; Accessibility:</strong> Per-Monitor DPI v2 aware with <code>Microsoft.Windows.Common-Controls</code> 6.0.0.0 manifest</li>
+              <li><strong>Detail + Hex Inspector:</strong> Side-by-side record properties and raw byte dump</li>
+            </ul>
+          </div>
+
+          <div class="gui-card iced">
+            <div class="gui-pill-row">
+              <span class="gui-pill accent">Iced 0.14 (Elm MVU)</span>
+              <span class="gui-pill sky">wgpu + tiny-skia</span>
+              <span class="gui-pill emerald">fs2rust-iced</span>
+            </div>
+            <h3 style="font-size: 1.45rem; margin-bottom: 10px;">Cross-Platform Retained Workstation</h3>
+            <p style="font-size: 0.96rem;">Identical offline forensic &amp; diagnostic inspection across Linux, macOS, and Windows (<code>fs2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
+            <ul class="gui-specs-list">
+              <li><strong>Cross-Platform Offline Triage:</strong> Analyze Windows binary artifacts natively on macOS/Linux</li>
+              <li><strong>Paginated Data Grid:</strong> Integrated <code>GuapQuery</code> filter bar, sorting, JSON tree, and hex pane</li>
+              <li><strong>One-Click Audit Bundle:</strong> Exports 7 RFC-4180/CSP-safe formats with SHA-256/512 Merkle roots</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="section section-alt" id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Architecture &amp; R4 Clean-Room Posture</span>
+          <h2 class="section-title">Pure-Rust Binary Parsers &amp; Chain-of-Custody Safety</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>360 E2E checks</strong>, and <strong>52 automated R4 exclusion rules</strong> in <a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-badge" aria-hidden="true">&#128269;</div>
+            <h3 class="feature-title">Search, Multi-Hash &amp; Timestamps (6 Tools)</h3>
+            <p>Parallel wildcard/regex search &amp; duplicate detection (<code>search files</code>), single-pass 5-algorithm hasher (MD5, SHA-1, SHA-256, SHA-512, CRC32), subtree size rollup, <code>[MS-SHLLINK]</code> <code>.lnk</code> validator, and guarded MACB bulk timestamps.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge" aria-hidden="true">&#128191;</div>
+            <h3 class="feature-title">NTFS, $UsnJrnl, ADS &amp; ATA SMART (11 Tools)</h3>
+            <p>Inspect logical drives/mounts, <code>IOCTL_DISK_PERFORMANCE</code>, Kernel-File ETW activity/access errors, <code>ReadDirectoryChangesW</code>, 512B ATA SMART &amp; NVMe logs, Alternate Data Streams, junctions/hardlinks, and pure-Rust <code>$UsnJrnl:$J</code> V2/V3 records.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge" aria-hidden="true">&#128202;</div>
+            <h3 class="feature-title">CSV, Diff, Query, EXIF &amp; Contacts (7 Tools)</h3>
+            <p>Pure-Rust <code>#![forbid(unsafe_code)]</code> tabular viewer/differ/query evaluator (<code>data csv</code>, <code>data diff</code>, <code>data query</code>), JPEG/TIFF EXIF + GPS decoder, template codegen, HTML-to-text, and <code>.vcf</code>/<code>.ldif</code> contact reader.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge" aria-hidden="true">&#128274;</div>
+            <h3 class="feature-title">Mutation Gates Before Disk Writes</h3>
+            <p>Bulk MACB timestamp edits, folder timestamps, shortcut target fixes/deletes, Alternate Data Stream deletion, drive-letter assignment, and <code>IPropertyStore</code> writes enforce <code>--dry-run</code> &amp; <code>-32003 ReadOnlyOnly</code>.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge" aria-hidden="true">&#9989;</div>
+            <h3 class="feature-title">CWE-1236 Neutralization &amp; Merkle Custody</h3>
+            <p>Neutralizes formula triggers in CSV/TSV outputs (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>) and writes SHA-256/512 Merkle <code>CustodyManifest</code> files on every forensic hash or NTFS audit export.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge" aria-hidden="true">&#128421;</div>
+            <h3 class="feature-title">Mockable FileSystemOps &amp; Dual GUIs</h3>
+            <p>All search &amp; data tools run on pure-Rust cross-platform <code>FileSystemOps</code> mocks and <code>--offline</code> binary fixtures inside both WinSafe Win32 and Iced 0.14 GUIs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmarks / Comparison Table -->
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Workflow Comparison</span>
+          <h2 class="section-title" id="comparison-caption"><code>fs2rust</code> vs. Legacy Workflows</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Comparing binary coverage, offline determinism, spreadsheet/XSS sanitization, chain-of-custody verification, and agent safety across common workflows.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="comparison-caption" class="comparison-wrapper">
+          <table class="comparison-table responsive-stacked" style="--label-2: 'fs2rust (WinSafe + Iced)'; --label-3: 'Legacy Search / Disk Tools'; --label-4: 'Ad-Hoc PowerShell Scripts';">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Capability / Metric</th>
+                <th style="width: 30%; color: var(--accent);">fs2rust (WinSafe + Iced)</th>
+                <th style="width: 23%; color: var(--text-muted);">Legacy Search / Disk Tools</th>
+                <th style="width: 23%; color: var(--text-muted);">Ad-Hoc PowerShell Scripts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th><strong>Unified Coverage</strong></th>
+                <td><span class="win-tag">WIN</span> <strong>24 tools across search (6), ntfs (11), and data (7)</strong></td>
+                <td>24 standalone executables</td>
+                <td>Fragile script pipelines</td>
+              </tr>
+              <tr>
+                <th><strong>Pure-Rust Binary Parsers</strong></th>
+                <td><span class="win-tag">WIN</span> <strong>$UsnJrnl V2/V3, ATA SMART + NVMe, JPEG/TIFF EXIF, SHLLINK, HTML, VCF/LDIF</strong></td>
+                <td>Mixed closed-source parsers</td>
+                <td>Missing binary decoders</td>
+              </tr>
+              <tr>
+                <th><strong>Single-Pass Multi-Hash</strong></th>
+                <td><span class="win-tag">WIN</span> <strong>MD5, SHA-1, SHA-256, SHA-512 &amp; CRC32 in one I/O pass</strong></td>
+                <td>Multiple tools / multiple I/O passes</td>
+                <td>High disk I/O overhead</td>
+              </tr>
+              <tr>
+                <th><strong>CSV Formula &amp; Custody Safety</strong></th>
+                <td><span class="win-tag">WIN</span> <strong>RFC-4180 formula neutralization + SHA-256/512 Merkle CustodyManifest</strong></td>
+                <td>Unneutralized CSV cells</td>
+                <td>No chain of custody</td>
+              </tr>
+              <tr>
+                <th><strong>Mutation &amp; Policy Safety</strong></th>
+                <td><span class="win-tag">WIN</span> <strong>--dry-run + ReadOnlyOnly -32003 before timestamp/.lnk/ADS/volume edits</strong></td>
+                <td>Direct unguarded disk writes</td>
+                <td>Manual confirmation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workbench -->
+    <section class="section section-alt" id="preview">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Console Walkthrough</span>
+          <h2 class="section-title">Dual-GUI, CLI, Custody &amp; MCP Workbench</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Explore how <code>fs2rust-win32</code>, <code>fs2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>fs2rust-mcp</code> operate across the workspace.
+          </p>
+        </div>
+
+        <div class="workbench-container">
+          <div class="workbench-nav" role="tablist" aria-label="fs2rust workbench views">
+            <button type="button" role="tab" id="tab-win32-btn" aria-selected="true" class="workbench-tab" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
+            <button type="button" role="tab" id="tab-iced-btn" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" id="tab-cli-btn" aria-selected="false" class="workbench-tab" data-target="tab-cli">&#128270; Multi-Hash, EXIF &amp; Diff CLI</button>
+            <button type="button" role="tab" id="tab-export-btn" aria-selected="false" class="workbench-tab" data-target="tab-export">&#128196; Neutralized Tables &amp; Merkle</button>
+            <button type="button" role="tab" id="tab-mcp-btn" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; 32-Endpoint Policy Gate</button>
+          </div>
+
+          <div role="tabpanel" id="tab-win32" aria-labelledby="tab-win32-btn" class="workbench-pane" tabindex="0">
+            <div class="workbench-pane-inner">
+              <h3 style="margin-bottom: 6px;">Zero-GPU Native Win32 Storage Console (<code>fs2rust-win32.exe</code>)</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 16px;">Uses <code>guap-gui-win32</code> (<code>LVS_OWNERDATA</code> virtual <code>SysListView32</code>) to browse hundreds of thousands of search hits, <code>$UsnJrnl</code> records, or CSV rows over RDP.</p>
+              <div class="console-window">
+                <div class="console-header">
+                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                  <span>fs2rust-win32.exe &mdash; Virtual Storage &amp; NTFS Grid</span>
+                  <span style="color: var(--accent);">Zero GPU &bull; RDP Safe &bull; Single-Pass Hash</span>
+                </div>
+                <div class="console-body">[Domain: search.hash]  [Target: D:\Cases\Evidence_Disk]  [Alg: MD5+SHA1+SHA256+SHA512+CRC32]
++-----------------------------------------------------------------------------------------------------+
+| Categories: [search (6)] [ntfs (11)] [data (7)]                                                     |
++-----------------------------------------------------------------------------------------------------+
+| File Path                 | Size (B)   | CRC32    | SHA-256 (Prefix)    | ADS / Shortcut Status     |
+| report_2026.pdf           | 1,402,118  | 8C1A9F02 | e3b0c44298fc1c14... | Zone.Identifier (26 B)    |
+| photo_gps.jpg             | 3,841,920  | 41D0E771 | 9f86d081884c7d65... | EXIF APP1 + GPS IFD Valid |
++-----------------------------------------------------------------------------------------------------+
+| Export: hashes.csv (CWE-1236 protected) + hashes.custody.json (SHA-256 &amp; SHA-512 Merkle Root)       |</div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" hidden="until-found">
+            <div class="workbench-pane-inner">
+              <h3 style="margin-bottom: 6px;">Cross-Platform Data, EXIF &amp; USN Inspector (<code>fs2rust gui --iced</code>)</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 16px;">Inspect CSV/TSV diffs, JPEG EXIF GPS tags, vCard/LDIF address books, ATA SMART 512B blobs, and <code>usnjrnl_j.bin</code> files natively across Linux, macOS, and Windows.</p>
+              <div class="console-window">
+                <div class="console-header">
+                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                  <span>fs2rust-iced &mdash; Elm MVU Workbench</span>
+                  <span style="color: var(--accent);">wgpu + tiny-skia &bull; Offline Storage DFIR</span>
+                </div>
+                <div class="console-body">[Sidebar: 24 Tools] &gt; Active: ntfs.usn (usnjrnl_j.bin) | [Offline USN_RECORD_V2/V3 Decoder]
++----------------------+------------------------------------------------------------------------------+
+| Tool Tree            | GuapQuery: reason contains "DATA_EXTEND" OR reason contains "FILE_CREATE"    |
+|  * search (6)        | ---------------------------------------------------------------------------- |
+|  &gt; ntfs (11)         | USN 0x001A40 | DOCS_01.bin | FILE_CREATE | MFT Ref 0x00412 | 2026-11-26T09:11Z |
+|  * data (7)          | [Hex Payload]  [Check SMART Checksum]  [Export 7 Formats + Custody]          |
++----------------------+------------------------------------------------------------------------------+</div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="tab-cli" aria-labelledby="tab-cli-btn" class="workbench-pane" hidden="until-found">
+            <div class="workbench-pane-inner">
+              <h3 style="margin-bottom: 6px;">Pure-Rust Search, Multi-Hashing &amp; Data Query CLI</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 16px;">Compute 5 digests in a single file pass or parse EXIF, CSV diffs, and offline SMART/USN fixtures cleanly.</p>
+              <div class="console-window">
+                <div class="console-header">
+                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                  <span>fs2rust CLI &mdash; Search, NTFS &amp; Data</span>
+                  <span style="color: var(--accent);">SINGLE-PASS I/O</span>
+                </div>
+                <div class="console-body"><span style="color:#f5d0fe;">PS&gt; fs2rust search hash --offline --target .\evidence --format csv --export hashes.csv --custody hashes.custody.json</span>
+<span style="color:#86efac;">[OK] 5 algorithms computed in 1 pass -&gt; hashes.csv + hashes.custody.json</span>
+
+<span style="color:#f5d0fe;">PS&gt; fs2rust data exif --offline --path photo.jpg --format json</span>
+{ "camera": "Nikon", "gps_lat": 45.4215, "gps_lon": -75.6972 }</div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="tab-export" aria-labelledby="tab-export-btn" class="workbench-pane" hidden="until-found">
+            <div class="workbench-pane-inner">
+              <h3 style="margin-bottom: 6px;">Formula-Safe Tabular Exports &amp; Chain of Custody</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 16px;">Every <code>=cmd|...</code> payload in CSV inputs or filenames is safely neutralized before emission alongside balanced SHA-256/512 Merkle manifests.</p>
+              <div class="console-window">
+                <div class="console-header">
+                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                  <span>fs2rust-report &mdash; CWE-1236 &amp; Custody</span>
+                  <span style="color: var(--accent);">CWE-1236 SAFE &bull; MERKLE ROOT</span>
+                </div>
+                <div class="console-body">Neutralized dangerous cell value '=cmd|calc!A0' -&gt; "'=cmd|calc!A0"
+custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="tab-mcp" aria-labelledby="tab-mcp-btn" class="workbench-pane" hidden="until-found">
+            <div class="workbench-pane-inner">
+              <h3 style="margin-bottom: 6px;">Policy-Gated MCP Server (<code>fs2rust-mcp</code>, 32 Endpoints)</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 16px;">Exposes 24 read-only search/NTFS/data providers and 8 mutating volume/shortcut/ADS actions guarded by <code>PolicyMode::ReadOnlyOnly</code>.</p>
+              <div class="console-window">
+                <div class="console-header">
+                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
+                  <span>fs2rust-mcp &mdash; JSON-RPC 2.0 (2024-11-05)</span>
+                  <span style="color: var(--accent);">24 RO + 8 GATED MUT</span>
+                </div>
+                <div class="console-body"><span style="color:#a855f7;">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"alternate_stream_delete","arguments":{"file_path":"sample.txt","stream_name":"Zone.Identifier"}},"id":9}</span>
+<span style="color:#f87171;">Server &lt;- { "jsonrpc": "2.0", "error": { "code": -32003, "message": "SAFETY REFUSAL: Action 'alternate_stream_delete' blocked under PolicyMode::ReadOnlyOnly (pass confirm_destructive=true with AllowMutating)." }, "id": 9 }</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crates -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Modular Cargo Workspace (9 Crates)</span>
+          <h2 class="section-title">The 9 Workspace Crates</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Clean Rust 2024 Edition (MSRV <code>1.88</code>) workspace powered by <a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> and audited with <code>cargo-deny</code> (Apache-2.0).
+          </p>
+        </div>
+
+        <div class="crates-grid">
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-core</span><span class="crate-badge">Core (#![forbid(unsafe)])</span></div>
+            <p class="crate-desc">Mockable FileSystemOps trait, PolicyContext gates, wildcard matching, and FILETIME/NTSTATUS decoders.</p>
+            <div class="crate-tags"><span class="crate-tag">FileSystemOps</span><span class="crate-tag">PolicyMode</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-search</span><span class="crate-badge">6 Tools (#![forbid(unsafe)])</span></div>
+            <p class="crate-desc">Parallel wildcard/regex search, single-pass MD5/SHA-1/SHA-256/SHA-512/CRC32 hasher, subtree sizes, SHLLINK .lnk &amp; bulk timestamps.</p>
+            <div class="crate-tags"><span class="crate-tag">5x Hash</span><span class="crate-tag">SHLLINK</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-ntfs</span><span class="crate-badge">11 Tools + 4 Actions</span></div>
+            <p class="crate-desc">Drives/MountedDevices, disk I/O counters, Kernel-File ETW &amp; access errors, FolderChanges, ATA/NVMe SMART, ADS, junctions &amp; $UsnJrnl.</p>
+            <div class="crate-tags"><span class="crate-tag">$UsnJrnl</span><span class="crate-tag">ATA SMART</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-data</span><span class="crate-badge">7 Tools (#![forbid(unsafe)])</span></div>
+            <p class="crate-desc">Auto-delimiter CSV/TSV viewer, row-keyed table diff, boolean/regex query evaluator, JPEG EXIF/GPS, template codegen, HTML2Text, VCF/LDIF.</p>
+            <div class="crate-tags"><span class="crate-tag">EXIF/GPS</span><span class="crate-tag">VCF/LDIF</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-report</span><span class="crate-badge">Reports</span></div>
+            <p class="crate-desc">guap-export 7-format adapter with CWE-1236 formula neutralization &amp; SHA-256/512 Merkle CustodyManifest.</p>
+            <div class="crate-tags"><span class="crate-tag">guap-export</span><span class="crate-tag">CWE-1236</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-mcp</span><span class="crate-badge">32 MCP Endpoints</span></div>
+            <p class="crate-desc">Policy-gated MCP JSON-RPC 2.0 stdio server (`2024-11-05`) with 24 read-only + 8 mutating endpoints.</p>
+            <div class="crate-tags"><span class="crate-tag">guap-mcp</span><span class="crate-tag">32 tools</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
+            <p class="crate-desc">Unified clap 4.6 CLI (`search`, `ntfs`, `data`, `action`, `mcp`, `gui`, `list`, `export`, `diag`) with --offline fixtures.</p>
+            <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">--offline</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-win32</span><span class="crate-badge">Native Win32</span></div>
+            <p class="crate-desc">Zero-GPU native Win32 virtual list console via WinSafe 0.0.29 &amp; guap-gui-win32 with ComCtl v6 manifest.</p>
+            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span></div>
+          </div>
+          <div class="crate-card">
+            <div class="crate-header"><span class="crate-name">fs2rust-iced</span><span class="crate-badge">Iced 0.14</span></div>
+            <p class="crate-desc">Cross-platform Iced 0.14 GUI (`wgpu` + `tiny-skia`) for offline CSV/EXIF/USN/SMART inspection across OSes.</p>
+            <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete MCP & Tool Matrix -->
+    <section class="section section-alt" id="mcp">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
+          <h2 class="section-title">32-Endpoint Policy-Gated stdio MCP Server (24 RO + 8 Mutating)</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">Exposes <strong>24 read-only</strong> search/NTFS/data tools and <strong>8 policy-gated mutating actions</strong> enforcing <code>ReadOnlyOnly</code> (<code>-32003</code>) defaults.</p>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
+          <p style="font-size: 0.92rem; margin-bottom: 14px;">Invoke <code>fs2rust-mcp</code> directly or pass <code>mcp</code> to the unified CLI (all diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> stays clean):</p>
+          <div class="console-window">
+            <div class="code-header">
+              <span>mcp.json</span>
+              <span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="mcp-config-code" aria-label="Copy fs2rust mcp.json configuration">Copy</button><span class="copy-tip" role="status"></span></span>
+            </div>
+            <pre class="console-body" id="mcp-config-code" style="margin: 0; color: #fae8ff;">{
+  "mcpServers": {
+    "fs2rust": {
+      "command": "fs2rust-mcp",
+      "args": []
+    }
+  }
+}</pre>
+          </div>
+        </div>
+
+        <details class="tool-disclosure" open>
+          <summary><code>fs2rust-search</code> (6 <code>#![forbid(unsafe_code)]</code> Tools + 4 Mutating Actions) <span class="tool-count-badge">6 tools</span></summary>
+          <div tabindex="0" role="region" aria-label="fs2rust-search (6 #![forbid(unsafe_code)] Tools + 4 Mutating Actions)" class="mcp-table-wrap">
+            <table class="mcp-table responsive-stacked" style="--label-1: "CLI Subcommand"; --label-2: "Diagnostic Scope"; --label-3: "Mechanism"; --label-4: "MCP Policy";">
+              <thead>
+                <tr>
+                    <th>CLI Subcommand</th>
+                    <th>Diagnostic Scope</th>
+                    <th>Mechanism</th>
+                    <th>MCP Policy</th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr><th><code>search files</code></th><td>File &amp; Content Search</td><td>Parallel wildcard/regex search &amp; duplicate grouping</td><td><code>search_files</code></td></tr>
+                  <tr><th><code>search bulk-time</code></th><td>Bulk Timestamp &amp; Attributes</td><td>Inspect/modify MACB timestamps &amp; DOS attributes</td><td><code>bulk_file_time</code> + <code>bulk_file_time_apply</code> <code>[MUT]</code></td></tr>
+                  <tr><th><code>search folder-time</code></th><td>Folder Timestamp Update</td><td>Bottom-up folder timestamp computation</td><td><code>folder_time_update</code> + <code>folder_time_update_apply</code> <code>[MUT]</code></td></tr>
+                  <tr><th><code>search report</code></th><td>Subtree Size Report</td><td>Logical size, size-on-disk &amp; file-count aggregator</td><td><code>folders_report</code></td></tr>
+                  <tr><th><code>search shortcuts</code></th><td>Shortcut Inspector</td><td><code>[MS-SHLLINK]</code> <code>.lnk</code> parser &amp; broken target validator</td><td><code>shortcuts_view</code> + <code>shortcuts_fix_target</code>/<code>shortcuts_delete</code> <code>[MUT]</code></td></tr>
+                  <tr><th><code>search hash</code></th><td>Multi-Algorithm Hasher</td><td>Single-pass MD5, SHA-1, SHA-256, SHA-512 &amp; CRC32</td><td><code>hash_files</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="tool-disclosure">
+          <summary><code>fs2rust-ntfs</code> (11 Tools + 4 Mutating Actions) <span class="tool-count-badge">11 tools</span></summary>
+          <div tabindex="0" role="region" aria-label="fs2rust-ntfs (11 Tools + 4 Mutating Actions)" class="mcp-table-wrap">
+            <table class="mcp-table responsive-stacked" style="--label-1: "CLI Subcommand"; --label-2: "Diagnostic Scope"; --label-3: "Mechanism / OS API"; --label-4: "MCP Policy";">
+              <thead>
+                <tr>
+                    <th>CLI Subcommand</th>
+                    <th>Diagnostic Scope</th>
+                    <th>Mechanism / OS API</th>
+                    <th>MCP Policy</th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr><th><code>ntfs drives</code></th><td>Logical Drives &amp; Mounts</td><td>Logical drives, volume GUIDs &amp; <code>MountedDevices</code></td><td><code>drive_letter_view</code> + <code>drive_letter_assign</code>/<code>remove</code> <code>[MUT]</code></td></tr>
+                  <tr><th><code>ntfs counters</code></th><td>Disk Performance Counters</td><td><code>IOCTL_DISK_PERFORMANCE</code> counters &amp; queue depth</td><td><code>disk_counters_view</code></td></tr>
+                  <tr><th><code>ntfs file-watch</code></th><td>File Activity Monitor</td><td>ETW <code>Microsoft-Windows-Kernel-File</code> monitor</td><td><code>file_activity_watch</code></td></tr>
+                  <tr><th><code>ntfs folder-watch</code></th><td>Folder Change Monitor</td><td><code>ReadDirectoryChangesW</code> live change stream</td><td><code>folder_changes_view</code></td></tr>
+                  <tr><th><code>ntfs access-err</code></th><td>File Access Errors</td><td>ETW Kernel-File non-zero <code>NTSTATUS</code> failures</td><td><code>file_access_error_view</code></td></tr>
+                  <tr><th><code>ntfs app-io</code></th><td>Process I/O Counters</td><td>Per-process <code>GetProcessIoCounters</code> I/O throughput</td><td><code>app_read_write_counter</code></td></tr>
+                  <tr><th><code>ntfs smart</code></th><td>ATA / NVMe S.M.A.R.T.</td><td>ATA S.M.A.R.T. 512B checksum &amp; NVMe health log</td><td><code>disk_smart_view</code></td></tr>
+                  <tr><th><code>ntfs ads</code></th><td>Alternate Data Streams</td><td>NTFS ADS (<code>FindFirstStreamW</code> / <code>$MFT</code>)</td><td><code>alternate_stream_view</code> + <code>alternate_stream_delete</code> <code>[MUT]</code></td></tr>
+                  <tr><th><code>ntfs links</code></th><td>NTFS Links &amp; Reparse</td><td>Symlinks, junctions, reparse points &amp; hardlinks</td><td><code>ntfs_links_view</code></td></tr>
+                  <tr><th><code>ntfs props</code></th><td>Shell Property System</td><td>Windows Property System (<code>IPropertyStore</code>)</td><td><code>property_system_view</code> + <code>property_system_set</code> <code>[MUT]</code></td></tr>
+                  <tr><th><code>ntfs usn</code></th><td><em>NTFS USN Journal</em></td><td>Pure-Rust <code>$UsnJrnl:$J</code> <code>USN_RECORD_V2</code>/<code>V3</code> decoder</td><td><code>usn_journal_view</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="tool-disclosure">
+          <summary><code>fs2rust-data</code> (7 <code>#![forbid(unsafe_code)]</code> Read-Only Tools) <span class="tool-count-badge">7 tools</span></summary>
+          <div tabindex="0" role="region" aria-label="fs2rust-data (7 #![forbid(unsafe_code)] Read-Only Tools)" class="mcp-table-wrap">
+            <table class="mcp-table responsive-stacked" style="--label-1: "CLI Subcommand"; --label-2: "Diagnostic Scope"; --label-3: "Capabilities"; --label-4: "MCP Tool ID";">
+              <thead>
+                <tr>
+                    <th>CLI Subcommand</th>
+                    <th>Diagnostic Scope</th>
+                    <th>Capabilities</th>
+                    <th>MCP Tool ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr><th><code>data csv</code></th><td>CSV / TSV Viewer</td><td>Auto-delimiter &amp; typed CSV/TSV viewer</td><td><code>fs2rust.data.csv_file_view</code></td></tr>
+                  <tr><th><code>data diff</code></th><td>Table Diff</td><td>Row-keyed CSV/TSV/JSONL table comparison</td><td><code>fs2rust.data.table_text_compare</code></td></tr>
+                  <tr><th><code>data query</code></th><td>Tabular Query Evaluator</td><td>Tabular boolean/regex filter expression query evaluator</td><td><code>fs2rust.data.query</code></td></tr>
+                  <tr><th><code>data exif</code></th><td>EXIF Metadata Viewer</td><td>Pure-Rust JPEG APP1/TIFF IFD0/ExifIFD/GPS parser</td><td><code>fs2rust.data.exif_data_view</code></td></tr>
+                  <tr><th><code>data codegen</code></th><td>Template Code Generator</td><td>Template snippet generator from CSV/JSON rows</td><td><code>fs2rust.data.simple_code_generator</code></td></tr>
+                  <tr><th><code>data html2text</code></th><td>HTML-to-Text Extractor</td><td>Pure-Rust HTML-to-plaintext &amp; link footnote extractor</td><td><code>fs2rust.data.html_as_text</code></td></tr>
+                  <tr><th><code>data addr</code></th><td>Contact Book Reader</td><td>Pure-Rust <code>.vcf</code> vCard, <code>.ldif</code> &amp; contact <code>.csv</code> reader</td><td><code>fs2rust.data.addr_view</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CLI Builder -->
+    <section class="section" id="cli">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive CLI Builder</span>
+          <h2 class="section-title">Command-Line Interface Generator</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Build deterministic <code>fs2rust</code> CLI commands with <code>GuapQuery</code> expressions and Merkle custody manifests.
+          </p>
+        </div>
+
+        <div class="generator-card">
+          <div class="cmd-options-grid">
+            <div class="cmd-option-group">
+              <label class="cmd-label" for="cli-domain">Subcommand / Tool</label>
+              <select id="cli-domain" class="cmd-select">
+                <option value="search hash">search hash &mdash; Single-Pass 5-Algo Hasher</option>
+                <option value="search files">search files &mdash; Parallel Wildcard/Regex Search</option>
+                <option value="search shortcuts">search shortcuts &mdash; [MS-SHLLINK] .lnk Inspector</option>
+                <option value="ntfs usn">ntfs usn &mdash; Pure-Rust $UsnJrnl V2/V3 Decoder</option>
+                <option value="ntfs smart">ntfs smart &mdash; ATA 512B &amp; NVMe SMART</option>
+                <option value="ntfs ads">ntfs ads &mdash; NTFS Alternate Data Streams</option>
+                <option value="data csv">data csv &mdash; Auto-Delimiter CSV/TSV Viewer</option>
+                <option value="data diff">data diff &mdash; Row-Keyed Table Comparison</option>
+                <option value="data exif">data exif &mdash; JPEG/TIFF EXIF &amp; GPS Decoder</option>
+                <option value="action alternate_stream_delete">action alternate_stream_delete &mdash; Guarded ADS Delete</option>
+                <option value="mcp">mcp &mdash; Start Policy-Gated stdio MCP Server</option>
+              </select>
+            </div>
+            <div class="cmd-option-group">
+              <label class="cmd-label" for="cli-mode">Target / Offline Mode</label>
+              <select id="cli-mode" class="cmd-select">
+                <option value="offline">--offline (Deterministic Fixture)</option>
+                <option value="csv">--offline --path sample_data.csv</option>
+                <option value="jpg">--offline --path photo.jpg</option>
+                <option value="evidence">--offline --target .\evidence</option>
+              </select>
+            </div>
+            <div class="cmd-option-group">
+              <label class="cmd-label" for="cli-filter">GuapQuery / Dry-Run</label>
+              <select id="cli-filter" class="cmd-select">
+                <option value="none">Default</option>
+                <option value="ext">--filter "size_bytes > 1024"</option>
+                <option value="dry-run">--dry-run (Action Preview)</option>
+              </select>
+            </div>
+            <div class="cmd-option-group">
+              <label class="cmd-label" for="cli-format">Output &amp; Custody</label>
+              <select id="cli-format" class="cmd-select">
+                <option value="json">Structured JSON (--format json)</option>
+                <option value="csv-custody">RFC-4180 CSV + Custody (--custody)</option>
+                <option value="markdown">Markdown Table (--format markdown)</option>
+                <option value="html">Strict-CSP HTML (--format html)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="console-window">
+            <div class="code-header">
+              <span>Generated fs2rust Command</span>
+              <span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="suite-cmd-output" aria-label="Copy generated fs2rust CLI command">Copy</button><span class="copy-tip" role="status"></span></span>
+            </div>
+            <pre class="console-body" id="suite-cmd-output" style="margin: 0; color: #fae8ff;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="section section-alt" id="downloads">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Release v0.1.0 &amp; Packaging</span>
+          <h2 class="section-title">Pre-Compiled Standalone Binaries &amp; Source Build</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            Self-contained executables compiled alongside <code>SHA256SUMS.txt</code>, <code>SBOM-crates.txt</code>, and ready-to-submit <strong>WinGet</strong> &amp; <strong>Homebrew</strong> manifests under <code>packaging/</code>.
+          </p>
+        </div>
+
+        <div class="downloads-grid">
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h3 style="font-size: 1.25rem;">Windows (64-Bit)</h3>
+                <span class="gui-pill sky" style="border-radius: 4px;">MSVC</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Ships <code>fs2rust.exe</code>, <code>fs2rust-win32.exe</code>, <code>fs2rust-iced.exe</code>, and <code>fs2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/fs2rust/releases/latest/download/fs2rust-x86_64-pc-windows-msvc.zip" class="btn btn-accent btn-sm">Download .ZIP &darr;</a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h3 style="font-size: 1.25rem;">Linux (64-Bit)</h3>
+                <span class="gui-pill emerald" style="border-radius: 4px;">GNU</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Native ELF binaries: <code>fs2rust</code> CLI, <code>fs2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>fs2rust-mcp</code>.
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/fs2rust/releases/latest/download/fs2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h3 style="font-size: 1.25rem;">macOS Apple Silicon</h3>
+                <span class="gui-pill accent" style="border-radius: 4px;">ARM64</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1&ndash;M4)</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Native Mach-O ARM64 binaries for Apple Silicon workstations (offline binary parsers, Iced GUI &amp; MCP).
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/fs2rust/releases/latest/download/fs2rust-aarch64-apple-darwin.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h3 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h3>
+                <span class="gui-pill sky" style="border-radius: 4px;">x86_64</span>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
+              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+                Intel Mac Mach-O binaries plus full compilation from source on Rust <code>1.88+</code> (Edition 2024).
+              </p>
+            </div>
+            <a href="https://github.com/adpaolucci/fs2rust/releases/latest/download/fs2rust-x86_64-apple-darwin.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Source Compilation &amp; E2E Verification</h3>
+          <p style="font-size: 0.92rem; margin-bottom: 14px;">Build all 9 crates offline alongside sibling <code>guap-kit</code>, and browse full WinGet/Homebrew manifests inside <code>packaging/</code>.</p>
+          <div class="console-window">
+            <div class="code-header">
+              <span>Cargo Build &amp; E2E Check</span>
+              <span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="pkg-build-code" aria-label="Copy fs2rust Cargo build commands">Copy</button><span class="copy-tip" role="status"></span></span>
+            </div>
+            <pre class="console-body" id="pkg-build-code" style="margin: 0; color: #fae8ff;">git clone https://github.com/adpaolucci/guap-kit.git
+git clone https://github.com/adpaolucci/fs2rust.git &amp;&amp; cd fs2rust
+cargo test --workspace --offline
+cargo build --workspace --release --offline</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author / Ecosystem -->
+    <section class="section" id="author">
+      <div class="container">
+        <div class="author-card">
+          <div style="flex: 1; min-width: 320px;">
+            <span class="section-eyebrow">Systems Architecture</span>
+            <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
+              Part of the <strong>GUAP (General Utilities &amp; Application Protocols)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 360-check / 52-rule <code>guap-e2e</code> harness.
+            </p>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent">fs2rust Repository</a>
+              <a href="https://github.com/adpaolucci/fs2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Project Wiki</a>
+              <a href="https://guap.ca/" data-local-href="../index.html" class="btn btn-secondary">GUAP Ecosystem Hub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: #ffffff; margin-bottom: 12px;">fs2rust<span style="color: #e879f9;">.rs</span></h2>
+          <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.</p>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">Part of the GUAP (General Utilities &amp; Application Protocols) open-source suite</div>
+        </div>
+
+        <div class="footer-col">
+          <h3>GUAP Ecosystem</h3>
+          <ul>
+            <li><a href="https://guap.ca/" data-local-href="../index.html" style="color: #a855f7;">Hub</a></li>
+            <li><a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" style="color: #f97316;">mail2rust</a></li>
+            <li><a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" style="color: #38bdf8;">mail2mail</a></li>
+            <li><a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" style="color: #06b6d4;">chrome2rust</a></li>
+            <li><a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">robocopy2rust</a></li>
+            <li><a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" style="color: #a3e635;">android2rust</a></li>
+            <li><a href="https://forensics2rust.guap.ca/" data-local-href="../forensics2rust/index.html" style="color: #f43f5e;">forensics2rust</a></li>
+            <li><a href="https://winctl2rust.guap.ca/" data-local-href="../winctl2rust/index.html" style="color: #f59e0b;">winctl2rust</a></li>
+            <li><a href="https://net2rust.guap.ca/" data-local-href="../net2rust/index.html" style="color: #818cf8;">net2rust</a></li>
+            <li><a href="https://sys2rust.guap.ca/" data-local-href="../sys2rust/index.html" style="color: #2dd4bf;">sys2rust</a></li>
+            <li><a href="https://fs2rust.guap.ca/" data-local-href="index.html" style="color: #e879f9;">fs2rust</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Git Repositories</h3>
+          <ul>
+            <li><a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/fs2rust</a></li>
+            <li><a href="https://github.com/adpaolucci/fs2rust/wiki" target="_blank" rel="noopener noreferrer">fs2rust Project Wiki</a></li>
+            <li><a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/guap-kit</a></li>
+            <li><a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/guap-e2e</a></li>
+            <li><a href="https://github.com/adpaolucci/guap.ca" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/guap.ca</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Specifications</h3>
+          <ul>
+            <li><span style="color: var(--text-muted);">NTFS $UsnJrnl V2/V3 &amp; ADS</span></li>
+            <li><span style="color: var(--text-muted);">ATA SMART 512B &amp; NVMe Health</span></li>
+            <li><span style="color: var(--text-muted);">EXIF APP1 / IFD0 / GPS &amp; VCF/LDIF</span></li>
+            <li><span style="color: var(--text-muted);">Model Context Protocol 2024-11-05</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 adpaolucci / GUAP Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
+        <div>Hosted globally on pure static Cloudflare Pages.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Accessible tabs + hidden="until-found" beforematch synchronization
+    (function initWorkbenchTabs() {
+      const tablist = document.querySelector('.workbench-nav[role="tablist"]');
+      const container = document.querySelector('.workbench-container');
+      if (!tablist || !container) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
+
+      function selectTab(tab, moveFocus) {
+        tabs.forEach(t => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        const targetId = tab.getAttribute('data-target');
+        panels.forEach(p => {
+          if (p.id === targetId) {
+            p.removeAttribute('hidden');
+            p.setAttribute('tabindex', '0');
+          } else {
+            p.hidden = 'until-found';
+            p.removeAttribute('tabindex');
+          }
+        });
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        if (moveFocus) tab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) {
+            e.preventDefault();
+            selectTab(next, true);
+          }
+        });
+      });
+
+      container.addEventListener('beforematch', (e) => {
+        const matched = e.target.closest('[role="tabpanel"]');
+        if (!matched) return;
+        const owner = tabs.find(t => t.getAttribute('data-target') === matched.id);
+        if (owner) selectTab(owner, false);
+      });
+
+      if (!('onbeforematch' in HTMLElement.prototype)) {
+        panels.forEach(p => { p.removeAttribute('hidden'); });
+      }
+    })();
+
+    // Invoker-command copy button with legacy fallback & VoiceOver deduplication
+    (function initCopyButtons() {
+      const timers = new WeakMap();
+      let lastMessage = '';
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try { return document.execCommand('copy'); }
+        finally {
+          field.remove();
+          if (prev && prev.focus) prev.focus({ preventScroll: true });
+        }
+      }
+
+      function report(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(timers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+        if (tip) tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        if (tip) requestAnimationFrame(() => { tip.textContent = message; });
+        timers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          if (tip) tip.textContent = '';
+        }, 2000));
+      }
+
+      async function copyTarget(button, target) {
+        if (!target) return;
+        const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          report(button, true);
+        } catch {
+          report(button, legacyCopy(text));
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (e) => {
+          if (e.command && e.command.startsWith('--copy')) {
+            copyTarget(e.source, e.target);
+          }
+        }, true);
+      } else {
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented) return;
+          const btn = e.target.closest('button[command^="--copy"]');
+          if (!btn) return;
+          const target = document.getElementById(btn.getAttribute('commandfor'));
+          if (target) copyTarget(btn, target);
+        });
+      }
+    })();
+
+    function updateSuiteCommand() {
+      const domain = document.getElementById('cli-domain').value;
+      const mode = document.getElementById('cli-mode').value;
+      const filter = document.getElementById('cli-filter').value;
+      const format = document.getElementById('cli-format').value;
+      let cmd = '';
+
+        if (domain === 'mcp') {
+          cmd = 'fs2rust mcp';
+        } else if (domain === 'action alternate_stream_delete') {
+          cmd = 'fs2rust --dry-run action alternate_stream_delete --args \'{"file_path":"sample.txt","stream_name":"Zone.Identifier"}\'';
+        } else if (domain === 'data diff') {
+          cmd = 'fs2rust data diff --offline --left left.csv --right right.csv --format ' + (format === 'csv-custody' ? 'csv' : format);
+        } else {
+          let fmt = format === 'csv-custody' ? ' --format csv --export out.csv --custody out.custody.json' : ' --format ' + format;
+          let pathArg = domain === 'data csv' ? ' --path sample_data.csv' : (domain === 'data exif' ? ' --path photo.jpg' : (domain.startsWith('search ') ? ' --target .\\evidence' : ''));
+          let flt = filter === 'ext' ? ' --filter "size_bytes > 1024"' : '';
+          cmd = 'fs2rust --offline' + pathArg + flt + fmt + ' ' + domain;
+        }
+      const out = document.getElementById('suite-cmd-output');
+      if (out) out.innerText = cmd;
+    }
+    document.querySelectorAll('.cmd-select').forEach(el => el.addEventListener('change', updateSuiteCommand));
+    updateSuiteCommand();
+
+    if (window.location.protocol === 'file:') {
+      document.querySelectorAll('a[data-local-href]').forEach(a => {
+        a.setAttribute('href', a.getAttribute('data-local-href'));
+      });
+    }
+
+    (function initUnifiedGuapHeader() {
+      const btn = document.querySelector('.guap-menu-toggle');
+      const drawer = document.getElementById('guapMobileDrawer');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        drawer.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    })();
+  </script>
+  <script defer src="/assets/guap-analytics.js?v=2"></script>
+</body>
+</html>

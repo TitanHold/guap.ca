@@ -1,0 +1,12 @@
+# fs2rust — 24-Tool Pure-Rust Filesystem Search, NTFS/USN/SMART &amp; Structured Data Suite
+
+> 100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.
+
+- **Portal**: https://fs2rust.guap.ca/
+- **Repository**: https://github.com/adpaolucci/fs2rust
+- **Wiki**: https://github.com/adpaolucci/fs2rust/wiki
+- **Workspace**: 9 Rust 2024 crates (Apache-2.0, `guap-kit` powered, `guap-e2e` verified)
+- **Dual GUIs**: `fs2rust-win32` (WinSafe 0.0.29 zero-GPU virtual list) & `fs2rust-iced` (Iced 0.14 `wgpu` + `tiny-skia`)
+- **MCP Server**: `fs2rust-mcp` (`32 (24 RO + 8 Mut)` JSON-RPC 2.0 `2024-11-05` `stdio` tools)
+- **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
+- **Security Contact**: https://guap.ca/.well-known/security.txt

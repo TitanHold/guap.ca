@@ -753,6 +753,20 @@
       border-color: rgba(163, 230, 53, 0.48);
     }
 
+        .guap-eco-pill[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+    .guap-eco-pill.eco-f2r .guap-eco-dot { background: #f43f5e; }
+    .guap-eco-pill.eco-w2r .guap-eco-dot { background: #f59e0b; }
+    .guap-eco-pill.eco-n2r .guap-eco-dot { background: #818cf8; }
+    .guap-eco-pill.eco-s2r .guap-eco-dot { background: #2dd4bf; }
+    .guap-eco-pill.eco-fs2r .guap-eco-dot { background: #e879f9; }
+    .guap-eco-pill.eco-f2r.active { color: #fecdd3; background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); }
+    .guap-eco-pill.eco-w2r.active { color: #fde68a; background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.48); }
+    .guap-eco-pill.eco-n2r.active { color: #e0e7ff; background: rgba(129, 140, 248, 0.16); border-color: rgba(129, 140, 248, 0.48); }
+    .guap-eco-pill.eco-s2r.active { color: #ccfbf1; background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.48); }
+    .guap-eco-pill.eco-fs2r.active { color: #fae8ff; background: rgba(232, 121, 249, 0.16); border-color: rgba(232, 121, 249, 0.48); }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
     .guap-nav-bar {
       background: rgba(10, 15, 25, 0.84);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -947,13 +961,18 @@
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
-        <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
+                <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
           <a href="https://mail2rust.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-m2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
           <a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://forensics2rust.guap.ca/" data-local-href="../forensics2rust/index.html" class="guap-eco-pill eco-f2r"><span class="guap-eco-dot" aria-hidden="true"></span>forensics2rust</a>
+          <a href="https://winctl2rust.guap.ca/" data-local-href="../winctl2rust/index.html" class="guap-eco-pill eco-w2r"><span class="guap-eco-dot" aria-hidden="true"></span>winctl2rust</a>
+          <a href="https://net2rust.guap.ca/" data-local-href="../net2rust/index.html" class="guap-eco-pill eco-n2r"><span class="guap-eco-dot" aria-hidden="true"></span>net2rust</a>
+          <a href="https://sys2rust.guap.ca/" data-local-href="../sys2rust/index.html" class="guap-eco-pill eco-s2r"><span class="guap-eco-dot" aria-hidden="true"></span>sys2rust</a>
+          <a href="https://fs2rust.guap.ca/" data-local-href="../fs2rust/index.html" class="guap-eco-pill eco-fs2r"><span class="guap-eco-dot" aria-hidden="true"></span>fs2rust</a>
         </nav>
       </div>
     </div>
@@ -968,7 +987,7 @@
         <div class="guap-page-links">
           <a href="#leap" class="guap-page-link">The Leap</a>
           <a href="#ms-pst" class="guap-page-link">[MS-PST]</a>
-          <a href="#crates" class="guap-page-link">12 Crates</a>
+          <a href="#crates" class="guap-page-link">13 Crates</a>
           <a href="#innovations" class="guap-page-link">Innovations</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#screenshots" class="guap-page-link">Dual GUIs</a>
@@ -987,7 +1006,7 @@
       <div class="guap-mobile-grid">
         <a href="#leap" class="guap-mobile-link">The Leap</a>
         <a href="#ms-pst" class="guap-mobile-link">[MS-PST]</a>
-        <a href="#crates" class="guap-mobile-link">12 Crates</a>
+        <a href="#crates" class="guap-mobile-link">13 Crates</a>
         <a href="#innovations" class="guap-mobile-link">Innovations</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#screenshots" class="guap-mobile-link">Dual GUIs</a>
@@ -1104,7 +1123,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Modular Architecture</span>
-          <h2 class="section-title">The 12-Crate Cargo Workspace</h2>
+          <h2 class="section-title">The 13-Crate Cargo Workspace</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
             Strictly decoupled Rust 2024 Edition crates ensuring zero circular dependencies and maximum testability.
           </p>
@@ -1144,8 +1163,12 @@
             <p>Pure-Rust direct IMAP client over TLS/SSL with non-destructive <code>BODY.PEEK[]</code> live mailbox ingestion.</p>
           </div>
           <div class="feature-card">
+            <h3>mail2rust-outlook</h3>
+            <p>Pure-Rust Outlook AutoComplete (<code>.NK2</code> / <code>Stream_Autocomplete</code>), <code>.msg</code>/<code>.pst</code> attachments, comms stats, contacts &amp; offline <code>regf</code> Office add-in tools.</p>
+          </div>
+          <div class="feature-card">
             <h3>mail2rust-cli</h3>
-            <p>Unified native CLI tool with subcommands (<code>convert</code>, <code>pst</code>, <code>eml</code>, <code>mbox</code>, <code>search</code>, <code>split</code>, <code>merge</code>, <code>audit</code>, <code>validate-pst</code>, <code>imap</code>, <code>imap-sync</code>, <code>jmap</code>, <code>sniff</code>, <code>pick</code>, <code>gui</code>, <code>mcp</code>).</p>
+            <p>Unified 22-subcommand CLI adding <code>nk2</code>, <code>outlook</code>, <code>office</code>, <code>oauth-login</code>, and <code>app-passwords</code> alongside <code>convert</code>, <code>pst</code>, <code>eml</code>, <code>mbox</code>, <code>imap</code>, <code>imap-sync</code>, <code>jmap</code>, <code>audit</code>, <code>validate-pst</code>, <code>gui</code>, and <code>mcp</code>.</p>
           </div>
           <div class="feature-card">
             <h3>mail2rust-win32</h3>
@@ -1157,7 +1180,7 @@
           </div>
           <div class="feature-card">
             <h3>mail2rust-mcp</h3>
-            <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 6 mailbox sniffing, conversion, PST validation, and audit tools to AI agents.</p>
+            <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 15 tools (6 core mailbox + 6 read-only Outlook/Office + 3 policy-gated `-32003` mutating tools).</p>
           </div>
         </div>
       </div>
@@ -1215,7 +1238,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Expose pure-Rust mailbox sniffing, MS-PST validation, format conversion, forensic auditing, volume splitting, and merging to AI agents over JSON-RPC 2.0 <code>stdio</code>.
+            Expose <strong>15 MCP tools</strong> (6 core mailbox tools + 9 <code>mail2rust-outlook</code> `.NK2`/attachment/Office tools with <code>ReadOnlyOnly</code> <code>-32003</code> mutation gates) over JSON-RPC 2.0 <code>stdio</code>.
           </p>
         </div>
 
@@ -1276,6 +1299,31 @@
                 <td><code>mail2rust_merge</code></td>
                 <td><code>sources: string[], destination, dedup?</code></td>
                 <td>Consolidate multiple disparate mailbox containers into one archive with cross-archive deduplication.</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_nk2_inspect</code></td>
+                <td><code>path, format?</code></td>
+                <td>Inspect Outlook AutoComplete <code>.NK2</code> / <code>Stream_Autocomplete</code> weight/usage records (read-only).</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_outlook_attach</code> / <code>_extract</code></td>
+                <td><code>path, out_dir?</code></td>
+                <td>Enumerate or extract attachments from <code>.msg</code> / <code>.pst</code> containers safely (read-only).</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_outlook_stats</code> / <code>_contacts</code></td>
+                <td><code>path, top?</code></td>
+                <td>Compute sender/recipient communication graphs and extract parsed contact records (read-only).</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_office_addins</code></td>
+                <td><code>hive_path?</code></td>
+                <td>Audit Word/Excel/Outlook Office add-ins via live Registry or offline <code>NTUSER.DAT</code> / <code>SOFTWARE</code> hives.</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_nk2_edit</code> / <code>_attach_strip</code> / <code>_addins_toggle</code></td>
+                <td><code>..., dry_run?, confirm_destructive: bool</code></td>
+                <td>3 policy-gated mutating actions enforcing <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code>) unless explicitly confirmed.</td>
               </tr>
             </tbody>
           </table>
@@ -1594,6 +1642,6 @@ brew test mail2rust</code></pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=1"></script>
+  <script defer src="/assets/guap-analytics.js?v=2"></script>
 </body>
 </html>
