@@ -18,9 +18,6 @@
       --bg: #0a0d14;
       --card-bg: rgba(255, 255, 255, 0.03);
       --border: rgba(255, 255, 255, 0.08);
-      --accent: #6366f1;
-      --cyan: #06b6d4;
-      --rust: #f97316;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
     }
@@ -64,26 +61,28 @@
       -webkit-text-fill-color: transparent;
       margin-bottom: 16px;
       font-family: 'JetBrains Mono', monospace;
+      text-wrap: balance;
     }
     p {
       color: var(--text-muted);
       font-size: 1.15rem;
-      max-width: 540px;
+      max-width: 580px;
       line-height: 1.6;
       margin-bottom: 36px;
+      text-wrap: pretty;
     }
     .actions-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
       width: 100%;
-      max-width: 820px;
+      max-width: 960px;
       margin-bottom: 40px;
     }
     .action-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      padding: 20px 18px;
+      padding: 18px 16px;
       border-radius: 14px;
       text-decoration: none;
       color: var(--text);
@@ -93,7 +92,7 @@
     }
     .action-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.06);
     }
     .action-card.rust:hover { border-color: rgba(249, 115, 22, 0.5); }
@@ -101,8 +100,13 @@
     .action-card.chrome:hover { border-color: rgba(6, 182, 212, 0.5); }
     .action-card.robocopy:hover { border-color: rgba(16, 185, 129, 0.5); }
     .action-card.android:hover { border-color: rgba(132, 204, 22, 0.5); }
+    .action-card.forensics:hover { border-color: rgba(244, 63, 94, 0.5); }
+    .action-card.winctl:hover { border-color: rgba(245, 158, 11, 0.5); }
+    .action-card.net:hover { border-color: rgba(129, 140, 248, 0.5); }
+    .action-card.sys:hover { border-color: rgba(45, 212, 191, 0.5); }
+    .action-card.fs:hover { border-color: rgba(232, 121, 249, 0.5); }
     .card-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -111,7 +115,7 @@
     }
     .card-title {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -126,7 +130,7 @@
 <body>
   <div class="badge">&#9888; ERROR_CODE: PROTOCOL_NOT_FOUND</div>
   <h1>404</h1>
-  <p>The requested route, binary object, or mailbox container does not exist in the <strong>guap.ca</strong> namespace.</p>
+  <p>The requested route, binary object, or container does not exist in the <strong>guap.ca</strong> namespace.</p>
 
   <div class="actions-grid">
     <a href="https://guap.ca/" data-local-href="index.html" class="action-card">
@@ -134,15 +138,15 @@
       <div class="card-title">GUAP.CA Hub <span>&rarr;</span></div>
     </a>
     <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="action-card rust">
-      <div class="card-label">Pure Rust Suite</div>
+      <div class="card-label">MS-PST &amp; Outlook Suite</div>
       <div class="card-title">mail2rust <span>&rarr;</span></div>
     </a>
     <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="action-card python">
-      <div class="card-label">Python Converter</div>
+      <div class="card-label">Python Email Converter</div>
       <div class="card-title">mail2mail <span>&rarr;</span></div>
     </a>
     <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="action-card chrome">
-      <div class="card-label">Chromium Forensics &amp; MCP</div>
+      <div class="card-label">Browser Forensics &amp; MCP</div>
       <div class="card-title">chrome2rust <span>&rarr;</span></div>
     </a>
     <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="action-card robocopy">
@@ -150,8 +154,28 @@
       <div class="card-title">robocopy2rust <span>&rarr;</span></div>
     </a>
     <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="action-card android">
-      <div class="card-label">ADB, Fastboot &amp; Forensics</div>
+      <div class="card-label">ADB, Fastboot &amp; WPD/MTP</div>
       <div class="card-title">android2rust <span>&rarr;</span></div>
+    </a>
+    <a href="https://forensics2rust.guap.ca/" data-local-href="forensics2rust/index.html" class="action-card forensics">
+      <div class="card-label">45-Tool Read-Only DFIR</div>
+      <div class="card-title">forensics2rust <span>&rarr;</span></div>
+    </a>
+    <a href="https://winctl2rust.guap.ca/" data-local-href="winctl2rust/index.html" class="action-card winctl">
+      <div class="card-label">WinCtl, Audio &amp; EDID</div>
+      <div class="card-title">winctl2rust <span>&rarr;</span></div>
+    </a>
+    <a href="https://net2rust.guap.ca/" data-local-href="net2rust/index.html" class="action-card net">
+      <div class="card-label">Network, PCAP &amp; Radio</div>
+      <div class="card-title">net2rust <span>&rarr;</span></div>
+    </a>
+    <a href="https://sys2rust.guap.ca/" data-local-href="sys2rust/index.html" class="action-card sys">
+      <div class="card-label">Process, Firmware &amp; PE</div>
+      <div class="card-title">sys2rust <span>&rarr;</span></div>
+    </a>
+    <a href="https://fs2rust.guap.ca/" data-local-href="fs2rust/index.html" class="action-card fs">
+      <div class="card-label">Search, NTFS/USN &amp; Data</div>
+      <div class="card-title">fs2rust <span>&rarr;</span></div>
     </a>
   </div>
 
@@ -163,6 +187,6 @@
       });
     }
   </script>
-  <script defer src="/assets/guap-analytics.js?v=1"></script>
+  <script defer src="/assets/guap-analytics.js?v=2"></script>
 </body>
 </html>

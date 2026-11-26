@@ -984,6 +984,20 @@
       border-color: rgba(163, 230, 53, 0.48);
     }
 
+        .guap-eco-pill[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+    .guap-eco-pill.eco-f2r .guap-eco-dot { background: #f43f5e; }
+    .guap-eco-pill.eco-w2r .guap-eco-dot { background: #f59e0b; }
+    .guap-eco-pill.eco-n2r .guap-eco-dot { background: #818cf8; }
+    .guap-eco-pill.eco-s2r .guap-eco-dot { background: #2dd4bf; }
+    .guap-eco-pill.eco-fs2r .guap-eco-dot { background: #e879f9; }
+    .guap-eco-pill.eco-f2r.active { color: #fecdd3; background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); }
+    .guap-eco-pill.eco-w2r.active { color: #fde68a; background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.48); }
+    .guap-eco-pill.eco-n2r.active { color: #e0e7ff; background: rgba(129, 140, 248, 0.16); border-color: rgba(129, 140, 248, 0.48); }
+    .guap-eco-pill.eco-s2r.active { color: #ccfbf1; background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.48); }
+    .guap-eco-pill.eco-fs2r.active { color: #fae8ff; background: rgba(232, 121, 249, 0.16); border-color: rgba(232, 121, 249, 0.48); }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
     .guap-nav-bar {
       background: rgba(10, 15, 25, 0.84);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1180,13 +1194,18 @@
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
           <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
         </a>
-        <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
+                <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
           <a href="https://mail2rust.guap.ca/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://mail2mail.guap.ca/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://chrome2rust.guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-c2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
           <a href="https://robocopy2rust.guap.ca/" data-local-href="../robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
           <a href="https://android2rust.guap.ca/" data-local-href="../android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://forensics2rust.guap.ca/" data-local-href="../forensics2rust/index.html" class="guap-eco-pill eco-f2r"><span class="guap-eco-dot" aria-hidden="true"></span>forensics2rust</a>
+          <a href="https://winctl2rust.guap.ca/" data-local-href="../winctl2rust/index.html" class="guap-eco-pill eco-w2r"><span class="guap-eco-dot" aria-hidden="true"></span>winctl2rust</a>
+          <a href="https://net2rust.guap.ca/" data-local-href="../net2rust/index.html" class="guap-eco-pill eco-n2r"><span class="guap-eco-dot" aria-hidden="true"></span>net2rust</a>
+          <a href="https://sys2rust.guap.ca/" data-local-href="../sys2rust/index.html" class="guap-eco-pill eco-s2r"><span class="guap-eco-dot" aria-hidden="true"></span>sys2rust</a>
+          <a href="https://fs2rust.guap.ca/" data-local-href="../fs2rust/index.html" class="guap-eco-pill eco-fs2r"><span class="guap-eco-dot" aria-hidden="true"></span>fs2rust</a>
         </nav>
       </div>
     </div>
@@ -1236,7 +1255,7 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          v0.2.2 &bull; High-Fidelity Chromium Forensics &amp; stdio MCP Engine &bull; Zero Electron / WebView
+          v0.2.2 &bull; High-Fidelity Chromium Forensics &amp; 29-Tool stdio MCP Engine &bull; Multi-Browser &amp; Zero Electron / WebView
         </div>
 
         <h1 class="hero-title">
@@ -1274,7 +1293,7 @@
           </div>
           <div class="metric-card">
             <div class="metric-val" style="color: var(--accent-purple);">stdio MCP</div>
-            <div class="metric-lbl">8 JSON-RPC Tools for AI Agents</div>
+            <div class="metric-lbl">29 Read-Only JSON-RPC Tools</div>
           </div>
         </div>
       </div>
@@ -1423,7 +1442,7 @@
               <tr>
                 <th style="width: 25%;">Capability / Metric</th>
                 <th style="width: 40%; color: var(--chrome-cyan);">chrome2rust (Pure Rust 1.88+)</th>
-                <th style="width: 35%; color: var(--text-muted);">Legacy Tools (NirSoft / Hindsight)</th>
+                <th style="width: 35%; color: var(--text-muted);">Legacy Cache Viewers / Hindsight</th>
               </tr>
             </thead>
             <tbody>
@@ -1454,7 +1473,7 @@
               </tr>
               <tr>
                 <td><strong>AI Agent Integration</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Native stdio Model Context Protocol (MCP)</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Native 29-tool stdio Model Context Protocol (MCP)</strong></td>
                 <td>None; requires external scripts or manual file parsing</td>
               </tr>
               <tr>
@@ -1767,7 +1786,7 @@
               <span class="crate-badge">AI Bridge</span>
             </div>
             <p class="crate-desc">
-              Standard JSON-RPC 2.0 stdio Model Context Protocol (MCP) server providing 8 structured forensic tools for Claude Desktop and agentic systems.
+              Standard JSON-RPC 2.0 stdio Model Context Protocol (MCP) server exposing 29 read-only tools (8 core Chromium + 21 Firefox, Opera, Safari, unified multi-browser &amp; media-carving providers).
             </p>
             <div class="crate-tags">
               <span class="crate-tag">stdio</span>
@@ -1782,7 +1801,7 @@
               <span class="crate-badge">CLI Suite</span>
             </div>
             <p class="crate-desc">
-              Unified command-line interface with subcommands: profiles, sniff, cache, analyze, report, custody, pick, gui, and mcp.
+              Unified 15-subcommand CLI: profiles, sniff, cache, analyze, report, custody, pick, fx, opera, safari, unified, search-queries, carve, gui, and mcp.
             </p>
             <div class="crate-tags">
               <span class="crate-tag">clap 4.6</span>
@@ -1830,7 +1849,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Integration</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Empowering AI agents (Claude Desktop, Google Antigravity) with structured, read-only browser forensic tools over JSON-RPC 2.0 stdio.
+            Empowering AI agents (Claude Desktop, Google Antigravity) with 29 read-only browser forensic, multi-browser (Firefox/Opera/Safari), and media-carving tools over JSON-RPC 2.0 stdio (plus guap-export CSV/Merkle custody).
           </p>
         </div>
 
@@ -1910,6 +1929,17 @@
             </tbody>
           </table>
         </div>
+        <details style="margin-top: 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px 22px;">
+          <summary style="cursor: pointer; font-weight: 700; color: var(--chrome-cyan);">+ 21 Multi-Browser (Firefox, Opera, Safari), Unified Aggregator &amp; Media-Carving MCP Tools (all <code>readOnlyHint: true</code>)</summary>
+          <p style="margin: 12px 0; font-size: 0.92rem; color: var(--text-secondary);">
+            Powered by <code>guap-kit</code> (<code>guap-table</code> &amp; <code>guap-export</code> CWE-1236/Merkle custody):
+          </p>
+          <ul style="list-style: disc; margin-left: 20px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75;">
+            <li><strong>Firefox (8 tools):</strong> <code>chrome2rust_fx_cache</code>, <code>chrome2rust_fx_history</code>, <code>chrome2rust_fx_cookies</code>, <code>chrome2rust_fx_bookmarks</code>, <code>chrome2rust_fx_downloads</code>, <code>chrome2rust_fx_formhistory</code>, <code>chrome2rust_fx_addons</code>, <code>chrome2rust_fx_sessions</code> (<code>mozlz4</code>)</li>
+            <li><strong>Opera &amp; Safari (5 tools):</strong> <code>chrome2rust_opera_cache</code> (Blink + <code>dcache4.url</code>), <code>chrome2rust_opera_history</code>, <code>chrome2rust_safari_cache</code> (<code>Cache.db</code>), <code>chrome2rust_safari_history</code>, <code>chrome2rust_safari_bookmarks</code> (<code>Bookmarks.plist</code>)</li>
+            <li><strong>Unified &amp; Media Carving (8 tools):</strong> <code>chrome2rust_unified_history</code>, <code>chrome2rust_unified_downloads</code>, <code>chrome2rust_unified_addons</code>, <code>chrome2rust_unified_bookmarks</code>, <code>chrome2rust_unified_autofill</code>, <code>chrome2rust_search_queries</code>, <code>chrome2rust_carve_images</code> (EXIF/GPS), <code>chrome2rust_carve_video</code> (MP4/M4S/WebM/HLS)</li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -1933,6 +1963,9 @@
                 <option value="analyze">analyze &mdash; User Data Forensics &amp; Snapshots</option>
                 <option value="report">report &mdash; Generate Air-Gapped Bundles</option>
                 <option value="custody">custody &mdash; SHA-256 Merkle Audit Trail</option>
+                <option value="fx">fx history &mdash; Firefox SQLite / mozlz4</option>
+                <option value="unified">unified history &mdash; Cross-Browser Aggregator</option>
+                <option value="carve">carve images &mdash; Cached EXIF &amp; Media Carving</option>
                 <option value="mcp">mcp &mdash; Start Model Context Protocol Server</option>
                 <option value="gui">gui &mdash; Launch Dual Win32 / Iced GUI Console</option>
               </select>
@@ -2245,6 +2278,12 @@ brew test chrome2rust</pre>
           ? ' --decrypt'
           : (flags === 'custody' ? ' --audit-manifest ./audit_manifest.csv' : '');
         cmd = 'chrome2rust report "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --format ' + rptFmt + ' --output ' + rptOut + rptFlag;
+      } else if (task === 'fx') {
+        cmd = 'chrome2rust fx history "./places.sqlite" --format ' + format;
+      } else if (task === 'unified') {
+        cmd = 'chrome2rust unified history "./places.sqlite" --format csv --output ./unified.csv --custody-manifest ./custody.json';
+      } else if (task === 'carve') {
+        cmd = 'chrome2rust carve images "./Cache_Data" --format ' + format;
       } else if (task === 'custody') {
         cmd = 'chrome2rust custody "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --output-manifest ./audit_manifest.csv' + (format === 'json' ? ' --json' : '');
       } else if (task === 'mcp') {
@@ -2277,6 +2316,6 @@ brew test chrome2rust</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=1"></script>
+  <script defer src="/assets/guap-analytics.js?v=2"></script>
 </body>
 </html>

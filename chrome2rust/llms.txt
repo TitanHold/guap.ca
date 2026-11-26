@@ -1,9 +1,10 @@
-# chrome2rust — Pure-Rust Chrome Forensics & MCP Server
+# chrome2rust — Pure-Rust Browser Forensics & 29-Tool MCP Server
 
-> High-fidelity Pure-Rust Google Chrome cache inspector and User Data forensic suite (`v0.2.2`, Apache-2.0).
+> High-fidelity Pure-Rust Chromium, Firefox, Opera & Safari cache/User Data forensic suite (`v0.2.2`, 8 crates, Apache-2.0).
 
 - **Portal**: https://chrome2rust.guap.ca/
 - **Repository**: https://github.com/adpaolucci/chrome2rust
-- **Highlights**: Dual Chromium Simple Cache & Blockfile Cache parser with Brotli/Gzip decompression and magic-byte MIME detection; non-destructive read-only SQLite + WAL/SHM & LevelDB (`History`, `Cookies`, `Downloads`, `Login Data`, `Bookmarks`, `Local Storage`, `Sessions`) forensics; SHA-256 Merkle chain-of-custody HTML/JSON/CSV reports; Win32/Iced GUIs; and 8-tool `stdio` MCP server.
+- **Wiki**: https://github.com/adpaolucci/chrome2rust/wiki
+- **Highlights**: 15 CLI subcommands (`profiles`, `sniff`, `cache`, `analyze`, `report`, `custody`, `pick`, `fx`, `opera`, `safari`, `unified`, `search-queries`, `carve`, `gui`, `mcp`); Simple/Blockfile/cache2/dcache4/Cache.db parsers; read-only WAL/SHM SQLite, LevelDB & `mozlz4`/`bplist` forensics; EXIF/GPS & video carving; `guap-export` CWE-1236 CSV & SHA-256 Merkle custody; Win32/Iced GUIs; and 29 read-only `stdio` MCP tools.
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

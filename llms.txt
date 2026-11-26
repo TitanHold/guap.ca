@@ -1,34 +1,34 @@
 # GUAP.CA — General Utilities & Application Protocols
 
-> Open-source systems software collection by Andrew D. Paolucci (`@adpaolucci`) focused on high-performance Rust & Python binary container parsers, zero-data-loss migration pipelines, forensic data processing, zero-GPU native Win32 (WinSafe) & Iced 0.14 desktop GUIs, and Model Context Protocol (MCP) servers.
+> Open-source systems software ecosystem by Andrew D. Paolucci (`@adpaolucci`) spanning **10 application portals** (**326 MCP tools**) plus **`guap-kit`** and **`guap-e2e`**: pure-Rust binary container parsers, zero-data-loss migration pipelines, read-only Windows/browser/Android DFIR workstations, network/process/filesystem diagnostics, zero-GPU native Win32 (`winsafe`) & Iced `0.14` dual GUIs, and Model Context Protocol (MCP `2024-11-05`) servers.
 
-## Dedicated Application Portals & Repositories
+## Dedicated Application Portals (10)
 
-- [mail2rust](https://mail2rust.guap.ca/): Pure-Rust `[MS-PST]` container engine and email migration suite (v3.5.0, Apache-2.0) supporting Google Takeout (`.zip`), MBOX, EML, Maildir, and Outlook PST/OST containers with 1,500–5,000 msgs/sec throughput, zero Outlook dependency, thread-clustered auto-splitting, Bates stamping, Merkle root digests, Win32/Iced GUIs, and 6-tool stdio MCP server.
-  - Repository: https://github.com/adpaolucci/mail2rust
-  - Wiki: https://github.com/adpaolucci/mail2rust/wiki
-  - AI Summary: https://mail2rust.guap.ca/llms.txt
-  - Sitemap: https://mail2rust.guap.ca/sitemap.xml
-- [mail2mail](https://mail2mail.guap.ca/): Python 3.9+ universal offline email and mailbox converter (v2.3.0, MIT) supporting MBOX, EML, PST, MSG, OLM, JMAP, and Google Takeout with native OS file pickers, deterministic SHA-256 CSV audit manifests, and MCP server.
-  - Repository: https://github.com/adpaolucci/mail2mail
-  - Wiki: https://github.com/adpaolucci/mail2mail/wiki
-  - AI Summary: https://mail2mail.guap.ca/llms.txt
-  - Sitemap: https://mail2mail.guap.ca/sitemap.xml
-- [chrome2rust](https://chrome2rust.guap.ca/): Pure-Rust Chromium cache inspector and User Data forensic suite (v0.2.2, Apache-2.0) supporting Simple/Blockfile cache decoding, read-only SQLite WAL/SHM & LevelDB snapshots, Merkle chain-of-custody reports, Win32/Iced GUIs, and 8-tool stdio MCP server.
-  - Repository: https://github.com/adpaolucci/chrome2rust
-  - Wiki: https://github.com/adpaolucci/chrome2rust/wiki
-  - AI Summary: https://chrome2rust.guap.ca/llms.txt
-  - Sitemap: https://chrome2rust.guap.ca/sitemap.xml
-- [robocopy2rust](https://robocopy2rust.guap.ca/): Pure-Rust native Win32 (WinSafe) and Iced 0.14 Robocopy GUI, bidirectional `.rcj`/CLI parser, exit-code bitmask decoder, live telemetry runner, offline audit reports, and 9-tool stdio MCP server (v0.1.0, Apache-2.0).
-  - Repository: https://github.com/adpaolucci/robocopy2rust
-  - Wiki: https://github.com/adpaolucci/robocopy2rust/wiki
-  - AI Summary: https://robocopy2rust.guap.ca/llms.txt
-  - Sitemap: https://robocopy2rust.guap.ca/sitemap.xml
-- [android2rust](https://android2rust.guap.ca/): Pure-Rust native Win32 (WinSafe) and Iced 0.14 ADB/Fastboot GUI, offline APK/`.ab`/SQLite/ABX forensics engine, `.a2r` job orchestrator, air-gapped audit reports, and 10-tool stdio MCP server (v0.1.0, Apache-2.0).
-  - Repository: https://github.com/adpaolucci/android2rust
-  - Wiki: https://github.com/adpaolucci/android2rust/wiki
-  - AI Summary: https://android2rust.guap.ca/llms.txt
-  - Sitemap: https://android2rust.guap.ca/sitemap.xml
+- [mail2rust](https://mail2rust.guap.ca/): Pure-Rust `[MS-PST]` container engine, Outlook `.NK2`/`.msg`/Office add-in suite (`mail2rust-outlook`), IMAP/JMAP sync, OAuth2 diagnostics, thread-clustered splitting, Bates/Merkle audits, Dual GUIs, and 15-tool stdio MCP server (`v3.5.0`, 13 crates, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/mail2rust | Wiki: https://github.com/adpaolucci/mail2rust/wiki | Sitemap: https://mail2rust.guap.ca/sitemap.xml
+- [mail2mail](https://mail2mail.guap.ca/): Python 3.9+ universal offline email and mailbox converter supporting MBOX, EML, PST, MSG, OLM, JMAP (RFC 8620/8621), native OS pickers, SHA-256 CSV manifests, and 5-tool MCP server (`v2.3.0`, MIT).
+  - Repo: https://github.com/adpaolucci/mail2mail | Wiki: https://github.com/adpaolucci/mail2mail/wiki | Sitemap: https://mail2mail.guap.ca/sitemap.xml
+- [chrome2rust](https://chrome2rust.guap.ca/): Pure-Rust multi-browser (Chromium Simple/Blockfile, Firefox, Opera, Safari) cache/DB inspector, EXIF/video media carving, WAL/SHM read-only snapshots, Merkle custody reports, Dual GUIs, and 29-tool read-only stdio MCP server (`v0.2.2`, 8 crates, 15 CLI subcommands, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/chrome2rust | Wiki: https://github.com/adpaolucci/chrome2rust/wiki | Sitemap: https://chrome2rust.guap.ca/sitemap.xml
+- [robocopy2rust](https://robocopy2rust.guap.ca/): Pure-Rust native Win32 & Iced 0.14 Robocopy GUI, bidirectional `.rcj`/CLI parser, `/L` dry-run guardrails, exit-code decoder (`0..=16`), and 9-tool stdio MCP server (`v0.1.0`, 7 crates, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/robocopy2rust | Wiki: https://github.com/adpaolucci/robocopy2rust/wiki | Sitemap: https://robocopy2rust.guap.ca/sitemap.xml
+- [android2rust](https://android2rust.guap.ca/): Pure-Rust Win32 & Iced 0.14 ADB/Fastboot GUI, offline `.apk`/`.ab`/`ABX`/`bugreport`/SQLite forensics workstation, `android2rust-wpd` WPD/MTP file search, and 13-tool stdio MCP server (`v0.1.0`, 8 crates, 14 CLI subcommands, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/android2rust | Wiki: https://github.com/adpaolucci/android2rust/wiki | Sitemap: https://android2rust.guap.ca/sitemap.xml
+- [forensics2rust](https://forensics2rust.guap.ca/): Pure-Rust, strictly read-only 45-tool Windows DFIR suite covering EVTX `[MS-EVEN6]` BinXML (14), `regf`/`hbin` hives & Kernel-Registry ETW (6), ESE `SRUDB.dat` (4), Prefetch/JumpLists/ShellBags/UserAssist/USB/VSS artifacts (14), `MDMP`/WER crash dumps (3), and Defender/Update/WSC posture (4), plus Dual GUIs and 45 read-only MCP tools (`v0.1.0`, 12 crates, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/forensics2rust | Wiki: https://github.com/adpaolucci/forensics2rust/wiki | Sitemap: https://forensics2rust.guap.ca/sitemap.xml
+- [winctl2rust](https://winctl2rust.guap.ca/): Pure-Rust 22-tool non-hooking Windows control suite across `cmd` scripting/spawn/atnow (4), CoreAudio/PropertyStore/WM_INPUT (4), CCD/DDC-CI/VESA EDID displays (4), and HWND/clipboard/hotkey/OpenType-font/webcam desktop tools (10), with Dual GUIs and 40 policy-gated MCP endpoints (`24` read-only + `16` mutating, `-32003` default gate) (`v0.1.0`, 10 crates, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/winctl2rust | Wiki: https://github.com/adpaolucci/winctl2rust/wiki | Sitemap: https://winctl2rust.guap.ca/sitemap.xml
+- [net2rust](https://net2rust.guap.ca/): Pure-Rust 55-tool credential-free network diagnostics & zero-driver NDIS ETW/PCAP suite covering sockets/routes (13), capture (11), LAN/SMB discovery (11), WHOIS/RDAP/GeoIP OSINT (10), and redacted Wi-Fi/BLE radio telemetry (10), with Dual GUIs and 68 policy-gated MCP endpoints (`55` read-only + `13` mutating) (`v0.1.0`, 11 crates, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/net2rust | Wiki: https://github.com/adpaolucci/net2rust/wiki | Sitemap: https://net2rust.guap.ca/sitemap.xml
+- [sys2rust](https://sys2rust.guap.ca/): Pure-Rust 48-tool systems suite covering processes/handles/ETW (13), SCM/drivers/SMBIOS/ACPI firmware (10), startup/Appx/ShellEx/privacy desktop audit (19), and `#![forbid(unsafe_code)]` PE32/PE32+/ECMA-335 `.NET` binaries (6), with Dual GUIs and 70 policy-gated MCP endpoints (`48` read-only + `22` mutating) (`v0.1.0`, 10 crates, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/sys2rust | Wiki: https://github.com/adpaolucci/sys2rust/wiki | Sitemap: https://sys2rust.guap.ca/sitemap.xml
+- [fs2rust](https://fs2rust.guap.ca/): Pure-Rust 24-tool storage & structured data suite covering search/5-algo single-pass hashing/`SHLLINK`/MACB timestamps (6), NTFS `$UsnJrnl` V2/V3/ADS/ATA+NVMe SMART telemetry (11), and CSV/diff/query/EXIF-GPS/HTML2Text/vCard-LDIF data tools (7), with Dual GUIs and 32 policy-gated MCP endpoints (`24` read-only + `8` mutating) (`v0.1.0`, 9 crates, Apache-2.0).
+  - Repo: https://github.com/adpaolucci/fs2rust | Wiki: https://github.com/adpaolucci/fs2rust/wiki | Sitemap: https://fs2rust.guap.ca/sitemap.xml
+
+## Shared Infrastructure & Verification
+
+- **guap-kit** (`5` crates, Apache-2.0): Shared `TableProvider` + `GuapQuery` engine (`guap-table`), 7-format CWE-1236-safe exporter + SHA-256/512 Merkle `CustodyManifest` (`guap-export`), reusable virtual Win32 `LVS_OWNERDATA` & Iced `0.14` grids (`guap-gui-win32`, `guap-gui-iced`), and `PolicyMode`-gated JSON-RPC `2024-11-05` server (`guap-mcp`). Repo: https://github.com/adpaolucci/guap-kit | Wiki: https://github.com/adpaolucci/guap-kit/wiki
+- **guap-e2e** (`4` crates, Apache-2.0): Cross-workspace verification harness materializing **79 synthetic binary fixtures** (`65` positive + `14` corrupt), running **360 opaque-box checks** across Tiers 1–4, and enforcing **52 R4 clean-room compliance rules** (`0` violations). Repo: https://github.com/adpaolucci/guap-e2e | Wiki: https://github.com/adpaolucci/guap-e2e/wiki
 
 ## Discovery, Author & Security
 

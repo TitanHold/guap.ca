@@ -2,26 +2,46 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://guap.ca/sitemap-hub.xml</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://mail2rust.guap.ca/sitemap.xml</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://mail2mail.guap.ca/sitemap.xml</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://chrome2rust.guap.ca/sitemap.xml</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://robocopy2rust.guap.ca/sitemap.xml</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://android2rust.guap.ca/sitemap.xml</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://forensics2rust.guap.ca/sitemap.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://winctl2rust.guap.ca/sitemap.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://net2rust.guap.ca/sitemap.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://sys2rust.guap.ca/sitemap.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://fs2rust.guap.ca/sitemap.xml</loc>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
 </sitemapindex>
