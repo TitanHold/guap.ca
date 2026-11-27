@@ -2,7 +2,7 @@
 
 > Blazing-fast zero-copy Pure-Rust `[MS-PST]` container engine, Outlook `.NK2`/`.msg` forensics & email migration suite (`v3.5.0`, 13 crates, Apache-2.0).
 
-- **Portal**: https://mail2rust.guap.ca/
+- **Portal**: https://guap.ca/mail2rust/
 - **Repository**: https://github.com/adpaolucci/mail2rust
 - **Wiki**: https://github.com/adpaolucci/mail2rust/wiki
 - **Highlights**: 1,500–5,000 msgs/sec throughput, zero Outlook/MAPI dependency, 22 CLI subcommands, conversation thread auto-splitter, eDiscovery Bates stamping & Merkle root digests, IMAP/TLS & JMAP sync, OAuth2 diagnostics, Outlook `.NK2`/attachment/Office add-in tools (`mail2rust-outlook`), dual Win32/Iced GUIs, and 15-tool `stdio` MCP server (`-32003` mutation gates).

@@ -2,7 +2,7 @@
 
 > High-fidelity Pure-Rust Chromium, Firefox, Opera & Safari cache/User Data forensic suite (`v0.2.2`, 8 crates, Apache-2.0).
 
-- **Portal**: https://chrome2rust.guap.ca/
+- **Portal**: https://guap.ca/chrome2rust/
 - **Repository**: https://github.com/adpaolucci/chrome2rust
 - **Wiki**: https://github.com/adpaolucci/chrome2rust/wiki
 - **Highlights**: 15 CLI subcommands (`profiles`, `sniff`, `cache`, `analyze`, `report`, `custody`, `pick`, `fx`, `opera`, `safari`, `unified`, `search-queries`, `carve`, `gui`, `mcp`); Simple/Blockfile/cache2/dcache4/Cache.db parsers; read-only WAL/SHM SQLite, LevelDB & `mozlz4`/`bplist` forensics; EXIF/GPS & video carving; `guap-export` CWE-1236 CSV & SHA-256 Merkle custody; Win32/Iced GUIs; and 29 read-only `stdio` MCP tools.

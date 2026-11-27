@@ -1,7 +1,7 @@
 {
-  "name": "GUAP.CA — General Utilities & Application Protocols",
+  "name": "GUAP.CA — Generalized Utility & Administration Platform",
   "short_name": "GUAP.CA",
-  "description": "Open-source Rust & Python systems utilities for email migration, browser forensics, Robocopy orchestration, and Android tooling.",
+  "description": "Zero-bloat pure-Rust & Python systems suites (326 MCP tools, dual Win32/Iced GUIs) unified with a self-contained offline AI administration appliance.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0d14",

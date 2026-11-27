@@ -1,34 +1,43 @@
-# G.U.A.P. — General Utilities & Application Protocols
-### Open-Source Systems Software Showcase (`@adpaolucci`)
+# G.U.A.P. — Generalized Utility & Administration Platform
+### Zero-Bloat Pure-Rust Systems Utilities & Offline AI Administration (`@adpaolucci`)
 
-> Official public web hub and deep-dive technical documentation for **mail2rust**, **mail2mail**, **chrome2rust**, **robocopy2rust**, **android2rust**, **forensics2rust**, **winctl2rust**, **net2rust**, **sys2rust**, and **fs2rust**, powered by **guap-kit** and verified by **guap-e2e**.
+> Official public web hub and deep-dive technical documentation for **mail2rust**, **mail2mail**, **chrome2rust**, **robocopy2rust**, **android2rust**, **forensics2rust**, **winctl2rust**, **net2rust**, **sys2rust**, and **fs2rust** — powered by **guap-kit**, verified by **guap-e2e**, and unified by the upcoming **`guap`** single-machine offline AI administration appliance (`v0.1` architecture preview).
 
 ---
 
-## Live URLs & Pure Static Routing Architecture
+## Live URLs & Pure Static Path-Based Architecture
 
-This repository powers the entire **guap.ca** web ecosystem hosted strictly on **pure static Cloudflare Pages** (zero Cloudflare Workers, zero serverless compute, zero billing risk). Subdomain root routing (`https://<project>.guap.ca/` → `/<project>/`) runs natively at the Cloudflare CDN edge via **URL Rewrite Transform Rules** (`http_request_transform`) paired with **301 Single Redirect** canonical consolidation rules, `_redirects` short-route aliases, and a client-side `<head>` fallback in `index.html`.
+This repository powers the entire **guap.ca** platform hosted strictly on **pure static Cloudflare Pages** (zero Cloudflare Workers, zero serverless compute, zero billing risk). Canonical URLs live under `https://guap.ca/<suite>/` on a single origin for instant HTTP/3 navigation and consolidated SEO, while legacy `https://<suite>.guap.ca/*` subdomains remain active as **stateless 301 Single Redirect** edge forwards (`http_request_dynamic_redirect`) alongside `_redirects` short aliases.
 
-| Domain / URL | Purpose | Canonical File Served |
+| Canonical URL | Purpose | File Served |
 |---|---|---|
-| **[guap.ca](https://guap.ca/)** | Main Portfolio Hub & Shared Infrastructure (`guap-kit`, `guap-e2e`) | `index.html` |
-| **[mail2rust.guap.ca](https://mail2rust.guap.ca/)** | Pure-Rust `[MS-PST]` Engine, `.NK2`/Office Add-ins, Dual GUIs & 15-Tool MCP | `mail2rust/index.html` |
-| **[mail2mail.guap.ca](https://mail2mail.guap.ca/)** | Python Email, JMAP, Native Picker & Forensic Migration Suite + 5-Tool MCP | `mail2mail/index.html` |
-| **[chrome2rust.guap.ca](https://chrome2rust.guap.ca/)** | Multi-Browser Cache/DB Inspector, EXIF/Video Carving, Dual GUIs & 29-Tool MCP | `chrome2rust/index.html` |
-| **[robocopy2rust.guap.ca](https://robocopy2rust.guap.ca/)** | Native Win32 (`WinSafe`) & Iced `0.14` GUI + 9-Tool MCP for Robocopy | `robocopy2rust/index.html` |
-| **[android2rust.guap.ca](https://android2rust.guap.ca/)** | ADB/Fastboot GUI, Offline APK/`.ab`/ABX Forensics, WPD/MTP Search & 13-Tool MCP | `android2rust/index.html` |
-| **[forensics2rust.guap.ca](https://forensics2rust.guap.ca/)** | 45-Tool Strictly Read-Only Windows DFIR Suite (EVTX, `regf`, ESE, Artifacts, MDMP) | `forensics2rust/index.html` |
-| **[winctl2rust.guap.ca](https://winctl2rust.guap.ca/)** | 22-Tool Non-Hooking Windows Control, CoreAudio, DDC/CI & VESA EDID Suite + 40-Tool MCP | `winctl2rust/index.html` |
-| **[net2rust.guap.ca](https://net2rust.guap.ca/)** | 55-Tool Socket/NDIS-ETW Capture/LAN/OSINT/Wi-Fi-BLE Suite + 68-Tool MCP | `net2rust/index.html` |
-| **[sys2rust.guap.ca](https://sys2rust.guap.ca/)** | 48-Tool Process/Firmware/Shell/PE32+/`.NET` Suite + 70-Tool MCP | `sys2rust/index.html` |
-| **[fs2rust.guap.ca](https://fs2rust.guap.ca/)** | 24-Tool Search/Multi-Hash/NTFS-`$UsnJrnl`-SMART/EXIF-Data Suite + 32-Tool MCP | `fs2rust/index.html` |
+| **[guap.ca](https://guap.ca/)** | Main Platform Hub, `guap` Offline AI Appliance (`v0.1` Preview) & Shared Infrastructure (`guap-kit`, `guap-e2e`) | `index.html` |
+| **[guap.ca/mail2rust/](https://guap.ca/mail2rust/)** | Pure-Rust `[MS-PST]` Engine, `.NK2`/Office Add-ins, Dual GUIs & 15-Tool MCP | `mail2rust/index.html` |
+| **[guap.ca/mail2mail/](https://guap.ca/mail2mail/)** | Python Email, JMAP, Native Picker & Forensic Migration Suite + 5-Tool MCP | `mail2mail/index.html` |
+| **[guap.ca/chrome2rust/](https://guap.ca/chrome2rust/)** | Multi-Browser Cache/DB Inspector, EXIF/Video Carving, Dual GUIs & 29-Tool MCP | `chrome2rust/index.html` |
+| **[guap.ca/robocopy2rust/](https://guap.ca/robocopy2rust/)** | Native Win32 (`WinSafe`) & Iced `0.14` GUI + 9-Tool MCP for Robocopy | `robocopy2rust/index.html` |
+| **[guap.ca/android2rust/](https://guap.ca/android2rust/)** | ADB/Fastboot GUI, Offline APK/`.ab`/ABX Forensics, WPD/MTP Search & 13-Tool MCP | `android2rust/index.html` |
+| **[guap.ca/forensics2rust/](https://guap.ca/forensics2rust/)** | 45-Tool Strictly Read-Only Windows DFIR Suite (EVTX, `regf`, ESE, Artifacts, MDMP) | `forensics2rust/index.html` |
+| **[guap.ca/winctl2rust/](https://guap.ca/winctl2rust/)** | 22-Tool Non-Hooking Windows Control, CoreAudio, DDC/CI & VESA EDID Suite + 40-Tool MCP | `winctl2rust/index.html` |
+| **[guap.ca/net2rust/](https://guap.ca/net2rust/)** | 55-Tool Socket/NDIS-ETW Capture/LAN/OSINT/Wi-Fi-BLE Suite + 68-Tool MCP | `net2rust/index.html` |
+| **[guap.ca/sys2rust/](https://guap.ca/sys2rust/)** | 48-Tool Process/Firmware/Shell/PE32+/`.NET` Suite + 70-Tool MCP | `sys2rust/index.html` |
+| **[guap.ca/fs2rust/](https://guap.ca/fs2rust/)** | 24-Tool Search/Multi-Hash/NTFS-`$UsnJrnl`-SMART/EXIF-Data Suite + 32-Tool MCP | `fs2rust/index.html` |
+
+---
+
+## Flagship Control Plane Preview: `guap` Offline AI Appliance (`v0.1`)
+
+- **Strictly Single-Machine & Portable (`MSI` / `guap-portable` USB):** Per-host execution with zero cloud SaaS, zero listening network daemon, and zero Bun/Node/Python runtime dependencies on target machines.
+- **Bundled Offline Inference (`guap-llm`):** Pairs CPU/Vulkan `llama-server` with a compact `guap-admin` GGUF and `guap-mcp` `stdio` exposure for external MCP clients.
+- **`~800`-Token Lazy Router (`guap-router`) & 6 Deterministic Runbooks (`guap-runbooks`):** Runs `<200ms` Rust IT runbooks first (`health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`), lazy-loads `1..=5` matching tool schemas across the 326-tool index, and caps payloads with `GuapQuery`.
+- **Tiered Autonomy:** Read-only endpoints (`~267`) run freely; mutating actions (`~59`) require `dry_run` + reversible pre-fix snapshot in a Merkle `CustodyManifest` + human **Approval Card**, while unattended OS Task Scheduler jobs execute only pre-approved deterministic **Job Profiles**.
 
 ---
 
 ## Analytics, SEO & Continuous Deployment (CI/CD)
 
 - **Analytics & Telemetry**: Privacy-preserving Cloudflare Web Analytics (auto-injected by Cloudflare Pages) paired with Cloudflare Zaraz GA4 (`G-G27V7DTCCN`) and custom interaction tracking via `/assets/guap-analytics.js`.
-- **Sitemaps & Crawling**: `sitemap.xml` serves as a sitemap index referencing `sitemap-hub.xml` and all 10 per-subdomain `/<project>/sitemap.xml` manifests.
+- **Sitemaps & Crawling**: `sitemap.xml` serves as a single unified `<urlset>` covering `https://guap.ca/` and all 10 canonical `https://guap.ca/<suite>/` portals.
 - **Deployment**: Automated via GitHub Actions (`.github/workflows/deploy.yml`) running `wrangler pages deploy . --project-name=guap` on every push to `main`.
 
 ---

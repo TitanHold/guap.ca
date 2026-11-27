@@ -1,51 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script data-cfasync="false">
-    (function() {
-      var h = window.location.hostname.toLowerCase();
-      if (h.startsWith('chrome2rust.')) { window.location.replace('/chrome2rust/'); }
-      else if (h.startsWith('mail2rust.')) { window.location.replace('/mail2rust/'); }
-      else if (h.startsWith('mail2mail.')) { window.location.replace('/mail2mail/'); }
-      else if (h.startsWith('robocopy2rust.')) { window.location.replace('/robocopy2rust/'); }
-      else if (h.startsWith('android2rust.')) { window.location.replace('/android2rust/'); }
-      else if (h.startsWith('forensics2rust.')) { window.location.replace('/forensics2rust/'); }
-      else if (h.startsWith('winctl2rust.')) { window.location.replace('/winctl2rust/'); }
-      else if (h.startsWith('net2rust.')) { window.location.replace('/net2rust/'); }
-      else if (h.startsWith('sys2rust.')) { window.location.replace('/sys2rust/'); }
-      else if (h.startsWith('fs2rust.')) { window.location.replace('/fs2rust/'); }
-    })();
-  </script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GUAP.CA — General Utilities &amp; Application Protocols</title>
-  <meta name="description" content="GUAP (General Utilities &amp; Application Protocols): 10 open-source Rust &amp; Python systems suites, dual Win32/Iced GUIs, and 326 MCP endpoints for DFIR, migration, networking, system diagnostics &amp; NTFS.">
+  <title>GUAP.CA — Generalized Utility &amp; Administration Platform</title>
+  <meta name="description" content="GUAP (Generalized Utility &amp; Administration Platform): 10 zero-bloat Rust &amp; Python systems suites, dual Win32/Iced GUIs, 326 MCP tools, and the upcoming single-machine offline AI administration appliance.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0a0d14">
   <link rel="canonical" href="https://guap.ca/">
-  <meta name="author" content="GUAP — General Utilities &amp; Application Protocols">
+  <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="GUAP.CA">
-  <meta property="og:title" content="GUAP.CA — General Utilities &amp; Application Protocols">
-  <meta property="og:description" content="10 open-source Rust &amp; Python systems suites (326 MCP tools) for DFIR, email migration, browser/Android forensics, networking, Win32 control &amp; NTFS.">
+  <meta property="og:title" content="GUAP.CA — Generalized Utility &amp; Administration Platform">
+  <meta property="og:description" content="10 pure-Rust &amp; Python systems suites (326 MCP tools) for DFIR, migration, networking, Win32 control &amp; NTFS, unified by an offline AI administration appliance.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/">
   <meta property="og:image" content="https://guap.ca/assets/og/guap.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="GUAP.CA open-source systems portfolio showcase card">
+  <meta property="og:image:alt" content="GUAP.CA — Generalized Utility &amp; Administration Platform card">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GUAP.CA — General Utilities &amp; Application Protocols">
-  <meta name="twitter:description" content="10 open-source Rust &amp; Python systems suites (326 MCP tools) for DFIR, migration, network telemetry, Win32 control &amp; NTFS.">
+  <meta name="twitter:title" content="GUAP.CA — Generalized Utility &amp; Administration Platform">
+  <meta name="twitter:description" content="10 pure-Rust &amp; Python systems suites (326 MCP tools) for DFIR, migration, network telemetry, Win32 control &amp; NTFS, unified by an offline AI administration appliance.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/guap.png">
-  <meta name="twitter:image:alt" content="GUAP.CA open-source systems portfolio showcase card">
+  <meta name="twitter:image:alt" content="GUAP.CA — Generalized Utility &amp; Administration Platform card">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,8 +44,8 @@
         "@type": "WebSite",
         "@id": "https://guap.ca/#website",
         "url": "https://guap.ca/",
-        "name": "GUAP.CA — General Utilities & Application Protocols",
-        "description": "Open-source Rust and Python utilities for high-fidelity data migration, browser forensics, Robocopy orchestration, and Android tooling.",
+        "name": "GUAP.CA — Generalized Utility & Administration Platform",
+        "description": "Zero-bloat pure-Rust and Python systems utilities unified with a self-contained offline AI administration appliance.",
         "publisher": {
           "@id": "https://guap.ca/#org"
         }
@@ -69,7 +53,7 @@
       {
         "@type": "Organization",
         "@id": "https://guap.ca/#org",
-        "name": "GUAP — General Utilities & Application Protocols",
+        "name": "GUAP — Generalized Utility & Administration Platform",
         "url": "https://guap.ca/",
         "logo": "https://guap.ca/assets/icons/icon-512.png",
         "founder": {
@@ -86,17 +70,17 @@
       {
         "@type": "ItemList",
         "@id": "https://guap.ca/#projects",
-        "name": "GUAP Open-Source Systems Utilities",
+        "name": "GUAP Open-Source Systems Suites",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "mail2rust",
-            "url": "https://mail2rust.guap.ca/",
+            "url": "https://guap.ca/mail2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "mail2rust",
-              "url": "https://mail2rust.guap.ca/",
+              "url": "https://guap.ca/mail2rust/",
               "codeRepository": "https://github.com/adpaolucci/mail2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -107,11 +91,11 @@
             "@type": "ListItem",
             "position": 2,
             "name": "mail2mail",
-            "url": "https://mail2mail.guap.ca/",
+            "url": "https://guap.ca/mail2mail/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "mail2mail",
-              "url": "https://mail2mail.guap.ca/",
+              "url": "https://guap.ca/mail2mail/",
               "codeRepository": "https://github.com/adpaolucci/mail2mail",
               "programmingLanguage": "Python",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -122,11 +106,11 @@
             "@type": "ListItem",
             "position": 3,
             "name": "chrome2rust",
-            "url": "https://chrome2rust.guap.ca/",
+            "url": "https://guap.ca/chrome2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "chrome2rust",
-              "url": "https://chrome2rust.guap.ca/",
+              "url": "https://guap.ca/chrome2rust/",
               "codeRepository": "https://github.com/adpaolucci/chrome2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -137,11 +121,11 @@
             "@type": "ListItem",
             "position": 4,
             "name": "robocopy2rust",
-            "url": "https://robocopy2rust.guap.ca/",
+            "url": "https://guap.ca/robocopy2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "robocopy2rust",
-              "url": "https://robocopy2rust.guap.ca/",
+              "url": "https://guap.ca/robocopy2rust/",
               "codeRepository": "https://github.com/adpaolucci/robocopy2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -152,11 +136,11 @@
             "@type": "ListItem",
             "position": 5,
             "name": "android2rust",
-            "url": "https://android2rust.guap.ca/",
+            "url": "https://guap.ca/android2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "android2rust",
-              "url": "https://android2rust.guap.ca/",
+              "url": "https://guap.ca/android2rust/",
               "codeRepository": "https://github.com/adpaolucci/android2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -167,11 +151,11 @@
             "@type": "ListItem",
             "position": 6,
             "name": "forensics2rust",
-            "url": "https://forensics2rust.guap.ca/",
+            "url": "https://guap.ca/forensics2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "forensics2rust",
-              "url": "https://forensics2rust.guap.ca/",
+              "url": "https://guap.ca/forensics2rust/",
               "codeRepository": "https://github.com/adpaolucci/forensics2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -182,11 +166,11 @@
             "@type": "ListItem",
             "position": 7,
             "name": "winctl2rust",
-            "url": "https://winctl2rust.guap.ca/",
+            "url": "https://guap.ca/winctl2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "winctl2rust",
-              "url": "https://winctl2rust.guap.ca/",
+              "url": "https://guap.ca/winctl2rust/",
               "codeRepository": "https://github.com/adpaolucci/winctl2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -197,11 +181,11 @@
             "@type": "ListItem",
             "position": 8,
             "name": "net2rust",
-            "url": "https://net2rust.guap.ca/",
+            "url": "https://guap.ca/net2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "net2rust",
-              "url": "https://net2rust.guap.ca/",
+              "url": "https://guap.ca/net2rust/",
               "codeRepository": "https://github.com/adpaolucci/net2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -212,11 +196,11 @@
             "@type": "ListItem",
             "position": 9,
             "name": "sys2rust",
-            "url": "https://sys2rust.guap.ca/",
+            "url": "https://guap.ca/sys2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "sys2rust",
-              "url": "https://sys2rust.guap.ca/",
+              "url": "https://guap.ca/sys2rust/",
               "codeRepository": "https://github.com/adpaolucci/sys2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -227,11 +211,11 @@
             "@type": "ListItem",
             "position": 10,
             "name": "fs2rust",
-            "url": "https://fs2rust.guap.ca/",
+            "url": "https://guap.ca/fs2rust/",
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "fs2rust",
-              "url": "https://fs2rust.guap.ca/",
+              "url": "https://guap.ca/fs2rust/",
               "codeRepository": "https://github.com/adpaolucci/fs2rust",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
@@ -890,9 +874,12 @@
       margin-top: 16px;
     }
 
-    /* Comparison Table */
+    /* Comparison Table (modern-web-guidance: sticky headers + @container stacked cards) */
     .comparison-wrapper {
-      overflow-x: auto;
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 75vh);
+      container-type: inline-size;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
@@ -901,24 +888,121 @@
 
     .comparison-table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       text-align: left;
+      --label-2: "mail2rust (Pure Rust 1.88+)";
+      --label-3: "mail2mail (Python 3.9+)";
+    }
+
+    .comparison-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
     }
 
     .comparison-table th, .comparison-table td {
       padding: 18px 24px;
       border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
     }
 
-    .comparison-table th {
+    .comparison-table thead th {
       font-family: var(--font-heading);
       font-size: 1rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.03);
+      background: #101625;
+    }
+
+    .comparison-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: #111829;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
     .comparison-table tr:hover td {
       background: rgba(255, 255, 255, 0.02);
+    }
+
+    @container (width < 600px) {
+      .comparison-table, .comparison-table thead, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td {
+        display: block;
+      }
+      .comparison-table thead {
+        display: none;
+      }
+      .comparison-table tbody tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--border-medium);
+        border-radius: var(--radius-md);
+        background: rgba(10, 15, 25, 0.78);
+      }
+      .comparison-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        border-bottom: 1px solid var(--border-medium);
+      }
+      .comparison-table td:nth-child(2)::before {
+        content: var(--label-2) ": ";
+        color: var(--rust-color);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .comparison-table td:nth-child(3)::before {
+        content: var(--label-3) ": ";
+        color: var(--python-color);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .comparison-table td[colspan]::before {
+        content: none;
+      }
+    }
+
+    /* Appliance Preview Section */
+    .appliance-card {
+      border-top: 4px solid var(--rust-color);
+    }
+    .appliance-card.appliance-router {
+      border-top-color: var(--accent-purple);
+    }
+    .appliance-card.appliance-runbooks {
+      border-top-color: var(--accent-green);
+    }
+    .appliance-card.appliance-safety {
+      border-top-color: var(--python-color);
+    }
+    .appliance-list {
+      list-style: none;
+      margin: 16px 0 0;
+    }
+    .appliance-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+    .appliance-list li:last-child {
+      border-bottom: none;
+    }
+    .appliance-list code {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+    }
+    .badge-preview {
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.42);
     }
 
     .win-tag {
@@ -1428,20 +1512,20 @@
       <div class="guap-header-inner">
         <a href="https://guap.ca/" data-local-href="index.html" class="guap-eco-brand">
           <span class="guap-eco-wordmark">GUAP<span style="color: #f97316;">.CA</span></span>
-          <span class="guap-eco-tagline">&bull; General Utilities &amp; Application Protocols</span>
+          <span class="guap-eco-tagline">&bull; Generalized Utility &amp; Administration Platform</span>
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-hub active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
-          <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
-          <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
-          <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
-          <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
-          <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
-          <a href="https://forensics2rust.guap.ca/" data-local-href="forensics2rust/index.html" class="guap-eco-pill eco-f2r"><span class="guap-eco-dot" aria-hidden="true"></span>forensics2rust</a>
-          <a href="https://winctl2rust.guap.ca/" data-local-href="winctl2rust/index.html" class="guap-eco-pill eco-w2r"><span class="guap-eco-dot" aria-hidden="true"></span>winctl2rust</a>
-          <a href="https://net2rust.guap.ca/" data-local-href="net2rust/index.html" class="guap-eco-pill eco-n2r"><span class="guap-eco-dot" aria-hidden="true"></span>net2rust</a>
-          <a href="https://sys2rust.guap.ca/" data-local-href="sys2rust/index.html" class="guap-eco-pill eco-s2r"><span class="guap-eco-dot" aria-hidden="true"></span>sys2rust</a>
-          <a href="https://fs2rust.guap.ca/" data-local-href="fs2rust/index.html" class="guap-eco-pill eco-fs2r"><span class="guap-eco-dot" aria-hidden="true"></span>fs2rust</a>
+          <a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
+          <a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
+          <a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
+          <a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html" class="guap-eco-pill eco-r2r"><span class="guap-eco-dot" aria-hidden="true"></span>robocopy2rust</a>
+          <a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html" class="guap-eco-pill eco-a2r"><span class="guap-eco-dot" aria-hidden="true"></span>android2rust</a>
+          <a href="https://guap.ca/forensics2rust/" data-local-href="forensics2rust/index.html" class="guap-eco-pill eco-f2r"><span class="guap-eco-dot" aria-hidden="true"></span>forensics2rust</a>
+          <a href="https://guap.ca/winctl2rust/" data-local-href="winctl2rust/index.html" class="guap-eco-pill eco-w2r"><span class="guap-eco-dot" aria-hidden="true"></span>winctl2rust</a>
+          <a href="https://guap.ca/net2rust/" data-local-href="net2rust/index.html" class="guap-eco-pill eco-n2r"><span class="guap-eco-dot" aria-hidden="true"></span>net2rust</a>
+          <a href="https://guap.ca/sys2rust/" data-local-href="sys2rust/index.html" class="guap-eco-pill eco-s2r"><span class="guap-eco-dot" aria-hidden="true"></span>sys2rust</a>
+          <a href="https://guap.ca/fs2rust/" data-local-href="fs2rust/index.html" class="guap-eco-pill eco-fs2r"><span class="guap-eco-dot" aria-hidden="true"></span>fs2rust</a>
         </nav>
       </div>
     </div>
@@ -1450,10 +1534,11 @@
       <div class="guap-header-inner">
         <a href="https://guap.ca/" data-local-href="index.html" class="guap-brand">
           <span>GUAP<span style="color: #f97316;">.CA</span></span>
-          <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Apps &amp; Protocols</span>
+          <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Admin Platform</span>
         </a>
 
         <div class="guap-page-links">
+          <a href="#appliance" class="guap-page-link">AI Appliance</a>
           <a href="#projects" class="guap-page-link">Projects</a>
           <a href="#infrastructure" class="guap-page-link">Infrastructure</a>
           <a href="#benchmarks" class="guap-page-link">Benchmarks</a>
@@ -1470,6 +1555,7 @@
 
     <div class="guap-mobile-drawer" id="guapMobileDrawer">
       <div class="guap-mobile-grid">
+        <a href="#appliance" class="guap-mobile-link">AI Appliance</a>
         <a href="#projects" class="guap-mobile-link">Projects</a>
         <a href="#infrastructure" class="guap-mobile-link">Infrastructure</a>
         <a href="#benchmarks" class="guap-mobile-link">Benchmarks</a>
@@ -1485,77 +1571,172 @@
     <section class="hero-section">
       <div class="container">
         <div class="acronym-badge">
-          <span class="acronym-letters">G.U.A.P.</span> &mdash; General Utilities &amp; Application Protocols
+          <span class="acronym-letters">G.U.A.P.</span> &mdash; Generalized Utility &amp; Administration Platform
         </div>
 
         <h1 class="hero-title">
-          High-Fidelity Systems Architecture &amp; <span class="gradient-rust">Zero-Data-Loss</span> Data Systems
+          Zero-Bloat Systems Utilities &amp; <span class="gradient-rust">Offline AI</span> Administration
         </h1>
 
         <p class="hero-subtitle">
-          Ten specialized open-source Rust &amp; Python suites (<strong>326 MCP tools</strong>) powered by <code>guap-kit</code> and verified across <strong>360 E2E checks</strong> &amp; <strong>52 R4 rules</strong> in <code>guap-e2e</code>.
+          Ten standalone open-source pure-Rust &amp; Python suites (<strong>326 MCP tools</strong>) built on <code>guap-kit</code>, verified across <strong>360 E2E checks</strong> &amp; <strong>52 R4 clean-room rules</strong> in <code>guap-e2e</code>, and unified by the single-machine <code>guap</code> offline AI administration appliance.
         </p>
 
-        <!-- Subdomain Direct Routing Box -->
+        <!-- Canonical Suite Portal Jump Box -->
         <div class="subdomain-portal-box">
           <div class="portal-text">
-            <h2>Explore the Dedicated Application Portals</h2>
-            <p>Full developmental histories, RFC compliance matrices, and downloadable binaries.</p>
+            <h2>Explore the 10 Domain Suites</h2>
+            <p>Canonical portals under <code>guap.ca/&lt;suite&gt;/</code> with RFC matrices, MCP catalogs, and release links.</p>
           </div>
           <div class="portal-buttons">
-            <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="btn btn-rust">
-              <span>mail2rust.guap.ca (Pure Rust)</span> &rarr;
+            <a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html" class="btn btn-rust">
+              <span>mail2rust (Pure Rust)</span> &rarr;
             </a>
-            <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="btn btn-python">
-              <span>mail2mail.guap.ca (Python)</span> &rarr;
+            <a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html" class="btn btn-python">
+              <span>mail2mail (Python)</span> &rarr;
             </a>
-            <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="btn btn-cyan">
-              <span>chrome2rust.guap.ca (Forensics &amp; MCP)</span> &rarr;
+            <a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" class="btn btn-cyan">
+              <span>chrome2rust (Forensics &amp; MCP)</span> &rarr;
             </a>
-            <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="btn btn-emerald">
-              <span>robocopy2rust.guap.ca (Robocopy GUI &amp; MCP)</span> &rarr;
+            <a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html" class="btn btn-emerald">
+              <span>robocopy2rust (Robocopy GUI &amp; MCP)</span> &rarr;
             </a>
-            <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="btn btn-lime">
-              <span>android2rust.guap.ca (ADB, Fastboot &amp; WPD)</span> &rarr;
+            <a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html" class="btn btn-lime">
+              <span>android2rust (ADB, Fastboot &amp; WPD)</span> &rarr;
             </a>
-            <a href="https://forensics2rust.guap.ca/" data-local-href="forensics2rust/index.html" class="btn btn-forensics">
-              <span>forensics2rust.guap.ca (45-Tool DFIR)</span> &rarr;
+            <a href="https://guap.ca/forensics2rust/" data-local-href="forensics2rust/index.html" class="btn btn-forensics">
+              <span>forensics2rust (45-Tool DFIR)</span> &rarr;
             </a>
-            <a href="https://winctl2rust.guap.ca/" data-local-href="winctl2rust/index.html" class="btn btn-winctl">
-              <span>winctl2rust.guap.ca (WinCtl, Audio &amp; EDID)</span> &rarr;
+            <a href="https://guap.ca/winctl2rust/" data-local-href="winctl2rust/index.html" class="btn btn-winctl">
+              <span>winctl2rust (WinCtl, Audio &amp; EDID)</span> &rarr;
             </a>
-            <a href="https://net2rust.guap.ca/" data-local-href="net2rust/index.html" class="btn btn-net">
-              <span>net2rust.guap.ca (Net, ETW &amp; Radio)</span> &rarr;
+            <a href="https://guap.ca/net2rust/" data-local-href="net2rust/index.html" class="btn btn-net">
+              <span>net2rust (Net, ETW &amp; Radio)</span> &rarr;
             </a>
-            <a href="https://sys2rust.guap.ca/" data-local-href="sys2rust/index.html" class="btn btn-sys">
-              <span>sys2rust.guap.ca (Proc, FW &amp; PE/.NET)</span> &rarr;
+            <a href="https://guap.ca/sys2rust/" data-local-href="sys2rust/index.html" class="btn btn-sys">
+              <span>sys2rust (Proc, FW &amp; PE/.NET)</span> &rarr;
             </a>
-            <a href="https://fs2rust.guap.ca/" data-local-href="fs2rust/index.html" class="btn btn-fs">
-              <span>fs2rust.guap.ca (Search, NTFS &amp; Data)</span> &rarr;
+            <a href="https://guap.ca/fs2rust/" data-local-href="fs2rust/index.html" class="btn btn-fs">
+              <span>fs2rust (Search, NTFS &amp; Data)</span> &rarr;
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- The Dual Project Showcase -->
+    <!-- Flagship Offline AI Administration Appliance Preview -->
+    <section class="section" id="appliance">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Unified Control Plane &bull; Roadmap Preview (Phase F2)</span>
+          <h2 class="section-title">The <code>guap</code> Offline AI Administration Appliance</h2>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+            A single-machine, portable pure-Rust administration workstation built atop <code>guap-kit</code> that federates all 10 domain suites with bundled offline inference, deterministic IT runbooks, and reversible human-in-the-loop safety gates.
+          </p>
+        </div>
+
+        <div class="app-cards-grid">
+          <article class="app-card appliance-card">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-preview">v0.1 In Active Development</span>
+                <span class="badge badge-subdomain">MSI &amp; guap-portable USB</span>
+                <span class="badge badge-rust">Zero Cloud / Zero Daemon</span>
+              </div>
+              <h3>Single-Machine &amp; Portable Topology</h3>
+              <p>
+                Executes strictly per-host on Windows 10/11/Server (plus cross-platform Iced/CLI/MCP binaries) with zero cloud SaaS, zero network listening daemons, and zero Node/Bun/Python runtime dependencies on target PCs.
+              </p>
+              <ul class="appliance-list">
+                <li><strong>Bundled Inference (<code>guap-llm</code>):</strong> Ships CPU/Vulkan <code>llama-server</code> + a compact <code>guap-admin</code> GGUF alongside <code>guap-mcp</code> for external MCP clients.</li>
+                <li><strong>Federated Discovery (<code>guap-catalog</code>):</strong> Auto-discovers installed <code>*2rust</code> &amp; <code>mail2mail</code> binaries via <code>metadata.json</code> and indexes all 326 tool schemas.</li>
+                <li><strong>Triple Interfaces:</strong> Zero-GPU <code>guap-win32</code>, cross-platform <code>guap-iced</code>, and scriptable <code>guap-cli</code>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="app-card appliance-card appliance-router">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-preview">Phase F2 Target</span>
+                <span class="badge badge-purple">~800 Prompt Tokens</span>
+                <span class="badge badge-subdomain">guap-router</span>
+              </div>
+              <h3>Lazy 6-Meta-Tool Router</h3>
+              <p>
+                Fits all 326 tools inside a compact local GGUF context window by exposing six compact meta-tools that run deterministic runbooks first, lazy-load <code>1..=5</code> schemas on demand, and bound row output with <code>GuapQuery</code>.
+              </p>
+              <ul class="appliance-list">
+                <li><code>guap_host_summary</code> &mdash; OS, hardware, SMART alerts, network &amp; suite inventory.</li>
+                <li><code>guap_run_runbook</code> &mdash; Executes one of 6 core IT runbooks into a compact digest.</li>
+                <li><code>guap_find_tools</code> &mdash; Keyword/domain search returning top <code>1..=5</code> JSON schemas.</li>
+                <li><code>guap_call_readonly</code> &mdash; Calls any <code>readOnlyHint: true</code> tool filtered via <code>GuapQuery</code>.</li>
+                <li><code>guap_stage_fix</code> &mdash; Runs <code>dry_run</code>, snapshots state &amp; queues an Approval Card.</li>
+                <li><code>guap_manage_schedule</code> &mdash; Inspects signed Task Scheduler <strong>Job Profiles</strong> &amp; run logs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="app-card appliance-card appliance-runbooks">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-emerald">&lt;200ms Deterministic</span>
+                <span class="badge badge-subdomain">guap-runbooks</span>
+              </div>
+              <h3>6 Core v1 Rust IT Runbooks</h3>
+              <p>
+                Pre-composed multi-suite diagnostic pipelines collect structured, filtered snapshots in milliseconds before the local model synthesizes findings or stages a targeted fix.
+              </p>
+              <ul class="appliance-list">
+                <li><code>health_and_security_posture</code> &mdash; <code>sys2rust</code> + <code>forensics2rust</code> Defender/WSC + <code>fs2rust</code> SMART.</li>
+                <li><code>slowdown_and_startup_triage</code> &mdash; <code>sys2rust</code> CPU/IO/memory hogs, startups, services &amp; ShellEx.</li>
+                <li><code>crash_and_event_postmortem</code> &mdash; <code>forensics2rust</code> <code>MDMP</code>/WER dumps, critical EVTX &amp; <code>SRUDB</code>.</li>
+                <li><code>storage_and_backup_audit</code> &mdash; <code>fs2rust</code> ADS/<code>$UsnJrnl</code>/SMART + <code>robocopy2rust</code> <code>/L</code> drift.</li>
+                <li><code>network_and_lan_triage</code> &mdash; <code>net2rust</code> routes/DNS, socket owners, Wi-Fi &amp; LAN/SMB neighbors.</li>
+                <li><code>mail_browser_device_rescue</code> &mdash; <code>mail2rust</code>/<code>mail2mail</code> PST health, <code>chrome2rust</code> &amp; <code>android2rust</code>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="app-card appliance-card appliance-safety">
+            <div>
+              <div class="card-badge-row">
+                <span class="badge badge-python">Tiered Autonomy</span>
+                <span class="badge badge-subdomain">CustodyManifest Rollback</span>
+              </div>
+              <h3>Approval Cards &amp; Reversible Rollback</h3>
+              <p>
+                Every action across the 326-tool ecosystem is governed by strict capability tiers so offline AI assistance can diagnose freely without ever making unreviewed system changes.
+              </p>
+              <ul class="appliance-list">
+                <li><strong>Read-Only (~267 Tools):</strong> Diagnostic, DFIR, and inspection tools execute autonomously with bounded output.</li>
+                <li><strong>Interactive Fixes (~59 Tools):</strong> Must pass <code>dry_run</code>, capture a reversible pre-fix snapshot in a SHA-256/512 Merkle <code>CustodyManifest</code>, and wait for human <strong>Approval Card</strong> confirmation.</li>
+                <li><strong>Unattended Maintenance:</strong> OS Task Scheduler automation runs only pre-approved, deterministic <strong>Job Profiles</strong>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- The 10 Domain Suites Showcase -->
     <section class="section section-alt" id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Flagship Applications</span>
-          <h2 class="section-title">The Evolution from Python Automation to Pure Rust</h2>
+          <span class="section-eyebrow">Standalone Domain Suites</span>
+          <h2 class="section-title">Ten Pure-Rust &amp; Python Administration Engines</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            High-performance systems software: pure Rust container generation, universal migration protocols, Chromium forensics, dual-GUI Robocopy orchestration, and ADB/Fastboot Android forensics across ten specialized suites built on shared pure-Rust infrastructure.
+            Each suite works standalone as a CLI, dual Win32/Iced desktop workstation, and policy-gated MCP server — and integrates cleanly as a federated module under the <code>guap</code> control plane.
           </p>
         </div>
 
         <div class="app-cards-grid">
           <!-- mail2rust Card -->
-          <div class="app-card rust-card">
+          <article class="app-card rust-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-rust">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">mail2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/mail2rust</span>
                 <span class="badge badge-rust">Apache-2.0 &bull; MCP</span>
               </div>
 
@@ -1589,22 +1770,22 @@
                 Includes <strong>mail2rust</strong> (CLI), <strong>mail2rust-win32</strong> (Win32 GUI), <strong>mail2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>mail2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html" class="btn btn-rust">
-                  <span>Visit mail2rust.guap.ca</span> &rarr;
+                <a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html" class="btn btn-rust">
+                  <span>Explore mail2rust</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- mail2mail Card -->
-          <div class="app-card python-card">
+          <article class="app-card python-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-python">Python 3.9+</span>
-                <span class="badge badge-subdomain">mail2mail.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/mail2mail</span>
                 <span class="badge badge-python">MIT &bull; MCP &amp; JMAP</span>
               </div>
 
@@ -1638,22 +1819,22 @@
                 Includes <strong>mail2mail</strong> (CLI), <strong>mail2jmap</strong> (RFC 8620/8621), <strong>mail2mcp</strong> (5-tool stdio MCP server), and native OS file/folder pickers.
               </div>
               <div class="card-actions">
-                <a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html" class="btn btn-python">
-                  <span>Visit mail2mail.guap.ca</span> &rarr;
+                <a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html" class="btn btn-python">
+                  <span>Explore mail2mail</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- chrome2rust Card -->
-          <div class="app-card chrome-card">
+          <article class="app-card chrome-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-cyan">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">chrome2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/chrome2rust</span>
                 <span class="badge badge-cyan">Apache-2.0 &bull; MCP</span>
               </div>
 
@@ -1687,22 +1868,22 @@
                 Includes <strong>chrome2rust</strong> (CLI), <strong>chrome2rust-win32</strong> (Win32 GUI), <strong>chrome2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>chrome2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" class="btn btn-cyan">
-                  <span>Visit chrome2rust.guap.ca</span> &rarr;
+                <a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" class="btn btn-cyan">
+                  <span>Explore chrome2rust</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- robocopy2rust Card -->
-          <div class="app-card robocopy-card">
+          <article class="app-card robocopy-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-emerald">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">robocopy2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/robocopy2rust</span>
                 <span class="badge badge-emerald">Apache-2.0 &bull; MCP</span>
               </div>
 
@@ -1736,22 +1917,22 @@
                 Includes <strong>robocopy2rust</strong> (CLI), <strong>robocopy2rust-win32</strong> (Native Win32), <strong>robocopy2rust-iced</strong> (Cross-Platform), and <strong>robocopy2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" class="btn btn-emerald">
-                  <span>Visit robocopy2rust.guap.ca</span> &rarr;
+                <a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html" class="btn btn-emerald">
+                  <span>Explore robocopy2rust</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- android2rust Card -->
-          <div class="app-card android-card">
+          <article class="app-card android-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-lime">Pure Rust 1.89+</span>
-                <span class="badge badge-subdomain">android2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/android2rust</span>
                 <span class="badge badge-lime">Apache-2.0 &bull; MCP</span>
               </div>
 
@@ -1785,21 +1966,21 @@
                 Includes <strong>android2rust</strong> (CLI), <strong>android2rust-win32</strong> (Native Win32), <strong>android2rust-iced</strong> (Cross-Platform), and <strong>android2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
-                <a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" class="btn btn-lime">
-                  <span>Visit android2rust.guap.ca</span> &rarr;
+                <a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html" class="btn btn-lime">
+                  <span>Explore android2rust</span> &rarr;
                 </a>
                 <a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
               </div>
             </div>
-          </div>
+          </article>
           <!-- forensics2rust Card -->
-          <div class="app-card forensics-card">
+          <article class="app-card forensics-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-forensics">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">forensics2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/forensics2rust</span>
                 <span class="badge badge-forensics">Apache-2.0 &bull; Read-Only MCP</span>
               </div>
               <h3>forensics2rust</h3>
@@ -1818,18 +1999,18 @@
                 Includes <strong>forensics2rust</strong> (CLI), <strong>forensics2rust-win32</strong>, <strong>forensics2rust-iced</strong>, and <strong>forensics2rust-mcp</strong>.
               </div>
               <div class="card-actions">
-                <a href="https://forensics2rust.guap.ca/" data-local-href="forensics2rust/index.html" class="btn btn-forensics"><span>Visit forensics2rust.guap.ca</span> &rarr;</a>
+                <a href="https://guap.ca/forensics2rust/" data-local-href="forensics2rust/index.html" class="btn btn-forensics"><span>Explore forensics2rust</span> &rarr;</a>
                 <a href="https://github.com/adpaolucci/forensics2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- winctl2rust Card -->
-          <div class="app-card winctl-card">
+          <article class="app-card winctl-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-winctl">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">winctl2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/winctl2rust</span>
                 <span class="badge badge-winctl">Apache-2.0 &bull; Policy MCP</span>
               </div>
               <h3>winctl2rust</h3>
@@ -1848,18 +2029,18 @@
                 Includes <strong>winctl2rust</strong> (CLI), <strong>winctl2rust-win32</strong>, <strong>winctl2rust-iced</strong>, and <strong>winctl2rust-mcp</strong>.
               </div>
               <div class="card-actions">
-                <a href="https://winctl2rust.guap.ca/" data-local-href="winctl2rust/index.html" class="btn btn-winctl"><span>Visit winctl2rust.guap.ca</span> &rarr;</a>
+                <a href="https://guap.ca/winctl2rust/" data-local-href="winctl2rust/index.html" class="btn btn-winctl"><span>Explore winctl2rust</span> &rarr;</a>
                 <a href="https://github.com/adpaolucci/winctl2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- net2rust Card -->
-          <div class="app-card net-card">
+          <article class="app-card net-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-net">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">net2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/net2rust</span>
                 <span class="badge badge-net">Apache-2.0 &bull; Policy MCP</span>
               </div>
               <h3>net2rust</h3>
@@ -1878,18 +2059,18 @@
                 Includes <strong>net2rust</strong> (CLI), <strong>net2rust-win32</strong>, <strong>net2rust-iced</strong>, and <strong>net2rust-mcp</strong>.
               </div>
               <div class="card-actions">
-                <a href="https://net2rust.guap.ca/" data-local-href="net2rust/index.html" class="btn btn-net"><span>Visit net2rust.guap.ca</span> &rarr;</a>
+                <a href="https://guap.ca/net2rust/" data-local-href="net2rust/index.html" class="btn btn-net"><span>Explore net2rust</span> &rarr;</a>
                 <a href="https://github.com/adpaolucci/net2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- sys2rust Card -->
-          <div class="app-card sys-card">
+          <article class="app-card sys-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-sys">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">sys2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/sys2rust</span>
                 <span class="badge badge-sys">Apache-2.0 &bull; Policy MCP</span>
               </div>
               <h3>sys2rust</h3>
@@ -1908,18 +2089,18 @@
                 Includes <strong>sys2rust</strong> (CLI), <strong>sys2rust-win32</strong>, <strong>sys2rust-iced</strong>, and <strong>sys2rust-mcp</strong>.
               </div>
               <div class="card-actions">
-                <a href="https://sys2rust.guap.ca/" data-local-href="sys2rust/index.html" class="btn btn-sys"><span>Visit sys2rust.guap.ca</span> &rarr;</a>
+                <a href="https://guap.ca/sys2rust/" data-local-href="sys2rust/index.html" class="btn btn-sys"><span>Explore sys2rust</span> &rarr;</a>
                 <a href="https://github.com/adpaolucci/sys2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- fs2rust Card -->
-          <div class="app-card fs-card">
+          <article class="app-card fs-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-fs">Pure Rust 1.88+</span>
-                <span class="badge badge-subdomain">fs2rust.guap.ca</span>
+                <span class="badge badge-subdomain">guap.ca/fs2rust</span>
                 <span class="badge badge-fs">Apache-2.0 &bull; Policy MCP</span>
               </div>
               <h3>fs2rust</h3>
@@ -1938,11 +2119,11 @@
                 Includes <strong>fs2rust</strong> (CLI), <strong>fs2rust-win32</strong>, <strong>fs2rust-iced</strong>, and <strong>fs2rust-mcp</strong>.
               </div>
               <div class="card-actions">
-                <a href="https://fs2rust.guap.ca/" data-local-href="fs2rust/index.html" class="btn btn-fs"><span>Visit fs2rust.guap.ca</span> &rarr;</a>
+                <a href="https://guap.ca/fs2rust/" data-local-href="fs2rust/index.html" class="btn btn-fs"><span>Explore fs2rust</span> &rarr;</a>
                 <a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
               </div>
             </div>
-          </div>
+          </article>
 
         </div>
       </div>
@@ -1961,7 +2142,7 @@
         </div>
 
         <div class="app-cards-grid">
-          <div class="app-card infra-card">
+          <article class="app-card infra-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-purple">5 Shared Crates</span>
@@ -1981,9 +2162,9 @@
               <a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener" class="btn btn-secondary">Repository &#8599;</a>
               <a href="https://github.com/adpaolucci/guap-kit/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
             </div>
-          </div>
+          </article>
 
-          <div class="app-card infra-card">
+          <article class="app-card infra-card">
             <div>
               <div class="card-badge-row">
                 <span class="badge badge-purple">4 Harness Crates</span>
@@ -2003,7 +2184,7 @@
               <a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener" class="btn btn-secondary">Repository &#8599;</a>
               <a href="https://github.com/adpaolucci/guap-e2e/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2013,13 +2194,13 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Technical Specifications</span>
-          <h2 class="section-title">Head-to-Head Architectural Comparison</h2>
+          <h2 class="section-title" id="benchmarks-heading">Head-to-Head Architectural Comparison</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Evaluating performance, portability, and container capabilities across our flagship mail migration engines (see chrome2rust.guap.ca, robocopy2rust.guap.ca, and android2rust.guap.ca for dedicated Chromium forensics, dual-GUI Robocopy, and ADB/Fastboot Android DFIR benchmarks).
+            Evaluating performance, portability, and container capabilities across our flagship mail migration engines (see <a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html">guap.ca/chrome2rust</a>, <a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html">guap.ca/robocopy2rust</a>, and <a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html">guap.ca/android2rust</a> for dedicated Chromium forensics, dual-GUI Robocopy, and ADB/Fastboot Android DFIR benchmarks).
           </p>
         </div>
 
-        <div class="comparison-wrapper">
+        <div class="comparison-wrapper" tabindex="0" role="region" aria-labelledby="benchmarks-heading">
           <table class="comparison-table">
             <thead>
               <tr>
@@ -2030,47 +2211,47 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Conversion Throughput</strong></td>
+                <th scope="row">Conversion Throughput</th>
                 <td><span class="win-tag">WIN</span> <strong>1,500 – 5,000 emails/sec</strong> (Zero-copy SIMD)</td>
                 <td>50 – 150 emails/sec (GIL &amp; COM bound)</td>
               </tr>
               <tr>
-                <td><strong>Outlook / Office Dependency</strong></td>
+                <th scope="row">Outlook / Office Dependency</th>
                 <td><span class="win-tag">WIN</span> <strong>Zero</strong> (Native [MS-PST] NDB/LTP engine)</td>
                 <td>Requires Windows + classic Outlook desktop</td>
               </tr>
               <tr>
-                <td><strong>Platform Support</strong></td>
+                <th scope="row">Platform Support</th>
                 <td><span class="win-tag">WIN</span> <strong>Linux, macOS (Apple Silicon/Intel), Windows</strong></td>
                 <td>Windows (for PST); Linux/macOS (EML/MBOX only)</td>
               </tr>
               <tr>
-                <td><strong>Memory Footprint</strong></td>
+                <th scope="row">Memory Footprint</th>
                 <td><span class="win-tag">WIN</span> <strong>&lt; 30 MB</strong> static memory</td>
                 <td>200 MB – 2.0 GB (Python GC &amp; COM buffers)</td>
               </tr>
               <tr>
-                <td><strong>PST Splitting Mode</strong></td>
+                <th scope="row">PST Splitting Mode</th>
                 <td><span class="win-tag">WIN</span> <strong>Conversation Thread Clustering</strong></td>
                 <td>Year splitting &amp; sequential byte limits</td>
               </tr>
               <tr>
-                <td><strong>Forensic eDiscovery</strong></td>
+                <th scope="row">Forensic eDiscovery</th>
                 <td><span class="win-tag">WIN</span> <strong>Bates Stamping + Merkle Root hash</strong></td>
                 <td>SHA-256 CSV / JSONL audit manifests</td>
               </tr>
               <tr>
-                <td><strong>Desktop GUI</strong></td>
+                <th scope="row">Desktop GUI</th>
                 <td><span class="win-tag">WIN</span> <strong>Dual Pure-Rust GUIs: WinSafe Win32 + Iced 0.14 (0 MB Electron)</strong></td>
                 <td>CLI-driven architecture</td>
               </tr>
               <tr>
-                <td><strong>Live Mailbox Streaming</strong></td>
+                <th scope="row">Live Mailbox Streaming</th>
                 <td><span class="win-tag">WIN</span> <strong>Direct IMAP/TLS</strong> (<code>BODY.PEEK[]</code>)</td>
                 <td>Mounted PST &amp; local archives</td>
               </tr>
               <tr>
-                <td><strong>Interoperability Contract</strong></td>
+                <th scope="row">Interoperability Contract</th>
                 <td colspan="2" style="text-align: center; color: var(--accent-purple);">
                   <strong>Shared CROSS_COMPATIBILITY_SPEC</strong> (Standard JSON checkpoints, SQLite WAL, and CSV manifests)
                 </td>
@@ -2162,11 +2343,11 @@
           <div>
             <h3>About GUAP</h3>
             <div style="color: var(--rust-color); font-weight: 600; font-size: 1.05rem; margin-bottom: 12px;">
-              General Utilities &amp; Application Protocols &bull; @adpaolucci
+              Generalized Utility &amp; Administration Platform &bull; @adpaolucci
             </div>
             <p>
-              An open-source software collection focused on high-performance binary container parsers, zero-data-loss migration pipelines, and forensic data processing.
-              Brings together <strong>mail2mail</strong>, <strong>mail2rust</strong>, <strong>chrome2rust</strong>, <strong>robocopy2rust</strong>, <strong>android2rust</strong>, <strong>forensics2rust</strong>, <strong>winctl2rust</strong>, <strong>net2rust</strong>, <strong>sys2rust</strong>, and <strong>fs2rust</strong> (on <code>guap-kit</code> &amp; <code>guap-e2e</code>) as protocol-compliant, memory-safe binary systems, zero-GPU administrative consoles, and MCP servers.
+              Zero-bloat pure-Rust utilities for humans, unified with a self-contained offline AI administration appliance for personal, family, and small-business infrastructure.
+              Brings together <strong>mail2mail</strong>, <strong>mail2rust</strong>, <strong>chrome2rust</strong>, <strong>robocopy2rust</strong>, <strong>android2rust</strong>, <strong>forensics2rust</strong>, <strong>winctl2rust</strong>, <strong>net2rust</strong>, <strong>sys2rust</strong>, and <strong>fs2rust</strong> (on <code>guap-kit</code> &amp; <code>guap-e2e</code>) as standalone CLI tools, dual Win32/Iced desktop workstations, and policy-gated MCP servers.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.9rem;">
@@ -2186,24 +2367,24 @@
         <div>
           <h2 style="font-size: 1.4rem; margin-bottom: 8px;">GUAP<span style="color: var(--rust-color);">.CA</span></h2>
           <p style="max-width: 420px; font-size: 0.92rem; color: var(--text-muted);">
-            General Utilities &amp; Application Protocols. Open-source systems software and binary container utilities.
+            Generalized Utility &amp; Administration Platform. Zero-bloat pure-Rust systems suites and offline AI administration.
           </p>
         </div>
 
         <div style="display: flex; gap: 48px; flex-wrap: wrap;">
           <div>
-            <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Subdomains</h3>
+            <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Suite Portals</h3>
             <ul style="list-style: none;">
-              <li style="margin-bottom: 8px;"><a href="https://mail2rust.guap.ca/" data-local-href="mail2rust/index.html">mail2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://mail2mail.guap.ca/" data-local-href="mail2mail/index.html">mail2mail.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://chrome2rust.guap.ca/" data-local-href="chrome2rust/index.html" style="color: var(--chrome-color);">chrome2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://robocopy2rust.guap.ca/" data-local-href="robocopy2rust/index.html" style="color: var(--robocopy-color);">robocopy2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://android2rust.guap.ca/" data-local-href="android2rust/index.html" style="color: var(--android-color, #84cc16);">android2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://forensics2rust.guap.ca/" data-local-href="forensics2rust/index.html" style="color: #f43f5e;">forensics2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://winctl2rust.guap.ca/" data-local-href="winctl2rust/index.html" style="color: #f59e0b;">winctl2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://net2rust.guap.ca/" data-local-href="net2rust/index.html" style="color: #818cf8;">net2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://sys2rust.guap.ca/" data-local-href="sys2rust/index.html" style="color: #2dd4bf;">sys2rust.guap.ca</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://fs2rust.guap.ca/" data-local-href="fs2rust/index.html" style="color: #e879f9;">fs2rust.guap.ca</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html">guap.ca/mail2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html">guap.ca/mail2mail</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" style="color: var(--chrome-color);">guap.ca/chrome2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html" style="color: var(--robocopy-color);">guap.ca/robocopy2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html" style="color: var(--android-color, #84cc16);">guap.ca/android2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/forensics2rust/" data-local-href="forensics2rust/index.html" style="color: #f43f5e;">guap.ca/forensics2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/winctl2rust/" data-local-href="winctl2rust/index.html" style="color: #f59e0b;">guap.ca/winctl2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/net2rust/" data-local-href="net2rust/index.html" style="color: #818cf8;">guap.ca/net2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/sys2rust/" data-local-href="sys2rust/index.html" style="color: #2dd4bf;">guap.ca/sys2rust</a></li>
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/fs2rust/" data-local-href="fs2rust/index.html" style="color: #e879f9;">guap.ca/fs2rust</a></li>
             </ul>
           </div>
           <div>

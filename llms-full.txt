@@ -1,25 +1,25 @@
 # GUAP.CA — Full Technical Specification & CLI / MCP Catalog (`llms-full.txt`)
 
-> Complete machine-readable architectural reference for the **GUAP (General Utilities & Application Protocols)** open-source systems software ecosystem authored by Andrew D. Paolucci (`@adpaolucci`).
+> Complete machine-readable architectural reference for the **GUAP (Generalized Utility & Administration Platform)** open-source systems software ecosystem authored by Andrew D. Paolucci (`@adpaolucci`).
 
 ---
 
 ## 1. Ecosystem Overview (`https://guap.ca/`)
 
-GUAP brings together **10 application suites** (**326 MCP tools** total) plus the shared **`guap-kit`** foundation and **`guap-e2e`** verification harness: protocol-compliant, zero-data-loss binary container parsers, read-only DFIR workstations, network/system/filesystem diagnostics, dual native desktop GUIs (zero-GPU Win32 `winsafe` + cross-platform `iced 0.14`), and policy-gated JSON-RPC 2.0 `stdio` Model Context Protocol (`2024-11-05`) servers:
+GUAP brings together **10 application suites** (**326 MCP tools** total) plus the shared **`guap-kit`** foundation, **`guap-e2e`** verification harness, and the upcoming **`guap`** single-machine offline AI administration appliance (`v0.1` architecture preview): protocol-compliant, zero-data-loss binary container parsers, read-only DFIR workstations, network/system/filesystem diagnostics, dual native desktop GUIs (zero-GPU Win32 `winsafe` + cross-platform `iced 0.14`), and policy-gated JSON-RPC 2.0 `stdio` Model Context Protocol (`2024-11-05`) servers:
 
-| Utility | Subdomain Portal | GitHub Repository | Version | Crates / Modules | License | MCP Endpoints |
+| Utility | Canonical Portal | GitHub Repository | Version | Crates / Modules | License | MCP Endpoints |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **mail2rust** | https://mail2rust.guap.ca/ | https://github.com/adpaolucci/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (12 RO + 3 Mut) |
-| **mail2mail** | https://mail2mail.guap.ca/ | https://github.com/adpaolucci/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 5 tools |
-| **chrome2rust** | https://chrome2rust.guap.ca/ | https://github.com/adpaolucci/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (read-only) |
-| **robocopy2rust** | https://robocopy2rust.guap.ca/ | https://github.com/adpaolucci/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 tools |
-| **android2rust** | https://android2rust.guap.ca/ | https://github.com/adpaolucci/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (12 RO/Ctl + 1 Mut) |
-| **forensics2rust** | https://forensics2rust.guap.ca/ | https://github.com/adpaolucci/forensics2rust | `v0.1.0` | 12 Rust crates | Apache-2.0 | 45 (strictly RO) |
-| **winctl2rust** | https://winctl2rust.guap.ca/ | https://github.com/adpaolucci/winctl2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 40 (24 RO + 16 Mut) |
-| **net2rust** | https://net2rust.guap.ca/ | https://github.com/adpaolucci/net2rust | `v0.1.0` | 11 Rust crates | Apache-2.0 | 68 (55 RO + 13 Mut) |
-| **sys2rust** | https://sys2rust.guap.ca/ | https://github.com/adpaolucci/sys2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 70 (48 RO + 22 Mut) |
-| **fs2rust** | https://fs2rust.guap.ca/ | https://github.com/adpaolucci/fs2rust | `v0.1.0` | 9 Rust crates | Apache-2.0 | 32 (24 RO + 8 Mut) |
+| **mail2rust** | https://guap.ca/mail2rust/ | https://github.com/adpaolucci/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (12 RO + 3 Mut) |
+| **mail2mail** | https://guap.ca/mail2mail/ | https://github.com/adpaolucci/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 5 tools |
+| **chrome2rust** | https://guap.ca/chrome2rust/ | https://github.com/adpaolucci/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (read-only) |
+| **robocopy2rust** | https://guap.ca/robocopy2rust/ | https://github.com/adpaolucci/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 tools |
+| **android2rust** | https://guap.ca/android2rust/ | https://github.com/adpaolucci/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (12 RO/Ctl + 1 Mut) |
+| **forensics2rust** | https://guap.ca/forensics2rust/ | https://github.com/adpaolucci/forensics2rust | `v0.1.0` | 12 Rust crates | Apache-2.0 | 45 (strictly RO) |
+| **winctl2rust** | https://guap.ca/winctl2rust/ | https://github.com/adpaolucci/winctl2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 40 (24 RO + 16 Mut) |
+| **net2rust** | https://guap.ca/net2rust/ | https://github.com/adpaolucci/net2rust | `v0.1.0` | 11 Rust crates | Apache-2.0 | 68 (55 RO + 13 Mut) |
+| **sys2rust** | https://guap.ca/sys2rust/ | https://github.com/adpaolucci/sys2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 70 (48 RO + 22 Mut) |
+| **fs2rust** | https://guap.ca/fs2rust/ | https://github.com/adpaolucci/fs2rust | `v0.1.0` | 9 Rust crates | Apache-2.0 | 32 (24 RO + 8 Mut) |
 
 ---
 
@@ -35,44 +35,59 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 
 ---
 
-## 3. Application Suites
+## 3. Flagship Offline AI Administration Appliance (`guap` · `v0.1` Architecture Preview)
 
-### `mail2rust` (`https://mail2rust.guap.ca/`, `v3.5.0`, 13 Crates)
+- **Single-Machine & Portable Topology**: Per-host execution only (`MSI` installer or `guap-portable` USB bundle) with zero cloud SaaS, zero network daemon attack surface, and zero Bun/Node/Python runtime dependencies on target PCs. Built on `guap-kit` (`guap-catalog`, `guap-runbooks`, `guap-router`, `guap-llm`, `guap-cli`, `guap-win32`, `guap-iced`).
+- **Offline Inference & `guap-mcp`**: Bundles CPU/Vulkan `llama-server` + compact `guap-admin` GGUF for air-gapped troubleshooting alongside `stdio` `guap-mcp` for external MCP hosts.
+- **6 Compact Meta-Tools (`~800` Prompt Tokens)**:
+  1. `guap_host_summary` — Instant OS, hardware, disk/SMART warning, network, and discovered-suite inventory.
+  2. `guap_run_runbook` — Executes one of 6 `<200ms` deterministic Rust IT runbooks (`health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`) and returns a pre-filtered `GuapQuery` digest.
+  3. `guap_find_tools` — Keyword/domain search over all 326 suite endpoints, lazy-loading JSON schemas for only the top `1..=5` matching tools.
+  4. `guap_call_readonly` — Executes any `readOnlyHint: true` endpoint across the 10 suites with `GuapQuery` filtering/pagination so outputs stay compact.
+  5. `guap_stage_fix` — Runs `dry_run`, captures a reversible pre-fix snapshot in a Merkle `CustodyManifest`, and queues a human **Approval Card** (never mutates directly).
+  6. `guap_manage_schedule` — Inspects deterministic OS Task Scheduler **Job Profiles** and their recent `CustodyManifest` audit logs (creation/enabling requires Approval Card sign-off).
+- **Tiered Autonomy**: `~267` read-only endpoints execute freely; `~59` mutating endpoints require `dry_run` + reversible rollback + Approval Card sign-off; unattended schedules execute only pre-approved deterministic Job Profiles.
+
+---
+
+## 4. Application Suites
+
+### `mail2rust` (`https://guap.ca/mail2rust/`, `v3.5.0`, 13 Crates)
 - Adds `mail2rust-outlook` (`.NK2` / `Stream_Autocomplete` inspection & gated edit, `.msg`/`.pst` attachments/stats/contacts, live/offline `regf` Office add-ins) alongside pure-Rust `[MS-PST]` B-Tree generation (`1,500–5,000 msgs/sec`), `BODY.PEEK[]` IMAP/TLS & `imap-sync`, JMAP, OAuth2 diagnostics, thread auto-splitting, Bates/Merkle audits, **22 CLI subcommands**, Dual GUIs, and **15 MCP tools** (`6` core + `6` RO Outlook + `3` gated mutating).
 
-### `mail2mail` (`https://mail2mail.guap.ca/`, `v2.3.0`, Python 3.9+, MIT)
+### `mail2mail` (`https://guap.ca/mail2mail/`, `v2.3.0`, Python 3.9+, MIT)
 - Universal converter across Takeout `.zip`, MBOX, EML, Maildir++, PST, MSG, OLM, EMLX, and JMAP (RFC 8620/8621) sharing `CROSS_COMPATIBILITY_SPEC` checkpoints and 5-tool MCP server.
 
-### `chrome2rust` (`https://chrome2rust.guap.ca/`, `v0.2.2`, 8 Crates)
+### `chrome2rust` (`https://guap.ca/chrome2rust/`, `v0.2.2`, 8 Crates)
 - Multi-browser & media carving suite: Chromium Simple/Blockfile cache + locked SQLite WAL/SHM + LevelDB (`History`, `Cookies`, `Login Data`, `Extensions`, SNSS `Sessions`), Firefox (`cache2`, `places.sqlite`, `cookies.sqlite`, `formhistory.sqlite`, `mozlz4`), Opera (Blink & `dcache4.url`), Safari (`Cache.db`, `History.db`, `Bookmarks.plist`), cross-browser unified views, `search-queries`, and EXIF/video carving (`15` CLI subcommands, Dual GUIs, **29 read-only MCP tools**).
 
-### `robocopy2rust` (`https://robocopy2rust.guap.ca/`, `v0.1.0`, 7 Crates)
+### `robocopy2rust` (`https://guap.ca/robocopy2rust/`, `v0.1.0`, 7 Crates)
 - Bidirectional `.rcj` / 85+ switch parser, `/L` dry-run & root-drive safety guardrails, exit-code bitmask decoder (`0..=16`), Dual GUIs, and **9-tool MCP server**.
 
-### `android2rust` (`https://android2rust.guap.ca/`, `v0.1.0`, 8 Crates)
+### `android2rust` (`https://guap.ca/android2rust/`, `v0.1.0`, 8 Crates)
 - ADB/Fastboot Dual GUI & `.a2r` orchestrator, offline hostile-evidence hardened `.apk` / encrypted `.ab` / Android 12+ `ABX\0` / `bugreport.zip` / SQLite WAL inspector, `android2rust-wpd` Windows Portable Devices (WPD/MTP) search & copy-out (`14` CLI subcommands, **13 MCP tools**).
 
-### `forensics2rust` (`https://forensics2rust.guap.ca/`, `v0.1.0`, 12 Crates)
+### `forensics2rust` (`https://guap.ca/forensics2rust/`, `v0.1.0`, 12 Crates)
 - Strictly read-only **45-tool** Windows DFIR suite: `forensics2rust-evtx` (`14` BinXML EVTX tools), `forensics2rust-hive` (`6` pure-Rust `regf`/`hbin` + diff + ETW `Kernel-Registry` tools), `forensics2rust-srum` (`4` ESE `0x89ABCDEF` `SRUDB.dat` tools), `forensics2rust-artifacts` (`14` Prefetch/JumpLists/ShellBags/UserAssist/MUICache/Recent/USB/VSS/Profile tools), `forensics2rust-crash` (`3` `MDMP`/WER tools), `forensics2rust-posture` (`4` Update/Defender/WSC posture tools), Dual GUIs, and **45 read-only MCP tools**.
 
-### `winctl2rust` (`https://winctl2rust.guap.ca/`, `v0.1.0`, 10 Crates)
+### `winctl2rust` (`https://guap.ca/winctl2rust/`, `v0.1.0`, 10 Crates)
 - Non-hooking **22-tool** Windows control suite: `winctl2rust-cmd` (`4` Script DSL / launch profile / `PROC_THREAD_ATTRIBUTE_PARENT_PROCESS` / Task Scheduler tools), `winctl2rust-audio` (`4` CoreAudio / PropertyStore / `WM_INPUT` wheel tools), `winctl2rust-display` (`4` CCD topology / `dxva2` DDC-CI / VESA EDID 1.4 & CEA-861 tools), `winctl2rust-desktop` (`10` HWND props/windows/tree, data-only ctrl-export, clipboard/history, hotkeys, key state, OpenType fonts, webcam tools), Dual GUIs, and **40 policy-gated MCP endpoints** (`24` read-only + `16` mutating).
 
-### `net2rust` (`https://net2rust.guap.ca/`, `v0.1.0`, 11 Crates)
+### `net2rust` (`https://guap.ca/net2rust/`, `v0.1.0`, 11 Crates)
 - Credential-free **55-tool** network & packet suite: `net2rust-sockets` (`13` port/ETW/DNS-log/interface/route/neighbor/path tools), `net2rust-capture` (`11` NDIS ETW / optional `wpcap.dll` / PCAP / PCAPNG / ETL analyzers with header/token redaction), `net2rust-lan` (`11` ping/GeoIP trace/ARP scan/connect-log/WOL/SMB/speedtest tools), `net2rust-osint` (`10` WHOIS/RDAP/embedded GeoIP-ASN/DNS/OUI tools), `net2rust-radio` (`10` Wi-Fi BSS/redacted WLAN profiles/Bluetooth Classic/WinRT BLE tools), Dual GUIs, and **68 policy-gated MCP endpoints** (`55` read-only + `13` mutating).
 
-### `sys2rust` (`https://sys2rust.guap.ca/`, `v0.1.0`, 10 Crates)
+### `sys2rust` (`https://guap.ca/sys2rust/`, `v0.1.0`, 10 Crates)
 - **48-tool** systems & binary inspection suite: `sys2rust-proc` (`13` thread/DLL/timeout-guarded `NtQuerySystemInformation` handles/ETW I/O/heap/GDI/PEB tools), `sys2rust-hw` (`10` SCM services/drivers/SetupDi/Task Scheduler XML/SMBIOS-ACPI firmware/battery/codecs/timezones), `sys2rust-shell` (`19` startup/MSI-Appx/ShellEx/menus/COM/desktop-icons/Win11 TrayNotify/privacy MRU tools), `sys2rust-pe` (`6` `#![forbid(unsafe_code)]` PE32/PE32+ exports, 3-level `.rsrc`, ICO & ECMA-335 `.NET` `BSJB`/`#~` + GAC tools), Dual GUIs, and **70 policy-gated MCP endpoints** (`48` read-only + `22` mutating).
 
-### `fs2rust` (`https://fs2rust.guap.ca/`, `v0.1.0`, 9 Crates)
+### `fs2rust` (`https://guap.ca/fs2rust/`, `v0.1.0`, 9 Crates)
 - **24-tool** search, NTFS & data suite: `fs2rust-search` (`6` wildcard/regex search, single-pass MD5/SHA-1/SHA-256/SHA-512/CRC32 hasher, subtree rollup, `SHLLINK` `.lnk` & bulk MACB tools), `fs2rust-ntfs` (`11` drives, `IOCTL_DISK_PERFORMANCE`, Kernel-File ETW, `ReadDirectoryChangesW`, ATA 512B/NVMe SMART, ADS, links, `IPropertyStore`, `$UsnJrnl:$J` `USN_RECORD_V2`/`V3`), `fs2rust-data` (`7` CSV/diff/query/JPEG-EXIF-GPS/codegen/HTML2Text/VCF-LDIF tools), Dual GUIs, and **32 policy-gated MCP endpoints** (`24` read-only + `8` mutating).
 
 ---
 
-## 4. Contact & Security Verification
+## 5. Contact & Security Verification
 
 - **Author**: Andrew D. Paolucci (`https://andrew.paolucci.ca/` | `https://paolucci.ca/`)
 - **Email**: `andrew@paolucci.ca`
 - **PGP Key**: `0xC82DD658FDA61CF1` (`https://andrew.paolucci.ca/pgp_key.asc`)
 - **Security Contact (RFC 9116)**: https://guap.ca/.well-known/security.txt
-- **Sitemaps**: https://guap.ca/sitemap.xml (`<sitemapindex>` covering `guap.ca` and all 10 `*.guap.ca` portals)
+- **Sitemap**: https://guap.ca/sitemap.xml (covering `guap.ca` and all 10 `guap.ca/<suite>/` portals)

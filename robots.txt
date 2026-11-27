@@ -2,13 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://guap.ca/sitemap.xml
-Sitemap: https://mail2rust.guap.ca/sitemap.xml
-Sitemap: https://mail2mail.guap.ca/sitemap.xml
-Sitemap: https://chrome2rust.guap.ca/sitemap.xml
-Sitemap: https://robocopy2rust.guap.ca/sitemap.xml
-Sitemap: https://android2rust.guap.ca/sitemap.xml
-Sitemap: https://forensics2rust.guap.ca/sitemap.xml
-Sitemap: https://winctl2rust.guap.ca/sitemap.xml
-Sitemap: https://net2rust.guap.ca/sitemap.xml
-Sitemap: https://sys2rust.guap.ca/sitemap.xml
-Sitemap: https://fs2rust.guap.ca/sitemap.xml
