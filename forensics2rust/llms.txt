@@ -2,7 +2,7 @@
 
 > 100% pure-Rust, strictly read-only 45-tool Windows DFIR suite parsing EVTX BinXML, offline Registry hives (regf/hbin), ESE SRUDB.dat, Prefetch, JumpLists, MDMP crashes & Windows posture, with dual Win32/Iced GUIs and a 45-tool MCP server.
 
-- **Portal**: https://forensics2rust.guap.ca/
+- **Portal**: https://guap.ca/forensics2rust/
 - **Repository**: https://github.com/adpaolucci/forensics2rust
 - **Wiki**: https://github.com/adpaolucci/forensics2rust/wiki
 - **Workspace**: 12 Rust 2024 crates (Apache-2.0, `guap-kit` powered, `guap-e2e` verified)

@@ -21,17 +21,21 @@
     'fs2rust'
   ];
 
-  function currentProject() {
-    var host = window.location.hostname.toLowerCase();
+  function projectFromLocation(hostname, pathname) {
+    var host = (hostname || '').toLowerCase();
     var sub = host.split('.')[0];
     if (PROJECTS.indexOf(sub) !== -1) {
       return sub;
     }
-    var seg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
+    var seg = (pathname || '').replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
     if (PROJECTS.indexOf(seg) !== -1) {
       return seg;
     }
     return 'guap';
+  }
+
+  function currentProject() {
+    return projectFromLocation(window.location.hostname, window.location.pathname);
   }
 
   function track(eventName, props) {
@@ -131,15 +135,16 @@
       return;
     }
 
-    if (
-      (url.hostname === 'guap.ca' || url.hostname.endsWith('.guap.ca')) &&
-      url.hostname !== window.location.hostname
-    ) {
-      track('ecosystem_nav', {
-        from_project: project,
-        to_host: url.hostname,
-        label: label
-      });
+    if (url.hostname === 'guap.ca' || url.hostname.endsWith('.guap.ca')) {
+      var targetProject = projectFromLocation(url.hostname, url.pathname);
+      if (targetProject !== project) {
+        track('ecosystem_nav', {
+          from_project: project,
+          to_project: targetProject,
+          to_host: url.hostname,
+          label: label
+        });
+      }
     }
   });
 })();
