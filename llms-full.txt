@@ -13,7 +13,7 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 | **mail2rust** | https://guap.ca/mail2rust/ | https://github.com/adpaolucci/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (12 RO + 3 Mut) |
 | **mail2mail** | https://guap.ca/mail2mail/ | https://github.com/adpaolucci/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 5 tools |
 | **chrome2rust** | https://guap.ca/chrome2rust/ | https://github.com/adpaolucci/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (read-only) |
-| **robocopy2rust** | https://guap.ca/robocopy2rust/ | https://github.com/adpaolucci/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 tools |
+| **robocopy2rust** | https://guap.ca/robocopy2rust/ | https://github.com/adpaolucci/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 (8 RO + 1 Mut) |
 | **android2rust** | https://guap.ca/android2rust/ | https://github.com/adpaolucci/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (12 RO/Ctl + 1 Mut) |
 | **forensics2rust** | https://guap.ca/forensics2rust/ | https://github.com/adpaolucci/forensics2rust | `v0.1.0` | 12 Rust crates | Apache-2.0 | 45 (strictly RO) |
 | **winctl2rust** | https://guap.ca/winctl2rust/ | https://github.com/adpaolucci/winctl2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 40 (24 RO + 16 Mut) |
@@ -47,7 +47,7 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
   4. `guap_call_readonly` — Executes any `readOnlyHint: true` endpoint across the 10 suites with `GuapQuery` filtering/pagination so outputs stay compact.
   5. `guap_stage_fix` — Runs `dry_run`, captures a reversible pre-fix snapshot in a Merkle `CustodyManifest`, and queues a human **Approval Card** (never mutates directly).
   6. `guap_manage_schedule` — Inspects deterministic OS Task Scheduler **Job Profiles** and their recent `CustodyManifest` audit logs (creation/enabling requires Approval Card sign-off).
-- **Tiered Autonomy**: `~267` read-only endpoints execute freely; `~59` mutating endpoints require `dry_run` + reversible rollback + Approval Card sign-off; unattended schedules execute only pre-approved deterministic Job Profiles.
+- **Tiered Autonomy**: `256` read-only endpoints execute freely; `70` mutating endpoints (`326` total) require `dry_run` + reversible rollback + Approval Card sign-off; unattended schedules execute only pre-approved deterministic Job Profiles.
 
 ---
 
@@ -63,7 +63,7 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 - Multi-browser & media carving suite: Chromium Simple/Blockfile cache + locked SQLite WAL/SHM + LevelDB (`History`, `Cookies`, `Login Data`, `Extensions`, SNSS `Sessions`), Firefox (`cache2`, `places.sqlite`, `cookies.sqlite`, `formhistory.sqlite`, `mozlz4`), Opera (Blink & `dcache4.url`), Safari (`Cache.db`, `History.db`, `Bookmarks.plist`), cross-browser unified views, `search-queries`, and EXIF/video carving (`15` CLI subcommands, Dual GUIs, **29 read-only MCP tools**).
 
 ### `robocopy2rust` (`https://guap.ca/robocopy2rust/`, `v0.1.0`, 7 Crates)
-- Bidirectional `.rcj` / 85+ switch parser, `/L` dry-run & root-drive safety guardrails, exit-code bitmask decoder (`0..=16`), Dual GUIs, and **9-tool MCP server**.
+- Bidirectional `.rcj` / 85+ switch parser, `/L` dry-run & root-drive safety guardrails, exit-code bitmask decoder (`0..=16`), `guap-table`/`guap-export` CSV/TSV formula-neutralized reports + SHA-256/512 Merkle `.custody.json` manifests, Dual GUIs, and **9-tool MCP server** (`8` RO + `1` Mut).
 
 ### `android2rust` (`https://guap.ca/android2rust/`, `v0.1.0`, 8 Crates)
 - ADB/Fastboot Dual GUI & `.a2r` orchestrator, offline hostile-evidence hardened `.apk` / encrypted `.ab` / Android 12+ `ABX\0` / `bugreport.zip` / SQLite WAL inspector, `android2rust-wpd` Windows Portable Devices (WPD/MTP) search & copy-out (`14` CLI subcommands, **13 MCP tools**).
@@ -91,4 +91,4 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 - **Email**: `andrew@paolucci.ca`
 - **PGP Key**: `0xC82DD658FDA61CF1` (`https://andrew.paolucci.ca/pgp_key.asc`)
 - **Security Contact (RFC 9116)**: https://guap.ca/.well-known/security.txt
-- **Sitemap**: https://guap.ca/sitemap.xml (covering `guap.ca` and all 10 `guap.ca/<suite>/` portals)
+- **Sitemap**: https://guap.ca/sitemap.xml (covering `guap.ca`, `guap.ca/guap/`, and all 10 `guap.ca/<suite>/` portals)
