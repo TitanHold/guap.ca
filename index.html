@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GUAP.CA — Generalized Utility &amp; Administration Platform</title>
-  <meta name="description" content="GUAP (Generalized Utility &amp; Administration Platform): 10 zero-bloat Rust &amp; Python systems suites, dual Win32/Iced GUIs, 326 MCP tools, and the upcoming single-machine offline AI administration appliance.">
+  <meta name="description" content="GUAP (Generalized Utility &amp; Administration Platform): 10 zero-bloat Rust &amp; Python systems suites, dual Win32/Iced GUIs, 326 MCP tools, and the flagship guap v0.1.0 single-machine offline AI administration appliance.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -247,6 +247,21 @@
               "name": "guap-e2e",
               "url": "https://github.com/adpaolucci/guap-e2e",
               "codeRepository": "https://github.com/adpaolucci/guap-e2e",
+              "programmingLanguage": "Rust",
+              "runtimePlatform": "Windows, Linux, macOS",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "name": "guap",
+            "url": "https://guap.ca/guap/",
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "guap",
+              "url": "https://guap.ca/guap/",
+              "codeRepository": "https://github.com/adpaolucci/guap",
               "programmingLanguage": "Rust",
               "runtimePlatform": "Windows, Linux, macOS",
               "license": "https://www.apache.org/licenses/LICENSE-2.0"
@@ -1624,23 +1639,27 @@
       </div>
     </section>
 
-    <!-- Flagship Offline AI Administration Appliance Preview -->
+    <!-- Flagship Offline AI Administration Appliance -->
     <section class="section" id="appliance">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Unified Control Plane &bull; Roadmap Preview (Phase F2)</span>
+          <span class="section-eyebrow">Unified Control Plane &bull; v0.1.0 Shipped &bull; 7 Pure-Rust Crates</span>
           <h2 class="section-title">The <code>guap</code> Offline AI Administration Appliance</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            A single-machine, portable pure-Rust administration workstation built atop <code>guap-kit</code> that federates all 10 domain suites with bundled offline inference, deterministic IT runbooks, and reversible human-in-the-loop safety gates.
+            A single-machine, portable pure-Rust administration workstation built atop <code>guap-kit</code> that federates all 10 domain suites (326 MCP tools) with loopback-enforced local inference, deterministic IT runbooks, Merkle-verified USB packaging, and human Approval Card safety gates.
           </p>
+          <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="https://guap.ca/guap/" data-local-href="guap/index.html" class="btn btn-primary" style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 55%, #06b6d4 100%); color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: 700;">Explore Flagship guap Portal &rarr;</a>
+            <a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 10px 20px; border-radius: 10px;">v0.1.0 &bull; GitHub Source &#8599;</a>
+          </div>
         </div>
 
         <div class="app-cards-grid">
           <article class="app-card appliance-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-preview">v0.1 In Active Development</span>
-                <span class="badge badge-subdomain">MSI &amp; guap-portable USB</span>
+                <span class="badge badge-emerald">v0.1.0 Released</span>
+                <span class="badge badge-subdomain">guap.ca/guap</span>
                 <span class="badge badge-rust">Zero Cloud / Zero Daemon</span>
               </div>
               <h3>Single-Machine &amp; Portable Topology</h3>
@@ -1658,7 +1677,7 @@
           <article class="app-card appliance-card appliance-router">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-preview">Phase F2 Target</span>
+                <span class="badge badge-emerald">6 Meta-Tools</span>
                 <span class="badge badge-purple">~800 Prompt Tokens</span>
                 <span class="badge badge-subdomain">guap-router</span>
               </div>
