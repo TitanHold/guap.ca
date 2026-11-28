@@ -1,4 +1,4 @@
-# winctl2rust — 22-Tool Pure-Rust Non-Hooking Windows Control, CoreAudio &amp; Display Suite
+# winctl2rust — 22-Tool Pure-Rust Non-Hooking Windows Control, CoreAudio & Display Suite
 
 > 100% pure-Rust 22-tool non-hooking Windows command scripting, CoreAudio routing, DDC/CI & VESA EDID display topology, and HWND desktop inspection suite with dual Win32/Iced GUIs and 40-tool policy-gated MCP server.
 

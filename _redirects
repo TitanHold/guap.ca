@@ -20,5 +20,4 @@
 /pe         /sys2rust/       301
 /fs         /fs2rust/        301
 /ntfs       /fs2rust/        301
-/guap       /#appliance      302
-/appliance  /#appliance      302
+/appliance  /guap/           301

@@ -1,4 +1,4 @@
-# net2rust — 55-Tool Pure-Rust Network Diagnostics, ETW Capture, LAN, OSINT &amp; Wi-Fi/BLE Suite
+# net2rust — 55-Tool Pure-Rust Network Diagnostics, ETW Capture, LAN, OSINT & Wi-Fi/BLE Suite
 
 > 100% pure-Rust 55-tool credential-free network diagnostics, zero-driver NDIS ETW packet capture, LAN discovery, WHOIS/RDAP/GeoIP OSINT, and Wi-Fi/BLE radio suite with dual Win32/Iced GUIs and 68-endpoint MCP server.
 

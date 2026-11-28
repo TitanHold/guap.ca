@@ -1,4 +1,4 @@
-# sys2rust — 48-Tool Pure-Rust Windows Process, Hardware, Shell &amp; PE/.NET Suite
+# sys2rust — 48-Tool Pure-Rust Windows Process, Hardware, Shell & PE/.NET Suite
 
 > 100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware & hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.
 
