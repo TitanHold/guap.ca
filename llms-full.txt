@@ -10,11 +10,11 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 
 | Utility | Canonical Portal | GitHub Repository | Version | Crates / Modules | License | MCP Endpoints |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **mail2rust** | https://guap.ca/mail2rust/ | https://github.com/adpaolucci/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (9 RO + 6 Mut) |
+| **mail2rust** | https://guap.ca/mail2rust/ | https://github.com/adpaolucci/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (8 RO + 7 Mut) |
 | **mail2mail** | https://guap.ca/mail2mail/ | https://github.com/adpaolucci/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 5 (3 RO + 2 Mut) |
-| **chrome2rust** | https://guap.ca/chrome2rust/ | https://github.com/adpaolucci/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (read-only) |
+| **chrome2rust** | https://guap.ca/chrome2rust/ | https://github.com/adpaolucci/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (27 RO + 2 Mut) |
 | **robocopy2rust** | https://guap.ca/robocopy2rust/ | https://github.com/adpaolucci/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 (6 RO + 3 Mut) |
-| **android2rust** | https://guap.ca/android2rust/ | https://github.com/adpaolucci/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (11 RO + 2 Mut) |
+| **android2rust** | https://guap.ca/android2rust/ | https://github.com/adpaolucci/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (9 RO + 4 Mut) |
 | **forensics2rust** | https://guap.ca/forensics2rust/ | https://github.com/adpaolucci/forensics2rust | `v0.1.0` | 12 Rust crates | Apache-2.0 | 45 (strictly RO) |
 | **winctl2rust** | https://guap.ca/winctl2rust/ | https://github.com/adpaolucci/winctl2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 40 (24 RO + 16 Mut) |
 | **net2rust** | https://guap.ca/net2rust/ | https://github.com/adpaolucci/net2rust | `v0.1.0` | 11 Rust crates | Apache-2.0 | 68 (55 RO + 13 Mut) |
@@ -47,26 +47,26 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
   4. `guap_call_readonly` — Executes any `readOnlyHint: true` endpoint across the 10 suites with `GuapQuery` filtering/pagination so outputs stay compact.
   5. `guap_stage_fix` — Runs `dry_run`, captures a reversible pre-fix snapshot in a Merkle `CustodyManifest`, and queues a human **Approval Card** (never mutates directly).
   6. `guap_manage_schedule` — Inspects deterministic OS Task Scheduler **Job Profiles** and their recent `CustodyManifest` audit logs (creation/enabling requires Approval Card sign-off).
-- **Tiered Autonomy**: `254` read-only endpoints execute freely; `72` mutating endpoints (`326` total) require `dry_run` + reversible rollback + Approval Card sign-off; unattended schedules execute only pre-approved deterministic Job Profiles.
+- **Tiered Autonomy**: `249` read-only endpoints execute freely; `77` mutating endpoints (`326` total) require `dry_run` + reversible rollback + Approval Card sign-off; unattended schedules execute only pre-approved deterministic Job Profiles.
 
 ---
 
 ## 4. Application Suites
 
 ### `mail2rust` (`https://guap.ca/mail2rust/`, `v3.5.0`, 13 Crates)
-- Adds `mail2rust-outlook` (`.NK2` / `Stream_Autocomplete` inspection & gated edit, `.msg`/`.pst` attachments/stats/contacts, live/offline `regf` Office add-ins) alongside pure-Rust `[MS-PST]` B-Tree generation (`1,500–5,000 msgs/sec`), `BODY.PEEK[]` IMAP/TLS & `imap-sync`, JMAP, OAuth2 diagnostics, thread auto-splitting, Bates/Merkle audits, **22 CLI subcommands**, Dual GUIs, and **15 MCP tools** (`6` core + `6` RO Outlook + `3` gated mutating).
+- Adds `mail2rust-outlook` (`.NK2` / `Stream_Autocomplete` inspection & gated edit, `.msg`/`.pst` attachments/stats/contacts, live/offline `regf` Office add-ins) alongside pure-Rust `[MS-PST]` B-Tree generation (`1,500–5,000 msgs/sec`), `BODY.PEEK[]` IMAP/TLS & `imap-sync`, JMAP, OAuth2 diagnostics, thread auto-splitting, Bates/Merkle audits, **22 CLI subcommands**, Dual GUIs, and **15 MCP tools** (`8` RO + `7` gated mutating across core & Outlook).
 
 ### `mail2mail` (`https://guap.ca/mail2mail/`, `v2.3.0`, Python 3.9+, MIT)
 - Universal converter across Takeout `.zip`, MBOX, EML, Maildir++, PST, MSG, OLM, EMLX, and JMAP (RFC 8620/8621) sharing `CROSS_COMPATIBILITY_SPEC` checkpoints and 5-tool MCP server.
 
 ### `chrome2rust` (`https://guap.ca/chrome2rust/`, `v0.2.2`, 8 Crates)
-- Multi-browser & media carving suite: Chromium Simple/Blockfile cache + locked SQLite WAL/SHM + LevelDB (`History`, `Cookies`, `Login Data`, `Extensions`, SNSS `Sessions`), Firefox (`cache2`, `places.sqlite`, `cookies.sqlite`, `formhistory.sqlite`, `mozlz4`), Opera (Blink & `dcache4.url`), Safari (`Cache.db`, `History.db`, `Bookmarks.plist`), cross-browser unified views, `search-queries`, and EXIF/video carving (`15` CLI subcommands, Dual GUIs, **29 read-only MCP tools**).
+- Multi-browser & media carving suite: Chromium Simple/Blockfile cache + locked SQLite WAL/SHM + LevelDB (`History`, `Cookies`, `Login Data`, `Extensions`, SNSS `Sessions`), Firefox (`cache2`, `places.sqlite`, `cookies.sqlite`, `formhistory.sqlite`, `mozlz4`), Opera (Blink & `dcache4.url`), Safari (`Cache.db`, `History.db`, `Bookmarks.plist`), cross-browser unified views, `search-queries`, and EXIF/video carving (`15` CLI subcommands, Dual GUIs, **29 MCP tools**: `27` RO + `2` gated mutating).
 
 ### `robocopy2rust` (`https://guap.ca/robocopy2rust/`, `v0.1.0`, 7 Crates)
 - Bidirectional `.rcj` / 85+ switch parser, `/L` dry-run & root-drive safety guardrails, exit-code bitmask decoder (`0..=16`), `guap-table`/`guap-export` CSV/TSV formula-neutralized reports + SHA-256/512 Merkle `.custody.json` manifests, Dual GUIs, and **9-tool MCP server** (`6` RO + `3` Mut).
 
 ### `android2rust` (`https://guap.ca/android2rust/`, `v0.1.0`, 8 Crates)
-- ADB/Fastboot Dual GUI & `.a2r` orchestrator, offline hostile-evidence hardened `.apk` / encrypted `.ab` / Android 12+ `ABX\0` / `bugreport.zip` / SQLite WAL inspector, `android2rust-wpd` Windows Portable Devices (WPD/MTP) search & copy-out (`14` CLI subcommands, **13 MCP tools**).
+- ADB/Fastboot Dual GUI & `.a2r` orchestrator, offline hostile-evidence hardened `.apk` / encrypted `.ab` / Android 12+ `ABX\0` / `bugreport.zip` / SQLite WAL inspector, `android2rust-wpd` Windows Portable Devices (WPD/MTP) search & copy-out (`14` CLI subcommands, **13 MCP tools**: `9` RO + `4` gated mutating).
 
 ### `forensics2rust` (`https://guap.ca/forensics2rust/`, `v0.1.0`, 12 Crates)
 - Strictly read-only **45-tool** Windows DFIR suite: `forensics2rust-evtx` (`14` BinXML EVTX tools), `forensics2rust-hive` (`6` pure-Rust `regf`/`hbin` + diff + ETW `Kernel-Registry` tools), `forensics2rust-srum` (`4` ESE `0x89ABCDEF` `SRUDB.dat` tools), `forensics2rust-artifacts` (`14` Prefetch/JumpLists/ShellBags/UserAssist/MUICache/Recent/USB/VSS/Profile tools), `forensics2rust-crash` (`3` `MDMP`/WER tools), `forensics2rust-posture` (`4` Update/Defender/WSC posture tools), Dual GUIs, and **45 read-only MCP tools**.

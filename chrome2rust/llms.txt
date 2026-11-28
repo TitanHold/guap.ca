@@ -5,6 +5,6 @@
 - **Portal**: https://guap.ca/chrome2rust/
 - **Repository**: https://github.com/adpaolucci/chrome2rust
 - **Wiki**: https://github.com/adpaolucci/chrome2rust/wiki
-- **Highlights**: 15 CLI subcommands (`profiles`, `sniff`, `cache`, `analyze`, `report`, `custody`, `pick`, `fx`, `opera`, `safari`, `unified`, `search-queries`, `carve`, `gui`, `mcp`); Simple/Blockfile/cache2/dcache4/Cache.db parsers; read-only WAL/SHM SQLite, LevelDB & `mozlz4`/`bplist` forensics; EXIF/GPS & video carving; `guap-export` CWE-1236 CSV & SHA-256 Merkle custody; Win32/Iced GUIs; and 29 read-only `stdio` MCP tools.
+- **Highlights**: 15 CLI subcommands (`profiles`, `sniff`, `cache`, `analyze`, `report`, `custody`, `pick`, `fx`, `opera`, `safari`, `unified`, `search-queries`, `carve`, `gui`, `mcp`); Simple/Blockfile/cache2/dcache4/Cache.db parsers; read-only WAL/SHM SQLite, LevelDB & `mozlz4`/`bplist` forensics; EXIF/GPS & video carving; `guap-export` CWE-1236 CSV & SHA-256 Merkle custody; Win32/Iced GUIs; and 29 `stdio` MCP tools (27 RO + 2 policy-gated mutating).
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt
