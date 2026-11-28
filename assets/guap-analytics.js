@@ -9,6 +9,7 @@
   }
 
   var PROJECTS = [
+    'guap',
     'mail2rust',
     'mail2mail',
     'chrome2rust',
@@ -23,15 +24,17 @@
 
   function projectFromLocation(hostname, pathname) {
     var host = (hostname || '').toLowerCase();
-    var sub = host.split('.')[0];
-    if (PROJECTS.indexOf(sub) !== -1) {
-      return sub;
+    if (host.endsWith('.guap.ca')) {
+      var sub = host.split('.')[0];
+      if (PROJECTS.indexOf(sub) !== -1) {
+        return sub;
+      }
     }
     var seg = (pathname || '').replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
     if (PROJECTS.indexOf(seg) !== -1) {
       return seg;
     }
-    return 'guap';
+    return 'hub';
   }
 
   function currentProject() {

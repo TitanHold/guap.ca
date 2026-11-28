@@ -209,10 +209,13 @@
     .guap-nav-actions { display: flex; align-items: center; gap: 8px; }
     .guap-action-btn { display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; color: var(--text-light); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); }
     .footer { background: rgba(4, 7, 12, 0.95); border-top: 1px solid var(--border-subtle); padding: 48px 0 32px; font-size: 0.88rem; color: var(--text-muted); text-align: center; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 2000; padding: 10px 16px; background: #0f172a; color: #f8fafc; border: 2px solid #a855f7; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
     @media (max-width: 900px) { .hero-title { font-size: 2.3rem; } .dual-gui-grid { grid-template-columns: 1fr; } .guap-page-links { display: none; } }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bg-glow-container" aria-hidden="true">
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
@@ -262,12 +265,12 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero-section">
       <div class="container">
-        <div class="hero-tag">v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.88) &bull; 7 Crates &bull; 10 Suites Federated (326 Tools)</div>
+        <div class="hero-tag">v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; 7 Crates &bull; 10 Suites Federated (326 Tools)</div>
         <h1 class="hero-title">Single-Machine <span class="gradient-accent">Offline AI &amp; IT Administration</span> Appliance.</h1>
-        <p class="hero-subtitle">Unifies all 10 GUAP domain suites (326 MCP tools) behind 6 deterministic &lt;200ms Rust IT runbooks, an ~800-token 6-meta-tool lazy MCP router, human Approval Cards, Merkle-signed <code>guap-portable</code> USB bundles, loopback-only <code>llama-server</code> inference, and dual Win32/Iced consoles.</p>
+        <p class="hero-subtitle">Unifies all 10 GUAP domain suites (326 MCP tools: 249 read-only + 77 policy-gated mutating) behind 6 deterministic &lt;200ms Rust IT runbooks, an ~800-token 6-meta-tool lazy MCP router, human Approval Cards, Merkle-signed <code>guap-portable</code> USB bundles, loopback-only <code>llama-server</code> inference, and dual Win32/Iced consoles.</p>
 
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
           <a href="#cli" class="btn btn-accent">Try Interactive CLI Builder &darr;</a>
@@ -506,7 +509,7 @@
   <footer class="footer">
     <div class="container">
       <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>GUAP — Generalized Utility &amp; Administration Platform</strong> &bull; Authored by <a href="https://andrew.paolucci.ca/">Andrew D. Paolucci</a> &bull; Apache-2.0</p>
-      <p style="font-size: 0.82rem; margin-bottom: 0;"><a href="https://guap.ca/" data-local-href="../index.html">Main Hub</a> &bull; <a href="https://guap.ca/llms-full.txt">llms-full.txt</a> &bull; <a href="https://github.com/adpaolucci/guap">GitHub</a></p>
+      <p style="font-size: 0.82rem; margin-bottom: 0;"><a href="https://guap.ca/" data-local-href="../index.html">Main Hub</a> &bull; <a href="https://guap.ca/guap/llms.txt">llms.txt</a> &bull; <a href="https://guap.ca/llms-full.txt">llms-full.txt</a> &bull; <a href="https://github.com/adpaolucci/guap">GitHub</a></p>
     </div>
   </footer>
 
@@ -523,7 +526,7 @@
         if (op === 'status') outEl.textContent = 'guap status';
         else if (op === 'runbook') outEl.textContent = `guap runbook run ${rb} --format md`;
         else if (op === 'ask') outEl.textContent = `guap ask "Run ${rb} and summarize actionable findings."`;
-        else if (op === 'stage') outEl.textContent = 'guap stage sys2rust/service_set_start_mode --rationale "Disable unused Fax service" --rollback "Restore Fax to Manual" --args \'{"target":"Fax"}\'';
+        else if (op === 'stage') outEl.textContent = 'guap stage sys2rust/hw_service_control --rationale "Disable unused Fax service" --rollback "Restore Fax to Manual" --args \'{"service_name":"Fax","action":"set_startup","startup_type":"Disabled"}\'';
         else if (op === 'bundle') outEl.textContent = 'guap bundle create --out D:\\guap-portable && guap bundle verify --dir D:\\guap-portable';
         else if (op === 'mcp') outEl.textContent = 'guap mcp';
       }
@@ -556,6 +559,6 @@
       }
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

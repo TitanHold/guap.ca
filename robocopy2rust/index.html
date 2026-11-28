@@ -1101,6 +1101,7 @@
     }
 
     .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-guap .guap-eco-dot { background: #c084fc; }
     .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
@@ -1329,9 +1330,12 @@
       .guap-action-hide-xs { display: none; }
     }
 
+      .skip-link { position: absolute; top: -100px; left: 16px; z-index: 2000; padding: 10px 16px; background: #0f172a; color: #f8fafc; border: 2px solid #a855f7; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Ambient Glow Background -->
   <div class="bg-glow-container">
@@ -1350,6 +1354,7 @@
         </a>
                 <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="guap-eco-pill eco-guap"><span class="guap-eco-dot" aria-hidden="true"></span>guap</a>
           <a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
@@ -1368,7 +1373,7 @@
       <div class="guap-header-inner">
         <a href="https://guap.ca/robocopy2rust/" data-local-href="index.html" class="guap-brand">
           <span>robocopy2rust<span style="color: #10b981;">.rs</span></span>
-          <span class="guap-brand-badge" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);color:#10b981;">Pure Rust 1.88+</span>
+          <span class="guap-brand-badge" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);color:#10b981;">Pure Rust 1.89+</span>
         </a>
 
         <div class="guap-page-links">
@@ -1408,7 +1413,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="container">
@@ -1793,7 +1798,7 @@
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
           <h2 class="section-title">The 7 Workspace Crates</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.88</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 28 automated unit and live-Robocopy integration tests, backed by <code>cargo-deny</code> supply-chain and license auditing.
+            Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.89</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 28 automated unit and live-Robocopy integration tests, backed by <code>cargo-deny</code> supply-chain and license auditing.
           </p>
         </div>
 
@@ -1860,7 +1865,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>mcp.json</span>
-              <button class="copy-btn" onclick="copyElementText('mcp-config-code', this)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="mcp-config" data-copy-target="mcp-config-code">Copy</button>
             </div>
             <pre class="console-body" id="mcp-config-code" style="margin: 0; color: #a7f3d0;">{
   "mcpServers": {
@@ -1960,7 +1965,7 @@
           <div class="cmd-options-grid">
             <div class="cmd-option-group">
               <label class="cmd-label" for="r2r-task">Subcommand</label>
-              <select id="r2r-task" class="cmd-select" onchange="updateR2RCommand()">
+              <select id="r2r-task" class="cmd-select">
                 <option value="dry-run">dry-run &mdash; Non-Destructive /L Simulation</option>
                 <option value="build">build &mdash; Validate &amp; Export Scripts</option>
                 <option value="run">run &mdash; Execute Live Job</option>
@@ -1974,7 +1979,7 @@
 
             <div class="cmd-option-group">
               <label class="cmd-label" for="r2r-preset">Built-In Preset</label>
-              <select id="r2r-preset" class="cmd-select" onchange="updateR2RCommand()">
+              <select id="r2r-preset" class="cmd-select">
                 <option value="safe-backup">safe-backup (/E /MT:8 /XJ)</option>
                 <option value="dry-run-preview">dry-run-preview (/E /L /X /V /FP /BYTES)</option>
                 <option value="enterprise-migration">enterprise-migration (/ZB /COPYALL /DCOPY:DAT)</option>
@@ -1988,7 +1993,7 @@
 
             <div class="cmd-option-group">
               <label class="cmd-label" for="r2r-export">Report / Script Export</label>
-              <select id="r2r-export" class="cmd-select" onchange="updateR2RCommand()">
+              <select id="r2r-export" class="cmd-select">
                 <option value="html">Offline HTML Audit Report</option>
                 <option value="all">Full Bundle (HTML + JSON + Markdown)</option>
                 <option value="ps1">Export .rcj + .ps1 + schtasks</option>
@@ -2000,7 +2005,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>Generated robocopy2rust Command</span>
-              <button class="copy-btn" onclick="copyElementText('r2r-cmd-output', this)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="cli-command" data-copy-target="r2r-cmd-output">Copy</button>
             </div>
             <pre class="console-body" id="r2r-cmd-output" style="margin: 0; color: #34d399;">robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --preset safe-backup --report preview.html</pre>
           </div>
@@ -2076,7 +2081,7 @@
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
               <p style="font-size: 0.92rem; margin-bottom: 18px;">
-                Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source build instructions via Rust 1.88+.
+                Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source build instructions via Rust 1.89+.
               </p>
             </div>
             <a href="https://github.com/adpaolucci/robocopy2rust/releases/latest/download/robocopy2rust-x86_64-apple-darwin.tar.gz" class="btn btn-robo btn-sm">
@@ -2105,7 +2110,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>WinGet &amp; Homebrew Package Manifests</span>
-              <button class="copy-btn" onclick="copyElementText('pkg-install-code', this)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
             <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #a7f3d0;"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\robocopy2rust\0.1.0
@@ -2193,11 +2198,17 @@ brew test robocopy2rust</pre>
           <h3>GUAP Ecosystem</h3>
           <ul>
             <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: #c084fc;">guap (Offline AI Appliance)</a></li>
             <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
             <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
             <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
             <li><a href="https://guap.ca/robocopy2rust/" data-local-href="index.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
             <li><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: #84cc16;">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: #f43f5e;">forensics2rust (45-Tool DFIR)</a></li>
+            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: #f59e0b;">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: #818cf8;">net2rust (Net, ETW &amp; Radio)</a></li>
+            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: #2dd4bf;">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: #e879f9;">fs2rust (Search, NTFS &amp; Data)</a></li>
           </ul>
         </div>
 
@@ -2343,6 +2354,15 @@ brew test robocopy2rust</pre>
       document.getElementById('r2r-cmd-output').innerText = cmd;
     }
 
+    ['r2r-task', 'r2r-preset', 'r2r-export'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', updateR2RCommand);
+    });
+
+    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => {
+      btn.addEventListener('click', () => copyElementText(btn.getAttribute('data-copy-target'), btn));
+    });
+
     // Local file preview helper
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
@@ -2364,6 +2384,6 @@ brew test robocopy2rust</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

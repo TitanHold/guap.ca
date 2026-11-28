@@ -296,6 +296,7 @@
     .guap-eco-pill[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
     .guap-eco-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
     .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-guap .guap-eco-dot { background: #c084fc; }
     .guap-eco-pill.eco-hub.active { color: #e9d5ff; background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.48); }
     .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
     .guap-eco-pill.eco-m2r.active { color: #fed7aa; background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.48); }
@@ -348,9 +349,12 @@
       .guap-brand { font-size: 1.15rem; gap: 7px; }
       .guap-action-hide-xs { display: none; }
     }
+      .skip-link { position: absolute; top: -100px; left: 16px; z-index: 2000; padding: 10px 16px; background: #0f172a; color: #f8fafc; border: 2px solid #a855f7; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bg-glow-container" aria-hidden="true">
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
@@ -367,6 +371,7 @@
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="guap-eco-pill eco-guap"><span class="guap-eco-dot" aria-hidden="true"></span>guap</a>
           <a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
@@ -385,7 +390,7 @@
       <div class="guap-header-inner">
         <a href="https://guap.ca/winctl2rust/" data-local-href="index.html" class="guap-brand">
           <span>winctl2rust<span style="color: #f59e0b;">.rs</span></span>
-          <span class="guap-brand-badge" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);color:#fde68a;">Pure Rust 1.88+</span>
+          <span class="guap-brand-badge" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);color:#fde68a;">Pure Rust 1.89+</span>
         </a>
 
         <div class="guap-page-links">
@@ -423,11 +428,11 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
     <section class="hero-section">
       <div class="container">
-        <div class="hero-tag">v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.88) &bull; 10 Crates &bull; 40-Endpoint Policy-Gated MCP</div>
+        <div class="hero-tag">v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; 10 Crates &bull; 40-Endpoint Policy-Gated MCP</div>
         <h1 class="hero-title">22-Tool Non-Hooking Windows <span class="gradient-accent">Control, Audio &amp; Display</span> in Pure Rust.</h1>
         <p class="hero-subtitle">100% pure-Rust 22-tool non-hooking Windows command scripting, CoreAudio routing, DDC/CI &amp; VESA EDID display topology, and HWND desktop inspection suite with dual Win32/Iced GUIs and 40-tool policy-gated MCP server.</p>
 
@@ -511,7 +516,7 @@
           <span class="section-eyebrow">Architecture &amp; R4 Clean-Room Posture</span>
           <h2 class="section-title">Pure-Rust Binary Parsers &amp; Chain-of-Custody Safety</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>360 E2E checks</strong>, and <strong>52 automated R4 exclusion rules</strong> in <a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
+            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>360 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
           </p>
         </div>
 
@@ -731,7 +736,7 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
           <span class="section-eyebrow">Modular Cargo Workspace (10 Crates)</span>
           <h2 class="section-title">The 10 Workspace Crates</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Clean Rust 2024 Edition (MSRV <code>1.88</code>) workspace powered by <a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> and audited with <code>cargo-deny</code> (Apache-2.0).
+            Clean Rust 2024 Edition (MSRV <code>1.89</code>) workspace powered by <a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> and audited with <code>cargo-deny</code> (Apache-2.0).
           </p>
         </div>
 
@@ -768,12 +773,12 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">winctl2rust-mcp</span><span class="crate-badge">40 MCP Endpoints</span></div>
-            <p class="crate-desc">Policy-gated MCP JSON-RPC 2.0 stdio server (`2024-11-05`) enforcing -32003 ReadOnlyOnly defaults.</p>
+            <p class="crate-desc">Policy-gated MCP JSON-RPC 2.0 stdio server (<code>2024-11-05</code>) enforcing -32003 ReadOnlyOnly defaults.</p>
             <div class="crate-tags"><span class="crate-tag">guap-mcp</span><span class="crate-tag">40 tools</span></div>
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">winctl2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
-            <p class="crate-desc">Unified clap 4.6 CLI (`cmd`, `audio`, `display`, `desktop`, `export`, `mcp`, `gui`, `catalog`) with --dry-run.</p>
+            <p class="crate-desc">Unified clap 4.6 CLI (<code>cmd</code>, <code>audio</code>, <code>display</code>, <code>desktop</code>, <code>export</code>, <code>mcp</code>, <code>gui</code>, <code>catalog</code>) with --dry-run.</p>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">--dry-run</span></div>
           </div>
           <div class="crate-card">
@@ -783,7 +788,7 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">winctl2rust-iced</span><span class="crate-badge">Iced 0.14</span></div>
-            <p class="crate-desc">Cross-platform Iced 0.14 GUI (`wgpu` + `tiny-skia`) supporting offline EDID/DSL/font/.lnk inspection.</p>
+            <p class="crate-desc">Cross-platform Iced 0.14 GUI (<code>wgpu</code> + <code>tiny-skia</code>) supporting offline EDID/DSL/font/.lnk inspection.</p>
             <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span></div>
           </div>
         </div>
@@ -1040,7 +1045,7 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
               <p style="font-size: 0.92rem; margin-bottom: 18px;">
-                Intel Mac Mach-O binaries plus full compilation from source on Rust <code>1.88+</code> (Edition 2024).
+                Intel Mac Mach-O binaries plus full compilation from source on Rust <code>1.89+</code> (Edition 2024).
               </p>
             </div>
             <a href="https://github.com/adpaolucci/winctl2rust/releases/latest/download/winctl2rust-x86_64-apple-darwin.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
@@ -1072,7 +1077,7 @@ cargo build --workspace --release --offline</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
             <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
-              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 360-check / 52-rule <code>guap-e2e</code> harness.
+              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 360-check / 56-rule <code>guap-e2e</code> harness.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci/winctl2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent">winctl2rust Repository</a>
@@ -1099,6 +1104,7 @@ cargo build --workspace --release --offline</pre>
           <h3>GUAP Ecosystem</h3>
           <ul>
             <li><a href="https://guap.ca/" data-local-href="../index.html" style="color: #a855f7;">Hub</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: #c084fc;">guap</a></li>
             <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: #f97316;">mail2rust</a></li>
             <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: #38bdf8;">mail2mail</a></li>
             <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: #06b6d4;">chrome2rust</a></li>
@@ -1117,6 +1123,7 @@ cargo build --workspace --release --offline</pre>
           <ul>
             <li><a href="https://github.com/adpaolucci/winctl2rust" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/winctl2rust</a></li>
             <li><a href="https://github.com/adpaolucci/winctl2rust/wiki" target="_blank" rel="noopener noreferrer">winctl2rust Project Wiki</a></li>
+            <li><a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/guap</a></li>
             <li><a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/guap-kit</a></li>
             <li><a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/guap-e2e</a></li>
             <li><a href="https://github.com/adpaolucci/guap.ca" target="_blank" rel="noopener noreferrer">github.com/adpaolucci/guap.ca</a></li>
@@ -1312,6 +1319,6 @@ cargo build --workspace --release --offline</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

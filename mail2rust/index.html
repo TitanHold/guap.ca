@@ -716,6 +716,7 @@
     }
 
     .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-guap .guap-eco-dot { background: #c084fc; }
     .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
@@ -944,10 +945,13 @@
       .guap-action-hide-xs { display: none; }
     }
 
+      .skip-link { position: absolute; top: -100px; left: 16px; z-index: 2000; padding: 10px 16px; background: #0f172a; color: #f8fafc; border: 2px solid #a855f7; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
   </style>
 
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bg-glow-container">
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
@@ -963,6 +967,7 @@
         </a>
                 <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="guap-eco-pill eco-guap"><span class="guap-eco-dot" aria-hidden="true"></span>guap</a>
           <a href="https://guap.ca/mail2rust/" data-local-href="index.html" class="guap-eco-pill eco-m2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
@@ -981,7 +986,7 @@
       <div class="guap-header-inner">
         <a href="https://guap.ca/mail2rust/" data-local-href="index.html" class="guap-brand">
           <span>mail2rust<span style="color: #f97316;">.rs</span></span>
-          <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Pure Rust 1.88+</span>
+          <span class="guap-brand-badge" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#f97316;">Pure Rust 1.89+</span>
         </a>
 
         <div class="guap-page-links">
@@ -1017,7 +1022,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
     <section class="hero-section">
       <div class="container">
@@ -1118,7 +1123,7 @@
       </div>
     </section>
 
-    <!-- 12-Crate Workspace -->
+    <!-- 13-Crate Workspace -->
     <section class="section section-alt" id="crates">
       <div class="container">
         <div class="section-header">
@@ -1238,7 +1243,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Expose <strong>15 MCP tools</strong> (8 read-only + 7 policy-gated mutating tools across 6 core mailbox &amp; 9 <code>mail2rust-outlook</code> tools enforcing <code>ReadOnlyOnly</code> <code>-32003</code> gates) over JSON-RPC 2.0 <code>stdio</code>.
+            Expose <strong>15 MCP tools</strong> (<strong>8 read-only</strong> + <strong>7 policy-gated mutating</strong> across 6 core mailbox &amp; 9 <code>mail2rust-outlook</code> tools) over JSON-RPC 2.0 <code>stdio</code>. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
           </p>
         </div>
 
@@ -1273,57 +1278,62 @@
               <tr>
                 <td><code>mail2rust_sniff</code></td>
                 <td><code>path: string</code></td>
-                <td>Inspect magic bytes and identify mailbox format (PST, OST, MBOX, EML, EMLX, MSG, OLM, Maildir).</td>
+                <td><strong>Read-only.</strong> Inspect magic bytes and identify mailbox format (PST, OST, MBOX, EML, EMLX, MSG, OLM, Maildir).</td>
               </tr>
               <tr>
                 <td><code>mail2rust_validate_pst</code></td>
                 <td><code>path: string</code></td>
-                <td>Validate 64-bit Unicode MS-PST binary integrity, CRC-32 header, and NBT/BBT B-Trees without Outlook.</td>
-              </tr>
-              <tr>
-                <td><code>mail2rust_convert</code></td>
-                <td><code>source, destination, target_format?, dedup?, checkpoint_file?, resume?</code></td>
-                <td>Convert mailboxes between PST, MBOX, and EML with optional SHA-256 deduplication and checkpoint resumption.</td>
+                <td><strong>Read-only.</strong> Validate 64-bit Unicode MS-PST binary integrity, CRC-32 header, and NBT/BBT B-Trees without Outlook.</td>
               </tr>
               <tr>
                 <td><code>mail2rust_audit</code></td>
                 <td><code>path, case_number?, examiner?, bates_prefix?, output_csv?</code></td>
-                <td>Perform forensic eDiscovery auditing with SHA-256 Merkle root calculation, sequential Bates stamping, and CSV manifest output.</td>
-              </tr>
-              <tr>
-                <td><code>mail2rust_split</code></td>
-                <td><code>source, destination_dir, max_volume_mb?, strategy?, target_format?</code></td>
-                <td>Split oversized archives into chunked PST, MBOX, or EML volumes by size or year while preserving folder hierarchies.</td>
-              </tr>
-              <tr>
-                <td><code>mail2rust_merge</code></td>
-                <td><code>sources: string[], destination, dedup?</code></td>
-                <td>Consolidate multiple disparate mailbox containers into one archive with cross-archive deduplication.</td>
+                <td><strong>Read-only.</strong> Perform forensic eDiscovery auditing with SHA-256 Merkle root calculation, sequential Bates stamping, and optional CSV manifest output.</td>
               </tr>
               <tr>
                 <td><code>mail2rust_nk2_inspect</code></td>
                 <td><code>path, format?</code></td>
-                <td>Inspect Outlook AutoComplete <code>.NK2</code> / <code>Stream_Autocomplete</code> weight/usage records (read-only).</td>
+                <td><strong>Read-only.</strong> Inspect Outlook AutoComplete <code>.NK2</code> / <code>Stream_Autocomplete</code> weight/usage records.</td>
               </tr>
               <tr>
-                <td><code>mail2rust_outlook_attach</code> / <code>_extract</code></td>
-                <td><code>path, out_dir?</code></td>
-                <td>Enumerate or extract attachments from <code>.msg</code> / <code>.pst</code> containers safely (read-only).</td>
+                <td><code>mail2rust_outlook_attach</code></td>
+                <td><code>path: string</code></td>
+                <td><strong>Read-only.</strong> Enumerate attachment metadata and hashes inside <code>.msg</code> / <code>.pst</code> containers without writing to disk.</td>
               </tr>
               <tr>
                 <td><code>mail2rust_outlook_stats</code> / <code>_contacts</code></td>
                 <td><code>path, top?</code></td>
-                <td>Compute sender/recipient communication graphs and extract parsed contact records (read-only).</td>
+                <td><strong>Read-only (2 tools).</strong> Compute sender/recipient communication graphs and extract parsed contact records.</td>
               </tr>
               <tr>
                 <td><code>mail2rust_office_addins</code></td>
                 <td><code>hive_path?</code></td>
-                <td>Audit Word/Excel/Outlook Office add-ins via live Registry or offline <code>NTUSER.DAT</code> / <code>SOFTWARE</code> hives.</td>
+                <td><strong>Read-only.</strong> Audit Word/Excel/Outlook Office add-ins via live Registry or offline <code>NTUSER.DAT</code> / <code>SOFTWARE</code> hives.</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_convert</code></td>
+                <td><code>source, destination, target_format?, dedup?, dry_run?, confirm_destructive: bool</code></td>
+                <td><strong>Mutating (gated).</strong> Convert mailboxes between PST, MBOX, and EML with SHA-256 deduplication and checkpoints; requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_split</code></td>
+                <td><code>source, destination_dir, max_volume_mb?, strategy?, dry_run?, confirm_destructive: bool</code></td>
+                <td><strong>Mutating (gated).</strong> Split oversized archives into chunked PST, MBOX, or EML volumes by size or year; requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_merge</code></td>
+                <td><code>sources: string[], destination, dedup?, dry_run?, confirm_destructive: bool</code></td>
+                <td><strong>Mutating (gated).</strong> Consolidate multiple mailbox containers into one archive; requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td>
+              </tr>
+              <tr>
+                <td><code>mail2rust_outlook_attach_extract</code></td>
+                <td><code>path, out_dir, dry_run?, confirm_destructive: bool</code></td>
+                <td><strong>Mutating (gated).</strong> Extract attachment payloads from <code>.msg</code> / <code>.pst</code> containers to disk; requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td>
               </tr>
               <tr>
                 <td><code>mail2rust_nk2_edit</code> / <code>_attach_strip</code> / <code>_addins_toggle</code></td>
                 <td><code>..., dry_run?, confirm_destructive: bool</code></td>
-                <td>3 policy-gated mutating actions enforcing <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code>) unless explicitly confirmed.</td>
+                <td><strong>Mutating (3 gated Outlook tools).</strong> Edit <code>.NK2</code> entries, strip attachments, or toggle Office add-ins; enforce <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code>) unless started with <code>--allow-mutating</code> and <code>confirm_destructive: true</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -1413,12 +1423,12 @@
             </div>
           </div>
 
-          <div class="screenshot-card" data-img="/assets/screenshots/rust-codebase-modal.png" data-local-img="../assets/screenshots/rust-codebase-modal.png" data-title="12-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
+          <div class="screenshot-card" data-img="/assets/screenshots/rust-codebase-modal.png" data-local-img="../assets/screenshots/rust-codebase-modal.png" data-title="13-Crate Rust Workspace Architecture" data-desc="Modular workspace design ensuring testability and cross-platform compilation.">
             <div class="screenshot-thumb">
               <img loading="lazy" decoding="async" width="850" height="620" src="/assets/screenshots/rust-codebase-modal.png" data-local-src="../assets/screenshots/rust-codebase-modal.png" alt="Rust Workspace">
             </div>
             <div class="screenshot-desc">
-              <h3>12-Crate Rust Workspace Architecture</h3>
+              <h3>13-Crate Rust Workspace Architecture</h3>
               <p>Modular workspace design ensuring testability and cross-platform compilation.</p>
             </div>
           </div>
@@ -1488,7 +1498,7 @@
             <div>
               <h3 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Intel (64-Bit)</h3>
               <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
-              <p style="font-size: 0.9rem;">Native x86_64 Mach-O binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) for Intel Mac workstations plus Rust 1.88+ source build.</p>
+              <p style="font-size: 0.9rem;">Native x86_64 Mach-O binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) for Intel Mac workstations plus Rust 1.89+ source build.</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-x86_64-apple-darwin.tar.gz" class="btn btn-rust btn-sm">
               Download .TAR.GZ &darr;
@@ -1543,10 +1553,17 @@ brew test mail2rust</code></pre>
         <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h3>
         <ul style="list-style: none;">
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: #c084fc;">guap.ca/guap (Offline AI Appliance)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2rust/" data-local-href="index.html" style="color: var(--rust-color);">guap.ca/mail2rust (Pure Rust PST)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--python-color);">guap.ca/mail2mail (Python)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: #06b6d4;">guap.ca/chrome2rust (Forensics &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">guap.ca/robocopy2rust (Robocopy &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: #84cc16;">guap.ca/android2rust (ADB &amp; Forensics)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: #f43f5e;">guap.ca/forensics2rust (45-Tool DFIR)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: #f59e0b;">guap.ca/winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: #818cf8;">guap.ca/net2rust (Net, ETW &amp; Radio)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: #2dd4bf;">guap.ca/sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: #e879f9;">guap.ca/fs2rust (Search, NTFS &amp; Data)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust/wiki" target="_blank" rel="noopener">Project Wiki</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
@@ -1642,6 +1659,6 @@ brew test mail2rust</code></pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

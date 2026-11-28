@@ -21,3 +21,7 @@
 /fs         /fs2rust/        301
 /ntfs       /fs2rust/        301
 /appliance  /guap/           301
+/guap-kit   /#infrastructure 301
+/guap-kit/* /#infrastructure 301
+/guap-e2e   /#infrastructure 301
+/guap-e2e/* /#infrastructure 301

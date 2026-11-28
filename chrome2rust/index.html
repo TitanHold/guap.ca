@@ -947,6 +947,7 @@
     }
 
     .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-guap .guap-eco-dot { background: #c084fc; }
     .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
@@ -1175,9 +1176,12 @@
       .guap-action-hide-xs { display: none; }
     }
 
+      .skip-link { position: absolute; top: -100px; left: 16px; z-index: 2000; padding: 10px 16px; background: #0f172a; color: #f8fafc; border: 2px solid #a855f7; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Ambient Glow Background -->
   <div class="bg-glow-container">
@@ -1196,6 +1200,7 @@
         </a>
                 <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="guap-eco-pill eco-guap"><span class="guap-eco-dot" aria-hidden="true"></span>guap</a>
           <a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://guap.ca/chrome2rust/" data-local-href="index.html" class="guap-eco-pill eco-c2r active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
@@ -1214,7 +1219,7 @@
       <div class="guap-header-inner">
         <a href="https://guap.ca/chrome2rust/" data-local-href="index.html" class="guap-brand">
           <span>chrome2rust<span style="color: #38bdf8;">.rs</span></span>
-          <span class="guap-brand-badge" style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;">Pure Rust 1.88+</span>
+          <span class="guap-brand-badge" style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;">Pure Rust 1.89+</span>
         </a>
 
         <div class="guap-page-links">
@@ -1250,7 +1255,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="container">
@@ -1441,7 +1446,7 @@
             <thead>
               <tr>
                 <th style="width: 25%;">Capability / Metric</th>
-                <th style="width: 40%; color: var(--chrome-cyan);">chrome2rust (Pure Rust 1.88+)</th>
+                <th style="width: 40%; color: var(--chrome-cyan);">chrome2rust (Pure Rust 1.89+)</th>
                 <th style="width: 35%; color: var(--text-muted);">Legacy Cache Viewers / Hindsight</th>
               </tr>
             </thead>
@@ -1849,7 +1854,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Integration</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Empowering AI agents (Claude Desktop, Google Antigravity) with 29 browser forensic, multi-browser (Firefox/Opera/Safari), and media-carving tools (27 read-only + 2 policy-gated disk-writing tools) over JSON-RPC 2.0 stdio (plus guap-export CSV/Merkle custody).
+            Empowering AI agents (Claude Desktop, Google Antigravity) with <strong>29 MCP tools</strong> (<strong>27 read-only</strong> + <strong>2 policy-gated disk-writing tools</strong>) over JSON-RPC 2.0 <code>stdio</code> (plus <code>guap-export</code> CSV/Merkle custody). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
           </p>
         </div>
 
@@ -1863,9 +1868,9 @@
           <div class="console-window">
             <div class="code-header">
               <span>claude_desktop_config.json</span>
-              <button type="button" class="copy-btn" data-copy-label="mcp-config" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="mcp-config" data-copy-target="chrome-mcp-config-code">Copy</button>
             </div>
-            <pre class="console-body" style="margin: 0; color: #a5f3fc;"><code>{
+            <pre class="console-body" id="chrome-mcp-config-code" style="margin: 0; color: #a5f3fc;"><code>{
   "mcpServers": {
     "chrome2rust": {
       "command": "chrome2rust",
@@ -1908,18 +1913,18 @@
               </tr>
               <tr>
                 <td><code>chrome2rust_cache_extract</code></td>
-                <td><code>path, output_dir, website_dirs?, prefer_detected_ext?</code></td>
-                <td>Extract cached payloads into an output directory with decompression, extension recovery, and timestamp preservation.</td>
+                <td><code>path, output_dir, website_dirs?, prefer_detected_ext?, dry_run?, confirm_destructive: bool</code></td>
+                <td><strong>Mutating (gated).</strong> Extract cached payloads into an output directory with decompression and timestamp preservation; requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td>
               </tr>
               <tr>
                 <td><code>chrome2rust_analyze</code></td>
                 <td><code>path, decrypt?, hashes?</code></td>
-                <td>Run comprehensive read-only forensic analysis across Chrome User Data artifacts (history, downloads, cookies, logins, extensions, sessions, storage, timeline).</td>
+                <td><strong>Read-only.</strong> Run comprehensive forensic analysis across Chrome User Data artifacts (history, downloads, cookies, logins, extensions, sessions, storage, timeline).</td>
               </tr>
               <tr>
                 <td><code>chrome2rust_report</code></td>
-                <td><code>path, output, format?, decrypt?</code></td>
-                <td>Generate standalone HTML, JSON, Markdown, or bundled forensic reports from a Chrome User Data directory.</td>
+                <td><code>path, output, format?, decrypt?, dry_run?, confirm_destructive: bool</code></td>
+                <td><strong>Mutating (gated).</strong> Write standalone HTML, JSON, Markdown, or bundled forensic reports to disk; requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td>
               </tr>
               <tr>
                 <td><code>chrome2rust_custody</code></td>
@@ -1958,7 +1963,7 @@
           <div class="cmd-options-grid">
             <div class="cmd-option-group">
               <label class="cmd-label" for="cmd-subcommand">Forensic Task</label>
-              <select id="cmd-subcommand" class="cmd-select" onchange="updateCommand()">
+              <select id="cmd-subcommand" class="cmd-select">
                 <option value="cache">cache &mdash; Inspect &amp; Extract HTTP Cache</option>
                 <option value="analyze">analyze &mdash; User Data Forensics &amp; Snapshots</option>
                 <option value="report">report &mdash; Generate Air-Gapped Bundles</option>
@@ -1973,7 +1978,7 @@
 
             <div class="cmd-option-group">
               <label class="cmd-label" for="cmd-format">Output Format</label>
-              <select id="cmd-format" class="cmd-select" onchange="updateCommand()">
+              <select id="cmd-format" class="cmd-select">
                 <option value="table">table &mdash; ANSI Terminal Table</option>
                 <option value="json">json &mdash; Streaming JSON Array</option>
                 <option value="csv">csv &mdash; RFC 4180 CSV Spreadsheet</option>
@@ -1983,7 +1988,7 @@
 
             <div class="cmd-option-group">
               <label class="cmd-label" for="cmd-flags">Forensic Modifiers</label>
-              <select id="cmd-flags" class="cmd-select" onchange="updateCommand()">
+              <select id="cmd-flags" class="cmd-select">
                 <option value="hashes">Compute SHA-256 Digests (--hashes)</option>
                 <option value="decrypt">Best-Effort Decryption (--decrypt)</option>
                 <option value="custody">Write Custody Manifest (--audit-manifest)</option>
@@ -1995,7 +2000,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>Terminal Command Preview</span>
-              <button type="button" class="copy-btn" data-copy-label="cli-command" onclick="navigator.clipboard.writeText(document.getElementById('cmd-output').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="cli-command" data-copy-target="cmd-output">Copy</button>
             </div>
             <pre class="console-body" style="margin: 0; color: #38bdf8;"><code id="cmd-output">chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes --format table</code></pre>
           </div>
@@ -2071,7 +2076,7 @@
               </div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
               <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px;">
-                Universal 64-bit Intel Mach-O binaries (<code>chrome2rust</code>, <code>chrome2rust-iced</code>, <code>chrome2rust-mcp</code>) plus source build via Rust 1.88+.
+                Universal 64-bit Intel Mach-O binaries (<code>chrome2rust</code>, <code>chrome2rust-iced</code>, <code>chrome2rust-mcp</code>) plus source build via Rust 1.89+.
               </p>
             </div>
             <a href="https://github.com/adpaolucci/chrome2rust/releases/latest/download/chrome2rust-x86_64-apple-darwin.tar.gz" class="btn btn-chrome btn-sm">
@@ -2100,7 +2105,7 @@
           <div class="console-window">
             <div class="code-header">
               <span>WinGet &amp; Homebrew Package Manifests</span>
-              <button type="button" class="copy-btn" data-copy-label="pkg-install" onclick="navigator.clipboard.writeText(document.getElementById('pkg-install-code').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
             <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #a7f3d0;"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\chrome2rust\0.2.2
@@ -2189,11 +2194,17 @@ brew test chrome2rust</pre>
           <h3>GUAP Ecosystem</h3>
           <ul>
             <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: #c084fc;">guap (Offline AI Appliance)</a></li>
             <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
             <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: #38bdf8;">mail2mail (Python)</a></li>
             <li><a href="https://guap.ca/chrome2rust/" data-local-href="index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
             <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">robocopy2rust (Robocopy GUI)</a></li>
             <li><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: #84cc16;">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: #f43f5e;">forensics2rust (45-Tool DFIR)</a></li>
+            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: #f59e0b;">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: #818cf8;">net2rust (Net, ETW &amp; Radio)</a></li>
+            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: #2dd4bf;">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: #e879f9;">fs2rust (Search, NTFS &amp; Data)</a></li>
           </ul>
         </div>
 
@@ -2295,6 +2306,22 @@ brew test chrome2rust</pre>
       document.getElementById('cmd-output').innerText = cmd;
     }
 
+    ['cmd-subcommand', 'cmd-format', 'cmd-flags'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', updateCommand);
+    });
+
+    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText.trim()).then(() => {
+          btn.innerText = 'Copied!';
+          setTimeout(() => { btn.innerText = 'Copy'; }, 2000);
+        });
+      });
+    });
+
     // Local file preview navigation helper
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
@@ -2316,6 +2343,6 @@ brew test chrome2rust</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>
