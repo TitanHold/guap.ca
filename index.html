@@ -906,7 +906,7 @@
       border-collapse: separate;
       border-spacing: 0;
       text-align: left;
-      --label-2: "mail2rust (Pure Rust 1.88+)";
+      --label-2: "mail2rust (Pure Rust 1.89+)";
       --label-3: "mail2mail (Python 3.9+)";
     }
 
@@ -1287,6 +1287,7 @@
     }
 
     .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-guap .guap-eco-dot { background: #c084fc; }
     .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
@@ -1511,10 +1512,26 @@
       .copy-btn { align-self: flex-end; }
     }
 
-  </style>
+      .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 2000;
+      padding: 10px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #a855f7;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+</style>
 
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bg-glow-container">
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
@@ -1531,6 +1548,7 @@
         </a>
         <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="index.html" class="guap-eco-pill eco-hub active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://guap.ca/guap/" data-local-href="guap/index.html" class="guap-eco-pill eco-guap"><span class="guap-eco-dot" aria-hidden="true"></span>guap</a>
           <a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
@@ -1581,7 +1599,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="container">
@@ -1594,16 +1612,19 @@
         </h1>
 
         <p class="hero-subtitle">
-          Ten standalone open-source pure-Rust &amp; Python suites (<strong>326 MCP tools</strong>) built on <code>guap-kit</code>, verified across <strong>360 E2E checks</strong> &amp; <strong>52 R4 clean-room rules</strong> in <code>guap-e2e</code>, and unified by the single-machine <code>guap</code> offline AI administration appliance.
+          Ten standalone open-source pure-Rust &amp; Python suites (<strong>326 MCP tools</strong>: 249 read-only + 77 policy-gated mutating) built on <code>guap-kit</code>, verified across <strong>360 E2E checks</strong> &amp; <strong>56 R4 clean-room rules</strong> in <code>guap-e2e</code>, and unified by the single-machine <code>guap</code> offline AI administration appliance.
         </p>
 
         <!-- Canonical Suite Portal Jump Box -->
         <div class="subdomain-portal-box">
           <div class="portal-text">
-            <h2>Explore the 10 Domain Suites</h2>
-            <p>Canonical portals under <code>guap.ca/&lt;suite&gt;/</code> with RFC matrices, MCP catalogs, and release links.</p>
+            <h2>Explore the Flagship Appliance &amp; 10 Domain Suites</h2>
+            <p>Canonical portals under <code>guap.ca/&lt;portal&gt;/</code> with RFC matrices, MCP catalogs, and release links.</p>
           </div>
           <div class="portal-buttons">
+            <a href="https://guap.ca/guap/" data-local-href="guap/index.html" class="btn btn-primary" style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 55%, #06b6d4 100%); color: #fff;">
+              <span>guap (Offline AI Appliance)</span> &rarr;
+            </a>
             <a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html" class="btn btn-rust">
               <span>mail2rust (Pure Rust)</span> &rarr;
             </a>
@@ -1754,7 +1775,7 @@
           <article class="app-card rust-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-rust">Pure Rust 1.88+</span>
+                <span class="badge badge-rust">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/mail2rust</span>
                 <span class="badge badge-rust">Apache-2.0 &bull; MCP</span>
               </div>
@@ -1852,7 +1873,7 @@
           <article class="app-card chrome-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-cyan">Pure Rust 1.88+</span>
+                <span class="badge badge-cyan">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/chrome2rust</span>
                 <span class="badge badge-cyan">Apache-2.0 &bull; MCP</span>
               </div>
@@ -1901,7 +1922,7 @@
           <article class="app-card robocopy-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-emerald">Pure Rust 1.88+</span>
+                <span class="badge badge-emerald">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/robocopy2rust</span>
                 <span class="badge badge-emerald">Apache-2.0 &bull; MCP</span>
               </div>
@@ -1998,7 +2019,7 @@
           <article class="app-card forensics-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-forensics">Pure Rust 1.88+</span>
+                <span class="badge badge-forensics">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/forensics2rust</span>
                 <span class="badge badge-forensics">Apache-2.0 &bull; Read-Only MCP</span>
               </div>
@@ -2028,7 +2049,7 @@
           <article class="app-card winctl-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-winctl">Pure Rust 1.88+</span>
+                <span class="badge badge-winctl">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/winctl2rust</span>
                 <span class="badge badge-winctl">Apache-2.0 &bull; Policy MCP</span>
               </div>
@@ -2058,7 +2079,7 @@
           <article class="app-card net-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-net">Pure Rust 1.88+</span>
+                <span class="badge badge-net">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/net2rust</span>
                 <span class="badge badge-net">Apache-2.0 &bull; Policy MCP</span>
               </div>
@@ -2088,7 +2109,7 @@
           <article class="app-card sys-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-sys">Pure Rust 1.88+</span>
+                <span class="badge badge-sys">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/sys2rust</span>
                 <span class="badge badge-sys">Apache-2.0 &bull; Policy MCP</span>
               </div>
@@ -2118,7 +2139,7 @@
           <article class="app-card fs-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-fs">Pure Rust 1.88+</span>
+                <span class="badge badge-fs">Pure Rust 1.89+</span>
                 <span class="badge badge-subdomain">guap.ca/fs2rust</span>
                 <span class="badge badge-fs">Apache-2.0 &bull; Policy MCP</span>
               </div>
@@ -2192,11 +2213,11 @@
               </div>
               <h3>guap-e2e</h3>
               <p>
-                Standalone cross-workspace test harness and compliance scanner across all GUAP repositories: deterministically materializes <strong>79 valid and corrupt binary fixtures</strong>, executes <strong>360 opaque-box Tier 1&ndash;4 checks</strong> (spanning 31 feature groups &amp; 227 items), and enforces <strong>52 automated R4 clean-room rules</strong> across FS, Rust AST, PE binaries, CLI, and live MCP.
+                Standalone cross-workspace test harness and compliance scanner across all 13 GUAP code workspaces: deterministically materializes <strong>79 valid and corrupt binary fixtures</strong>, executes <strong>360 opaque-box Tier 1&ndash;4 checks</strong> (spanning 31 feature groups &amp; 227 items), and enforces <strong>56 automated R4 clean-room rules</strong> across filesystem/scripts (<code>.ps1</code>/<code>.sh</code>/<code>.c</code>/<code>.h</code>/<code>.ts</code>/<code>.js</code>), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP.
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">360 / 360</div><div class="stat-pill-lbl">4-Tier E2E Checks Passed</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: #e9d5ff;">52 R4 Rules</div><div class="stat-pill-lbl">Zero Clean-Room Violations</div></div>
+                <div class="stat-pill"><div class="stat-pill-val" style="color: #e9d5ff;">56 R4 Rules</div><div class="stat-pill-lbl">Zero Clean-Room Violations</div></div>
               </div>
             </div>
             <div class="card-actions">
@@ -2224,7 +2245,7 @@
             <thead>
               <tr>
                 <th style="width: 25%;">Capability / Metric</th>
-                <th style="width: 40%; color: var(--rust-color);">mail2rust (Pure Rust 1.88+)</th>
+                <th style="width: 40%; color: var(--rust-color);">mail2rust (Pure Rust 1.89+)</th>
                 <th style="width: 35%; color: var(--python-color);">mail2mail (Python 3.9+)</th>
               </tr>
             </thead>
@@ -2394,6 +2415,7 @@
           <div>
             <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Suite Portals</h3>
             <ul style="list-style: none;">
+              <li style="margin-bottom: 8px;"><a href="https://guap.ca/guap/" data-local-href="guap/index.html" style="color: #c084fc;">guap.ca/guap (AI Appliance)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html">guap.ca/mail2rust</a></li>
               <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html">guap.ca/mail2mail</a></li>
               <li style="margin-bottom: 8px;"><a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" style="color: var(--chrome-color);">guap.ca/chrome2rust</a></li>
@@ -2409,6 +2431,7 @@
           <div>
             <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Repositories</h3>
             <ul style="list-style: none;">
+              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener">guap (GitHub)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">mail2rust (GitHub)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">mail2mail (GitHub)</a></li>
               <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener">chrome2rust (GitHub)</a></li>
@@ -2876,6 +2899,6 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

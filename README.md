@@ -39,7 +39,7 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 
 - **Analytics & Telemetry**: Privacy-preserving Cloudflare Web Analytics (auto-injected by Cloudflare Pages) paired with Cloudflare Zaraz GA4 (`G-G27V7DTCCN`) and custom interaction tracking via `/assets/guap-analytics.js`.
 - **Sitemaps & Crawling**: `sitemap.xml` serves as a single unified `<urlset>` covering `https://guap.ca/`, `https://guap.ca/guap/`, and all 10 canonical `https://guap.ca/<suite>/` portals.
-- **Deployment**: Automated via GitHub Actions (`.github/workflows/deploy.yml`) running `wrangler pages deploy . --project-name=guap` on every push to `main`.
+- **Deployment**: Automated via GitHub Actions (`.github/workflows/deploy.yml`) staging static assets (excluding `README.md` and `.git`/`.github`) and running `wrangler pages deploy` on every push to `main`.
 
 ---
 

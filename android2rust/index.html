@@ -357,6 +357,7 @@
     }
 
     .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-guap .guap-eco-dot { background: #c084fc; }
     .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
@@ -585,9 +586,12 @@
       .guap-action-hide-xs { display: none; }
     }
 
+      .skip-link { position: absolute; top: -100px; left: 16px; z-index: 2000; padding: 10px 16px; background: #0f172a; color: #f8fafc; border: 2px solid #a855f7; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bg-glow-container">
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
@@ -604,6 +608,7 @@
         </a>
                 <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="guap-eco-pill eco-guap"><span class="guap-eco-dot" aria-hidden="true"></span>guap</a>
           <a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="guap-eco-pill eco-m2m"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
@@ -662,7 +667,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="container">
@@ -707,7 +712,7 @@
             <div class="metric-lbl">stdio JSON-RPC + Destructive Guard</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">12 Commands</div>
+            <div class="metric-val" style="color: var(--accent-purple);">14 Commands</div>
             <div class="metric-lbl">8 Presets &amp; Bidirectional .a2r</div>
           </div>
         </div>
@@ -1072,8 +1077,8 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-mcp</span><span class="crate-badge">AI Bridge</span></div>
-            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~3.03 MiB) exposing 13 structured tools (including WPD/MTP search &amp; policy-gated delete) with strict `-32003` refusal enforcement.</p>
-            <div class="crate-tags"><span class="crate-tag">stdio</span><span class="crate-tag">json-rpc 2.0</span><span class="crate-tag">10 tools</span></div>
+            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~3.03 MiB) exposing 13 structured tools (9 read-only + 4 policy-gated mutating including WPD/MTP search &amp; gated delete) with strict <code>-32003</code> refusal enforcement.</p>
+            <div class="crate-tags"><span class="crate-tag">stdio</span><span class="crate-tag">json-rpc 2.0</span><span class="crate-tag">13 tools</span></div>
           </div>
 
           <div class="crate-card">
@@ -1104,7 +1109,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
           <h2 class="section-title">13-Tool stdio MCP Server for AI Agents</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Safe agentic Android administration and offline artifact forensics: probe SDK tools, inspect <code>.apk</code>/<code>.ab</code>/<code>.db</code> files locally, run non-destructive pre-flight checks, and require <code>confirm_destructive: true</code> for state-mutating operations.
+            Safe agentic Android administration and offline artifact forensics: <strong>9 read-only</strong> + <strong>4 policy-gated mutating</strong> MCP tools. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
           </p>
         </div>
 
@@ -1114,7 +1119,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="console-window">
             <div class="code-header">
               <span>mcp.json</span>
-              <button class="copy-btn" onclick="copyElementText('mcp-config-code', this)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="mcp-config" data-copy-target="mcp-config-code">Copy</button>
             </div>
             <pre class="console-body" id="mcp-config-code" style="margin: 0; color: #d9f99d;">{
   "mcpServers": {
@@ -1140,16 +1145,19 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>android2rust_environment</code></td><td><code>{}</code></td><td>Probes host OS, <code>adb</code> &amp; <code>fastboot</code> binaries, versions, and <code>ProfileStore</code> directory.</td></tr>
-              <tr><td><code>android2rust_presets</code></td><td><code>{}</code></td><td>Lists all 8 built-in ADB, Fastboot, and Forensic presets with schemas and safety metadata.</td></tr>
-              <tr><td><code>android2rust_build_command</code></td><td><code>job, preset, source, target, serial, include_scripts</code></td><td>Validates job parameters and optionally emits <code>.a2r</code>, <code>.bat</code>, <code>.ps1</code>, <code>.sh</code>, and <code>schtasks</code>.</td></tr>
-              <tr><td><code>android2rust_parse_command</code></td><td><code>command</code> | <code>recipe_path</code></td><td>Parses a raw CLI command or <code>.a2r</code> recipe file into normalized command text, warnings, and JSON.</td></tr>
-              <tr><td><code>android2rust_decode_status</code></td><td><code>code</code></td><td>Decodes numeric exit codes and Android/ADB/Fastboot errors (e.g. <code>INSTALL_FAILED_*</code>).</td></tr>
-              <tr><td><code>android2rust_profiles</code></td><td><code>action, name, job, store_dir</code></td><td>Performs persistent CRUD (<code>list</code>, <code>get</code>, <code>save</code>, <code>delete</code>) on <code>profiles.json</code>.</td></tr>
-              <tr><td><code>android2rust_inspect_artifact</code></td><td><code>path, max_entries, ab_password?, case_id?</code></td><td>Pure-Rust offline DFIR inspection of <code>.apk</code>, plain/encrypted <code>.ab</code>, <code>ABX\0</code>, <code>bugreport.zip</code>, SQLite (+ WAL), XML, or logs.</td></tr>
-              <tr><td><code>android2rust_dry_run</code></td><td><code>job | command | preset, ab_password?, case_id?</code></td><td>Runs non-destructive pre-flight validation and local artifact inspection without touching devices.</td></tr>
-              <tr><td><code>android2rust_run</code></td><td><code>..., case_id?, confirm_destructive: bool</code></td><td>Executes job with optional provenance; <strong>strictly refuses</strong> <code>flash</code>/<code>erase</code>/<code>format</code>/<code>unlock</code>/<code>uninstall</code>/<code>restore</code>/<code>sideload</code> unless <code>confirm_destructive: true</code>.</td></tr>
-              <tr><td><code>android2rust_report</code></td><td><code>output, format, timeline?, case_id?, log_path | job</code></td><td>Generates standalone offline HTML (strict CSP), JSON, Markdown, or CSV/JSONL DFIR timelines on disk.</td></tr>
+              <tr><td><code>android2rust_environment</code></td><td><code>{}</code></td><td><strong>Read-only.</strong> Probes host OS, <code>adb</code> &amp; <code>fastboot</code> binaries, versions, and <code>ProfileStore</code> directory.</td></tr>
+              <tr><td><code>android2rust_presets</code></td><td><code>{}</code></td><td><strong>Read-only.</strong> Lists all 8 built-in ADB, Fastboot, and Forensic presets with schemas and safety metadata.</td></tr>
+              <tr><td><code>android2rust_build_command</code></td><td><code>job, preset, source, target, serial, include_scripts</code></td><td><strong>Read-only.</strong> Validates job parameters and optionally emits <code>.a2r</code>, <code>.bat</code>, <code>.ps1</code>, <code>.sh</code>, and <code>schtasks</code>.</td></tr>
+              <tr><td><code>android2rust_parse_command</code></td><td><code>command</code> | <code>recipe_path</code></td><td><strong>Read-only.</strong> Parses a raw CLI command or <code>.a2r</code> recipe file into normalized command text, warnings, and JSON.</td></tr>
+              <tr><td><code>android2rust_decode_status</code></td><td><code>code</code></td><td><strong>Read-only.</strong> Decodes numeric exit codes and Android/ADB/Fastboot errors (e.g. <code>INSTALL_FAILED_*</code>).</td></tr>
+              <tr><td><code>android2rust_inspect_artifact</code></td><td><code>path, max_entries, ab_password?, case_id?</code></td><td><strong>Read-only.</strong> Pure-Rust offline DFIR inspection of <code>.apk</code>, plain/encrypted <code>.ab</code>, <code>ABX\0</code>, <code>bugreport.zip</code>, SQLite (+ WAL), XML, or logs.</td></tr>
+              <tr><td><code>android2rust_dry_run</code></td><td><code>job | command | preset, ab_password?, case_id?</code></td><td><strong>Read-only.</strong> Runs non-destructive pre-flight validation and local artifact inspection without touching devices.</td></tr>
+              <tr><td><code>android2rust_wpd_devices</code></td><td><code>source_dir?</code></td><td><strong>Read-only.</strong> Enumerates attached WPD/MTP portable devices or offline mobile fixture directories.</td></tr>
+              <tr><td><code>android2rust_mobile_file_search</code></td><td><code>source_dir?, pattern?, copy_out_dir?, export_path?</code></td><td><strong>Read-only</strong> (default search; disk-writing <code>copy_out_dir</code>/<code>export_path</code> require policy gate). Searches WPD/MTP mobile storage with <code>GuapQuery</code> filters.</td></tr>
+              <tr><td><code>android2rust_profiles</code></td><td><code>action, name, job, store_dir, dry_run?, confirm_destructive?</code></td><td><strong>Mutating (gated).</strong> Persistent CRUD (<code>list</code>, <code>get</code>, <code>save</code>, <code>delete</code>) on <code>profiles.json</code>; writes enforce <code>-32003</code> <code>ReadOnlyOnly</code> default until <code>--allow-mutating</code> + <code>confirm_destructive: true</code>.</td></tr>
+              <tr><td><code>android2rust_run</code></td><td><code>..., case_id?, dry_run?, confirm_destructive: bool</code></td><td><strong>Mutating (gated).</strong> Executes live ADB/Fastboot job; enforces <code>-32003</code> default until <code>--allow-mutating</code> + <code>confirm_destructive: true</code> for state-changing or destructive ops.</td></tr>
+              <tr><td><code>android2rust_report</code></td><td><code>output, format, timeline?, case_id?, log_path | job, dry_run?, confirm_destructive: bool</code></td><td><strong>Mutating (gated).</strong> Writes standalone offline HTML (strict CSP), JSON, Markdown, or CSV/JSONL DFIR timelines to disk; requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td></tr>
+              <tr><td><code>android2rust_wpd_delete</code></td><td><code>device_id, object_id, dry_run?, confirm_destructive: bool</code></td><td><strong>Mutating (gated).</strong> Deletes a targeted WPD/MTP object; strictly requires <code>--allow-mutating</code> + <code>confirm_destructive: true</code> (<code>-32003</code> default).</td></tr>
             </tbody>
           </table>
         </div>
@@ -1192,7 +1200,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="cmd-options-grid">
             <div class="cmd-option-group">
               <label class="cmd-label" for="a2r-task">Subcommand</label>
-              <select id="a2r-task" class="cmd-select" onchange="updateA2RCommand()">
+              <select id="a2r-task" class="cmd-select">
                 <option value="inspect">inspect &mdash; Offline APK/.ab/SQLite Forensics</option>
                 <option value="dry-run">dry-run &mdash; Non-Destructive Pre-Flight</option>
                 <option value="build">build &mdash; Validate &amp; Export Scripts</option>
@@ -1211,7 +1219,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
             <div class="cmd-option-group">
               <label class="cmd-label" for="a2r-preset">Built-In Preset</label>
-              <select id="a2r-preset" class="cmd-select" onchange="updateA2RCommand()">
+              <select id="a2r-preset" class="cmd-select">
                 <option value="forensic-artifact-inspect">forensic-artifact-inspect (Offline)</option>
                 <option value="device-triage">device-triage (adb devices -l)</option>
                 <option value="props-fingerprint">props-fingerprint (getprop)</option>
@@ -1225,12 +1233,12 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
             <div class="cmd-option-group">
               <label class="cmd-label" for="a2r-serial">Device Serial (<code>-s</code>)</label>
-              <input id="a2r-serial" type="text" class="cmd-input" value="R58M123" placeholder="e.g. R58M123 (optional)" oninput="updateA2RCommand()">
+              <input id="a2r-serial" type="text" class="cmd-input" value="R58M123" placeholder="e.g. R58M123 (optional)">
             </div>
 
             <div class="cmd-option-group">
               <label class="cmd-label" for="a2r-export">Output / Flags</label>
-              <select id="a2r-export" class="cmd-select" onchange="updateA2RCommand()">
+              <select id="a2r-export" class="cmd-select">
                 <option value="html">Offline HTML Audit Report (--report)</option>
                 <option value="all">Full Bundle (HTML + JSON + Markdown)</option>
                 <option value="ps1">Export .a2r + .ps1 + .sh Scripts</option>
@@ -1242,7 +1250,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="console-window">
             <div class="code-header">
               <span>Generated android2rust Command</span>
-              <button class="copy-btn" onclick="copyElementText('a2r-cmd-output', this)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="cli-command" data-copy-target="a2r-cmd-output">Copy</button>
             </div>
             <pre class="console-body" id="a2r-cmd-output" style="margin: 0; color: #a3e635;">android2rust inspect "C:\Evidence\backup.ab" --report audit.html</pre>
           </div>
@@ -1347,7 +1355,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <div class="console-window">
             <div class="code-header">
               <span>WinGet, Homebrew &amp; Cargo Build</span>
-              <button class="copy-btn" onclick="copyElementText('pkg-install-code', this)">Copy</button>
+              <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
             <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #d9f99d;"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\android2rust\0.1.0
@@ -1428,7 +1436,7 @@ cargo build --workspace --release</pre>
             android2rust<span style="color: var(--android-lime);">.rs</span>
           </h2>
           <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
-            Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensics workstation, and 10-tool MCP server.
+            Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensics workstation, WPD/MTP search, and 13-tool MCP server.
           </p>
           <div style="font-size: 0.82rem; color: var(--text-muted);">
             Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite
@@ -1439,11 +1447,17 @@ cargo build --workspace --release</pre>
           <h3>GUAP Ecosystem</h3>
           <ul>
             <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: #c084fc;">guap (Offline AI Appliance)</a></li>
             <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
             <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
             <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
             <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
             <li><a href="https://guap.ca/android2rust/" data-local-href="index.html" style="color: var(--android-lime);">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: #f43f5e;">forensics2rust (45-Tool DFIR)</a></li>
+            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: #f59e0b;">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: #818cf8;">net2rust (Net, ETW &amp; Radio)</a></li>
+            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: #2dd4bf;">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: #e879f9;">fs2rust (Search, NTFS &amp; Data)</a></li>
           </ul>
         </div>
 
@@ -1509,14 +1523,14 @@ cargo build --workspace --release</pre>
         { code: '0', cls: '', sev: 'SUCCESS', ok: true, summary: 'Operation or offline forensic inspection completed cleanly with exit code 0.', detail: 'No transport, Package Manager, or validation failures encountered.' },
         { code: '-1', cls: 'warn', sev: 'CANCELLED', ok: false, summary: 'Execution terminated early via user cancellation or Ctrl+C interrupt.', detail: 'Inspect partial artifacts or re-run using Dry-Run pre-flight before repeating.' },
         { code: 'DEVICE_UNAUTHORIZED', cls: 'warn', sev: 'WARNING', ok: false, summary: 'USB debugging RSA key fingerprint has not been authorized on the target Android device.', detail: 'Unlock the Android screen, tap Allow USB debugging (Always allow from this computer), and retry.' },
-        { code: 'DEVICE_OFFLINE', cls: 'warn', sev: 'WARNING', ok: false, summary: 'Target ADB transport is unresponsive or host ADB daemon version mismatches device.', detail: 'Reconnect USB data cable, toggle USB Debugging, or run `adb kill-server` and re-probe with `android2rust env`.' },
-        { code: 'NO_DEVICES_FOUND', cls: 'err', sev: 'ERROR', ok: false, summary: 'No ADB or Fastboot targets match the requested transport or `-s` serial.', detail: 'Verify device cable/drivers with `adb devices -l` or `fastboot devices`, or clear stale `-s` serial filters.' },
-        { code: 'INSTALL_FAILED_VERSION_DOWNGRADE', cls: 'err', sev: 'ERROR', ok: false, summary: 'Installed package already has a higher versionCode than the supplied APK.', detail: 'Pass `-d` (for debuggable builds) or uninstall the newer package before installing the older release.' },
+        { code: 'DEVICE_OFFLINE', cls: 'warn', sev: 'WARNING', ok: false, summary: 'Target ADB transport is unresponsive or host ADB daemon version mismatches device.', detail: 'Reconnect USB data cable, toggle USB Debugging, or run <code>adb kill-server</code> and re-probe with <code>android2rust env</code>.' },
+        { code: 'NO_DEVICES_FOUND', cls: 'err', sev: 'ERROR', ok: false, summary: 'No ADB or Fastboot targets match the requested transport or <code>-s</code> serial.', detail: 'Verify device cable/drivers with <code>adb devices -l</code> or <code>fastboot devices</code>, or clear stale <code>-s</code> serial filters.' },
+        { code: 'INSTALL_FAILED_VERSION_DOWNGRADE', cls: 'err', sev: 'ERROR', ok: false, summary: 'Installed package already has a higher versionCode than the supplied APK.', detail: 'Pass <code>-d</code> (for debuggable builds) or uninstall the newer package before installing the older release.' },
         { code: 'INSTALL_FAILED_UPDATE_INCOMPATIBLE', cls: 'err', sev: 'ERROR', ok: false, summary: 'Signing key certificate of the new APK does not match the currently installed package.', detail: 'Uninstall the existing app cleanly (after backing up evidence) before sideloading a differently signed APK.' },
-        { code: 'INSTALL_PARSE_FAILED_NO_CERTIFICATES', cls: 'err', sev: 'ERROR', ok: false, summary: 'APK archive contains no valid v1/v2/v3 APK signature scheme blocks.', detail: 'Inspect signature entries with `android2rust inspect <apk>` and sign the APK with `apksigner` before install.' },
-        { code: 'DELETE_FAILED_INTERNAL_ERROR', cls: 'err', sev: 'ERROR', ok: false, summary: 'Target package is a protected system app or active Device Admin component.', detail: 'Use `adb shell pm disable-user --user 0 <pkg>` or revoke Device Admin privileges on the device.' },
-        { code: 'FASTBOOT_LOCKED', cls: 'err', sev: 'FATAL', ok: false, summary: 'Bootloader is locked; partition flash, erase, or format commands are refused by firmware.', detail: 'Verify OEM unlocking state in Developer Options and evaluate `fastboot flashing unlock` (note: wipes userdata).' },
-        { code: 'FASTBOOT_PARTITION_NOT_FOUND', cls: 'err', sev: 'FATAL', ok: false, summary: 'Specified partition name or active A/B slot partition does not exist on device.', detail: 'Run `fastboot getvar all` to inspect valid slot-suffixed partition names before targeting `flash`.' }
+        { code: 'INSTALL_PARSE_FAILED_NO_CERTIFICATES', cls: 'err', sev: 'ERROR', ok: false, summary: 'APK archive contains no valid v1/v2/v3 APK signature scheme blocks.', detail: 'Inspect signature entries with <code>android2rust inspect &lt;apk&gt;</code> and sign the APK with <code>apksigner</code> before install.' },
+        { code: 'DELETE_FAILED_INTERNAL_ERROR', cls: 'err', sev: 'ERROR', ok: false, summary: 'Target package is a protected system app or active Device Admin component.', detail: 'Use <code>adb shell pm disable-user --user 0 &lt;pkg&gt;</code> or revoke Device Admin privileges on the device.' },
+        { code: 'FASTBOOT_LOCKED', cls: 'err', sev: 'FATAL', ok: false, summary: 'Bootloader is locked; partition flash, erase, or format commands are refused by firmware.', detail: 'Verify OEM unlocking state in Developer Options and evaluate <code>fastboot flashing unlock</code> (note: wipes userdata).' },
+        { code: 'FASTBOOT_PARTITION_NOT_FOUND', cls: 'err', sev: 'FATAL', ok: false, summary: 'Specified partition name or active A/B slot partition does not exist on device.', detail: 'Run <code>fastboot getvar all</code> to inspect valid slot-suffixed partition names before targeting <code>flash</code>.' }
       ];
       const btnWrap = document.getElementById('status-buttons');
       const outEl = document.getElementById('status-decoder-output');
@@ -1604,6 +1618,17 @@ cargo build --workspace --release</pre>
       document.getElementById('a2r-cmd-output').innerText = cmd;
     }
 
+    ['a2r-task', 'a2r-preset', 'a2r-export'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', updateA2RCommand);
+    });
+    const serialInput = document.getElementById('a2r-serial');
+    if (serialInput) serialInput.addEventListener('input', updateA2RCommand);
+
+    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => {
+      btn.addEventListener('click', () => copyElementText(btn.getAttribute('data-copy-target'), btn));
+    });
+
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
         a.setAttribute('href', a.getAttribute('data-local-href'));
@@ -1624,6 +1649,6 @@ cargo build --workspace --release</pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

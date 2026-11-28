@@ -125,9 +125,33 @@
       color: rgba(148, 163, 184, 0.6);
       font-family: 'JetBrains Mono', monospace;
     }
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 2000;
+      padding: 10px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #a855f7;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    .action-card.guap:hover { border-color: rgba(192, 132, 252, 0.55); }
+    main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <main id="main-content">
   <div class="badge">&#9888; ERROR_CODE: ROUTE_NOT_FOUND</div>
   <h1>404</h1>
   <p>The requested route, suite portal, or artifact does not exist in the <strong>guap.ca</strong> namespace.</p>
@@ -136,6 +160,10 @@
     <a href="https://guap.ca/" data-local-href="index.html" class="action-card">
       <div class="card-label">Main Platform</div>
       <div class="card-title">GUAP.CA Hub <span>&rarr;</span></div>
+    </a>
+    <a href="https://guap.ca/guap/" data-local-href="guap/index.html" class="action-card guap">
+      <div class="card-label">Flagship Offline AI Appliance</div>
+      <div class="card-title">guap <span>&rarr;</span></div>
     </a>
     <a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html" class="action-card rust">
       <div class="card-label">MS-PST &amp; Outlook Suite</div>
@@ -180,6 +208,7 @@
   </div>
 
   <div class="footer-note">Generalized Utility &amp; Administration Platform &bull; @adpaolucci</div>
+  </main>
   <script>
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
@@ -187,6 +216,6 @@
       });
     }
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

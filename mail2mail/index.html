@@ -560,6 +560,7 @@
     }
 
     .guap-eco-pill.eco-hub .guap-eco-dot { background: #a855f7; }
+    .guap-eco-pill.eco-guap .guap-eco-dot { background: #c084fc; }
     .guap-eco-pill.eco-m2r .guap-eco-dot { background: #f97316; }
     .guap-eco-pill.eco-m2m .guap-eco-dot { background: #38bdf8; }
     .guap-eco-pill.eco-c2r .guap-eco-dot { background: #06b6d4; }
@@ -788,10 +789,13 @@
       .guap-action-hide-xs { display: none; }
     }
 
+      .skip-link { position: absolute; top: -100px; left: 16px; z-index: 2000; padding: 10px 16px; background: #0f172a; color: #f8fafc; border: 2px solid #a855f7; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
   </style>
 
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bg-glow-container">
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
@@ -807,6 +811,7 @@
         </a>
                 <nav class="guap-eco-nav" aria-label="GUAP Ecosystem Properties">
           <a href="https://guap.ca/" data-local-href="../index.html" class="guap-eco-pill eco-hub"><span class="guap-eco-dot" aria-hidden="true"></span>Hub</a>
+          <a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="guap-eco-pill eco-guap"><span class="guap-eco-dot" aria-hidden="true"></span>guap</a>
           <a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="guap-eco-pill eco-m2r"><span class="guap-eco-dot" aria-hidden="true"></span>mail2rust</a>
           <a href="https://guap.ca/mail2mail/" data-local-href="index.html" class="guap-eco-pill eco-m2m active" aria-current="page"><span class="guap-eco-dot" aria-hidden="true"></span>mail2mail</a>
           <a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="guap-eco-pill eco-c2r"><span class="guap-eco-dot" aria-hidden="true"></span>chrome2rust</a>
@@ -861,7 +866,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
     <section class="hero-section">
       <div class="container">
@@ -1170,7 +1175,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing mailbox sniffing, conversion, forensic auditing, and volume splitting to AI agents.
+            Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing <strong>5 MCP tools</strong> (<strong>3 read-only</strong> + <strong>2 policy-gated mutating</strong>). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
           </p>
         </div>
 
@@ -1201,27 +1206,27 @@
             <tr>
               <td><code>mail2mail_info</code></td>
               <td><code>{}</code></td>
-              <td>Inspect Python runtime, OS platform, pywin32 COM status, Outlook availability, and supported formats.</td>
+              <td><strong>Read-only.</strong> Inspect Python runtime, OS platform, pywin32 COM status, Outlook availability, and supported formats.</td>
             </tr>
             <tr>
               <td><code>mail2mail_sniff</code></td>
               <td><code>path: string</code></td>
-              <td>Inspect magic bytes and classify mailbox format across 15+ formats (PST, MSG, MBOX, EML, EMLX, OLM, Maildir, Thunderbird).</td>
-            </tr>
-            <tr>
-              <td><code>mail2mail_convert</code></td>
-              <td><code>source, destination, target_format?, dedup?, since?, until?, audit_log?</code></td>
-              <td>Convert mailboxes between EML, MBOX, and PST with optional deduplication, date filtering, and audit logging.</td>
+              <td><strong>Read-only.</strong> Inspect magic bytes and classify mailbox format across 15+ formats (PST, MSG, MBOX, EML, EMLX, OLM, Maildir, Thunderbird).</td>
             </tr>
             <tr>
               <td><code>mail2mail_audit</code></td>
               <td><code>path, output_csv?, case_number?, examiner?, bates_prefix?</code></td>
-              <td>Compute SHA-256 item hashes, apply sequential Bates numbering, and export tamper-evident CSV manifests.</td>
+              <td><strong>Read-only.</strong> Compute SHA-256 item hashes, apply sequential Bates numbering, and export tamper-evident CSV manifests.</td>
+            </tr>
+            <tr>
+              <td><code>mail2mail_convert</code></td>
+              <td><code>source, destination, target_format?, dedup?, since?, until?, dry_run?, confirm_destructive: bool</code></td>
+              <td><strong>Mutating (gated).</strong> Convert mailboxes between EML, MBOX, and PST with deduplication and date filtering; enforces <code>-32003</code> <code>ReadOnlyOnly</code> default until started with <code>--allow-mutating</code> and <code>confirm_destructive: true</code>.</td>
             </tr>
             <tr>
               <td><code>mail2mail_split</code></td>
-              <td><code>source, destination_dir, max_volume_mb?, split_by?, target_format?</code></td>
-              <td>Split large mailboxes into volumes by size or year while preserving folder hierarchies.</td>
+              <td><code>source, destination_dir, max_volume_mb?, split_by?, target_format?, dry_run?, confirm_destructive: bool</code></td>
+              <td><strong>Mutating (gated).</strong> Split large mailboxes into volumes by size or year; enforces <code>-32003</code> <code>ReadOnlyOnly</code> default until started with <code>--allow-mutating</code> and <code>confirm_destructive: true</code>.</td>
             </tr>
           </tbody>
         </table>
@@ -1336,10 +1341,17 @@ python mail2mail.py pick</code></pre>
         <h3 style="font-size: 0.88rem; text-transform: uppercase; color: #ffffff; margin-bottom: 12px;">Portals</h3>
         <ul style="list-style: none;">
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: #c084fc;">guap.ca/guap (Offline AI Appliance)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">guap.ca/mail2rust (Pure Rust)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2mail/" data-local-href="index.html" style="color: var(--python-color);">guap.ca/mail2mail (Python)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: #06b6d4;">guap.ca/chrome2rust (Forensics &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: #10b981;">guap.ca/robocopy2rust (Robocopy &amp; MCP)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: #84cc16;">guap.ca/android2rust (ADB &amp; Forensics)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: #f43f5e;">guap.ca/forensics2rust (45-Tool DFIR)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: #f59e0b;">guap.ca/winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: #818cf8;">guap.ca/net2rust (Net, ETW &amp; Radio)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: #2dd4bf;">guap.ca/sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+          <li style="margin-bottom: 8px;"><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: #e879f9;">guap.ca/fs2rust (Search, NTFS &amp; Data)</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener">Protocol Engineering Wiki</a></li>
           <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
@@ -1388,6 +1400,6 @@ python mail2mail.py pick</code></pre>
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
-  <script defer src="/assets/guap-analytics.js?v=2"></script>
+  <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>
