@@ -4,6 +4,7 @@
 
 - **Portal**: https://guap.ca/robocopy2rust/
 - **Repository**: https://github.com/adpaolucci/robocopy2rust
+- **Wiki**: https://github.com/adpaolucci/robocopy2rust/wiki
 - **Highlights**: Bidirectional parser for 85+ Robocopy switches and `.rcj` job files, destructive `/MIR` & `/PURGE` safety guardrail validator, `/L` dry-run previewer, exit-code bitmask decoder (`0`..`16`), self-contained HTML/JSON/CSV audit reports, and 9-tool `stdio` MCP server.
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

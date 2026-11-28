@@ -4,6 +4,7 @@
 
 - **Portal**: https://guap.ca/mail2mail/
 - **Repository**: https://github.com/adpaolucci/mail2mail
+- **Wiki**: https://github.com/adpaolucci/mail2mail/wiki
 - **Highlights**: Converts across Google Takeout (`.zip`), MBOX, EML, Maildir++, Outlook PST/MSG, Outlook for Mac (`.olm`), Apple Mail (`.emlx`), and JMAP (RFC 8620/8621), with native OS file pickers, SHA-256 CSV/JSONL forensic audit manifests, resumable checkpoints, and `stdio` MCP server.
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

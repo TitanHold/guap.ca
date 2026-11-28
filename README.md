@@ -1,7 +1,7 @@
 # G.U.A.P. — Generalized Utility & Administration Platform
 ### Zero-Bloat Pure-Rust Systems Utilities & Offline AI Administration (`@adpaolucci`)
 
-> Official public web hub and deep-dive technical documentation for **mail2rust**, **mail2mail**, **chrome2rust**, **robocopy2rust**, **android2rust**, **forensics2rust**, **winctl2rust**, **net2rust**, **sys2rust**, and **fs2rust** — powered by **guap-kit**, verified by **guap-e2e**, and unified by the upcoming **`guap`** single-machine offline AI administration appliance (`v0.1` architecture preview).
+> Official public web hub and deep-dive technical documentation for **mail2rust**, **mail2mail**, **chrome2rust**, **robocopy2rust**, **android2rust**, **forensics2rust**, **winctl2rust**, **net2rust**, **sys2rust**, and **fs2rust** — powered by **guap-kit**, verified by **guap-e2e**, and unified by the **`guap`** single-machine offline AI administration appliance (`v0.1.0`).
 
 ---
 
@@ -11,7 +11,8 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 
 | Canonical URL | Purpose | File Served |
 |---|---|---|
-| **[guap.ca](https://guap.ca/)** | Main Platform Hub, `guap` Offline AI Appliance (`v0.1` Preview) & Shared Infrastructure (`guap-kit`, `guap-e2e`) | `index.html` |
+| **[guap.ca](https://guap.ca/)** | Main Platform Hub & Shared Infrastructure (`guap-kit`, `guap-e2e`) | `index.html` |
+| **[guap.ca/guap/](https://guap.ca/guap/)** | Flagship Offline AI + Human IT Administration Appliance (`v0.1.0`, 7 Crates, 6-Meta-Tool Lazy Router) | `guap/index.html` |
 | **[guap.ca/mail2rust/](https://guap.ca/mail2rust/)** | Pure-Rust `[MS-PST]` Engine, `.NK2`/Office Add-ins, Dual GUIs & 15-Tool MCP | `mail2rust/index.html` |
 | **[guap.ca/mail2mail/](https://guap.ca/mail2mail/)** | Python Email, JMAP, Native Picker & Forensic Migration Suite + 5-Tool MCP | `mail2mail/index.html` |
 | **[guap.ca/chrome2rust/](https://guap.ca/chrome2rust/)** | Multi-Browser Cache/DB Inspector, EXIF/Video Carving, Dual GUIs & 29-Tool MCP | `chrome2rust/index.html` |
@@ -25,19 +26,19 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 
 ---
 
-## Flagship Control Plane Preview: `guap` Offline AI Appliance (`v0.1`)
+## Flagship Control Plane: `guap` Offline AI Appliance (`v0.1.0`)
 
 - **Strictly Single-Machine & Portable (`MSI` / `guap-portable` USB):** Per-host execution with zero cloud SaaS, zero listening network daemon, and zero Bun/Node/Python runtime dependencies on target machines.
 - **Bundled Offline Inference (`guap-llm`):** Pairs CPU/Vulkan `llama-server` with a compact `guap-admin` GGUF and `guap-mcp` `stdio` exposure for external MCP clients.
 - **`~800`-Token Lazy Router (`guap-router`) & 6 Deterministic Runbooks (`guap-runbooks`):** Runs `<200ms` Rust IT runbooks first (`health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`), lazy-loads `1..=5` matching tool schemas across the 326-tool index, and caps payloads with `GuapQuery`.
-- **Tiered Autonomy:** Read-only endpoints (`~267`) run freely; mutating actions (`~59`) require `dry_run` + reversible pre-fix snapshot in a Merkle `CustodyManifest` + human **Approval Card**, while unattended OS Task Scheduler jobs execute only pre-approved deterministic **Job Profiles**.
+- **Tiered Autonomy:** Read-only endpoints (`254`) run freely; mutating actions (`72`) require `dry_run` + reversible pre-fix snapshot in a Merkle `CustodyManifest` + human **Approval Card**, while unattended OS Task Scheduler jobs execute only pre-approved deterministic **Job Profiles**.
 
 ---
 
 ## Analytics, SEO & Continuous Deployment (CI/CD)
 
 - **Analytics & Telemetry**: Privacy-preserving Cloudflare Web Analytics (auto-injected by Cloudflare Pages) paired with Cloudflare Zaraz GA4 (`G-G27V7DTCCN`) and custom interaction tracking via `/assets/guap-analytics.js`.
-- **Sitemaps & Crawling**: `sitemap.xml` serves as a single unified `<urlset>` covering `https://guap.ca/` and all 10 canonical `https://guap.ca/<suite>/` portals.
+- **Sitemaps & Crawling**: `sitemap.xml` serves as a single unified `<urlset>` covering `https://guap.ca/`, `https://guap.ca/guap/`, and all 10 canonical `https://guap.ca/<suite>/` portals.
 - **Deployment**: Automated via GitHub Actions (`.github/workflows/deploy.yml`) running `wrangler pages deploy . --project-name=guap` on every push to `main`.
 
 ---
