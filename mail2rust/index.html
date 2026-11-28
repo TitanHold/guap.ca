@@ -1180,7 +1180,7 @@
           </div>
           <div class="feature-card">
             <h3>mail2rust-mcp</h3>
-            <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 15 tools (6 core mailbox + 6 read-only Outlook/Office + 3 policy-gated `-32003` mutating tools).</p>
+            <p>JSON-RPC 2.0 <code>stdio</code> Model Context Protocol server exposing 15 tools (8 read-only + 7 policy-gated <code>-32003</code> mutating tools across core mailbox &amp; Outlook/Office).</p>
           </div>
         </div>
       </div>
@@ -1238,7 +1238,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Expose <strong>15 MCP tools</strong> (6 core mailbox tools + 9 <code>mail2rust-outlook</code> `.NK2`/attachment/Office tools with <code>ReadOnlyOnly</code> <code>-32003</code> mutation gates) over JSON-RPC 2.0 <code>stdio</code>.
+            Expose <strong>15 MCP tools</strong> (8 read-only + 7 policy-gated mutating tools across 6 core mailbox &amp; 9 <code>mail2rust-outlook</code> tools enforcing <code>ReadOnlyOnly</code> <code>-32003</code> gates) over JSON-RPC 2.0 <code>stdio</code>.
           </p>
         </div>
 

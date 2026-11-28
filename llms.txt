@@ -15,7 +15,7 @@
   - Repo: https://github.com/adpaolucci/mail2rust | Wiki: https://github.com/adpaolucci/mail2rust/wiki | Portal: https://guap.ca/mail2rust/
 - [mail2mail](https://guap.ca/mail2mail/): Python 3.9+ universal offline email and mailbox converter supporting MBOX, EML, PST, MSG, OLM, JMAP (RFC 8620/8621), native OS pickers, SHA-256 CSV manifests, and 5-tool MCP server (`v2.3.0`, MIT).
   - Repo: https://github.com/adpaolucci/mail2mail | Wiki: https://github.com/adpaolucci/mail2mail/wiki | Portal: https://guap.ca/mail2mail/
-- [chrome2rust](https://guap.ca/chrome2rust/): Pure-Rust multi-browser (Chromium Simple/Blockfile, Firefox, Opera, Safari) cache/DB inspector, EXIF/video media carving, WAL/SHM read-only snapshots, Merkle custody reports, Dual GUIs, and 29-tool read-only stdio MCP server (`v0.2.2`, 8 crates, 15 CLI subcommands, Apache-2.0).
+- [chrome2rust](https://guap.ca/chrome2rust/): Pure-Rust multi-browser (Chromium Simple/Blockfile, Firefox, Opera, Safari) cache/DB inspector, EXIF/video media carving, WAL/SHM read-only snapshots, Merkle custody reports, Dual GUIs, and 29-tool stdio MCP server (27 RO + 2 gated mutating) (`v0.2.2`, 8 crates, 15 CLI subcommands, Apache-2.0).
   - Repo: https://github.com/adpaolucci/chrome2rust | Wiki: https://github.com/adpaolucci/chrome2rust/wiki | Portal: https://guap.ca/chrome2rust/
 - [robocopy2rust](https://guap.ca/robocopy2rust/): Pure-Rust native Win32 & Iced 0.14 Robocopy GUI, bidirectional `.rcj`/CLI parser, `/L` dry-run guardrails, exit-code decoder (`0..=16`), and 9-tool stdio MCP server (`v0.1.0`, 7 crates, Apache-2.0).
   - Repo: https://github.com/adpaolucci/robocopy2rust | Wiki: https://github.com/adpaolucci/robocopy2rust/wiki | Portal: https://guap.ca/robocopy2rust/

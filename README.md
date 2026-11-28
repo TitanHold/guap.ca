@@ -31,7 +31,7 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 - **Strictly Single-Machine & Portable (`MSI` / `guap-portable` USB):** Per-host execution with zero cloud SaaS, zero listening network daemon, and zero Bun/Node/Python runtime dependencies on target machines.
 - **Bundled Offline Inference (`guap-llm`):** Pairs CPU/Vulkan `llama-server` with a compact `guap-admin` GGUF and `guap-mcp` `stdio` exposure for external MCP clients.
 - **`~800`-Token Lazy Router (`guap-router`) & 6 Deterministic Runbooks (`guap-runbooks`):** Runs `<200ms` Rust IT runbooks first (`health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`), lazy-loads `1..=5` matching tool schemas across the 326-tool index, and caps payloads with `GuapQuery`.
-- **Tiered Autonomy:** Read-only endpoints (`254`) run freely; mutating actions (`72`) require `dry_run` + reversible pre-fix snapshot in a Merkle `CustodyManifest` + human **Approval Card**, while unattended OS Task Scheduler jobs execute only pre-approved deterministic **Job Profiles**.
+- **Tiered Autonomy:** Read-only endpoints (`249`) run freely; mutating actions (`77`) require `dry_run` + reversible pre-fix snapshot in a Merkle `CustodyManifest` + human **Approval Card**, while unattended OS Task Scheduler jobs execute only pre-approved deterministic **Job Profiles**.
 
 ---
 
