@@ -1,6 +1,9 @@
 # G.U.A.P. — Generalized Utility & Administration Platform
 ### Zero-Bloat Pure-Rust Systems Utilities & Offline AI Administration (`@adpaolucci`)
 
+> [!WARNING]
+> **Status: Active Development — Not Ready for Public Use.** GUAP is currently under active development; APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use.
+
 > Official public web hub and deep-dive technical documentation for **mail2rust**, **mail2mail**, **chrome2rust**, **robocopy2rust**, **android2rust**, **forensics2rust**, **winctl2rust**, **net2rust**, **sys2rust**, and **fs2rust** — powered by **guap-kit**, verified by **guap-e2e**, and unified by the **`guap`** single-machine offline AI administration appliance (`v0.1.0`).
 
 ---
@@ -32,6 +35,7 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 - **Bundled Offline Inference (`guap-llm`):** Pairs CPU/Vulkan `llama-server` with a compact `guap-admin` GGUF and `guap-mcp` `stdio` exposure for external MCP clients.
 - **`~800`-Token Lazy Router (`guap-router`) & 6 Deterministic Runbooks (`guap-runbooks`):** Runs `<200ms` Rust IT runbooks first (`health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`), lazy-loads `1..=5` matching tool schemas across the 326-tool index, and caps payloads with `GuapQuery`.
 - **Tiered Autonomy:** Read-only endpoints (`249`) run freely; mutating actions (`77`) require `dry_run` + reversible pre-fix snapshot in a Merkle `CustodyManifest` + human **Approval Card**, while unattended OS Task Scheduler jobs execute only pre-approved deterministic **Job Profiles**.
+- **Planned Dual-Mode Expansion (`live-host` + `usb-forensics`):** Active roadmap work extends `guap` with a hard-locked read-only Live-Boot-USB forensic profile (`usb-forensics.toml`, `-32003` refusal on writes, `ro,noexec,nosuid,nodev` evidence mounts), Runbook #7 (`usb_offline_triage`), and pre-boot to post-boot Merkle custody chaining (`guap/ROADMAP.md`).
 
 ---
 
