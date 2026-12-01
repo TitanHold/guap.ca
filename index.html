@@ -1607,6 +1607,10 @@
           <span class="acronym-letters">G.U.A.P.</span> &mdash; Generalized Utility &amp; Administration Platform
         </div>
 
+        <div role="status" style="max-width: 820px; margin: 0 auto 24px; padding: 12px 18px; border-radius: 12px; background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.42); color: #fde68a; font-size: 0.92rem; line-height: 1.5; text-align: left;">
+          <strong style="color: #fbbf24;">Active Development &mdash; Not Ready for Public Use:</strong> GUAP is currently under active development. APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use.
+        </div>
+
         <h1 class="hero-title">
           Zero-Bloat Systems Utilities &amp; <span class="gradient-rust">Offline AI</span> Administration
         </h1>
@@ -1755,6 +1759,27 @@
               </ul>
             </div>
           </article>
+        </div>
+
+        <div class="app-card appliance-card" style="margin-top: 24px; border-color: rgba(245, 158, 11, 0.35);">
+          <div class="card-badge-row">
+            <span class="badge badge-python">Planned Roadmap</span>
+            <span class="badge badge-subdomain">live-host + usb-forensics</span>
+            <span class="badge badge-rust">PolicyMode::ReadOnlyOnly (-32003)</span>
+          </div>
+          <h3>Roadmap: Dual-Mode Live-Host &amp; Live-Boot-USB Forensics</h3>
+          <p>
+            Active development is expanding <code>guap</code> from Live-Host Native APIs (<code>live-host.toml</code>) to paired non-destructive Live-Boot-USB Forensics (<code>usb-forensics.toml</code>) across all 10 suites and 326 MCP tools:
+          </p>
+          <ul class="appliance-list">
+            <li><strong>Phase 1 &mdash; Target-Mode Metadata (Planned):</strong> Add <code>target_mode</code> (<code>live-host</code> | <code>offline-artifact</code> | <code>dual</code>) across suite <code>metadata.json</code> manifests, <code>guap-catalog</code> filtering, and <code>guap-router</code> tool labeling.</li>
+            <li><strong>Phase 2 &mdash; Policy Lock &amp; Custody Chaining (Planned):</strong> Enforce <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code> refusal on writes), verify <code>ro,noexec,nosuid,nodev</code> evidence mounts, isolate <code>--custody-dir</code>, and wire <code>guap custody chain</code>.</li>
+            <li><strong>Phase 3 &mdash; USB Bundle, Runbook #7 &amp; E2E (Planned):</strong> Deliver <code>usb_offline_triage</code>, <code>guap bundle create --profile usb-forensics</code>, <code>tiny-skia</code> profile/mount badges, and Tier-4 zero-write verification in <code>guap-e2e</code>.</li>
+          </ul>
+          <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="https://github.com/adpaolucci/guap/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 16px; border-radius: 8px;">Read Full ROADMAP.md &#8599;</a>
+            <a href="https://guap.ca/guap/#roadmap" data-local-href="guap/index.html#roadmap" class="btn btn-secondary" style="padding: 8px 16px; border-radius: 8px;">View Dual-Mode Matrix &rarr;</a>
+          </div>
         </div>
       </div>
     </section>

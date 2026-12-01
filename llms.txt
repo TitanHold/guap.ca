@@ -1,5 +1,7 @@
 # GUAP.CA — Generalized Utility & Administration Platform
 
+> **Status: Active Development — Not Ready for Public Use.** GUAP is currently under active development; APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use.
+
 > Zero-bloat pure-Rust & Python systems software platform by Andrew D. Paolucci (`@adpaolucci`) spanning **10 application suites** (**326 MCP tools**) plus **`guap-kit`**, **`guap-e2e`**, and the flagship single-machine **`guap`** offline AI administration appliance (`v0.1.0`, https://guap.ca/guap/): pure-Rust binary container parsers, zero-data-loss migration pipelines, read-only Windows/browser/Android DFIR workstations, network/process/filesystem diagnostics, zero-GPU native Win32 (`winsafe`) & Iced `0.14` dual GUIs, and Model Context Protocol (MCP `2024-11-05`) servers.
 
 ## Flagship Control Plane (`guap` Offline AI Appliance · `v0.1.0` · https://guap.ca/guap/)
@@ -8,6 +10,7 @@
 - **Offline AI Runtime & Lazy Router (`guap-llm`, `guap-router`)**: Enforces physical loopback-only (`127.0.0.1` / `localhost` / `::1`) connections to local or bundled `llama-server` + `guap-admin` GGUF alongside `guap-mcp` `stdio` server; exposes **6 compact meta-tools** (`~800` prompt tokens: `guap_host_summary`, `guap_run_runbook`, `guap_find_tools`, `guap_call_readonly`, `guap_stage_fix`, `guap_manage_schedule`) that lazy-load `1..=5` schemas from the 326-tool index and bound outputs.
 - **6 Deterministic `<200ms` Rust IT Runbooks (`guap-runbooks`)**: `health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, and `mail_browser_device_rescue`, each emitting dual SHA-256/SHA-512 Merkle `CustodyManifest` receipts.
 - **Tiered Autonomy & Rollback**: Read-only tools execute freely; mutating actions require non-destructive `dry_run` preview, rollback plan, and explicit human **Approval Card** sign-off (`guap approvals approve <card_id>`); unattended schedules execute only pre-approved deterministic **Job Profiles**.
+- **Planned Dual-Mode Roadmap (`live-host` + `usb-forensics`)**: Upcoming work adds `target_mode` suite metadata (`live-host` | `offline-artifact` | `dual`), hard-locked `PolicyMode::ReadOnlyOnly` (`-32003` refusal) for Live-Boot-USB forensics, Runbook #7 (`usb_offline_triage`), `ro,noexec,nosuid,nodev` evidence mount guards, and pre-boot to post-boot Merkle custody chaining (https://github.com/adpaolucci/guap/blob/main/ROADMAP.md).
 
 ## Dedicated Application Portals (10)
 
