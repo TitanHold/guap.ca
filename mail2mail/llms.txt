@@ -5,6 +5,6 @@
 - **Portal**: https://guap.ca/mail2mail/
 - **Repository**: https://github.com/adpaolucci/mail2mail
 - **Wiki**: https://github.com/adpaolucci/mail2mail/wiki
-- **Highlights**: Converts across Google Takeout (`.zip`), MBOX, EML, Maildir++, Outlook PST/MSG, Outlook for Mac (`.olm`), Apple Mail (`.emlx`), and JMAP (RFC 8620/8621), with native OS file pickers, SHA-256 CSV/JSONL forensic audit manifests, resumable checkpoints, and a 5-tool `stdio` MCP server (`3` RO + `2` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default, `--allow-mutating`, and `confirm_destructive: true`).
+- **Highlights**: Converts across Google Takeout (`.zip`), MBOX, EML, Maildir++, Outlook PST/MSG, Outlook for Mac (`.olm`), Apple Mail (`.emlx`), and JMAP (RFC 8620/8621), with native OS file pickers, SHA-256 CSV/JSONL forensic audit manifests, resumable checkpoints, and a 5-tool `stdio` MCP server (`3` RO + `2` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default before `-32602` JSON Schema validation, `--allow-mutating`, `confirm_destructive: true`, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

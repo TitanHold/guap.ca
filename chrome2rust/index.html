@@ -1854,7 +1854,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Integration</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Empowering AI agents (Claude Desktop, Google Antigravity) with <strong>29 MCP tools</strong> (<strong>27 read-only</strong> + <strong>2 policy-gated disk-writing tools</strong>) over JSON-RPC 2.0 <code>stdio</code> (plus <code>guap-export</code> CSV/Merkle custody). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
+            Empowering AI agents (Claude Desktop, Google Antigravity) with <strong>29 MCP tools</strong> (<strong>27 read-only</strong> + <strong>2 policy-gated disk-writing tools</strong>) over JSON-RPC 2.0 <code>stdio</code> (plus <code>guap-export</code> CSV/Merkle custody). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), emit <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
 

@@ -1243,7 +1243,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Expose <strong>15 MCP tools</strong> (<strong>8 read-only</strong> + <strong>7 policy-gated mutating</strong> across 6 core mailbox &amp; 9 <code>mail2rust-outlook</code> tools) over JSON-RPC 2.0 <code>stdio</code>. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
+            Expose <strong>15 MCP tools</strong> (<strong>8 read-only</strong> + <strong>7 policy-gated mutating</strong> across 6 core mailbox &amp; 9 <code>mail2rust-outlook</code> tools) over JSON-RPC 2.0 <code>stdio</code>. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> compensating undo for reversible ops, and emit <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
 

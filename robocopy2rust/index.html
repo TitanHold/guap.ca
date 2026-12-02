@@ -1855,7 +1855,7 @@
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
           <h2 class="section-title">9-Tool stdio MCP Server for AI Agents</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Safe agentic Robocopy orchestration: inspect host binaries, build validated scripts, preview changes with <code>/L</code> dry-runs, and guard destructive flags before execution.
+            Safe agentic Robocopy orchestration (<strong>6 read-only</strong> + <strong>3 policy-gated mutating</strong>): inspect host binaries, validate parameters against JSON Schema (<code>-32003</code> policy refusal evaluated before <code>-32602</code> invalid-params), preview changes with <code>/L</code> dry-runs, capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops (and <code>non_restorable</code> audit receipts for irreversible ops), and guard destructive flags before execution.
           </p>
         </div>
 

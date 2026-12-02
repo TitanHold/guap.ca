@@ -366,9 +366,9 @@
     <section class="section section-alt" id="router">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Zero Context Bloat &bull; Tiered Autonomy</span>
+          <span class="section-eyebrow">Zero Context Bloat &bull; Tiered Autonomy &amp; Compensating Undo</span>
           <h2 class="section-title">The 6-Meta-Tool Lazy MCP Gateway (<code>guap-router</code>)</h2>
-          <p>Exposes the entire 326-tool machine surface to local GGUFs (<code>guap ask</code>) or external MCP clients (<code>guap mcp</code> / <code>guap-mcp</code>) in ~800 prompt tokens while physically blocking unapproved mutations.</p>
+          <p>Exposes the entire 326-tool machine surface to local GGUFs (<code>guap ask</code>) or external MCP clients (<code>guap mcp</code> / <code>guap-mcp</code>, advertising <code>capabilities.experimental.guapRollback = true</code>) in ~800 prompt tokens while enforcing pre-spawn JSON Schema validation and physically blocking unapproved mutations.</p>
         </div>
 
         <div class="mcp-table-wrap">
@@ -403,8 +403,8 @@
               </tr>
               <tr>
                 <th scope="row"><code>guap_stage_fix</code></th>
-                <td>Dry-Run + Approval Card</td>
-                <td>Runs a non-destructive <code>dry_run</code> preview first and creates a <code>pending</code> SQLite Approval Card requiring human <code>guap approvals approve &lt;card_id&gt;</code>.</td>
+                <td>Dry-Run + Approval Card + Rollback</td>
+                <td>Validates arguments against tool schema, runs a non-destructive <code>dry_run</code> preview, captures a <code>RollbackSnapshot</code>, and creates a <code>pending</code> SQLite Approval Card requiring human <code>guap approvals approve &lt;card_id&gt;</code> (reversible via <code>guap approvals rollback &lt;card_id&gt; [--dry-run]</code> and <code>guap/rollback</code>, emitting Merkle-verified <code>.rollback.receipt.json</code> / <code>.rollback.custody.json</code> receipts).</td>
               </tr>
               <tr>
                 <th scope="row"><code>guap_manage_schedule</code></th>
@@ -429,14 +429,14 @@
             <ul class="gui-specs-list">
               <li>Virtual <code>SysListView32</code> with Common Controls v6 PerMonitorV2 DPI manifest</li>
               <li>7 unified tabs: Suites, 326 Tool Index, Runbooks, Findings, Approval Cards, Jobs, Custody Ledger</li>
-              <li>Built-in operator sign-off actions (<code>router.approve_card</code> &amp; <code>router.reject_card</code>)</li>
+              <li>Built-in operator sign-off &amp; Cockpit <code>1-Click Undo</code> actions (<code>router.approve_card</code>, <code>router.reject_card</code>, and <code>router.rollback_card</code>)</li>
             </ul>
           </div>
           <div class="gui-card iced">
             <h3><code>guap-iced</code> — Cross-Platform Elm-Architecture Console</h3>
             <ul class="gui-specs-list">
               <li>Windows, Linux, and macOS via <code>iced 0.14</code> (<code>wgpu</code> + automatic <code>tiny-skia</code> CPU fallback)</li>
-              <li>Interactive <code>GuapQuery</code> filter bar, regex toggle, sorting, pagination, and JSON schema inspector</li>
+              <li>Interactive <code>GuapQuery</code> filter bar, regex toggle, sorting, pagination, JSON schema inspector &amp; Cockpit <code>1-Click Undo</code></li>
               <li>7-format CWE-1236-safe table export via <code>guap-export</code></li>
             </ul>
           </div>
@@ -451,11 +451,11 @@
           <h2 class="section-title">Seven Modular Rust Crates</h2>
         </div>
         <div class="crates-grid">
-          <div class="crate-card"><div class="crate-name">guap-catalog</div><p class="crate-desc">Portable, sibling, and PATH discovery across all 10 suites with bounded-timeout JSON-RPC stdio client.</p></div>
+          <div class="crate-card"><div class="crate-name">guap-catalog</div><p class="crate-desc">Portable, sibling, and PATH discovery across all 10 suites with pre-spawn JSON Schema validation and bounded-timeout JSON-RPC stdio client.</p></div>
           <div class="crate-card"><div class="crate-name">guap-runbooks</div><p class="crate-desc">Six deterministic IT triage pipelines with Merkle CustodyManifest sidecar generation.</p></div>
-          <div class="crate-card"><div class="crate-name">guap-router</div><p class="crate-desc">6-meta-tool lazy MCP gateway, SQLite Approval Cards, Job Profiles, and custody audit ledger.</p></div>
+          <div class="crate-card"><div class="crate-name">guap-router</div><p class="crate-desc">6-meta-tool lazy MCP gateway, SQLite Approval Cards, <code>router.rollback_card</code> / <code>guap/rollback</code> compensating undo (<code>.rollback.receipt.json</code> / <code>.rollback.custody.json</code>), Job Profiles, and custody audit ledger.</p></div>
           <div class="crate-card"><div class="crate-name">guap-llm</div><p class="crate-desc">Loopback-enforced HTTP/1.1 client, bundled llama-server supervisor, and multi-turn OpenAI tool agent.</p></div>
-          <div class="crate-card"><div class="crate-name">guap-cli</div><p class="crate-desc">Unified guap CLI, standalone guap-mcp server, and Merkle-signed guap-portable bundle builder/verifier.</p></div>
+          <div class="crate-card"><div class="crate-name">guap-cli</div><p class="crate-desc">Unified <code>guap</code> CLI (including <code>guap approvals rollback &lt;card_id&gt; [--dry-run]</code>), standalone <code>guap-mcp</code> server (<code>capabilities.experimental.guapRollback = true</code>), and Merkle-signed <code>guap-portable</code> bundle builder/verifier.</p></div>
           <div class="crate-card"><div class="crate-name">guap-win32</div><p class="crate-desc">Native zero-GPU Windows console built on guap-gui-win32 and WinSafe.</p></div>
           <div class="crate-card"><div class="crate-name">guap-iced</div><p class="crate-desc">Cross-platform desktop console built on guap-gui-iced and Iced 0.14.</p></div>
         </div>
@@ -477,6 +477,7 @@
                 <option value="runbook">runbook — Run Deterministic IT Triage</option>
                 <option value="ask">ask — Local Loopback AI Troubleshooting</option>
                 <option value="stage">stage — Preview &amp; Stage Approval Card</option>
+                <option value="rollback">rollback — Preview Compensating Undo</option>
                 <option value="bundle">bundle — Assemble Merkle-Verified USB</option>
                 <option value="mcp">mcp — 6-Meta-Tool stdio MCP Server</option>
               </select>
@@ -595,6 +596,7 @@
         else if (op === 'runbook') outEl.textContent = `guap runbook run ${rb} --format md`;
         else if (op === 'ask') outEl.textContent = `guap ask "Run ${rb} and summarize actionable findings."`;
         else if (op === 'stage') outEl.textContent = 'guap stage sys2rust/hw_service_control --rationale "Disable unused Fax service" --rollback "Restore Fax to Manual" --args \'{"service_name":"Fax","action":"set_startup","startup_type":"Disabled"}\'';
+        else if (op === 'rollback') outEl.textContent = 'guap approvals rollback <card_id> --dry-run';
         else if (op === 'bundle') outEl.textContent = 'guap bundle create --out D:\\guap-portable && guap bundle verify --dir D:\\guap-portable';
         else if (op === 'mcp') outEl.textContent = 'guap mcp';
       }

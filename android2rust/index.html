@@ -1077,7 +1077,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-mcp</span><span class="crate-badge">AI Bridge</span></div>
-            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~3.03 MiB) exposing 13 structured tools (9 read-only + 4 policy-gated mutating including WPD/MTP search &amp; gated delete) with strict <code>-32003</code> refusal enforcement.</p>
+            <p class="crate-desc">Model Context Protocol JSON-RPC 2.0 <code>stdio</code> server (<code>2024-11-05</code>) and standalone <code>android2rust-mcp</code> binary (~3.03 MiB) exposing 13 structured tools (9 read-only + 4 policy-gated mutating including WPD/MTP search &amp; gated delete) with strict <code>-32003</code> before <code>-32602</code> JSON Schema validation, <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops, and <code>non_restorable</code> audit receipts for irreversible ops.</p>
             <div class="crate-tags"><span class="crate-tag">stdio</span><span class="crate-tag">json-rpc 2.0</span><span class="crate-tag">13 tools</span></div>
           </div>
 
@@ -1109,7 +1109,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
           <h2 class="section-title">13-Tool stdio MCP Server for AI Agents</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Safe agentic Android administration and offline artifact forensics: <strong>9 read-only</strong> + <strong>4 policy-gated mutating</strong> MCP tools. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
+            Safe agentic Android administration and offline artifact forensics: <strong>9 read-only</strong> + <strong>4 policy-gated mutating</strong> MCP tools. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code> before <code>-32602</code> JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), emit <code>RollbackSnapshot</code> + <code>guap/rollback</code> compensating undo for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
 

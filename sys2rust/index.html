@@ -516,7 +516,7 @@
           <span class="section-eyebrow">Architecture &amp; R4 Clean-Room Posture</span>
           <h2 class="section-title">Pure-Rust Binary Parsers &amp; Chain-of-Custody Safety</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>360 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
+            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>396 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
           </p>
         </div>
 
@@ -773,7 +773,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">sys2rust-mcp</span><span class="crate-badge">70 MCP Endpoints</span></div>
-            <p class="crate-desc">Policy-gated MCP JSON-RPC 2.0 stdio server (<code>2024-11-05</code>) with 48 read-only + 22 mutating tools.</p>
+            <p class="crate-desc">Policy-gated MCP JSON-RPC 2.0 stdio server (<code>2024-11-05</code>) with 48 read-only + 22 mutating tools, pre-execution JSON Schema validation, <code>--rollback-dir</code>, and <code>guap/rollback</code> compensating undo.</p>
             <div class="crate-tags"><span class="crate-tag">guap-mcp</span><span class="crate-tag">70 tools</span></div>
           </div>
           <div class="crate-card">
@@ -801,7 +801,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
           <h2 class="section-title">70-Endpoint Policy-Gated stdio MCP Server (48 RO + 22 Mutating)</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">Exposes <strong>48 read-only</strong> diagnostic providers and <strong>22 policy-gated mutating actions</strong> enforcing <code>ReadOnlyOnly</code> (<code>-32003</code>) by default.</p>
+          <p style="color: var(--text-secondary); font-size: 1.15rem;">Exposes <strong>48 read-only</strong> diagnostic providers and <strong>22 policy-gated mutating actions</strong> enforcing <code>ReadOnlyOnly</code> (<code>-32003</code>) before <code>-32602</code> JSON Schema validation, <code>--rollback-dir</code> snapshot persistence, and <code>guap/rollback</code> compensating undo across reversible ops.</p>
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px;">
@@ -1103,7 +1103,7 @@ cargo build --workspace --release --offline</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
             <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
-              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 360-check / 56-rule <code>guap-e2e</code> harness.
+              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 396-check / 56-rule <code>guap-e2e</code> harness.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="https://github.com/adpaolucci/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent">sys2rust Repository</a>
