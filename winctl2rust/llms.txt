@@ -7,6 +7,6 @@
 - **Wiki**: https://github.com/adpaolucci/winctl2rust/wiki
 - **Workspace**: 10 Rust 2024 crates (Apache-2.0, `guap-kit` powered, `guap-e2e` verified)
 - **Dual GUIs**: `winctl2rust-win32` (WinSafe 0.0.29 zero-GPU virtual list) & `winctl2rust-iced` (Iced 0.14 `wgpu` + `tiny-skia`)
-- **MCP Server**: `winctl2rust-mcp` (`40 (24 RO + 16 Mut)` JSON-RPC 2.0 `2024-11-05` `stdio` tools)
+- **MCP Server**: `winctl2rust-mcp` (`40 (24 RO + 16 Mut)` JSON-RPC 2.0 `2024-11-05` `stdio` tools with `-32003` policy gate before `-32602` JSON Schema validation, `--rollback-dir`, `guap/rollback` compensating undo, and 4 mid-flight batch recovery loops)
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

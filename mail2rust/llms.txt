@@ -5,6 +5,6 @@
 - **Portal**: https://guap.ca/mail2rust/
 - **Repository**: https://github.com/adpaolucci/mail2rust
 - **Wiki**: https://github.com/adpaolucci/mail2rust/wiki
-- **Highlights**: 1,500–5,000 msgs/sec throughput, zero Outlook/MAPI dependency, 22 CLI subcommands, conversation thread auto-splitter, eDiscovery Bates stamping & Merkle root digests, IMAP/TLS & JMAP sync, OAuth2 diagnostics, Outlook `.NK2`/attachment/Office add-in tools (`mail2rust-outlook`), dual Win32/Iced GUIs, and 15-tool `stdio` MCP server (`8` read-only + `7` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default, `--allow-mutating`, and `confirm_destructive: true`).
+- **Highlights**: 1,500–5,000 msgs/sec throughput, zero Outlook/MAPI dependency, 22 CLI subcommands, conversation thread auto-splitter, eDiscovery Bates stamping & Merkle root digests, IMAP/TLS & JMAP sync, OAuth2 diagnostics, Outlook `.NK2`/attachment/Office add-in tools (`mail2rust-outlook`), dual Win32/Iced GUIs, and 15-tool `stdio` MCP server (`8` read-only + `7` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default before `-32602` JSON Schema validation, `--allow-mutating`, `confirm_destructive: true`, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

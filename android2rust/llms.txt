@@ -5,6 +5,6 @@
 - **Portal**: https://guap.ca/android2rust/
 - **Repository**: https://github.com/adpaolucci/android2rust
 - **Wiki**: https://github.com/adpaolucci/android2rust/wiki
-- **Highlights**: Zero-GPU Win32 + Iced 0.14 dual GUIs, 14 CLI subcommands (including `mtp` WPD/MTP search & offline fixtures), hostile-evidence hardened pure-Rust `.apk`/`ABX\0`/encrypted `.ab`/SQLite WAL forensic engine, dual SHA-256/512 custody timelines, and 13-tool `stdio` MCP server (`9` read-only + `4` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default, `--allow-mutating`, and `confirm_destructive: true`).
+- **Highlights**: Zero-GPU Win32 + Iced 0.14 dual GUIs, 14 CLI subcommands (including `mtp` WPD/MTP search & offline fixtures), hostile-evidence hardened pure-Rust `.apk`/`ABX\0`/encrypted `.ab`/SQLite WAL forensic engine, dual SHA-256/512 custody timelines, and 13-tool `stdio` MCP server (`9` read-only + `4` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default before `-32602` JSON Schema validation, `--allow-mutating`, `confirm_destructive: true`, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

@@ -1616,7 +1616,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          Ten standalone open-source pure-Rust &amp; Python suites (<strong>326 MCP tools</strong>: 249 read-only + 77 policy-gated mutating) built on <code>guap-kit</code>, verified across <strong>360 E2E checks</strong> &amp; <strong>56 R4 clean-room rules</strong> in <code>guap-e2e</code>, and unified by the single-machine <code>guap</code> offline AI administration appliance.
+          Ten standalone open-source pure-Rust &amp; Python suites (<strong>326 MCP tools</strong>: 249 read-only + 77 policy-gated mutating) built on <code>guap-kit</code>, verified across <strong>396 E2E checks</strong> &amp; <strong>56 R4 clean-room rules</strong> in <code>guap-e2e</code>, and unified by the single-machine <code>guap</code> offline AI administration appliance.
         </p>
 
         <!-- Canonical Suite Portal Jump Box -->
@@ -1693,7 +1693,7 @@
               </p>
               <ul class="appliance-list">
                 <li><strong>Bundled Inference (<code>guap-llm</code>):</strong> Ships CPU/Vulkan <code>llama-server</code> + a compact <code>guap-admin</code> GGUF alongside <code>guap-mcp</code> for external MCP clients.</li>
-                <li><strong>Federated Discovery (<code>guap-catalog</code>):</strong> Auto-discovers installed <code>*2rust</code> &amp; <code>mail2mail</code> binaries via <code>metadata.json</code> and indexes all 326 tool schemas.</li>
+                <li><strong>Federated Discovery (<code>guap-catalog</code>):</strong> Auto-discovers installed <code>*2rust</code> &amp; <code>mail2mail</code> binaries via <code>metadata.json</code>, indexes all 326 tool schemas, and runs pre-spawn JSON Schema validation.</li>
                 <li><strong>Triple Interfaces:</strong> Zero-GPU <code>guap-win32</code>, cross-platform <code>guap-iced</code>, and scriptable <code>guap-cli</code>.</li>
               </ul>
             </div>
@@ -1748,14 +1748,14 @@
                 <span class="badge badge-python">Tiered Autonomy</span>
                 <span class="badge badge-subdomain">CustodyManifest Rollback</span>
               </div>
-              <h3>Approval Cards &amp; Reversible Rollback</h3>
+              <h3>Approval Cards, Schema Gates &amp; Compensating Rollback</h3>
               <p>
-                Every action across the 326-tool ecosystem is governed by strict capability tiers so offline AI assistance can diagnose freely without ever making unreviewed system changes.
+                Every action across the 326-tool ecosystem enforces pre-execution JSON Schema validation (<code>-32003</code> policy refusal evaluated before <code>-32602</code> invalid-params) and strict capability tiers so offline AI assistance diagnoses freely without unreviewed changes.
               </p>
               <ul class="appliance-list">
                 <li><strong>Read-Only (249 Tools):</strong> Diagnostic, DFIR, and inspection tools execute autonomously with bounded output.</li>
-                <li><strong>Interactive Fixes (77 Tools):</strong> Must pass <code>dry_run</code>, capture a reversible pre-fix snapshot in a SHA-256/512 Merkle <code>CustodyManifest</code>, and wait for human <strong>Approval Card</strong> confirmation.</li>
-                <li><strong>Unattended Maintenance:</strong> OS Task Scheduler automation runs only pre-approved, deterministic <strong>Job Profiles</strong>.</li>
+                <li><strong>Interactive Fixes (77 Tools):</strong> Must pass schema validation and <code>dry_run</code>, capture a reversible <code>RollbackSnapshot</code> in a SHA-256/512 Merkle <code>CustodyManifest</code>, and wait for human <strong>Approval Card</strong> confirmation.</li>
+                <li><strong>Compensating Undo &amp; Batch Recovery:</strong> Reversible actions support <code>guap/rollback</code> compensating undo + mid-flight batch recovery, Cockpit <code>1-Click Undo</code> (<code>router.rollback_card</code>), and <code>guap approvals rollback &lt;card_id&gt; [--dry-run]</code>; scheduled jobs run only pre-approved deterministic <strong>Job Profiles</strong>.</li>
               </ul>
             </div>
           </article>
@@ -2216,7 +2216,7 @@
               </div>
               <h3>guap-kit</h3>
               <p>
-                Core pure-Rust infrastructure workspace powering downstream suites: <code>guap-table</code> (<code>TableProvider</code>, <code>GuapQuery</code> filter/sort/pagination, <code>TableTextCompare</code>), <code>guap-export</code> (7 formats with CWE-1236 formula neutralization &amp; SHA-256/512 Merkle <code>CustodyManifest</code>), <code>guap-gui-win32</code> (virtual <code>LVS_OWNERDATA</code>), <code>guap-gui-iced</code> (<code>IcedDataGrid</code>), and <code>guap-mcp</code> (<code>PolicyMode::ReadOnlyOnly</code> <code>-32003</code> gate).
+                Core pure-Rust infrastructure workspace powering downstream suites: <code>guap-table</code> (<code>TableProvider</code>, <code>GuapQuery</code> filter/sort/pagination, <code>TableTextCompare</code>), <code>guap-export</code> (7 formats with CWE-1236 formula neutralization &amp; SHA-256/512 Merkle <code>CustodyManifest</code>), <code>guap-gui-win32</code> (virtual <code>LVS_OWNERDATA</code> &amp; Cockpit <code>1-Click Undo</code>), <code>guap-gui-iced</code> (<code>IcedDataGrid</code> &amp; Cockpit <code>1-Click Undo</code>), and <code>guap-mcp</code> (<code>PolicyMode::ReadOnlyOnly</code> <code>-32003</code> policy gate evaluated before <code>-32602</code> schema validation, plus <code>guap/rollback</code> compensating undo).
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val" style="color: #e9d5ff;">5 Crates</div><div class="stat-pill-lbl">Table, Export, Win32, Iced, MCP</div></div>
@@ -2238,10 +2238,10 @@
               </div>
               <h3>guap-e2e</h3>
               <p>
-                Standalone cross-workspace test harness and compliance scanner across all 13 GUAP code workspaces: deterministically materializes <strong>79 valid and corrupt binary fixtures</strong>, executes <strong>360 opaque-box Tier 1&ndash;4 checks</strong> (spanning 31 feature groups &amp; 227 items), and enforces <strong>56 automated R4 clean-room rules</strong> across filesystem/scripts (<code>.ps1</code>/<code>.sh</code>/<code>.c</code>/<code>.h</code>/<code>.ts</code>/<code>.js</code>), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP.
+                Standalone cross-workspace test harness and compliance scanner across all 13 GUAP code workspaces: deterministically materializes <strong>79 valid and corrupt binary fixtures</strong>, executes <strong>396 opaque-box Tier 1&ndash;4 checks</strong> (spanning 31 feature groups &amp; 227 items), and enforces <strong>56 automated R4 clean-room rules</strong> across filesystem/scripts (<code>.ps1</code>/<code>.sh</code>/<code>.c</code>/<code>.h</code>/<code>.ts</code>/<code>.js</code>), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP.
               </p>
               <div class="stat-pills">
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">360 / 360</div><div class="stat-pill-lbl">4-Tier E2E Checks Passed</div></div>
+                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">396 / 396</div><div class="stat-pill-lbl">4-Tier E2E Checks Passed</div></div>
                 <div class="stat-pill"><div class="stat-pill-val" style="color: #e9d5ff;">56 R4 Rules</div><div class="stat-pill-lbl">Zero Clean-Room Violations</div></div>
               </div>
             </div>

@@ -1175,7 +1175,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
           <p style="color: var(--text-secondary); font-size: 1.15rem;">
-            Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing <strong>5 MCP tools</strong> (<strong>3 read-only</strong> + <strong>2 policy-gated mutating</strong>). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code>); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview).
+            Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing <strong>5 MCP tools</strong> (<strong>3 read-only</strong> + <strong>2 policy-gated mutating</strong>). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
 
