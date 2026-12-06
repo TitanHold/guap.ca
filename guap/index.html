@@ -251,7 +251,7 @@
           <span>guap<span style="color: #c084fc;">.rs</span></span>
         </a>
         <div class="guap-page-links">
-          <a href="#runbooks" class="guap-page-link">6 Runbooks</a>
+          <a href="#runbooks" class="guap-page-link">7 Runbooks</a>
           <a href="#router" class="guap-page-link">6-Meta-Tool Router</a>
           <a href="#guis" class="guap-page-link">Dual GUIs</a>
           <a href="#architecture" class="guap-page-link">7 Crates</a>
@@ -306,7 +306,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Deterministic Triage First</span>
-          <h2 class="section-title">Six &lt;200ms Pure-Rust IT Runbooks</h2>
+          <h2 class="section-title">Seven Pure-Rust IT Runbooks (6 Live-Host + Runbook #7 Offline)</h2>
           <p>Before an AI model reasons or searches individual tools, <code>guap-runbooks</code> executes pre-composed read-only probes across installed suites and emits a compact &lt;1,500-token digest plus a dual SHA-256/SHA-512 Merkle <code>CustodyManifest</code>.</p>
         </div>
 
@@ -356,6 +356,12 @@
                 <td>rescue</td>
                 <td><code>chrome2rust</code>, <code>mail2rust</code>, <code>mail2mail</code>, <code>android2rust</code></td>
                 <td>Chromium/Firefox/Edge profile discovery, MS-PST &amp; mailbox converter readiness, and ADB/Fastboot checks.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>usb_offline_triage</code> (Runbook #7)</th>
+                <td>usb-forensics</td>
+                <td><code>guap-runbooks</code> (offline DFIR)</td>
+                <td>Non-destructive Live-Boot-USB offline triage (<code>verify_mounts</code>, <code>parse_sys_hives</code>, <code>audit_event_logs</code>, <code>extract_browser</code>, chained <code>CustodyManifest</code>) with <code>VOLUME_ENCRYPTED</code> / <code>HIBERNATION_ACTIVE</code> / <code>LIVE_ONLY_SKIPPED</code> guards.</td>
               </tr>
             </tbody>
           </table>
@@ -554,17 +560,17 @@
         </div>
 
         <div class="crates-grid">
-          <div class="crate-card" style="border-left-color: #fbbf24;">
-            <div class="crate-name">Phase 1: Target-Mode Metadata <span style="color: #fbbf24; font-size: 0.78rem;">(Planned)</span></div>
-            <p class="crate-desc">Embed <code>target_mode</code> (<code>live-host</code> | <code>offline-artifact</code> | <code>dual</code>) in suite <code>metadata.json</code> manifests, add <code>available_in_profile()</code> in <code>guap-catalog</code>, and tag <code>live-only</code> tools in <code>guap-router</code>.</p>
+          <div class="crate-card" style="border-left-color: #22c55e;">
+            <div class="crate-name">Phase 1: Target-Mode Metadata <span style="color: #4ade80; font-size: 0.78rem;">(Core Implemented &middot; GUI Badges Planned)</span></div>
+            <p class="crate-desc"><code>target_mode</code> (<code>live-host</code> | <code>offline-artifact</code> | <code>dual</code>) in suite <code>metadata.json</code> manifests, <code>tools_for_profile()</code> in <code>guap-catalog</code>, and <code>available_in_profile</code> / <code>live-only</code> labeling in <code>guap-router</code> are implemented; GUI mode-compatibility badges remain planned.</p>
+          </div>
+          <div class="crate-card" style="border-left-color: #22c55e;">
+            <div class="crate-name">Phase 2: Policy Lock &amp; Custody Chaining <span style="color: #4ade80; font-size: 0.78rem;">(Core Implemented &middot; Mount Flags Planned)</span></div>
+            <p class="crate-desc"><code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code>), <code>--custody-dir</code> / <code>--evidence-root</code> write-separation, and <code>guap custody chain</code> / <code>verify</code> are implemented; runtime <code>ro,noexec,nosuid,nodev</code> mount-flag enforcement remains planned.</p>
           </div>
           <div class="crate-card" style="border-left-color: #fbbf24;">
-            <div class="crate-name">Phase 2: Policy Lock &amp; Custody Chaining <span style="color: #fbbf24; font-size: 0.78rem;">(Planned)</span></div>
-            <p class="crate-desc">Enforce <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code>), validate <code>ro,noexec,nosuid,nodev</code> evidence mounts, block <code>--custody-dir</code> overlap, and wire <code>guap custody chain</code> / <code>verify</code>.</p>
-          </div>
-          <div class="crate-card" style="border-left-color: #fbbf24;">
-            <div class="crate-name">Phase 3: USB Bundle, Runbook #7 &amp; E2E <span style="color: #fbbf24; font-size: 0.78rem;">(Planned)</span></div>
-            <p class="crate-desc">Ship Runbook #7 (<code>usb_offline_triage</code>), <code>guap bundle create --profile usb-forensics</code>, <code>tiny-skia</code> mount/profile badges, and Tier-4 zero-write integrity checks in <code>guap-e2e</code>.</p>
+            <div class="crate-name">Phase 3: USB Bundle, Runbook #7 &amp; E2E <span style="color: #fbbf24; font-size: 0.78rem;">(CLI Implemented &middot; GUI &amp; E2E Planned)</span></div>
+            <p class="crate-desc">Runbook #7 (<code>usb_offline_triage</code>) and <code>guap bundle create --profile usb-forensics</code> / <code>verify</code> are implemented; <code>tiny-skia</code> / Win32 profile &amp; mount badges and Tier-4 zero-write integrity checks in <code>guap-e2e</code> remain planned.</p>
           </div>
         </div>
 
