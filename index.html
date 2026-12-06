@@ -1763,7 +1763,7 @@
 
         <div class="app-card appliance-card" style="margin-top: 24px; border-color: rgba(245, 158, 11, 0.35);">
           <div class="card-badge-row">
-            <span class="badge badge-python">Planned Roadmap</span>
+            <span class="badge badge-python">Dual-Mode Roadmap</span>
             <span class="badge badge-subdomain">live-host + usb-forensics</span>
             <span class="badge badge-rust">PolicyMode::ReadOnlyOnly (-32003)</span>
           </div>
@@ -1772,9 +1772,9 @@
             Active development is expanding <code>guap</code> from Live-Host Native APIs (<code>live-host.toml</code>) to paired non-destructive Live-Boot-USB Forensics (<code>usb-forensics.toml</code>) across all 10 suites and 326 MCP tools:
           </p>
           <ul class="appliance-list">
-            <li><strong>Phase 1 &mdash; Target-Mode Metadata (Planned):</strong> Add <code>target_mode</code> (<code>live-host</code> | <code>offline-artifact</code> | <code>dual</code>) across suite <code>metadata.json</code> manifests, <code>guap-catalog</code> filtering, and <code>guap-router</code> tool labeling.</li>
-            <li><strong>Phase 2 &mdash; Policy Lock &amp; Custody Chaining (Planned):</strong> Enforce <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code> refusal on writes), verify <code>ro,noexec,nosuid,nodev</code> evidence mounts, isolate <code>--custody-dir</code>, and wire <code>guap custody chain</code>.</li>
-            <li><strong>Phase 3 &mdash; USB Bundle, Runbook #7 &amp; E2E (Planned):</strong> Deliver <code>usb_offline_triage</code>, <code>guap bundle create --profile usb-forensics</code>, <code>tiny-skia</code> profile/mount badges, and Tier-4 zero-write verification in <code>guap-e2e</code>.</li>
+            <li><strong>Phase 1 &mdash; Target-Mode Metadata (Core Implemented; GUI Badges Planned):</strong> <code>target_mode</code> (<code>live-host</code> | <code>offline-artifact</code> | <code>dual</code>) across suite <code>metadata.json</code> manifests, <code>guap-catalog</code> (<code>tools_for_profile()</code>), and <code>guap-router</code> (<code>available_in_profile</code> / <code>live-only</code> labeling) are implemented; mode-compatibility badges in <code>guap-table</code> / <code>guap-gui-win32</code> / <code>guap-gui-iced</code> remain planned.</li>
+            <li><strong>Phase 2 &mdash; Policy Lock &amp; Custody Chaining (Core Implemented; Mount Flags Planned):</strong> <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code> refusal on writes), <code>--custody-dir</code> / <code>--evidence-root</code> write-separation checks, and <code>guap custody chain</code> / <code>verify</code> are implemented; runtime <code>ro,noexec,nosuid,nodev</code> evidence mount-flag verification remains planned.</li>
+            <li><strong>Phase 3 &mdash; USB Bundle, Runbook #7 &amp; E2E (CLI Implemented; GUI &amp; Tier-4 E2E Planned):</strong> Runbook #7 (<code>usb_offline_triage</code>) and <code>guap bundle create --profile usb-forensics</code> / <code>verify</code> are implemented; <code>tiny-skia</code> / Win32 profile &amp; mount badges and Tier-4 zero-write verification in <code>guap-e2e</code> remain planned.</li>
           </ul>
           <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
             <a href="https://github.com/adpaolucci/guap/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 16px; border-radius: 8px;">Read Full ROADMAP.md &#8599;</a>
@@ -2238,7 +2238,7 @@
               </div>
               <h3>guap-e2e</h3>
               <p>
-                Standalone cross-workspace test harness and compliance scanner across all 13 GUAP code workspaces: deterministically materializes <strong>79 valid and corrupt binary fixtures</strong>, executes <strong>396 opaque-box Tier 1&ndash;4 checks</strong> (spanning 31 feature groups &amp; 227 items), and enforces <strong>56 automated R4 clean-room rules</strong> across filesystem/scripts (<code>.ps1</code>/<code>.sh</code>/<code>.c</code>/<code>.h</code>/<code>.ts</code>/<code>.js</code>), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP.
+                Standalone cross-workspace test harness and compliance scanner across all 13 GUAP code workspaces: deterministically materializes <strong>79 valid and corrupt binary fixtures</strong>, executes <strong>396 opaque-box Tier 1&ndash;4 checks</strong> (spanning 34 feature groups &amp; 236 items), and enforces <strong>56 automated R4 clean-room rules</strong> across filesystem/scripts (<code>.ps1</code>/<code>.sh</code>/<code>.c</code>/<code>.h</code>/<code>.ts</code>/<code>.js</code>), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP.
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">396 / 396</div><div class="stat-pill-lbl">4-Tier E2E Checks Passed</div></div>

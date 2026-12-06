@@ -1,5 +1,7 @@
 # GUAP.CA — Full Technical Specification & CLI / MCP Catalog (`llms-full.txt`)
 
+> **Status: Active Development — Not Ready for Public Use.** This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
+
 > Complete machine-readable architectural reference for the **GUAP (Generalized Utility & Administration Platform)** open-source systems software ecosystem authored by Andrew D. Paolucci (`@adpaolucci`).
 
 ---
@@ -31,7 +33,7 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 
 ### `guap-e2e` (4 Crates — `https://github.com/adpaolucci/guap-e2e`)
 - **Crates**: `e2e-fixtures`, `e2e-tiers`, `e2e-r4`, `e2e-runner`.
-- **Verification**: Materializes **79 synthetic binary fixtures** (`65` positive + `14` corrupt), runs **396 opaque-box E2E checks** across Tiers 1–4 (31 feature groups / 227 items), and enforces **56 automated R4 exclusion rules** (zero credential extraction, zero API hooking/injection, zero plaintext Wi-Fi keys, zero retired legacy utilities) across filesystem/scripts (`.ps1`/`.sh`/`.c`/`.h`/`.ts`/`.js`), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP across all 13 code workspaces.
+- **Verification**: Materializes **79 synthetic binary fixtures** (`65` positive + `14` corrupt), runs **396 opaque-box E2E checks** across Tiers 1–4 (34 feature groups / 236 items), and enforces **56 automated R4 exclusion rules** (zero credential extraction, zero API hooking/injection, zero plaintext Wi-Fi keys, zero retired legacy utilities) across filesystem/scripts (`.ps1`/`.sh`/`.c`/`.h`/`.ts`/`.js`), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP across all 13 code workspaces.
 
 ---
 
@@ -42,7 +44,7 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 - **Loopback-Enforced Offline Inference & `guap-mcp`**: Connects exclusively to loopback (`127.0.0.1` / `localhost` / `::1`), auto-spawning a bundled CPU/Vulkan `llama-server` + `guap-admin` GGUF from `llm/` when needed, alongside `stdio` `guap-mcp` (`capabilities.experimental.guapRollback = true`) for external MCP hosts.
 - **6 Compact Meta-Tools (`~800` Prompt Tokens)**:
   1. `guap_host_summary` — Instant OS, hardware, disk/SMART warning, network, and discovered-suite inventory.
-  2. `guap_run_runbook` — Executes one of 6 `<200ms` deterministic Rust IT runbooks (`health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`) and returns a pre-filtered `GuapQuery` digest.
+  2. `guap_run_runbook` — Executes one of 7 deterministic Rust IT runbooks (6 `<200ms` live-host runbooks: `health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`, plus Runbook #7 `usb_offline_triage` for `--profile usb-forensics` with `PolicyMode::ReadOnlyOnly` `-32003` refusal, `--custody-dir` separation, and `guap custody chain` / `verify`; GUI badges, `ro,noexec,nosuid,nodev` mount-flag guards, and Tier-4 E2E checks remain planned) and returns a pre-filtered `GuapQuery` digest.
   3. `guap_find_tools` — Keyword/domain search over all 326 suite endpoints, lazy-loading JSON schemas for only the top `1..=5` matching tools.
   4. `guap_call_readonly` — Executes any `readOnlyHint: true` endpoint across the 10 suites with `guap-catalog` pre-spawn JSON Schema validation and `GuapQuery` filtering/pagination so outputs stay compact.
   5. `guap_stage_fix` — Validates arguments via `guap-catalog`, runs `dry_run`, captures a reversible pre-fix `RollbackSnapshot` in a Merkle `CustodyManifest`, and queues a human **Approval Card** (never mutates directly).
