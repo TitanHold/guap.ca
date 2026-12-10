@@ -47,7 +47,9 @@
       var target = effective === "dark" ? "light" : "dark";
       btn.setAttribute("aria-label", "Switch to " + target + " theme");
       btn.setAttribute("title", "Switch to " + target + " theme");
-      btn.setAttribute("aria-pressed", override ? "true" : "false");
+      // The label names the action ("Switch to ..."), so no aria-pressed: a toggle state on top of
+      // a changing label gives screen readers a contradictory announcement.
+      btn.removeAttribute("aria-pressed");
     });
   }
 

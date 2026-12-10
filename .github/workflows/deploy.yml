@@ -27,6 +27,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Verify site (links, anchors, ids, JSON-LD, canonicals, sitemap, cache-busters)
+        run: python3 scripts/verify_site.py
+
       - name: Stage Static Assets (Excluding Repository Docs & Metadata)
         shell: bash
         run: |
@@ -38,8 +41,14 @@ jobs:
             --exclude='.git' \
             --exclude='.github' \
             --exclude='README.md' \
+            --exclude='.gitignore' \
+            --exclude='.gitattributes' \
+            --exclude='scripts' \
             ./ "${STAGE_DIR}/"
           test ! -e "${STAGE_DIR}/README.md"
+          test ! -e "${STAGE_DIR}/.gitignore"
+          test ! -e "${STAGE_DIR}/.gitattributes"
+          test ! -e "${STAGE_DIR}/scripts"
           test -f "${STAGE_DIR}/_headers"
           test -f "${STAGE_DIR}/_redirects"
           test -f "${STAGE_DIR}/.well-known/security.txt"
