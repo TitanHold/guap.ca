@@ -1,0 +1,172 @@
+/* Generated from former inline style="" attributes (GUAP-2). Each class repeats itself to
+   raise specificity (0,5,0) so it still wins over component rules the way an inline style did,
+   while JavaScript that sets element.style keeps working (inline styles still beat classes). */
+.gs-000a351.gs-000a351.gs-000a351.gs-000a351.gs-000a351 { font-size: 0.95rem; }
+.gs-006c85f.gs-006c85f.gs-006c85f.gs-006c85f.gs-006c85f { width: 40%; color: var(--rust-color); }
+.gs-00b280b.gs-00b280b.gs-00b280b.gs-00b280b.gs-00b280b { --label-1: 'CLI Subcommand'; --label-2: 'View Title'; --label-3: 'Scope / Artifact Parsed'; --label-4: 'MCP Tool ID'; }
+.gs-029c1ed.gs-029c1ed.gs-029c1ed.gs-029c1ed.gs-029c1ed { --label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Mechanism'; --label-4: 'MCP Policy'; }
+.gs-04208d2.gs-04208d2.gs-04208d2.gs-04208d2.gs-04208d2 { border-radius: 4px; }
+.gs-04b8d3e.gs-04b8d3e.gs-04b8d3e.gs-04b8d3e.gs-04b8d3e { margin: 0; color: #a7f3d0; }
+.gs-05c8ee0.gs-05c8ee0.gs-05c8ee0.gs-05c8ee0.gs-05c8ee0 { margin: 0; color: #a5f3fc; }
+.gs-06f7d86.gs-06f7d86.gs-06f7d86.gs-06f7d86.gs-06f7d86 { list-style: none; }
+.gs-07cc5d3.gs-07cc5d3.gs-07cc5d3.gs-07cc5d3.gs-07cc5d3 { margin: 0; color: #fae8ff; }
+.gs-0b56d74.gs-0b56d74.gs-0b56d74.gs-0b56d74.gs-0b56d74 { --label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Capabilities'; --label-4: 'MCP Tool ID'; }
+.gs-0bf9a08.gs-0bf9a08.gs-0bf9a08.gs-0bf9a08.gs-0bf9a08 { margin: 0; color: #a3e635; }
+.gs-0d2d528.gs-0d2d528.gs-0d2d528.gs-0d2d528.gs-0d2d528 { color: var(--chrome-color); }
+.gs-12a88d9.gs-12a88d9.gs-12a88d9.gs-12a88d9.gs-12a88d9 { width: 28%; color: var(--robo-mint); }
+.gs-145a71d.gs-145a71d.gs-145a71d.gs-145a71d.gs-145a71d { width: 30%; color: var(--accent); }
+.gs-1595ff8.gs-1595ff8.gs-1595ff8.gs-1595ff8.gs-1595ff8 { font-size: 0.92rem; margin-bottom: 18px; }
+.gs-16949d4.gs-16949d4.gs-16949d4.gs-16949d4.gs-16949d4 { margin-bottom: 8px; }
+.gs-19a756b.gs-19a756b.gs-19a756b.gs-19a756b.gs-19a756b { font-size: 0.96rem; }
+.gs-19ddb32.gs-19ddb32.gs-19ddb32.gs-19ddb32.gs-19ddb32 { width: 16%; color: var(--text-muted); }
+.gs-1adceb4.gs-1adceb4.gs-1adceb4.gs-1adceb4.gs-1adceb4 { --label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Mechanism'; --label-4: 'MCP Tool ID'; }
+.gs-1bd88ce.gs-1bd88ce.gs-1bd88ce.gs-1bd88ce.gs-1bd88ce { color: #fbbf24; }
+.gs-1d4f6de.gs-1d4f6de.gs-1d4f6de.gs-1d4f6de.gs-1d4f6de { --label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Scope / Binary Parser'; --label-4: 'MCP Tool ID'; }
+.gs-1ddeb86.gs-1ddeb86.gs-1ddeb86.gs-1ddeb86.gs-1ddeb86 { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+.gs-2304ec6.gs-2304ec6.gs-2304ec6.gs-2304ec6.gs-2304ec6 { --label-1: 'CLI Subcommand'; --label-2: 'Display Name'; --label-3: 'Read-Only Provider(s)'; --label-4: 'Policy-Gated Mutating Action(s)'; }
+.gs-24aaa83.gs-24aaa83.gs-24aaa83.gs-24aaa83.gs-24aaa83 { color: var(--rust-color); }
+.gs-253f116.gs-253f116.gs-253f116.gs-253f116.gs-253f116 { width: 24%; }
+.gs-26837d0.gs-26837d0.gs-26837d0.gs-26837d0.gs-26837d0 { border-left: 4px solid var(--accent-purple); }
+.gs-28141de.gs-28141de.gs-28141de.gs-28141de.gs-28141de { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px; }
+.gs-29b7980.gs-29b7980.gs-29b7980.gs-29b7980.gs-29b7980 { margin-bottom: 16px; }
+.gs-2a0ca83.gs-2a0ca83.gs-2a0ca83.gs-2a0ca83.gs-2a0ca83 { margin: 0; }
+.gs-2abb158.gs-2abb158.gs-2abb158.gs-2abb158.gs-2abb158 { width: 23%; color: var(--text-muted); }
+.gs-2af7854.gs-2af7854.gs-2af7854.gs-2af7854.gs-2af7854 { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0; }
+.gs-2b80b43.gs-2b80b43.gs-2b80b43.gs-2b80b43.gs-2b80b43 { color: #fca5a5; }
+.gs-2c82a70.gs-2c82a70.gs-2c82a70.gs-2c82a70.gs-2c82a70 { color: var(--chrome-cyan); }
+.gs-30b0c2b.gs-30b0c2b.gs-30b0c2b.gs-30b0c2b.gs-30b0c2b { color: var(--accent-green); }
+.gs-30fd695.gs-30fd695.gs-30fd695.gs-30fd695.gs-30fd695 { color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65; }
+.gs-317ffb5.gs-317ffb5.gs-317ffb5.gs-317ffb5.gs-317ffb5 { font-size: 0.92rem; margin-bottom: 16px; }
+.gs-32cd0f1.gs-32cd0f1.gs-32cd0f1.gs-32cd0f1.gs-32cd0f1 { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.gs-33b23f7.gs-33b23f7.gs-33b23f7.gs-33b23f7.gs-33b23f7 { --label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Scope'; --label-4: 'MCP Tool ID'; }
+.gs-35462a4.gs-35462a4.gs-35462a4.gs-35462a4.gs-35462a4 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.gs-37afd7b.gs-37afd7b.gs-37afd7b.gs-37afd7b.gs-37afd7b { color: #cbd5e1; }
+.gs-387cf06.gs-387cf06.gs-387cf06.gs-387cf06.gs-387cf06 { --label-2: 'forensics2rust (WinSafe + Iced)'; --label-3: 'Scattered Legacy GUIs'; --label-4: 'Ad-Hoc PowerShell / Python'; }
+.gs-38dd1c1.gs-38dd1c1.gs-38dd1c1.gs-38dd1c1.gs-38dd1c1 { color: #38bdf8; }
+.gs-39cad3b.gs-39cad3b.gs-39cad3b.gs-39cad3b.gs-39cad3b { color: var(--accent-purple); }
+.gs-3ec9698.gs-3ec9698.gs-3ec9698.gs-3ec9698.gs-3ec9698 { width: 40%; }
+.gs-4146c19.gs-4146c19.gs-4146c19.gs-4146c19.gs-4146c19 { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px; }
+.gs-42a52cf.gs-42a52cf.gs-42a52cf.gs-42a52cf.gs-42a52cf { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+.gs-44857a9.gs-44857a9.gs-44857a9.gs-44857a9.gs-44857a9 { width: 40%; color: var(--chrome-cyan); }
+.gs-45f79d6.gs-45f79d6.gs-45f79d6.gs-45f79d6.gs-45f79d6 { max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px; }
+.gs-47bf4a1.gs-47bf4a1.gs-47bf4a1.gs-47bf4a1.gs-47bf4a1 { font-size: 0.88rem; text-transform: uppercase; margin-bottom: 12px; }
+.gs-47ffd14.gs-47ffd14.gs-47ffd14.gs-47ffd14.gs-47ffd14 { color: var(--android-lime); }
+.gs-491bbd2.gs-491bbd2.gs-491bbd2.gs-491bbd2.gs-491bbd2 { font-size: 0.92rem; color: var(--text-muted); max-width: 400px; }
+.gs-4a6ef8f.gs-4a6ef8f.gs-4a6ef8f.gs-4a6ef8f.gs-4a6ef8f { border-radius: 4px; color: var(--accent-purple); }
+.gs-4b8f9c0.gs-4b8f9c0.gs-4b8f9c0.gs-4b8f9c0.gs-4b8f9c0 { width: 35%; color: var(--text-muted); }
+.gs-4c5cd5f.gs-4c5cd5f.gs-4c5cd5f.gs-4c5cd5f.gs-4c5cd5f { color:#a855f7; }
+.gs-4c64415.gs-4c64415.gs-4c64415.gs-4c64415.gs-4c64415 { font-size: 1.15rem; margin-bottom: 8px; }
+.gs-4e8d41e.gs-4e8d41e.gs-4e8d41e.gs-4e8d41e.gs-4e8d41e { width: 18%; color: var(--text-muted); }
+.gs-4f5c42b.gs-4f5c42b.gs-4f5c42b.gs-4f5c42b.gs-4f5c42b { text-align: center; color: var(--accent-purple); }
+.gs-50435ff.gs-50435ff.gs-50435ff.gs-50435ff.gs-50435ff { margin-bottom: 0; }
+.gs-5140889.gs-5140889.gs-5140889.gs-5140889.gs-5140889 { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px; }
+.gs-5231379.gs-5231379.gs-5231379.gs-5231379.gs-5231379 { border-left: 4px solid var(--accent-green); }
+.gs-5432b22.gs-5432b22.gs-5432b22.gs-5432b22.gs-5432b22 { border-left: 4px solid var(--python-color); }
+.gs-564ea34.gs-564ea34.gs-564ea34.gs-564ea34.gs-564ea34 { font-size: 1.25rem; margin-bottom: 12px; }
+.gs-5be4e8a.gs-5be4e8a.gs-5be4e8a.gs-5be4e8a.gs-5be4e8a { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 32px; }
+.gs-5c90859.gs-5c90859.gs-5c90859.gs-5c90859.gs-5c90859 { font-size: 0.9rem; }
+.gs-5f9dffa.gs-5f9dffa.gs-5f9dffa.gs-5f9dffa.gs-5f9dffa { padding: 6px 16px; font-size: 0.9rem; }
+.gs-67b66ba.gs-67b66ba.gs-67b66ba.gs-67b66ba.gs-67b66ba { width: 34%; }
+.gs-69bd34b.gs-69bd34b.gs-69bd34b.gs-69bd34b.gs-69bd34b { --label-2: 'winctl2rust (WinSafe + Iced)'; --label-3: 'Legacy Ad-Hoc Utilities'; --label-4: 'Raw PowerShell / COM Scripts'; }
+.gs-6b986b2.gs-6b986b2.gs-6b986b2.gs-6b986b2.gs-6b986b2 { color: var(--accent-amber); }
+.gs-6c34a3c.gs-6c34a3c.gs-6c34a3c.gs-6c34a3c.gs-6c34a3c { margin: 0; color: #d9f99d; }
+.gs-70487f5.gs-70487f5.gs-70487f5.gs-70487f5.gs-70487f5 { cursor: pointer; font-weight: 700; color: var(--chrome-cyan); }
+.gs-71575e7.gs-71575e7.gs-71575e7.gs-71575e7.gs-71575e7 { --label-1: 'CLI Subcommand'; --label-2: 'View Title'; --label-3: 'Scope / Mechanism'; --label-4: 'MCP Tool ID'; }
+.gs-730b984.gs-730b984.gs-730b984.gs-730b984.gs-730b984 { width: 35%; }
+.gs-73d225a.gs-73d225a.gs-73d225a.gs-73d225a.gs-73d225a { font-size: 0.92rem; margin-bottom: 14px; }
+.gs-7585437.gs-7585437.gs-7585437.gs-7585437.gs-7585437 { list-style: disc; margin-left: 20px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75; }
+.gs-76f227b.gs-76f227b.gs-76f227b.gs-76f227b.gs-76f227b { display: flex; gap: 14px; flex-wrap: wrap; }
+.gs-7909e3c.gs-7909e3c.gs-7909e3c.gs-7909e3c.gs-7909e3c { color: #a855f7; }
+.gs-7b83a91.gs-7b83a91.gs-7b83a91.gs-7b83a91.gs-7b83a91 { color:#fde68a; }
+.gs-7c69840.gs-7c69840.gs-7c69840.gs-7c69840.gs-7c69840 { color: #f97316; }
+.gs-7ce2ddb.gs-7ce2ddb.gs-7ce2ddb.gs-7ce2ddb.gs-7ce2ddb { color: var(--python-color); }
+.gs-7ce670d.gs-7ce670d.gs-7ce670d.gs-7ce670d.gs-7ce670d { color: var(--chrome-cyan); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); }
+.gs-7d30696.gs-7d30696.gs-7d30696.gs-7d30696.gs-7d30696 { font-size: 0.92rem; color: var(--rust-color); font-family: var(--font-mono); }
+.gs-7e71cb2.gs-7e71cb2.gs-7e71cb2.gs-7e71cb2.gs-7e71cb2 { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px; }
+.gs-82fcb76.gs-82fcb76.gs-82fcb76.gs-82fcb76.gs-82fcb76 { margin: 0; color: #38bdf8; }
+.gs-83b1797.gs-83b1797.gs-83b1797.gs-83b1797.gs-83b1797 { color: var(--robo-emerald); }
+.gs-87d3a85.gs-87d3a85.gs-87d3a85.gs-87d3a85.gs-87d3a85 { font-size: 1.55rem; margin-bottom: 10px; }
+.gs-895d2ed.gs-895d2ed.gs-895d2ed.gs-895d2ed.gs-895d2ed { font-size: 0.82rem; color: var(--text-muted); }
+.gs-8da7173.gs-8da7173.gs-8da7173.gs-8da7173.gs-8da7173 { color: var(--accent-purple); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); }
+.gs-921a80f.gs-921a80f.gs-921a80f.gs-921a80f.gs-921a80f { font-size: 0.9rem; margin-bottom: 8px; }
+.gs-9a82779.gs-9a82779.gs-9a82779.gs-9a82779.gs-9a82779 { --label-2: 'sys2rust (WinSafe + Iced)'; --label-3: 'Scattered System Utilities'; --label-4: 'Ad-Hoc PowerShell / WMI'; }
+.gs-9aeea25.gs-9aeea25.gs-9aeea25.gs-9aeea25.gs-9aeea25 { font-size: 1.3rem; margin-bottom: 8px; }
+.gs-9be6c76.gs-9be6c76.gs-9be6c76.gs-9be6c76.gs-9be6c76 { font-size: 1.25rem; }
+.gs-9ceddd1.gs-9ceddd1.gs-9ceddd1.gs-9ceddd1.gs-9ceddd1 { --label-1: 'CLI Subcommand'; --label-2: 'View Title'; --label-3: 'Primary Scope / Telemetry'; --label-4: 'MCP Tool ID'; }
+.gs-9cfc365.gs-9cfc365.gs-9cfc365.gs-9cfc365.gs-9cfc365 { color: var(--text-secondary); }
+.gs-9d9b119.gs-9d9b119.gs-9d9b119.gs-9d9b119.gs-9d9b119 { --label-1: 'CLI Subcommand'; --label-2: 'Title'; --label-3: 'Mechanism / OS API'; --label-4: 'MCP Policy'; }
+.gs-9df8475.gs-9df8475.gs-9df8475.gs-9df8475.gs-9df8475 { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+.gs-9e05c35.gs-9e05c35.gs-9e05c35.gs-9e05c35.gs-9e05c35 { border-left-color: var(--win32-sky); }
+.gs-9e76b7e.gs-9e76b7e.gs-9e76b7e.gs-9e76b7e.gs-9e76b7e { margin-top: 32px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 20px; }
+.gs-9e893f6.gs-9e893f6.gs-9e893f6.gs-9e893f6.gs-9e893f6 { color: var(--win32-sky); }
+.gs-9fb4f93.gs-9fb4f93.gs-9fb4f93.gs-9fb4f93.gs-9fb4f93 { color: var(--md-sys-color-primary); }
+.gs-a0786d4.gs-a0786d4.gs-a0786d4.gs-a0786d4.gs-a0786d4 { display: flex; gap: 48px; flex-wrap: wrap; }
+.gs-a1ab570.gs-a1ab570.gs-a1ab570.gs-a1ab570.gs-a1ab570 { margin: 0; color: #e0e7ff; }
+.gs-a1d5100.gs-a1d5100.gs-a1d5100.gs-a1d5100.gs-a1d5100 { font-size: 1.4rem; margin-bottom: 8px; }
+.gs-a2a2d1f.gs-a2a2d1f.gs-a2a2d1f.gs-a2a2d1f.gs-a2a2d1f { --label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Mechanism / OS API'; --label-4: 'MCP Policy'; }
+.gs-a57d3ac.gs-a57d3ac.gs-a57d3ac.gs-a57d3ac.gs-a57d3ac { --label-1: 'CLI Subcommand'; --label-2: 'Display Name'; --label-3: 'Read-Only Provider'; --label-4: 'Policy-Gated Mutating Action'; }
+.gs-a6f4814.gs-a6f4814.gs-a6f4814.gs-a6f4814.gs-a6f4814 { color: #64748b; }
+.gs-a6f4848.gs-a6f4848.gs-a6f4848.gs-a6f4848.gs-a6f4848 { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px; }
+.gs-abd3e89.gs-abd3e89.gs-abd3e89.gs-abd3e89.gs-abd3e89 { font-size: 1.4rem; margin-bottom: 12px; }
+.gs-aca322d.gs-aca322d.gs-aca322d.gs-aca322d.gs-aca322d { font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary); }
+.gs-ade0bf2.gs-ade0bf2.gs-ade0bf2.gs-ade0bf2.gs-ade0bf2 { margin: 0; color: #fde68a; }
+.gs-b053e8e.gs-b053e8e.gs-b053e8e.gs-b053e8e.gs-b053e8e { --label-1: 'CLI Subcommand'; --label-2: 'Title'; --label-3: 'Mechanism / OS API'; --label-4: 'MCP Tool ID'; }
+.gs-b0f30c1.gs-b0f30c1.gs-b0f30c1.gs-b0f30c1.gs-b0f30c1 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary); }
+.gs-b3bb561.gs-b3bb561.gs-b3bb561.gs-b3bb561.gs-b3bb561 { padding: 10px 20px; border-radius: 10px; }
+.gs-b4795d5.gs-b4795d5.gs-b4795d5.gs-b4795d5.gs-b4795d5 { color: var(--chrome-green); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); }
+.gs-b50059d.gs-b50059d.gs-b50059d.gs-b50059d.gs-b50059d { margin: 0; color: #fecdd3; }
+.gs-b57ec74.gs-b57ec74.gs-b57ec74.gs-b57ec74.gs-b57ec74 { width: 26%; color: var(--android-lime); }
+.gs-b68d496.gs-b68d496.gs-b68d496.gs-b68d496.gs-b68d496 { color: var(--accent); }
+.gs-b872d0c.gs-b872d0c.gs-b872d0c.gs-b872d0c.gs-b872d0c { color: var(--rust-color); font-weight: 600; font-size: 1.05rem; margin-bottom: 12px; }
+.gs-ba8a3b7.gs-ba8a3b7.gs-ba8a3b7.gs-ba8a3b7.gs-ba8a3b7 { color: var(--robocopy-color); }
+.gs-bb11aa5.gs-bb11aa5.gs-bb11aa5.gs-bb11aa5.gs-bb11aa5 { color: var(--android-color, #84cc16); }
+.gs-bbd4313.gs-bbd4313.gs-bbd4313.gs-bbd4313.gs-bbd4313 { flex: 1; min-width: 320px; }
+.gs-bc65885.gs-bc65885.gs-bc65885.gs-bc65885.gs-bc65885 { color:#99f6e4; }
+.gs-bc98679.gs-bc98679.gs-bc98679.gs-bc98679.gs-bc98679 { width: 35%; color: var(--python-color); }
+.gs-be2f818.gs-be2f818.gs-be2f818.gs-be2f818.gs-be2f818 { margin-top: 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px 22px; }
+.gs-beb672a.gs-beb672a.gs-beb672a.gs-beb672a.gs-beb672a { color: #34d399; }
+.gs-befda38.gs-befda38.gs-befda38.gs-befda38.gs-befda38 { color:#a5b4fc; }
+.gs-c15b25b.gs-c15b25b.gs-c15b25b.gs-c15b25b.gs-c15b25b { width: 25%; }
+.gs-c861b75.gs-c861b75.gs-c861b75.gs-c861b75.gs-c861b75 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
+.gs-cadc676.gs-cadc676.gs-cadc676.gs-cadc676.gs-cadc676 { font-size: 1.2rem; margin-bottom: 4px; }
+.gs-cc282de.gs-cc282de.gs-cc282de.gs-cc282de.gs-cc282de { width: 17%; color: var(--text-muted); }
+.gs-cdd56fa.gs-cdd56fa.gs-cdd56fa.gs-cdd56fa.gs-cdd56fa { font-size: 1.1rem; margin-bottom: 8px; }
+.gs-ce121b5.gs-ce121b5.gs-ce121b5.gs-ce121b5.gs-ce121b5 { font-size: 0.92rem; color: var(--accent-purple); font-family: var(--font-mono); }
+.gs-d1fbaf7.gs-d1fbaf7.gs-d1fbaf7.gs-d1fbaf7.gs-d1fbaf7 { padding: 8px 16px; border-radius: 8px; }
+.gs-d271e62.gs-d271e62.gs-d271e62.gs-d271e62.gs-d271e62 { color:#fda4af; }
+.gs-d2d9157.gs-d2d9157.gs-d2d9157.gs-d2d9157.gs-d2d9157 { width: 42%; }
+.gs-d38c49b.gs-d38c49b.gs-d38c49b.gs-d38c49b.gs-d38c49b { color:#86efac; }
+.gs-d44b3df.gs-d44b3df.gs-d44b3df.gs-d44b3df.gs-d44b3df { color: #a3e635; }
+.gs-d487364.gs-d487364.gs-d487364.gs-d487364.gs-d487364 { color: var(--fastboot-amber); }
+.gs-d4e6f9f.gs-d4e6f9f.gs-d4e6f9f.gs-d4e6f9f.gs-d4e6f9f { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.gs-d59bb54.gs-d59bb54.gs-d59bb54.gs-d59bb54.gs-d59bb54 { color: var(--text-muted); }
+.gs-d8278f7.gs-d8278f7.gs-d8278f7.gs-d8278f7.gs-d8278f7 { font-size: 0.92rem; color: var(--python-color); font-family: var(--font-mono); }
+.gs-d918432.gs-d918432.gs-d918432.gs-d918432.gs-d918432 { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px; }
+.gs-da1352f.gs-da1352f.gs-da1352f.gs-da1352f.gs-da1352f { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.gs-db38e1d.gs-db38e1d.gs-db38e1d.gs-db38e1d.gs-db38e1d { --label-2: 'fs2rust (WinSafe + Iced)'; --label-3: 'Legacy Search / Disk Tools'; --label-4: 'Ad-Hoc PowerShell Scripts'; }
+.gs-deb00b4.gs-deb00b4.gs-deb00b4.gs-deb00b4.gs-deb00b4 { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+.gs-df471bf.gs-df471bf.gs-df471bf.gs-df471bf.gs-df471bf { color: var(--accent-red); }
+.gs-e29d0c2.gs-e29d0c2.gs-e29d0c2.gs-e29d0c2.gs-e29d0c2 { font-size: 0.82rem; margin-bottom: 0; }
+.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d { --label-2: 'net2rust (WinSafe + Iced)'; --label-3: 'Legacy Standalone Net Utils'; --label-4: 'Raw netsh / tshark Scripts'; }
+.gs-e48fae4.gs-e48fae4.gs-e48fae4.gs-e48fae4.gs-e48fae4 { text-align: center; margin-top: 12px; }
+.gs-e508374.gs-e508374.gs-e508374.gs-e508374.gs-e508374 { color: #f59e0b; }
+.gs-e50956d.gs-e50956d.gs-e50956d.gs-e50956d.gs-e50956d { font-size: 1.45rem; margin-bottom: 10px; }
+.gs-e7b1306.gs-e7b1306.gs-e7b1306.gs-e7b1306.gs-e7b1306 { margin-bottom: 6px; }
+.gs-e7b69d8.gs-e7b69d8.gs-e7b69d8.gs-e7b69d8.gs-e7b69d8 { color: var(--chrome-green); }
+.gs-e80f1e2.gs-e80f1e2.gs-e80f1e2.gs-e80f1e2.gs-e80f1e2 { font-size: 0.92rem; color: var(--accent-green); font-family: var(--font-mono); }
+.gs-e85027a.gs-e85027a.gs-e85027a.gs-e85027a.gs-e85027a { color:#f87171; }
+.gs-e8dee32.gs-e8dee32.gs-e8dee32.gs-e8dee32.gs-e8dee32 { color: var(--text-secondary); font-size: 1.15rem; }
+.gs-ebd2da1.gs-ebd2da1.gs-ebd2da1.gs-ebd2da1.gs-ebd2da1 { color: #f87171; }
+.gs-ed6cb7c.gs-ed6cb7c.gs-ed6cb7c.gs-ed6cb7c.gs-ed6cb7c { margin: 12px 0; font-size: 0.92rem; color: var(--text-secondary); }
+.gs-ee39dd4.gs-ee39dd4.gs-ee39dd4.gs-ee39dd4.gs-ee39dd4 { margin: 0; color: #34d399; }
+.gs-ee6c1f4.gs-ee6c1f4.gs-ee6c1f4.gs-ee6c1f4.gs-ee6c1f4 { margin: 0; color: #fdba74; }
+.gs-ee7e438.gs-ee7e438.gs-ee7e438.gs-ee7e438.gs-ee7e438 { text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.gs-f0fb063.gs-f0fb063.gs-f0fb063.gs-f0fb063.gs-f0fb063 { width: 22%; }
+.gs-f306c2b.gs-f306c2b.gs-f306c2b.gs-f306c2b.gs-f306c2b { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+.gs-f588c48.gs-f588c48.gs-f588c48.gs-f588c48.gs-f588c48 { margin: 0; color: #ccfbf1; }
+.gs-f5de817.gs-f5de817.gs-f5de817.gs-f5de817.gs-f5de817 { max-width: 420px; font-size: 0.92rem; color: var(--text-muted); }
+.gs-f80fe08.gs-f80fe08.gs-f80fe08.gs-f80fe08.gs-f80fe08 { color: var(--robo-mint); }
+.gs-f8185af.gs-f8185af.gs-f8185af.gs-f8185af.gs-f8185af { border-left: 4px solid var(--rust-color); }
+.gs-f84f945.gs-f84f945.gs-f84f945.gs-f84f945.gs-f84f945 { margin: 8px 0 8px 24px; }
+.gs-f8d5e83.gs-f8d5e83.gs-f8d5e83.gs-f8d5e83.gs-f8d5e83 { color:#f5d0fe; }
+.gs-fd87566.gs-fd87566.gs-fd87566.gs-fd87566.gs-fd87566 { color: var(--rust-color); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); }

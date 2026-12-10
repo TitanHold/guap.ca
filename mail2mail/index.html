@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="../assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/mail2mail/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -70,6 +70,7 @@
   </script>
   
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
 
 </head>
 <body>
@@ -160,7 +161,7 @@
           Universal Python 3.9+ email and mailbox migration toolkit (<strong>v2.3.0</strong>) unifying <code>mail2eml</code>, <code>mail2mbox</code>, <code>mail2pst</code>, <code>mail2jmap</code>, a 5-tool <code>stdio</code> MCP server, and native OS file pickers with hardened Outlook MAPI COM bugfixes and zero-data-loss forensic auditing.
         </p>
 
-        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-d4e6f9f">
           <a href="#bugs-solved" class="btn btn-python">
             Read MAPI Bugfixes
           </a>
@@ -178,7 +179,7 @@
             <div class="metric-lbl">Mail Formats &amp; Archives</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-green);">100%</div>
+            <div class="metric-val gs-30b0c2b">100%</div>
             <div class="metric-lbl">Zero-Data-Loss Standard</div>
           </div>
           <div class="metric-card">
@@ -186,7 +187,7 @@
             <div class="metric-lbl">JSON-RPC 2.0 + JMAP</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">RFC 5322 / 8621</div>
+            <div class="metric-val gs-39cad3b">RFC 5322 / 8621</div>
             <div class="metric-lbl">Full Spec Compliance</div>
           </div>
         </div>
@@ -199,7 +200,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Upstream Lineage</span>
           <h2 class="section-title">The Exhaustive Upstream Fork Audit</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             How inspecting Rick Madson's original open-source tool and seven community forks informed the architecture of mail2mail.
           </p>
         </div>
@@ -248,48 +249,48 @@
         <div class="section-header">
           <span class="section-eyebrow">Technical Breakthroughs</span>
           <h2 class="section-title">The Four Fatal MAPI Bugs Cured</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Resolving the undocumented traps of Microsoft Outlook's local COM interface.
           </p>
         </div>
 
         <div class="features-grid">
-          <div class="feature-card" style="border-left: 4px solid var(--python-color);">
+          <div class="feature-card gs-5432b22">
             <h3>1. The MSGFLAG_UNSENT "Draft Bug"</h3>
             <p>
               When Outlook creates a message item via COM automation, it automatically assigns <code>MSGFLAG_UNSENT</code> (<code>0x08</code>). This caused all imported emails to appear as unread compose drafts stamped with the current execution time instead of their real historical dates.
             </p>
-            <p style="font-size: 0.92rem; color: var(--python-color); font-family: var(--font-mono);">
+            <p class="gs-d8278f7">
               Solution: Bitmask clearing on PR_MESSAGE_FLAGS (0x0E070003) &amp; PR_CREATION_TIME injection.
             </p>
           </div>
 
-          <div class="feature-card" style="border-left: 4px solid var(--accent-green);">
+          <div class="feature-card gs-5231379">
             <h3>2. The PST Flush Corruption Bug</h3>
             <p>
               To force Windows Explorer to update the displayed file size of an active PST, scripts would detach and re-attach the store. Community forks contained a critical bug where detaching left the router holding detached COM pointers, silently corrupting or deleting active PST volumes.
             </p>
-            <p style="font-size: 0.92rem; color: var(--accent-green); font-family: var(--font-mono);">
+            <p class="gs-e80f1e2">
               Solution: Atomic handle retention in PstRouter.
             </p>
           </div>
 
-          <div class="feature-card" style="border-left: 4px solid var(--rust-color);">
+          <div class="feature-card gs-f8185af">
             <h3>3. The 20 MB Attachment Trap</h3>
             <p>
               Classic Outlook desktop enforces a hard 20–25 MB attachment threshold, throwing COM error <code>4096</code>. <code>mail2mail</code> introduced automated Windows registry unblocking (<code>MaximumAttachmentSize = 0</code> in <code>HKCU</code>) and emergency unattached spools so no file is ever lost.
             </p>
-            <p style="font-size: 0.92rem; color: var(--rust-color); font-family: var(--font-mono);">
+            <p class="gs-7d30696">
               Solution: Automated HKCU registry unblocking.
             </p>
           </div>
 
-          <div class="feature-card" style="border-left: 4px solid var(--accent-purple);">
+          <div class="feature-card gs-26837d0">
             <h3>4. 32-Bit Memory Leaks &amp; RPC Rejections</h3>
             <p>
               Walking 50,000+ messages routinely triggered <code>RPC_E_CALL_REJECTED</code> COM errors and memory exhaustion. <code>mail2mail</code> integrated <code>@com_retry</code> backoff decorators, proactive garbage collection, and explicit <code>CoFreeUnusedLibraries</code> calls.
             </p>
-            <p style="font-size: 0.92rem; color: var(--accent-purple); font-family: var(--font-mono);">
+            <p class="gs-ce121b5">
               Solution: CoFreeUnusedLibraries &amp; @com_retry.
             </p>
           </div>
@@ -303,7 +304,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Modular Design</span>
           <h2 class="section-title">The mail2mail Codebase Architecture</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Clean separation of format sniffing, streaming ingestion, export routing, and state persistence.
           </p>
         </div>
@@ -357,8 +358,8 @@
 
         <!-- SQLite WAL & Delta Sync Callout -->
         <div class="callout-box">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Incremental Delta Sync via SQLite WAL (--state-file)</h3>
-          <p style="margin-bottom: 0;">
+          <h3 class="gs-4c64415">Incremental Delta Sync via SQLite WAL (--state-file)</h3>
+          <p class="gs-50435ff">
             For large cutovers, <code>mail2mail</code> tracks processed Message-IDs and SHA-256 digests in a persistent SQLite Write-Ahead Logging (WAL) database. 
             Pass 1 performs historical migration; Pass 2 performs cutover delta syncing by fast-skipping already imported items in <code>O(1)</code> time.
           </p>
@@ -372,7 +373,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Format Spectrum</span>
           <h2 class="section-title">Supported Email &amp; Mailbox Formats</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Automatic detection, flag mapping, and streaming parsing across all major formats.
           </p>
         </div>
@@ -380,9 +381,9 @@
         <table class="formats-table">
           <thead>
             <tr>
-              <th style="width: 25%;">Format</th>
-              <th style="width: 35%;">Input Sources</th>
-              <th style="width: 40%;">Metadata &amp; Status Preserved</th>
+              <th class="gs-c15b25b">Format</th>
+              <th class="gs-730b984">Input Sources</th>
+              <th class="gs-3ec9698">Metadata &amp; Status Preserved</th>
             </tr>
           </thead>
           <tbody>
@@ -452,7 +453,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing <strong>5 MCP tools</strong> (<strong>3 read-only</strong> + <strong>2 policy-gated mutating</strong>). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
@@ -475,9 +476,9 @@
         <table class="formats-table">
           <thead>
             <tr>
-              <th style="width: 24%;">MCP Tool</th>
-              <th style="width: 34%;">Inputs</th>
-              <th style="width: 42%;">Description</th>
+              <th class="gs-253f116">MCP Tool</th>
+              <th class="gs-67b66ba">Inputs</th>
+              <th class="gs-d2d9157">Description</th>
             </tr>
           </thead>
           <tbody>
@@ -517,7 +518,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Practical Guide</span>
           <h2 class="section-title">Command-Line Examples</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Common conversion workflows with mail2mail.
           </p>
         </div>
@@ -579,7 +580,7 @@ python mail2mail.py pick</code></pre>
         <div class="section-header">
           <span class="section-eyebrow">Community &amp; AI</span>
           <h2 class="section-title">Contributors &amp; Acknowledgments</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Every developer, community fork author, and AI collaborator who made mail2mail possible.
           </p>
         </div>
@@ -610,75 +611,41 @@ python mail2mail.py pick</code></pre>
   <footer class="footer">
     <div class="container footer-content">
       <div>
-        <h2 style="font-size: 1.3rem; margin-bottom: 8px;">mail2mail<span style="color: var(--python-color);">.py</span></h2>
-        <p style="font-size: 0.92rem; color: var(--text-muted); max-width: 400px;">
+        <h2 class="gs-9aeea25">mail2mail<span class="gs-7ce2ddb">.py</span></h2>
+        <p class="gs-491bbd2">
           Part of the <strong>GUAP</strong> (Generalized Utility &amp; Administration Platform) open-source software collection.
         </p>
       </div>
       <div>
-        <h3 style="font-size: 0.88rem; text-transform: uppercase; margin-bottom: 12px;">Portals</h3>
-        <ul style="list-style: none;">
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: var(--md-sys-color-primary);">guap.ca/guap (Offline AI Appliance)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">guap.ca/mail2rust (Pure Rust)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2mail/" data-local-href="index.html" style="color: var(--python-color);">guap.ca/mail2mail (Python)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/chrome2rust (Forensics &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/robocopy2rust (Robocopy &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/android2rust (ADB &amp; Forensics)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/forensics2rust (45-Tool DFIR)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/net2rust (Net, ETW &amp; Radio)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/sys2rust (Proc, FW &amp; PE/.NET)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/fs2rust (Search, NTFS &amp; Data)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener">Protocol Engineering Wiki</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">GitHub Repository</a></li>
+        <h3 class="gs-47bf4a1">Portals</h3>
+        <ul class="gs-06f7d86">
+          <li class="gs-16949d4"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="gs-9fb4f93">guap.ca/guap (Offline AI Appliance)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="gs-24aaa83">guap.ca/mail2rust (Pure Rust)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/mail2mail/" data-local-href="index.html" class="gs-7ce2ddb">guap.ca/mail2mail (Python)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="gs-9fb4f93">guap.ca/chrome2rust (Forensics &amp; MCP)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" class="gs-9fb4f93">guap.ca/robocopy2rust (Robocopy &amp; MCP)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" class="gs-9fb4f93">guap.ca/android2rust (ADB &amp; Forensics)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" class="gs-9fb4f93">guap.ca/forensics2rust (45-Tool DFIR)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" class="gs-9fb4f93">guap.ca/winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" class="gs-9fb4f93">guap.ca/net2rust (Net, ETW &amp; Radio)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" class="gs-9fb4f93">guap.ca/sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" class="gs-9fb4f93">guap.ca/fs2rust (Search, NTFS &amp; Data)</a></li>
+          <li class="gs-16949d4"><a href="https://github.com/adpaolucci/mail2mail/wiki" target="_blank" rel="noopener">Protocol Engineering Wiki</a></li>
+          <li class="gs-16949d4"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
     </div>
-    <div class="container" style="margin-top: 32px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 20px;">
+    <div class="container gs-9e76b7e">
       &copy; 2026 mail2mail Contributors. Released under the open-source MIT License.
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pre = btn.closest('.code-block').querySelector('pre');
-        navigator.clipboard.writeText(pre.innerText.trim()).then(() => {
-          const original = btn.textContent;
-          btn.textContent = 'Copied!';
-          btn.style.color = '#38bdf8';
-          setTimeout(() => {
-            btn.textContent = original;
-            btn.style.color = '';
-          }, 1800);
-        });
-      });
-    });
-  </script>
+  <script src="../assets/js/page-mail2mail-1.js?v=1"></script>
 
-  <script>
-    if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[data-local-href]').forEach(a => {
-        a.setAttribute('href', a.getAttribute('data-local-href'));
-      });
-    }
-  </script>
-  <script>
-    (function initUnifiedGuapHeader() {
-      const btn = document.querySelector('.guap-menu-toggle');
-      const drawer = document.getElementById('guapMobileDrawer');
-      if (!btn || !drawer) return;
-      function setOpen(open) {
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    })();
-  </script>
-  <script defer src="/assets/guap-md3.js?v=1"></script>
+  <script src="../assets/js/guap-local-links.js?v=1"></script>
+  <script src="../assets/js/guap-header.js?v=1"></script>
+  <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

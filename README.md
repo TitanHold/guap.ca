@@ -50,4 +50,6 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 
 ## Local Development
 
+Run `python3 scripts/verify_site.py` before pushing; the same check gates pull requests (`.github/workflows/verify.yml`) and production deploys. Page scripts live in `assets/js/` and former inline styles in `assets/guap-inline.css`: keep new code out of inline `<script>` blocks and `style=""` attributes (the verifier rejects both), and bump the `?v=N` query on any changed CSS/JS, since those files are served `immutable`.
+
 Open `index.html` or any `<project>/index.html` directly in your browser. All pages are self-contained and rewrite `data-local-href` / `data-local-src` attributes automatically when opened over `file://`.
