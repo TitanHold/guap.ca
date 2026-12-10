@@ -17,8 +17,26 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
-/assets/*
+# Only cache-busted files (?v=N in every HTML reference, enforced by scripts/verify_site.py)
+# may be immutable. Images under /assets/ are referenced without a version, so they get a
+# shorter cache so replacements reach visitors and social previews.
+/assets/guap-md3.css
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/guap-md3.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/guap-analytics.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/screenshots/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/icons/*
+  Cache-Control: public, max-age=604800
 
 /favicon.ico
   Cache-Control: public, max-age=604800
