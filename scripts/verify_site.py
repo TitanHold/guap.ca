@@ -26,7 +26,7 @@ SUITES = (
 )
 PAGES = ["index.html", "404.html"] + [f"{s}/index.html" for s in SUITES]
 BANNER_RE = re.compile(r"Active Development|Not Ready for Public Use", re.I)
-IMMUTABLE_ASSETS = ("assets/guap-md3.css", "assets/guap-inline.css", "assets/guap-md3.js", "assets/guap-analytics.js")
+IMMUTABLE_ASSETS = ("assets/guap-md3.css", "assets/guap-inline.css", "assets/guap-md3.js")
 IMMUTABLE_PREFIXES = ("assets/js/",)
 INLINE_EXEC_RE = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*type=\"application/(?:ld\+)?json\")[^>]*>", re.I)
 
@@ -170,6 +170,15 @@ def main() -> int:
             errors.append(f"_headers: missing {needed!r}")
     if re.search(r"(?m)^/assets/\*\s*$", hdr):
         errors.append("_headers: a blanket /assets/* rule would make unversioned images immutable")
+
+    # No Google Analytics, Google Tag Manager or Zaraz: analytics is Cloudflare Web Analytics only.
+    tracker = re.compile(r"googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|\bgtag\s*\(|\bzaraz\.track\b|\bG-[A-Z0-9]{8,12}\b|\bGTM-[A-Z0-9]{4,}\b")
+    for path in [ROOT / "_headers", *sorted(ROOT.rglob("*.html")), *sorted((ROOT / "assets").rglob("*.js"))]:
+        if ".git" in path.parts:
+            continue
+        hit = tracker.search(path.read_text(encoding="utf-8", errors="replace"))
+        if hit:
+            errors.append(f"{path.relative_to(ROOT)}: Google tag or Zaraz reference {hit.group(0)!r}")
 
     for err in errors:
         print(f"[FAIL] {err}")
