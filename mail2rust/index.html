@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="../assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/mail2rust/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -70,6 +70,7 @@
   </script>
   
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
 
 </head>
 <body>
@@ -160,7 +161,7 @@
           The clean-room, memory-safe rewrite of email migration. Generating native 64-bit Microsoft Outlook PST containers on Linux, macOS, and Windows with zero COM DLLs, conversation thread auto-splitting, and forensic Bates stamping.
         </p>
 
-        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-rust">
             Download Pre-Compiled Binaries &darr;
           </a>
@@ -181,7 +182,7 @@
             <div class="metric-lbl">Emails / Sec Throughput</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-green);">&lt; 30 MB</div>
+            <div class="metric-val gs-30b0c2b">&lt; 30 MB</div>
             <div class="metric-lbl">Static Memory Footprint</div>
           </div>
           <div class="metric-card">
@@ -189,7 +190,7 @@
             <div class="metric-lbl">Office / Outlook DLLs Required</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">70,000+</div>
+            <div class="metric-val gs-39cad3b">70,000+</div>
             <div class="metric-lbl">Mutational Fuzz Tests Passed</div>
           </div>
         </div>
@@ -202,7 +203,7 @@
         <div class="section-header">
           <span class="section-eyebrow">The Architectural Leap</span>
           <h2 class="section-title">Why Rewrite mail2mail in Pure Rust?</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Overcoming Python's Global Interpreter Lock, COM bitness traps, and the Windows-only ceiling.
           </p>
         </div>
@@ -225,17 +226,17 @@
         <div class="section-header">
           <span class="section-eyebrow">Binary Specification Architecture</span>
           <h2 class="section-title">Inside the Pure-Rust [MS-PST] Engine</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Implementing the physical Node Database (NDB) and Property Context (LTP) layers from scratch.
           </p>
         </div>
 
         <div class="callout-box">
-          <h3 style="font-size: 1.25rem; margin-bottom: 12px;">The Physical MS-PST Anatomy in Rust</h3>
+          <h3 class="gs-564ea34">The Physical MS-PST Anatomy in Rust</h3>
           <p>
             <code>mail2rust-pst</code> implements the complete Microsoft 64-bit Unicode PST specification:
           </p>
-          <ul style="margin: 8px 0 8px 24px;">
+          <ul class="gs-f84f945">
             <li><strong>Header &amp; BREF Roots</strong>: Generates the 512-byte NDB header with magic bytes <code>!BDN</code>, client signature, partial CRC-32 checksums, and root BREF pointers for NBT and BBT.</li>
             <li><strong>Node B-Tree (NBT) &amp; Block B-Tree (BBT)</strong>: 64-bit multi-level page trees mapping 32-bit Node IDs (NIDs) to 64-bit Block IDs (BIDs) with zero memory leaks.</li>
             <li><strong>Property Context (PC 0xBC) &amp; Table Context (TC 0x7C)</strong>: Implements b-tree property storage for MAPI tags (Subject, HTML Body, Sender, Delivery Timestamps) and folder hierarchy matrices.</li>
@@ -251,7 +252,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Modular Architecture</span>
           <h2 class="section-title">The 13-Crate Cargo Workspace</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Strictly decoupled Rust 2024 Edition crates ensuring zero circular dependencies and maximum testability.
           </p>
         </div>
@@ -319,7 +320,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Key Breakthroughs</span>
           <h2 class="section-title">Capabilities That Outperformed Python</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Advanced features introduced in mail2rust that go far beyond standard converters.
           </p>
         </div>
@@ -364,7 +365,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Expose <strong>15 MCP tools</strong> (<strong>8 read-only</strong> + <strong>7 policy-gated mutating</strong> across 6 core mailbox &amp; 9 <code>mail2rust-outlook</code> tools) over JSON-RPC 2.0 <code>stdio</code>. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> compensating undo for reversible ops, and emit <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
@@ -469,7 +470,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Desktop Workbench</span>
           <h2 class="section-title">Dual Pure-Rust GUI Visual Walkthrough</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Zero-GPU native Win32 (<code>mail2rust-win32</code> on <code>winsafe 0.0.29</code>) on Windows and cross-platform <code>iced 0.14</code> (<code>mail2rust-iced</code>) across Linux, macOS, and Windows. Click any screenshot to enlarge.
           </p>
         </div>
@@ -566,7 +567,7 @@
           <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Enlarged screenshot">
         </div>
         <div class="lightbox-footer">
-          <div id="lightbox-caption" style="font-size: 0.95rem;"></div>
+          <div id="lightbox-caption" class="gs-000a351"></div>
         </div>
       </div>
     </div>
@@ -577,7 +578,7 @@
         <div class="section-header">
           <span class="section-eyebrow">v3.5.0 &bull; Zero Runtime Dependencies</span>
           <h2 class="section-title">Pre-Compiled Release Packages</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Self-contained native executables compiled for all major operating systems.
           </p>
         </div>
@@ -585,9 +586,9 @@
         <div class="downloads-grid">
           <div class="download-card">
             <div>
-              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">Windows (64-Bit)</h3>
-              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
-              <p style="font-size: 0.9rem;">Includes <code>mail2rust.exe</code> (CLI), <code>mail2rust-win32.exe</code> (WinSafe Win32 GUI), <code>mail2rust-iced.exe</code> (Iced GUI), and <code>mail2rust-mcp.exe</code> (MCP).</p>
+              <h3 class="gs-cadc676">Windows (64-Bit)</h3>
+              <div class="gs-1ddeb86">x86_64-pc-windows-msvc</div>
+              <p class="gs-5c90859">Includes <code>mail2rust.exe</code> (CLI), <code>mail2rust-win32.exe</code> (WinSafe Win32 GUI), <code>mail2rust-iced.exe</code> (Iced GUI), and <code>mail2rust-mcp.exe</code> (MCP).</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-x86_64-pc-windows-msvc.zip" class="btn btn-rust btn-sm">
               Download .ZIP &darr;
@@ -596,9 +597,9 @@
 
           <div class="download-card">
             <div>
-              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">Linux (64-Bit)</h3>
-              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
-              <p style="font-size: 0.9rem;">Includes native ELF binaries for <code>mail2rust</code>, <code>mail2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>mail2rust-mcp</code>.</p>
+              <h3 class="gs-cadc676">Linux (64-Bit)</h3>
+              <div class="gs-1ddeb86">x86_64-unknown-linux-gnu</div>
+              <p class="gs-5c90859">Includes native ELF binaries for <code>mail2rust</code>, <code>mail2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>mail2rust-mcp</code>.</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-rust btn-sm">
               Download .TAR.GZ &darr;
@@ -607,9 +608,9 @@
 
           <div class="download-card">
             <div>
-              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Apple Silicon</h3>
-              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1/M2/M3/M4)</div>
-              <p style="font-size: 0.9rem;">Native ARM64 binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) optimized for modern Apple Silicon Macs.</p>
+              <h3 class="gs-cadc676">macOS Apple Silicon</h3>
+              <div class="gs-1ddeb86">aarch64-apple-darwin (M1/M2/M3/M4)</div>
+              <p class="gs-5c90859">Native ARM64 binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) optimized for modern Apple Silicon Macs.</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-aarch64-apple-darwin.tar.gz" class="btn btn-rust btn-sm">
               Download .TAR.GZ &darr;
@@ -618,9 +619,9 @@
 
           <div class="download-card">
             <div>
-              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">macOS Intel (64-Bit)</h3>
-              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
-              <p style="font-size: 0.9rem;">Native x86_64 Mach-O binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) for Intel Mac workstations plus Rust 1.89+ source build.</p>
+              <h3 class="gs-cadc676">macOS Intel (64-Bit)</h3>
+              <div class="gs-1ddeb86">x86_64-apple-darwin</div>
+              <p class="gs-5c90859">Native x86_64 Mach-O binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) for Intel Mac workstations plus Rust 1.89+ source build.</p>
             </div>
             <a href="https://github.com/adpaolucci/mail2rust/releases/latest/download/mail2rust-x86_64-apple-darwin.tar.gz" class="btn btn-rust btn-sm">
               Download .TAR.GZ &darr;
@@ -628,7 +629,7 @@
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-ee7e438">
           <a href="https://github.com/adpaolucci/mail2rust/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             View Releases &#8599;
           </a>
@@ -640,17 +641,17 @@
           </a>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
-          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px;">
+        <div class="gs-7e71cb2">
+          <h3 class="gs-4c64415">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
+          <p class="gs-28141de">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
           </p>
-          <div class="code-block" style="margin: 0;">
+          <div class="code-block gs-2a0ca83">
             <div class="code-header">
               <span>WinGet &amp; Homebrew Verification</span>
               <button type="button" class="copy-btn" data-copy-label="mail2rust-install">Copy</button>
             </div>
-            <pre style="margin: 0; color: #fdba74;"><code># Windows Package Manager (WinGet) local manifest validation
+            <pre class="gs-ee6c1f4"><code># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\mail2rust\3.5.0
 
 # Homebrew (macOS &amp; Linux) local formula test
@@ -666,122 +667,41 @@ brew test mail2rust</code></pre>
   <footer class="footer">
     <div class="container footer-content">
       <div>
-        <h2 style="font-size: 1.3rem; margin-bottom: 8px;">mail2rust<span style="color: var(--rust-color);">.rs</span></h2>
-        <p style="font-size: 0.92rem; color: var(--text-muted); max-width: 400px;">
+        <h2 class="gs-9aeea25">mail2rust<span class="gs-24aaa83">.rs</span></h2>
+        <p class="gs-491bbd2">
           Part of the <strong>GUAP</strong> (Generalized Utility &amp; Administration Platform) open-source software collection.
         </p>
       </div>
       <div>
-        <h3 style="font-size: 0.88rem; text-transform: uppercase; margin-bottom: 12px;">Portals</h3>
-        <ul style="list-style: none;">
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: var(--md-sys-color-primary);">guap.ca/guap (Offline AI Appliance)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2rust/" data-local-href="index.html" style="color: var(--rust-color);">guap.ca/mail2rust (Pure Rust PST)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--python-color);">guap.ca/mail2mail (Python)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/chrome2rust (Forensics &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/robocopy2rust (Robocopy &amp; MCP)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/android2rust (ADB &amp; Forensics)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/forensics2rust (45-Tool DFIR)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/net2rust (Net, ETW &amp; Radio)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/sys2rust (Proc, FW &amp; PE/.NET)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/fs2rust (Search, NTFS &amp; Data)</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust/wiki" target="_blank" rel="noopener">Project Wiki</a></li>
-          <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
+        <h3 class="gs-47bf4a1">Portals</h3>
+        <ul class="gs-06f7d86">
+          <li class="gs-16949d4"><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA Home</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="gs-9fb4f93">guap.ca/guap (Offline AI Appliance)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/mail2rust/" data-local-href="index.html" class="gs-24aaa83">guap.ca/mail2rust (Pure Rust PST)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="gs-7ce2ddb">guap.ca/mail2mail (Python)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="gs-9fb4f93">guap.ca/chrome2rust (Forensics &amp; MCP)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" class="gs-9fb4f93">guap.ca/robocopy2rust (Robocopy &amp; MCP)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" class="gs-9fb4f93">guap.ca/android2rust (ADB &amp; Forensics)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" class="gs-9fb4f93">guap.ca/forensics2rust (45-Tool DFIR)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" class="gs-9fb4f93">guap.ca/winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" class="gs-9fb4f93">guap.ca/net2rust (Net, ETW &amp; Radio)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" class="gs-9fb4f93">guap.ca/sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+          <li class="gs-16949d4"><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" class="gs-9fb4f93">guap.ca/fs2rust (Search, NTFS &amp; Data)</a></li>
+          <li class="gs-16949d4"><a href="https://github.com/adpaolucci/mail2rust/wiki" target="_blank" rel="noopener">Project Wiki</a></li>
+          <li class="gs-16949d4"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
     </div>
-    <div class="container" style="margin-top: 32px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 20px;">
+    <div class="container gs-9e76b7e">
       &copy; 2026 adpaolucci / Mail2Rust Contributors. Open-source under the Apache License, Version 2.0.
     </div>
   </footer>
 
-  <script>
-    // Lightbox modal logic
-    const modal = document.getElementById('lightbox');
-    const modalImg = document.getElementById('lightbox-image');
-    const modalCaption = document.getElementById('lightbox-caption');
-    const closeBtn = document.getElementById('lightbox-close');
+  <script src="../assets/js/page-mail2rust-1.js?v=1"></script>
 
-    document.querySelectorAll('.screenshot-card').forEach(card => {
-      card.setAttribute('role', 'button');
-      card.setAttribute('tabindex', '0');
-      const openCard = () => {
-        const src = card.getAttribute('data-img');
-        const title = card.getAttribute('data-title');
-        const desc = card.getAttribute('data-desc');
-        modalImg.src = src;
-        modalCaption.innerHTML = `<strong>${title}</strong> &mdash; ${desc}`;
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      };
-      card.addEventListener('click', openCard);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openCard();
-        }
-      });
-    });
-
-    function closeModal() {
-      modal.classList.remove('active');
-      modalImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-      document.body.style.overflow = '';
-    }
-
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-    });
-  </script>
-
-  <script>
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pre = btn.closest('.code-block').querySelector('pre');
-        navigator.clipboard.writeText(pre.innerText.trim()).then(() => {
-          const original = btn.textContent;
-          btn.textContent = 'Copied!';
-          btn.style.color = '#f97316';
-          setTimeout(() => {
-            btn.textContent = original;
-            btn.style.color = '';
-          }, 1800);
-        });
-      });
-    });
-
-    if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[data-local-href]').forEach(a => {
-        a.setAttribute('href', a.getAttribute('data-local-href'));
-      });
-      document.querySelectorAll('img[data-local-src]').forEach(img => {
-        img.setAttribute('src', img.getAttribute('data-local-src'));
-      });
-      document.querySelectorAll('[data-local-img]').forEach(el => {
-        el.setAttribute('data-img', el.getAttribute('data-local-img'));
-      });
-    }
-  </script>
-  <script>
-    (function initUnifiedGuapHeader() {
-      const btn = document.querySelector('.guap-menu-toggle');
-      const drawer = document.getElementById('guapMobileDrawer');
-      if (!btn || !drawer) return;
-      function setOpen(open) {
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    })();
-  </script>
-  <script defer src="/assets/guap-md3.js?v=1"></script>
+  <script src="../assets/js/page-mail2rust-2.js?v=1"></script>
+  <script src="../assets/js/guap-header.js?v=1"></script>
+  <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="../assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/android2rust/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -70,6 +70,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -163,7 +164,7 @@
           A 100% pure-Rust desktop GUI wrapper, bidirectional ADB/Fastboot command &amp; <code>.a2r</code> recipe orchestrator, <strong>offline <code>.apk</code> / encrypted <code>.ab</code> / <code>ABX\0</code> / <code>bugreport.zip</code> / SQLite <code>.db</code> / XML forensic inspector</strong> with dual SHA-256 + SHA-512 custody, air-gapped HTML/JSON/Markdown/Timeline reporters, 12-subcommand CLI, and 10-tool Model Context Protocol (MCP) server.
         </p>
 
-        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-android">
             Download v0.1.0 Binaries &darr;
           </a>
@@ -180,19 +181,19 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--android-lime);">2 Native GUIs</div>
+            <div class="metric-val gs-47ffd14">2 Native GUIs</div>
             <div class="metric-lbl">WinSafe Win32 + Iced 0.14</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--win32-sky);">27 Operations</div>
+            <div class="metric-val gs-9e893f6">27 Operations</div>
             <div class="metric-lbl">ADB, Fastboot &amp; Offline Forensics</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--fastboot-amber);">13 MCP Tools</div>
+            <div class="metric-val gs-d487364">13 MCP Tools</div>
             <div class="metric-lbl">stdio JSON-RPC + Destructive Guard</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">14 Commands</div>
+            <div class="metric-val gs-39cad3b">14 Commands</div>
             <div class="metric-lbl">8 Presets &amp; Bidirectional .a2r</div>
           </div>
         </div>
@@ -205,7 +206,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Two First-Class Pure-Rust Consoles</span>
           <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Both GUIs share the exact same <code>android2rust-core</code> parser, offline forensics engine, runner, and audit report libraries &mdash; zero Electron, zero WebView2, zero Node.js, and zero JVM/Python dependencies.
           </p>
         </div>
@@ -217,8 +218,8 @@
               <span class="gui-pill sky">~3.14 MiB Binary</span>
               <span class="gui-pill rust">Windows Default GUI</span>
             </div>
-            <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>android2rust-win32.exe</code></h3>
-            <p style="font-size: 0.96rem;">
+            <h3 class="gs-87d3a85"><code>android2rust-win32.exe</code></h3>
+            <p class="gs-19a756b">
               Authentic native Win32 Common Controls built directly on real <code>HWND</code> handles &mdash; designed specifically for Windows desktops, elevated Administrator sessions, Hyper-V/VMware consoles, and <strong>Windows Server over RDP</strong> where GPU acceleration is unavailable.
             </p>
             <ul class="gui-specs-list">
@@ -235,8 +236,8 @@
               <span class="gui-pill lime">~11.03 MiB Binary</span>
               <span class="gui-pill sky">Linux / macOS / Windows</span>
             </div>
-            <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>android2rust-iced</code></h3>
-            <p style="font-size: 0.96rem;">
+            <h3 class="gs-87d3a85"><code>android2rust-iced</code></h3>
+            <p class="gs-19a756b">
               Consistent cross-platform retained-mode workstation built on Elm Model-View-Update architecture, shipping identically on <strong>Linux (X11/Wayland), macOS, and Windows</strong> (<code>android2rust gui --iced</code>) with zero-CPU idle polling.
             </p>
             <ul class="gui-specs-list">
@@ -256,7 +257,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Deterministic Core &amp; Forensics</span>
           <h2 class="section-title">Unified ADB, Fastboot &amp; Offline Artifact Inspection</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             27 typed operations and 8 built-in presets eliminating brittle batch files, unguarded flashes, and multi-tool forensic glue.
           </p>
         </div>
@@ -319,7 +320,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Workflow Comparison</span>
           <h2 class="section-title"><code>android2rust</code> vs. Legacy Android Tooling</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Comparing desktop footprint, RDP reliability, offline forensic independence, and safety architecture across common Android workflows.
           </p>
         </div>
@@ -328,11 +329,11 @@
           <table class="comparison-table">
             <thead>
               <tr>
-                <th style="width: 22%;">Capability / Metric</th>
-                <th style="width: 26%; color: var(--android-lime);">android2rust (WinSafe + Iced)</th>
-                <th style="width: 18%; color: var(--text-muted);">Android Studio Explorer</th>
-                <th style="width: 17%; color: var(--text-muted);">Electron / WebView Wrappers</th>
-                <th style="width: 17%; color: var(--text-muted);">abe.jar / androguard + CLI</th>
+                <th class="gs-f0fb063">Capability / Metric</th>
+                <th class="gs-b57ec74">android2rust (WinSafe + Iced)</th>
+                <th class="gs-4e8d41e">Android Studio Explorer</th>
+                <th class="gs-cc282de">Electron / WebView Wrappers</th>
+                <th class="gs-cc282de">abe.jar / androguard + CLI</th>
               </tr>
             </thead>
             <tbody>
@@ -393,7 +394,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
           <h2 class="section-title">Dual-GUI, Offline Forensics &amp; MCP Workbench</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Inspect how <code>android2rust-win32</code>, <code>android2rust-iced</code>, the pure-Rust forensic scanner, script exporters, and <code>android2rust-mcp</code> operate together.
           </p>
         </div>
@@ -408,13 +409,13 @@
           </div>
 
           <div class="workbench-pane active" id="tab-win32">
-            <h3 style="margin-bottom: 6px;">Zero-GPU Native Win32 7-Tab Console (<code>android2rust-win32.exe</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Native Win32 Common Controls via WinSafe 0.0.29 with ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, and <code>run_ui_thread</code> telemetry relay.</p>
+            <h3 class="gs-e7b1306">Zero-GPU Native Win32 7-Tab Console (<code>android2rust-win32.exe</code>)</h3>
+            <p class="gs-317ffb5">Native Win32 Common Controls via WinSafe 0.0.29 with ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, and <code>run_ui_thread</code> telemetry relay.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>android2rust-win32.exe &mdash; 7 Native TabPage Views</span>
-                <span style="color: var(--win32-sky);">~3.14 MiB &bull; Zero GPU / RDP Safe</span>
+                <span class="gs-9e893f6">~3.14 MiB &bull; Zero GPU / RDP Safe</span>
               </div>
               <div class="console-body">[Menu: &amp;File | &amp;Job | &amp;Execution | &amp;Help]  [Op: adb install]  [Serial: R58M123]  [Src: "C:\Builds\app.apk"]
 +---------------------------------------------------------------------------------------------------+
@@ -429,13 +430,13 @@
           </div>
 
           <div class="workbench-pane" id="tab-iced">
-            <h3 style="margin-bottom: 6px;">Cross-Platform Iced 0.14 Workstation (<code>android2rust gui --iced</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> CPU rendering fallback.</p>
+            <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>android2rust gui --iced</code>)</h3>
+            <p class="gs-317ffb5">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> CPU rendering fallback.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>android2rust-iced &mdash; 1360x840 Elm MVU Workbench</span>
-                <span style="color: var(--android-lime);">wgpu + tiny-skia fallback &bull; Dark/Light</span>
+                <span class="gs-47ffd14">wgpu + tiny-skia fallback &bull; Dark/Light</span>
               </div>
               <div class="console-body">[Top Toolbar] [Op Picker] | [Transport] | [Serial] | [Source/File] | [Target/Out] | [Dry-Run] | [Run] | [Theme]
 +-------------------------+-------------------------------------------------------------------------+
@@ -453,15 +454,15 @@
           </div>
 
           <div class="workbench-pane" id="tab-forensics">
-            <h3 style="margin-bottom: 6px;">Pure-Rust Offline Forensic Inspection (<code>android2rust inspect</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Inspects local <code>.apk</code> packages (AXML &amp; APK Sig Block), plain or encrypted <code>.ab</code> backups, Android 12+ <code>ABX</code>, <code>bugreport.zip</code>, and SQLite <code>.db</code> (+ <code>-wal</code>/<code>-shm</code>) offline with dual SHA-256/SHA-512 custody &amp; timelines &mdash; zero external tools required.</p>
+            <h3 class="gs-e7b1306">Pure-Rust Offline Forensic Inspection (<code>android2rust inspect</code>)</h3>
+            <p class="gs-317ffb5">Inspects local <code>.apk</code> packages (AXML &amp; APK Sig Block), plain or encrypted <code>.ab</code> backups, Android 12+ <code>ABX</code>, <code>bugreport.zip</code>, and SQLite <code>.db</code> (+ <code>-wal</code>/<code>-shm</code>) offline with dual SHA-256/SHA-512 custody &amp; timelines &mdash; zero external tools required.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>android2rust inspect &mdash; Pure-Rust Binary Parser</span>
-                <span style="color: var(--android-lime);">ZERO ADB / JVM REQUIRED</span>
+                <span class="gs-47ffd14">ZERO ADB / JVM REQUIRED</span>
               </div>
-              <div class="console-body"><span style="color: #a3e635;">PS&gt; android2rust inspect "C:\Evidence\backup.ab" --report "C:\Evidence\audit.html"</span>
+              <div class="console-body"><span class="gs-d44b3df">PS&gt; android2rust inspect "C:\Evidence\backup.ab" --report "C:\Evidence\audit.html"</span>
 Artifact : C:\Evidence\backup.ab
 Format   : Android Backup (.ab)
 Size     : 42.18 MB
@@ -471,45 +472,45 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
   Encryption            : none
   TAR Payload Size      : 98.40 MB
   TAR Entries Discovered: 314 (apps/com.example.vault/db/messages.db [SQLite 3, WAL], AndroidManifest.xml [7 permissions])
-<span style="color: #38bdf8;">Audit report written: C:\Evidence\audit.html</span></div>
+<span class="gs-38dd1c1">Audit report written: C:\Evidence\audit.html</span></div>
             </div>
           </div>
 
           <div class="workbench-pane" id="tab-fastboot">
-            <h3 style="margin-bottom: 6px;">Safe Fastboot Dry-Run &amp; Script Exports (<code>android2rust dry-run</code> / <code>build</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Pre-flight diagnostics warn on critical bootloader partitions and generate repeatable <code>.a2r</code>, <code>.ps1</code>, <code>.sh</code>, and <code>schtasks</code> scripts.</p>
+            <h3 class="gs-e7b1306">Safe Fastboot Dry-Run &amp; Script Exports (<code>android2rust dry-run</code> / <code>build</code>)</h3>
+            <p class="gs-317ffb5">Pre-flight diagnostics warn on critical bootloader partitions and generate repeatable <code>.a2r</code>, <code>.ps1</code>, <code>.sh</code>, and <code>schtasks</code> scripts.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>android2rust dry-run &amp; build &mdash; Pre-Flight Safety Diagnostics</span>
-                <span style="color: var(--fastboot-amber);">ZERO DEVICE WRITES</span>
+                <span class="gs-d487364">ZERO DEVICE WRITES</span>
               </div>
-              <div class="console-body"><span style="color: #a3e635;">PS&gt; android2rust dry-run --preset fastboot-flash-image --source "C:\Images\bootloader.img" --target bootloader</span>
-<span style="color: #f59e0b;">[WARN] DESTRUCTIVE_OP: Fastboot flash alters device partition contents (use --yes only after verification).</span>
-<span style="color: #f59e0b;">[WARN] CRITICAL_PARTITION_FLASH: Boot-critical partition 'bootloader' targeted — hard-brick risk on mismatched image.</span>
+              <div class="console-body"><span class="gs-d44b3df">PS&gt; android2rust dry-run --preset fastboot-flash-image --source "C:\Images\bootloader.img" --target bootloader</span>
+<span class="gs-e508374">[WARN] DESTRUCTIVE_OP: Fastboot flash alters device partition contents (use --yes only after verification).</span>
+<span class="gs-e508374">[WARN] CRITICAL_PARTITION_FLASH: Boot-critical partition 'bootloader' targeted — hard-brick risk on mismatched image.</span>
 [DRY-RUN] Verified local image exists: C:\Images\bootloader.img (12,582,912 B | SHA-256 verified)
 [COMMAND] fastboot flash bootloader "C:\Images\bootloader.img"
 
-<span style="color: #a3e635;">PS&gt; android2rust build --preset apk-install-grant --source "C:\Apps\app.apk" --serial R58M123 --export-recipe job.a2r --export-ps1 job.ps1 --export-sh job.sh</span>
-<span style="color: #38bdf8;">[EXPORT] Wrote job.a2r, job.ps1, and job.sh cleanly.</span></div>
+<span class="gs-d44b3df">PS&gt; android2rust build --preset apk-install-grant --source "C:\Apps\app.apk" --serial R58M123 --export-recipe job.a2r --export-ps1 job.ps1 --export-sh job.sh</span>
+<span class="gs-38dd1c1">[EXPORT] Wrote job.a2r, job.ps1, and job.sh cleanly.</span></div>
             </div>
           </div>
 
           <div class="workbench-pane" id="tab-mcp">
-            <h3 style="margin-bottom: 6px;">Model Context Protocol Safety Refusal Gate (<code>android2rust-mcp</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Destructive agent calls lacking <code>confirm_destructive: true</code> are rejected at the JSON-RPC boundary while steering callers toward <code>android2rust_dry_run</code>.</p>
+            <h3 class="gs-e7b1306">Model Context Protocol Safety Refusal Gate (<code>android2rust-mcp</code>)</h3>
+            <p class="gs-317ffb5">Destructive agent calls lacking <code>confirm_destructive: true</code> are rejected at the JSON-RPC boundary while steering callers toward <code>android2rust_dry_run</code>.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>android2rust-mcp &mdash; JSON-RPC 2.0 (protocol 2024-11-05)</span>
-                <span style="color: var(--accent-purple);">SAFETY REFUSAL ACTIVE</span>
+                <span class="gs-39cad3b">SAFETY REFUSAL ACTIVE</span>
               </div>
-              <div class="console-body"><span style="color: #a855f7;">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"android2rust_run","arguments":{"preset":"fastboot-flash-image","source":"boot.img","target":"boot","confirm_destructive":false}},"id":3}</span>
-<span style="color: #f87171;">Server &lt;- {</span>
+              <div class="console-body"><span class="gs-7909e3c">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"android2rust_run","arguments":{"preset":"fastboot-flash-image","source":"boot.img","target":"boot","confirm_destructive":false}},"id":3}</span>
+<span class="gs-ebd2da1">Server &lt;- {</span>
   "jsonrpc": "2.0",
   "result": {
     "isError": true,
-    "content": [{ "type": "text", "text": "<span style="color: #fca5a5;">SAFETY REFUSAL: Job includes destructive operation(s) (fastboot flash boot). Re-run with android2rust_dry_run first or set confirm_destructive=true.</span>" }]
+    "content": [{ "type": "text", "text": "<span class="gs-2b80b43">SAFETY REFUSAL: Job includes destructive operation(s) (fastboot flash boot). Re-run with android2rust_dry_run first or set confirm_destructive=true.</span>" }]
   },
   "id": 3
 }</div>
@@ -525,7 +526,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div class="section-header">
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
           <h2 class="section-title">The 8 Workspace Crates</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.89</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 47 automated unit tests, and <code>cargo-deny</code> supply-chain and license auditing.
           </p>
         </div>
@@ -567,7 +568,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">ctrlc 3.4</span><span class="crate-tag">tracing</span></div>
           </div>
 
-          <div class="crate-card" style="border-left-color: var(--win32-sky);">
+          <div class="crate-card gs-9e05c35">
             <div class="crate-header"><span class="crate-name">android2rust-win32</span><span class="crate-badge">Native Win32</span></div>
             <p class="crate-desc">Zero-GPU native Win32 Common Controls console via WinSafe <code>0.0.29</code> (ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, 7 tabs, native <code>MessageBox</code>) built for Windows desktops &amp; Server RDP (~3.14 MiB).</p>
             <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span><span class="crate-tag">~3.14 MiB</span></div>
@@ -588,20 +589,20 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
           <h2 class="section-title">13-Tool stdio MCP Server for AI Agents</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Safe agentic Android administration and offline artifact forensics: <strong>9 read-only</strong> + <strong>4 policy-gated mutating</strong> MCP tools. Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code> before <code>-32602</code> JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), emit <code>RollbackSnapshot</code> + <code>guap/rollback</code> compensating undo for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px;">
-          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
-          <p style="font-size: 0.92rem; margin-bottom: 14px;">Register via <code>android2rust mcp</code> or invoke the standalone <code>android2rust-mcp</code> binary directly (diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> remains uncorrupted):</p>
+        <div class="gs-a6f4848">
+          <h3 class="gs-cdd56fa">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
+          <p class="gs-73d225a">Register via <code>android2rust mcp</code> or invoke the standalone <code>android2rust-mcp</code> binary directly (diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> remains uncorrupted):</p>
           <div class="console-window">
             <div class="code-header">
               <span>mcp.json</span>
               <button type="button" class="copy-btn" data-copy-label="mcp-config" data-copy-target="mcp-config-code">Copy</button>
             </div>
-            <pre class="console-body" id="mcp-config-code" style="margin: 0; color: #d9f99d;">{
+            <pre class="console-body gs-6c34a3c" id="mcp-config-code">{
   "mcpServers": {
     "android2rust": {
       "command": "android2rust",
@@ -650,13 +651,13 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div class="section-header">
           <span class="section-eyebrow">Protocol &amp; Diagnostics</span>
           <h2 class="section-title">Android / ADB / Fastboot Status &amp; Error Code Decoder</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Test exit codes and common Android Package Manager, USB Transport, and Fastboot error tokens live below (powered by the exact lookup table in <code>android2rust decode</code>):
           </p>
         </div>
 
         <div class="decoder-card">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+          <div class="gs-deb00b4">
             Interactive Status Code Decoder (Click Any Token)
           </div>
           <div class="exit-code-buttons" id="status-buttons"></div>
@@ -671,7 +672,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div class="section-header">
           <span class="section-eyebrow">Interactive CLI Builder</span>
           <h2 class="section-title">Command-Line Interface Generator</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Build normalized <code>android2rust</code> commands across all 14 subcommands and 8 built-in presets.
           </p>
         </div>
@@ -732,7 +733,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               <span>Generated android2rust Command</span>
               <button type="button" class="copy-btn" data-copy-label="cli-command" data-copy-target="a2r-cmd-output">Copy</button>
             </div>
-            <pre class="console-body" id="a2r-cmd-output" style="margin: 0; color: #a3e635;">android2rust inspect "C:\Evidence\backup.ab" --report audit.html</pre>
+            <pre class="console-body gs-0bf9a08" id="a2r-cmd-output">android2rust inspect "C:\Evidence\backup.ab" --report audit.html</pre>
           </div>
         </div>
       </div>
@@ -744,7 +745,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div class="section-header text-center">
           <span class="section-eyebrow">Release v0.1.0 &amp; Source Build</span>
           <h2 class="section-title">Pre-Compiled Standalone Binaries &amp; Packaging</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Self-contained native executables with zero external runtime dependencies. Packaged via GitHub Actions Release workflows (<code>release.yml</code>) alongside <code>SHA256SUMS.txt</code>.
           </p>
         </div>
@@ -752,12 +753,12 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div class="downloads-grid">
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Windows (64-Bit)</h3>
-                <span class="gui-pill sky" style="border-radius: 4px;">MSVC</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Windows (64-Bit)</h3>
+                <span class="gui-pill sky gs-04208d2">MSVC</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
+              <p class="gs-1595ff8">
                 Includes <code>android2rust.exe</code> (~3.70 MiB), <code>android2rust-win32.exe</code> (~3.14 MiB), <code>android2rust-iced.exe</code> (~11.03 MiB), and <code>android2rust-mcp.exe</code> (~3.03 MiB).
               </p>
             </div>
@@ -768,12 +769,12 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Linux (64-Bit)</h3>
-                <span class="gui-pill lime" style="border-radius: 4px;">GNU</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Linux (64-Bit)</h3>
+                <span class="gui-pill lime gs-04208d2">GNU</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
+              <p class="gs-1595ff8">
                 Native ELF binaries: <code>android2rust</code> CLI, <code>android2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>android2rust-mcp</code>.
               </p>
             </div>
@@ -784,12 +785,12 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Apple Silicon</h3>
-                <span class="gui-pill amber" style="border-radius: 4px;">ARM64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
+                <span class="gui-pill amber gs-04208d2">ARM64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1–M4)</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">aarch64-apple-darwin (M1–M4)</div>
+              <p class="gs-1595ff8">
                 Native Mach-O ARM64 binaries for Apple Silicon Mac workstations (ADB/Fastboot control, offline forensics, and MCP).
               </p>
             </div>
@@ -800,12 +801,12 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h3>
-                <span class="gui-pill sky" style="border-radius: 4px; color: var(--accent-purple);">x86_64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
+                <span class="gui-pill sky gs-4a6ef8f">x86_64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-apple-darwin</div>
+              <p class="gs-1595ff8">
                 Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source compilation via Rust <code>1.89+</code>.
               </p>
             </div>
@@ -815,7 +816,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-ee7e438">
           <a href="https://github.com/adpaolucci/android2rust/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             View GitHub Releases &#8599;
           </a>
@@ -827,9 +828,9 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           </a>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
-          <p style="font-size: 0.92rem; margin-bottom: 16px;">
+        <div class="gs-5140889">
+          <h3 class="gs-4c64415">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
+          <p class="gs-317ffb5">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
           </p>
           <div class="console-window">
@@ -837,7 +838,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               <span>WinGet, Homebrew &amp; Cargo Build</span>
               <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
-            <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #d9f99d;"># Windows Package Manager (WinGet) local manifest validation
+            <pre class="console-body gs-6c34a3c" id="pkg-install-code"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\android2rust\0.1.0
 
 # Homebrew (macOS &amp; Linux) local formula test
@@ -858,7 +859,7 @@ cargo build --workspace --release</pre>
         <div class="section-header">
           <span class="section-eyebrow">Community &amp; Ecosystem</span>
           <h2 class="section-title">Contributors &amp; Acknowledgments</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             The developers, maintainers, and open-source foundations behind <code>android2rust</code>.
           </p>
         </div>
@@ -884,13 +885,13 @@ cargo build --workspace --release</pre>
     <section class="section" id="author">
       <div class="container">
         <div class="author-card">
-          <div style="flex: 1; min-width: 320px;">
+          <div class="gs-bbd4313">
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
+            <p class="gs-30fd695">
               Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite. Dedicated to replacing heavy runtime wrappers and proprietary black boxes with fast, memory-safe, auditable systems software.
             </p>
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <div class="gs-76f227b">
               <a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android">
                 android2rust Repository
               </a>
@@ -912,13 +913,13 @@ cargo build --workspace --release</pre>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h2 style="font-size: 1.4rem; margin-bottom: 12px;">
-            android2rust<span style="color: var(--android-lime);">.rs</span>
+          <h2 class="gs-abd3e89">
+            android2rust<span class="gs-47ffd14">.rs</span>
           </h2>
-          <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
+          <p class="gs-45f79d6">
             Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensics workstation, WPD/MTP search, and 13-tool MCP server.
           </p>
-          <div style="font-size: 0.82rem; color: var(--text-muted);">
+          <div class="gs-895d2ed">
             Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite
           </div>
         </div>
@@ -927,17 +928,17 @@ cargo build --workspace --release</pre>
           <h3>GUAP Ecosystem</h3>
           <ul>
             <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
-            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: var(--md-sys-color-primary);">guap (Offline AI Appliance)</a></li>
-            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
-            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
-            <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
-            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
-            <li><a href="https://guap.ca/android2rust/" data-local-href="index.html" style="color: var(--android-lime);">android2rust (ADB &amp; Forensics)</a></li>
-            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: var(--md-sys-color-primary);">forensics2rust (45-Tool DFIR)</a></li>
-            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: var(--md-sys-color-primary);">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
-            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: var(--md-sys-color-primary);">net2rust (Net, ETW &amp; Radio)</a></li>
-            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: var(--md-sys-color-primary);">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
-            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: var(--md-sys-color-primary);">fs2rust (Search, NTFS &amp; Data)</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="gs-9fb4f93">guap (Offline AI Appliance)</a></li>
+            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="gs-24aaa83">mail2rust (Pure Rust PST)</a></li>
+            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="gs-9e893f6">mail2mail (Python)</a></li>
+            <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="gs-2c82a70">chrome2rust (Forensics)</a></li>
+            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" class="gs-83b1797">robocopy2rust (Robocopy GUI)</a></li>
+            <li><a href="https://guap.ca/android2rust/" data-local-href="index.html" class="gs-47ffd14">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" class="gs-9fb4f93">forensics2rust (45-Tool DFIR)</a></li>
+            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" class="gs-9fb4f93">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" class="gs-9fb4f93">net2rust (Net, ETW &amp; Radio)</a></li>
+            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" class="gs-9fb4f93">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" class="gs-9fb4f93">fs2rust (Search, NTFS &amp; Data)</a></li>
           </ul>
         </div>
 
@@ -956,10 +957,10 @@ cargo build --workspace --release</pre>
         <div class="footer-col">
           <h3>Specifications</h3>
           <ul>
-            <li><span style="color: var(--text-muted);">Android Platform-Tools (ADB/Fastboot)</span></li>
-            <li><span style="color: var(--text-muted);">WinSafe 0.0.29 / ComCtl v6</span></li>
-            <li><span style="color: var(--text-muted);">Iced 0.14 (wgpu + tiny-skia)</span></li>
-            <li><span style="color: var(--text-muted);">Model Context Protocol 2024-11-05</span></li>
+            <li><span class="gs-d59bb54">Android Platform-Tools (ADB/Fastboot)</span></li>
+            <li><span class="gs-d59bb54">WinSafe 0.0.29 / ComCtl v6</span></li>
+            <li><span class="gs-d59bb54">Iced 0.14 (wgpu + tiny-skia)</span></li>
+            <li><span class="gs-d59bb54">Model Context Protocol 2024-11-05</span></li>
           </ul>
         </div>
       </div>
@@ -972,164 +973,9 @@ cargo build --workspace --release</pre>
   </footer>
 
   <!-- Scripts -->
-  <script>
-    document.querySelectorAll('.workbench-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.workbench-tab').forEach(t => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        document.querySelectorAll('.workbench-pane').forEach(p => p.classList.remove('active'));
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        const target = document.getElementById(tab.getAttribute('data-target'));
-        if (target) target.classList.add('active');
-      });
-    });
-
-    function copyElementText(elId, btn) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      navigator.clipboard.writeText(el.innerText.trim()).then(() => {
-        const orig = btn.innerText;
-        btn.innerText = 'Copied!';
-        btn.style.color = '#a3e635';
-        setTimeout(() => { btn.innerText = orig; btn.style.color = ''; }, 1800);
-      });
-    }
-
-    (function initStatusDecoder() {
-      const items = [
-        { code: '0', cls: '', sev: 'SUCCESS', ok: true, summary: 'Operation or offline forensic inspection completed cleanly with exit code 0.', detail: 'No transport, Package Manager, or validation failures encountered.' },
-        { code: '-1', cls: 'warn', sev: 'CANCELLED', ok: false, summary: 'Execution terminated early via user cancellation or Ctrl+C interrupt.', detail: 'Inspect partial artifacts or re-run using Dry-Run pre-flight before repeating.' },
-        { code: 'DEVICE_UNAUTHORIZED', cls: 'warn', sev: 'WARNING', ok: false, summary: 'USB debugging RSA key fingerprint has not been authorized on the target Android device.', detail: 'Unlock the Android screen, tap Allow USB debugging (Always allow from this computer), and retry.' },
-        { code: 'DEVICE_OFFLINE', cls: 'warn', sev: 'WARNING', ok: false, summary: 'Target ADB transport is unresponsive or host ADB daemon version mismatches device.', detail: 'Reconnect USB data cable, toggle USB Debugging, or run <code>adb kill-server</code> and re-probe with <code>android2rust env</code>.' },
-        { code: 'NO_DEVICES_FOUND', cls: 'err', sev: 'ERROR', ok: false, summary: 'No ADB or Fastboot targets match the requested transport or <code>-s</code> serial.', detail: 'Verify device cable/drivers with <code>adb devices -l</code> or <code>fastboot devices</code>, or clear stale <code>-s</code> serial filters.' },
-        { code: 'INSTALL_FAILED_VERSION_DOWNGRADE', cls: 'err', sev: 'ERROR', ok: false, summary: 'Installed package already has a higher versionCode than the supplied APK.', detail: 'Pass <code>-d</code> (for debuggable builds) or uninstall the newer package before installing the older release.' },
-        { code: 'INSTALL_FAILED_UPDATE_INCOMPATIBLE', cls: 'err', sev: 'ERROR', ok: false, summary: 'Signing key certificate of the new APK does not match the currently installed package.', detail: 'Uninstall the existing app cleanly (after backing up evidence) before sideloading a differently signed APK.' },
-        { code: 'INSTALL_PARSE_FAILED_NO_CERTIFICATES', cls: 'err', sev: 'ERROR', ok: false, summary: 'APK archive contains no valid v1/v2/v3 APK signature scheme blocks.', detail: 'Inspect signature entries with <code>android2rust inspect &lt;apk&gt;</code> and sign the APK with <code>apksigner</code> before install.' },
-        { code: 'DELETE_FAILED_INTERNAL_ERROR', cls: 'err', sev: 'ERROR', ok: false, summary: 'Target package is a protected system app or active Device Admin component.', detail: 'Use <code>adb shell pm disable-user --user 0 &lt;pkg&gt;</code> or revoke Device Admin privileges on the device.' },
-        { code: 'FASTBOOT_LOCKED', cls: 'err', sev: 'FATAL', ok: false, summary: 'Bootloader is locked; partition flash, erase, or format commands are refused by firmware.', detail: 'Verify OEM unlocking state in Developer Options and evaluate <code>fastboot flashing unlock</code> (note: wipes userdata).' },
-        { code: 'FASTBOOT_PARTITION_NOT_FOUND', cls: 'err', sev: 'FATAL', ok: false, summary: 'Specified partition name or active A/B slot partition does not exist on device.', detail: 'Run <code>fastboot getvar all</code> to inspect valid slot-suffixed partition names before targeting <code>flash</code>.' }
-      ];
-      const btnWrap = document.getElementById('status-buttons');
-      const outEl = document.getElementById('status-decoder-output');
-      if (!btnWrap || !outEl) return;
-
-      function render(item) {
-        const color = item.ok ? '#a3e635' : (item.cls === 'warn' ? '#fbbf24' : '#f87171');
-        outEl.innerHTML =
-          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">' +
-          '  <span><strong>Status:</strong> ' + item.code + '</span>' +
-          '  <span style="color:' + color + '; font-weight:800; border:1px solid ' + color + '; padding:2px 10px; border-radius:6px;">' + item.sev + ' (is_success: ' + item.ok + ')</span>' +
-          '</div>' +
-          '<div><strong>Summary:</strong> ' + item.summary + '<br><strong>Guidance:</strong> ' + item.detail + '</div>';
-      }
-
-      items.forEach((it, idx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'exit-btn' + (it.cls ? ' ' + it.cls : '') + (idx === 2 ? ' active' : '');
-        b.textContent = it.code;
-        b.addEventListener('click', () => {
-          btnWrap.querySelectorAll('.exit-btn').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          render(it);
-        });
-        btnWrap.appendChild(b);
-      });
-      render(items[2]);
-    })();
-
-    function updateA2RCommand() {
-      const task = document.getElementById('a2r-task').value;
-      const preset = document.getElementById('a2r-preset').value;
-      const serial = (document.getElementById('a2r-serial').value || '').trim();
-      const exp = document.getElementById('a2r-export').value;
-      const serialArg = serial ? (' --serial ' + serial) : '';
-      const destructive = (preset === 'fastboot-flash-image');
-      let presetPathArgs = '';
-      if (preset === 'apk-install-grant') {
-        presetPathArgs = ' --source "C:\\Apps\\sample.apk"';
-      } else if (preset === 'adb-pull-evidence') {
-        presetPathArgs = ' --source "/sdcard/Download" --target "C:\\Evidence\\Pull"';
-      } else if (preset === 'fastboot-flash-image') {
-        presetPathArgs = ' --source "C:\\Images\\boot.img" --target boot';
-      } else if (preset === 'forensic-artifact-inspect') {
-        presetPathArgs = ' --source "C:\\Evidence\\backup.ab"';
-      }
-      let cmd = '';
-
-      if (task === 'inspect') {
-        cmd = 'android2rust inspect "C:\\Evidence\\backup.ab"';
-        cmd += exp === 'all' ? ' --report .\\audit --format all' : (exp === 'json' ? ' --json' : ' --report audit.html');
-      } else if (task === 'dry-run') {
-        cmd = 'android2rust dry-run --preset ' + preset + presetPathArgs + serialArg;
-        cmd += exp === 'all' ? ' --report .\\audit --report-format all' : (exp === 'json' ? ' --json' : ' --report preview.html');
-      } else if (task === 'build') {
-        cmd = 'android2rust build --preset ' + preset + presetPathArgs + serialArg;
-        if (exp === 'ps1') cmd += ' --export-recipe job.a2r --export-ps1 job.ps1 --export-sh job.sh';
-        else if (exp === 'json') cmd += ' --json';
-        else cmd += ' --export-recipe job.a2r --export-bat job.bat';
-      } else if (task === 'run') {
-        cmd = 'android2rust run --preset ' + preset + presetPathArgs + serialArg + (destructive ? ' --yes' : '');
-        if (exp === 'html') cmd += ' --report run_audit.html';
-        else if (exp === 'all') cmd += ' --report .\\audit --report-format all';
-        else if (exp === 'json') cmd += ' --json';
-      } else if (task === 'parse') {
-        cmd = 'android2rust parse "adb' + (serial ? ' -s ' + serial : '') + ' install -r -g app.apk" --json';
-      } else if (task === 'decode') {
-        cmd = 'android2rust decode INSTALL_FAILED_VERSION_DOWNGRADE' + (exp === 'json' ? ' --json' : '');
-      } else if (task === 'report') {
-        cmd = 'android2rust report --log-file logcat.txt --output .\\audit_bundle --format ' + (exp === 'all' ? 'all' : 'html');
-      } else if (task === 'presets') {
-        cmd = 'android2rust presets' + (exp === 'json' ? ' --json' : '');
-      } else if (task === 'env') {
-        cmd = 'android2rust env' + (exp === 'json' ? ' --json' : '');
-      } else if (task === 'profile') {
-        cmd = 'android2rust profile list';
-      } else if (task === 'mtp') {
-        cmd = 'android2rust mtp search --source-dir .\\wpd_fixture --format ' + (exp === 'json' ? 'json' : 'csv --output .\\mobile_files.csv');
-      } else if (task === 'mcp') {
-        cmd = 'android2rust mcp';
-      } else if (task === 'gui') {
-        cmd = 'android2rust gui --iced --source "C:\\Evidence\\backup.ab"';
-      }
-      document.getElementById('a2r-cmd-output').innerText = cmd;
-    }
-
-    ['a2r-task', 'a2r-preset', 'a2r-export'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('change', updateA2RCommand);
-    });
-    const serialInput = document.getElementById('a2r-serial');
-    if (serialInput) serialInput.addEventListener('input', updateA2RCommand);
-
-    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => {
-      btn.addEventListener('click', () => copyElementText(btn.getAttribute('data-copy-target'), btn));
-    });
-
-    if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[data-local-href]').forEach(a => {
-        a.setAttribute('href', a.getAttribute('data-local-href'));
-      });
-    }
-  </script>
-  <script>
-    (function initUnifiedGuapHeader() {
-      const btn = document.querySelector('.guap-menu-toggle');
-      const drawer = document.getElementById('guapMobileDrawer');
-      if (!btn || !drawer) return;
-      function setOpen(open) {
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    })();
-  </script>
-  <script defer src="/assets/guap-md3.js?v=1"></script>
+  <script src="../assets/js/page-android2rust-1.js?v=1"></script>
+  <script src="../assets/js/guap-header.js?v=1"></script>
+  <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

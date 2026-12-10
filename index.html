@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -276,6 +276,7 @@
   </script>
   
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="assets/guap-inline.css?v=1">
 
 </head>
 <body>
@@ -414,12 +415,12 @@
         <div class="section-header">
           <span class="section-eyebrow">Unified Control Plane &bull; v0.1.0 Shipped &bull; 7 Pure-Rust Crates</span>
           <h2 class="section-title">The <code>guap</code> Offline AI Administration Appliance</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             A single-machine, portable pure-Rust administration workstation built atop <code>guap-kit</code> that federates all 10 domain suites (326 MCP tools) with loopback-enforced local inference, deterministic IT runbooks, Merkle-verified USB packaging, and human Approval Card safety gates.
           </p>
-          <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <div class="gs-32cd0f1">
             <a href="https://guap.ca/guap/" data-local-href="guap/index.html" class="btn btn-primary">Explore Flagship guap Portal &rarr;</a>
-            <a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 10px 20px; border-radius: 10px;">v0.1.0 &bull; GitHub Source &#8599;</a>
+            <a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener noreferrer" class="btn btn-secondary gs-b3bb561">v0.1.0 &bull; GitHub Source &#8599;</a>
           </div>
         </div>
 
@@ -520,9 +521,9 @@
             <li><strong>Phase 2 &mdash; Policy Lock &amp; Custody Chaining (Core Implemented; Mount Flags Planned):</strong> <code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code> refusal on writes), <code>--custody-dir</code> / <code>--evidence-root</code> write-separation checks, and <code>guap custody chain</code> / <code>verify</code> are implemented; runtime <code>ro,noexec,nosuid,nodev</code> evidence mount-flag verification remains planned.</li>
             <li><strong>Phase 3 &mdash; USB Bundle, Runbook #7 &amp; E2E (CLI Implemented; GUI &amp; Tier-4 E2E Planned):</strong> Runbook #7 (<code>usb_offline_triage</code>) and <code>guap bundle create --profile usb-forensics</code> / <code>verify</code> are implemented; <code>tiny-skia</code> / Win32 profile &amp; mount badges and Tier-4 zero-write verification in <code>guap-e2e</code> remain planned.</li>
           </ul>
-          <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="https://github.com/adpaolucci/guap/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 16px; border-radius: 8px;">Read Full ROADMAP.md &#8599;</a>
-            <a href="https://guap.ca/guap/#roadmap" data-local-href="guap/index.html#roadmap" class="btn btn-secondary" style="padding: 8px 16px; border-radius: 8px;">View Dual-Mode Matrix &rarr;</a>
+          <div class="gs-42a52cf">
+            <a href="https://github.com/adpaolucci/guap/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary gs-d1fbaf7">Read Full ROADMAP.md &#8599;</a>
+            <a href="https://guap.ca/guap/#roadmap" data-local-href="guap/index.html#roadmap" class="btn btn-secondary gs-d1fbaf7">View Dual-Mode Matrix &rarr;</a>
           </div>
         </div>
       </div>
@@ -534,7 +535,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Standalone Domain Suites</span>
           <h2 class="section-title">Ten Pure-Rust &amp; Python Administration Engines</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Each suite works standalone as a CLI, dual Win32/Iced desktop workstation, and policy-gated MCP server — and integrates cleanly as a federated module under the <code>guap</code> control plane.
           </p>
         </div>
@@ -560,7 +561,7 @@
                   <div class="stat-pill-lbl">Emails / Sec Throughput</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-green);">&lt; 30 MB</div>
+                  <div class="stat-pill-val gs-30b0c2b">&lt; 30 MB</div>
                   <div class="stat-pill-lbl">Static Memory Footprint</div>
                 </div>
                 <div class="stat-pill">
@@ -568,14 +569,14 @@
                   <div class="stat-pill-lbl">Office / Outlook DLLs</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-purple);">70,000+</div>
+                  <div class="stat-pill-val gs-39cad3b">70,000+</div>
                   <div class="stat-pill-lbl">Mutational Fuzz Tests</div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>mail2rust</strong> (CLI), <strong>mail2rust-win32</strong> (Win32 GUI), <strong>mail2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>mail2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
@@ -609,7 +610,7 @@
                   <div class="stat-pill-lbl">MBOX, EMLX, OLM, MSG, PST</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-green);">5 MCP Tools</div>
+                  <div class="stat-pill-val gs-30b0c2b">5 MCP Tools</div>
                   <div class="stat-pill-lbl">JSON-RPC 2.0 + JMAP</div>
                 </div>
                 <div class="stat-pill">
@@ -617,14 +618,14 @@
                   <div class="stat-pill-lbl">Incremental Delta Cache</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-purple);">Native Pickers</div>
+                  <div class="stat-pill-val gs-39cad3b">Native Pickers</div>
                   <div class="stat-pill-lbl">Win / macOS / Linux + Pause</div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>mail2mail</strong> (CLI), <strong>mail2jmap</strong> (RFC 8620/8621), <strong>mail2mcp</strong> (5-tool stdio MCP server), and native OS file/folder pickers.
               </div>
               <div class="card-actions">
@@ -658,7 +659,7 @@
                   <div class="stat-pill-lbl">Magic Signature Sniffing</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-green);">100% Read-Only</div>
+                  <div class="stat-pill-val gs-30b0c2b">100% Read-Only</div>
                   <div class="stat-pill-lbl">WAL &amp; SHM Live Locks Safe</div>
                 </div>
                 <div class="stat-pill">
@@ -666,14 +667,14 @@
                   <div class="stat-pill-lbl">Modular Rust Workspace</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-purple);">stdio MCP</div>
+                  <div class="stat-pill-val gs-39cad3b">stdio MCP</div>
                   <div class="stat-pill-lbl">27 RO + 2 Gated Mut</div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>chrome2rust</strong> (CLI), <strong>chrome2rust-win32</strong> (Win32 GUI), <strong>chrome2rust-iced</strong> (Cross-Platform Iced GUI), and <strong>chrome2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
@@ -707,7 +708,7 @@
                   <div class="stat-pill-lbl">WinSafe Win32 + Iced 0.14</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-green);">2.78 MiB</div>
+                  <div class="stat-pill-val gs-30b0c2b">2.78 MiB</div>
                   <div class="stat-pill-lbl">Zero-GPU Win32 Binary</div>
                 </div>
                 <div class="stat-pill">
@@ -715,14 +716,14 @@
                   <div class="stat-pill-lbl">Full Win 10/11 Switches</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-purple);">9 MCP Tools</div>
+                  <div class="stat-pill-val gs-39cad3b">9 MCP Tools</div>
                   <div class="stat-pill-lbl">stdio JSON-RPC + Guard</div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>robocopy2rust</strong> (CLI), <strong>robocopy2rust-win32</strong> (Native Win32), <strong>robocopy2rust-iced</strong> (Cross-Platform), and <strong>robocopy2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
@@ -756,7 +757,7 @@
                   <div class="stat-pill-lbl">WinSafe Win32 + Iced 0.14</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-green);">3.14 MiB</div>
+                  <div class="stat-pill-val gs-30b0c2b">3.14 MiB</div>
                   <div class="stat-pill-lbl">Zero-GPU Win32 Binary</div>
                 </div>
                 <div class="stat-pill">
@@ -764,14 +765,14 @@
                   <div class="stat-pill-lbl">Pure-Rust DFIR + Timelines</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val" style="color: var(--accent-purple);">13 MCP Tools</div>
+                  <div class="stat-pill-val gs-39cad3b">13 MCP Tools</div>
                   <div class="stat-pill-lbl">stdio JSON-RPC + Guard</div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>android2rust</strong> (CLI), <strong>android2rust-win32</strong> (Native Win32), <strong>android2rust-iced</strong> (Cross-Platform), and <strong>android2rust-mcp</strong> (AI server).
               </div>
               <div class="card-actions">
@@ -798,13 +799,13 @@
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val gradient-forensics">45 Tools</div><div class="stat-pill-lbl">EVTX, regf, ESE, Crash</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">0 Writes</div><div class="stat-pill-lbl">Strictly Read-Only DFIR</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">0 Writes</div><div class="stat-pill-lbl">Strictly Read-Only DFIR</div></div>
                 <div class="stat-pill"><div class="stat-pill-val">12 Crates</div><div class="stat-pill-lbl">WinSafe Win32 + Iced 0.14</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-purple);">45 MCP Tools</div><div class="stat-pill-lbl">ReadOnlyOnly JSON-RPC</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-39cad3b">45 MCP Tools</div><div class="stat-pill-lbl">ReadOnlyOnly JSON-RPC</div></div>
               </div>
             </div>
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>forensics2rust</strong> (CLI), <strong>forensics2rust-win32</strong>, <strong>forensics2rust-iced</strong>, and <strong>forensics2rust-mcp</strong>.
               </div>
               <div class="card-actions">
@@ -828,13 +829,13 @@
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val gradient-winctl">22 Tools</div><div class="stat-pill-lbl">Cmd, Audio, Display, Desktop</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">Zero Hooking</div><div class="stat-pill-lbl">No RemoteThread / DLL Hooks</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">Zero Hooking</div><div class="stat-pill-lbl">No RemoteThread / DLL Hooks</div></div>
                 <div class="stat-pill"><div class="stat-pill-val">10 Crates</div><div class="stat-pill-lbl">WinSafe Win32 + Iced 0.14</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-purple);">40 MCP Tools</div><div class="stat-pill-lbl">24 RO + 16 Gated Mut</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-39cad3b">40 MCP Tools</div><div class="stat-pill-lbl">24 RO + 16 Gated Mut</div></div>
               </div>
             </div>
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>winctl2rust</strong> (CLI), <strong>winctl2rust-win32</strong>, <strong>winctl2rust-iced</strong>, and <strong>winctl2rust-mcp</strong>.
               </div>
               <div class="card-actions">
@@ -858,13 +859,13 @@
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val gradient-net">55 Tools</div><div class="stat-pill-lbl">5 Domains in 1 Workspace</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">No Plain Keys</div><div class="stat-pill-lbl">R4 Redacted Wi-Fi / Auth</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">No Plain Keys</div><div class="stat-pill-lbl">R4 Redacted Wi-Fi / Auth</div></div>
                 <div class="stat-pill"><div class="stat-pill-val">11 Crates</div><div class="stat-pill-lbl">NDIS ETW + PCAPNG</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-purple);">68 MCP Tools</div><div class="stat-pill-lbl">55 RO + 13 Gated Mut</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-39cad3b">68 MCP Tools</div><div class="stat-pill-lbl">55 RO + 13 Gated Mut</div></div>
               </div>
             </div>
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>net2rust</strong> (CLI), <strong>net2rust-win32</strong>, <strong>net2rust-iced</strong>, and <strong>net2rust-mcp</strong>.
               </div>
               <div class="card-actions">
@@ -888,13 +889,13 @@
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val gradient-sys">48 Tools</div><div class="stat-pill-lbl">Proc, HW, Shell &amp; PE/.NET</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">Deadlock Safe</div><div class="stat-pill-lbl">NtQueryObject Timeout Guard</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">Deadlock Safe</div><div class="stat-pill-lbl">NtQueryObject Timeout Guard</div></div>
                 <div class="stat-pill"><div class="stat-pill-val">10 Crates</div><div class="stat-pill-lbl">Safe Cross-OS PE/.NET</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-purple);">70 MCP Tools</div><div class="stat-pill-lbl">48 RO + 22 Gated Mut</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-39cad3b">70 MCP Tools</div><div class="stat-pill-lbl">48 RO + 22 Gated Mut</div></div>
               </div>
             </div>
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>sys2rust</strong> (CLI), <strong>sys2rust-win32</strong>, <strong>sys2rust-iced</strong>, and <strong>sys2rust-mcp</strong>.
               </div>
               <div class="card-actions">
@@ -918,13 +919,13 @@
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val gradient-fs">24 Tools</div><div class="stat-pill-lbl">Search, NTFS &amp; Data</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">5x Multi-Hash</div><div class="stat-pill-lbl">MD5 + SHA1/256/512 + CRC32</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">5x Multi-Hash</div><div class="stat-pill-lbl">MD5 + SHA1/256/512 + CRC32</div></div>
                 <div class="stat-pill"><div class="stat-pill-val">9 Crates</div><div class="stat-pill-lbl">CWE-1236 Safe + Merkle</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-purple);">32 MCP Tools</div><div class="stat-pill-lbl">24 RO + 8 Gated Mut</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-39cad3b">32 MCP Tools</div><div class="stat-pill-lbl">24 RO + 8 Gated Mut</div></div>
               </div>
             </div>
             <div>
-              <div style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+              <div class="gs-9df8475">
                 Includes <strong>fs2rust</strong> (CLI), <strong>fs2rust-win32</strong>, <strong>fs2rust-iced</strong>, and <strong>fs2rust-mcp</strong>.
               </div>
               <div class="card-actions">
@@ -945,7 +946,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Shared Platform &amp; E2E Quality Gate</span>
           <h2 class="section-title"><code>guap-kit</code> &amp; <code>guap-e2e</code> Ecosystem Backbone</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Every pure-Rust GUAP suite shares one memory-safe UI/query/export/MCP substrate and passes a continuous 4-tier verification harness.
           </p>
         </div>
@@ -963,8 +964,8 @@
                 Core pure-Rust infrastructure workspace powering downstream suites: <code>guap-table</code> (<code>TableProvider</code>, <code>GuapQuery</code> filter/sort/pagination, <code>TableTextCompare</code>), <code>guap-export</code> (7 formats with CWE-1236 formula neutralization &amp; SHA-256/512 Merkle <code>CustodyManifest</code>), <code>guap-gui-win32</code> (virtual <code>LVS_OWNERDATA</code> &amp; Cockpit <code>1-Click Undo</code>), <code>guap-gui-iced</code> (<code>IcedDataGrid</code> &amp; Cockpit <code>1-Click Undo</code>), and <code>guap-mcp</code> (<code>PolicyMode::ReadOnlyOnly</code> <code>-32003</code> policy gate evaluated before <code>-32602</code> schema validation, plus <code>guap/rollback</code> compensating undo).
               </p>
               <div class="stat-pills">
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--md-sys-color-primary);">5 Crates</div><div class="stat-pill-lbl">Table, Export, Win32, Iced, MCP</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">7 Formats</div><div class="stat-pill-lbl">CWE-1236 &amp; Merkle Root</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-9fb4f93">5 Crates</div><div class="stat-pill-lbl">Table, Export, Win32, Iced, MCP</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">7 Formats</div><div class="stat-pill-lbl">CWE-1236 &amp; Merkle Root</div></div>
               </div>
             </div>
             <div class="card-actions">
@@ -985,8 +986,8 @@
                 Standalone cross-workspace test harness and compliance scanner across all 13 GUAP code workspaces: deterministically materializes <strong>79 valid and corrupt binary fixtures</strong>, executes <strong>396 opaque-box Tier 1&ndash;4 checks</strong> (spanning 34 feature groups &amp; 236 items), and enforces <strong>56 automated R4 clean-room rules</strong> across filesystem/scripts (<code>.ps1</code>/<code>.sh</code>/<code>.c</code>/<code>.h</code>/<code>.ts</code>/<code>.js</code>), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP.
               </p>
               <div class="stat-pills">
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--accent-green);">396 / 396</div><div class="stat-pill-lbl">4-Tier E2E Checks Passed</div></div>
-                <div class="stat-pill"><div class="stat-pill-val" style="color: var(--md-sys-color-primary);">56 R4 Rules</div><div class="stat-pill-lbl">Zero Clean-Room Violations</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">396 / 396</div><div class="stat-pill-lbl">4-Tier E2E Checks Passed</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-9fb4f93">56 R4 Rules</div><div class="stat-pill-lbl">Zero Clean-Room Violations</div></div>
               </div>
             </div>
             <div class="card-actions">
@@ -1004,7 +1005,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Technical Specifications</span>
           <h2 class="section-title" id="benchmarks-heading">Head-to-Head Architectural Comparison</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Evaluating performance, portability, and container capabilities across our flagship mail migration engines (see <a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html">guap.ca/chrome2rust</a>, <a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html">guap.ca/robocopy2rust</a>, and <a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html">guap.ca/android2rust</a> for dedicated Chromium forensics, dual-GUI Robocopy, and ADB/Fastboot Android DFIR benchmarks).
           </p>
         </div>
@@ -1013,9 +1014,9 @@
           <table class="comparison-table">
             <thead>
               <tr>
-                <th style="width: 25%;">Capability / Metric</th>
-                <th style="width: 40%; color: var(--rust-color);">mail2rust (Pure Rust 1.89+)</th>
-                <th style="width: 35%; color: var(--python-color);">mail2mail (Python 3.9+)</th>
+                <th class="gs-c15b25b">Capability / Metric</th>
+                <th class="gs-006c85f">mail2rust (Pure Rust 1.89+)</th>
+                <th class="gs-bc98679">mail2mail (Python 3.9+)</th>
               </tr>
             </thead>
             <tbody>
@@ -1061,7 +1062,7 @@
               </tr>
               <tr>
                 <th scope="row">Interoperability Contract</th>
-                <td colspan="2" style="text-align: center; color: var(--accent-purple);">
+                <td colspan="2" class="gs-4f5c42b">
                   <strong>Shared CROSS_COMPATIBILITY_SPEC</strong> (Standard JSON checkpoints, SQLite WAL, and CSV manifests)
                 </td>
               </tr>
@@ -1077,7 +1078,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Interactive Tool</span>
           <h2 class="section-title">Universal Migration Command Generator</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Generate ready-to-run production CLI commands for either engine with 1-click clipboard copy.
           </p>
         </div>
@@ -1131,7 +1132,7 @@
             </div>
           </div>
 
-          <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px;">
+          <div class="gs-c861b75">
             Generated Terminal Command
           </div>
           <div class="cli-preview">
@@ -1151,15 +1152,15 @@
           </div>
           <div>
             <h3>About GUAP</h3>
-            <div style="color: var(--rust-color); font-weight: 600; font-size: 1.05rem; margin-bottom: 12px;">
+            <div class="gs-b872d0c">
               Generalized Utility &amp; Administration Platform &bull; @adpaolucci
             </div>
             <p>
               Zero-bloat pure-Rust utilities for humans, unified with a self-contained offline AI administration appliance for personal, family, and small-business infrastructure.
               Brings together <strong>mail2mail</strong>, <strong>mail2rust</strong>, <strong>chrome2rust</strong>, <strong>robocopy2rust</strong>, <strong>android2rust</strong>, <strong>forensics2rust</strong>, <strong>winctl2rust</strong>, <strong>net2rust</strong>, <strong>sys2rust</strong>, and <strong>fs2rust</strong> (on <code>guap-kit</code> &amp; <code>guap-e2e</code>) as standalone CLI tools, dual Win32/Iced desktop workstations, and policy-gated MCP servers.
             </p>
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-              <a href="https://github.com/adpaolucci" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.9rem;">
+            <div class="gs-76f227b">
+              <a href="https://github.com/adpaolucci" target="_blank" rel="noopener" class="btn btn-secondary gs-5f9dffa">
                 GitHub (@adpaolucci)
               </a>
             </div>
@@ -1174,45 +1175,45 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <h2 style="font-size: 1.4rem; margin-bottom: 8px;">GUAP<span style="color: var(--rust-color);">.CA</span></h2>
-          <p style="max-width: 420px; font-size: 0.92rem; color: var(--text-muted);">
+          <h2 class="gs-a1d5100">GUAP<span class="gs-24aaa83">.CA</span></h2>
+          <p class="gs-f5de817">
             Generalized Utility &amp; Administration Platform. Zero-bloat pure-Rust systems suites and offline AI administration.
           </p>
         </div>
 
-        <div style="display: flex; gap: 48px; flex-wrap: wrap;">
+        <div class="gs-a0786d4">
           <div>
-            <h3 style="font-size: 0.88rem; text-transform: uppercase; margin-bottom: 12px;">Suite Portals</h3>
-            <ul style="list-style: none;">
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/guap/" data-local-href="guap/index.html" style="color: var(--md-sys-color-primary);">guap.ca/guap (AI Appliance)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html">guap.ca/mail2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html">guap.ca/mail2mail</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" style="color: var(--chrome-color);">guap.ca/chrome2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html" style="color: var(--robocopy-color);">guap.ca/robocopy2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html" style="color: var(--android-color, #84cc16);">guap.ca/android2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/forensics2rust/" data-local-href="forensics2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/forensics2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/winctl2rust/" data-local-href="winctl2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/winctl2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/net2rust/" data-local-href="net2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/net2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/sys2rust/" data-local-href="sys2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/sys2rust</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://guap.ca/fs2rust/" data-local-href="fs2rust/index.html" style="color: var(--md-sys-color-primary);">guap.ca/fs2rust</a></li>
+            <h3 class="gs-47bf4a1">Suite Portals</h3>
+            <ul class="gs-06f7d86">
+              <li class="gs-16949d4"><a href="https://guap.ca/guap/" data-local-href="guap/index.html" class="gs-9fb4f93">guap.ca/guap (AI Appliance)</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/mail2rust/" data-local-href="mail2rust/index.html">guap.ca/mail2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/mail2mail/" data-local-href="mail2mail/index.html">guap.ca/mail2mail</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/chrome2rust/" data-local-href="chrome2rust/index.html" class="gs-0d2d528">guap.ca/chrome2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/robocopy2rust/" data-local-href="robocopy2rust/index.html" class="gs-ba8a3b7">guap.ca/robocopy2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/android2rust/" data-local-href="android2rust/index.html" class="gs-bb11aa5">guap.ca/android2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/forensics2rust/" data-local-href="forensics2rust/index.html" class="gs-9fb4f93">guap.ca/forensics2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/winctl2rust/" data-local-href="winctl2rust/index.html" class="gs-9fb4f93">guap.ca/winctl2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/net2rust/" data-local-href="net2rust/index.html" class="gs-9fb4f93">guap.ca/net2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/sys2rust/" data-local-href="sys2rust/index.html" class="gs-9fb4f93">guap.ca/sys2rust</a></li>
+              <li class="gs-16949d4"><a href="https://guap.ca/fs2rust/" data-local-href="fs2rust/index.html" class="gs-9fb4f93">guap.ca/fs2rust</a></li>
             </ul>
           </div>
           <div>
-            <h3 style="font-size: 0.88rem; text-transform: uppercase; margin-bottom: 12px;">Repositories</h3>
-            <ul style="list-style: none;">
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener">guap (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">mail2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">mail2mail (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener">chrome2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener">robocopy2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener">android2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/forensics2rust" target="_blank" rel="noopener">forensics2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/winctl2rust" target="_blank" rel="noopener">winctl2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/net2rust" target="_blank" rel="noopener">net2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/sys2rust" target="_blank" rel="noopener">sys2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener">fs2rust (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener">guap-kit (GitHub)</a></li>
-              <li style="margin-bottom: 8px;"><a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener">guap-e2e (GitHub)</a></li>
+            <h3 class="gs-47bf4a1">Repositories</h3>
+            <ul class="gs-06f7d86">
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener">guap (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/mail2rust" target="_blank" rel="noopener">mail2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/mail2mail" target="_blank" rel="noopener">mail2mail (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener">chrome2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener">robocopy2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/android2rust" target="_blank" rel="noopener">android2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/forensics2rust" target="_blank" rel="noopener">forensics2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/winctl2rust" target="_blank" rel="noopener">winctl2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/net2rust" target="_blank" rel="noopener">net2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/sys2rust" target="_blank" rel="noopener">sys2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/fs2rust" target="_blank" rel="noopener">fs2rust (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener">guap-kit (GitHub)</a></li>
+              <li class="gs-16949d4"><a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener">guap-e2e (GitHub)</a></li>
             </ul>
           </div>
         </div>
@@ -1220,455 +1221,24 @@
 
       <div class="footer-bottom">
         <div>&copy; 2026 GUAP.CA Contributors. Released under MIT &amp; Apache-2.0 Licenses.</div>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <div class="gs-da1352f">
           <span>Zero-Data-Loss Standards</span>
           <span>&bull;</span>
-          <a href="https://paolucci.ca/" style="color: var(--text-secondary);">paolucci.ca</a>
+          <a href="https://paolucci.ca/" class="gs-9cfc365">paolucci.ca</a>
           <span>&bull;</span>
-          <a href="/.well-known/security.txt" style="color: var(--text-secondary);">security.txt</a>
+          <a href="/.well-known/security.txt" class="gs-9cfc365">security.txt</a>
           <span>&bull;</span>
-          <a href="/llms.txt" style="color: var(--text-secondary);">llms.txt</a>
+          <a href="/llms.txt" class="gs-9cfc365">llms.txt</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const engineEl = document.getElementById('engine-select');
-      const sourceEl = document.getElementById('source-select');
-      const targetEl = document.getElementById('target-select');
-      const splitEl = document.getElementById('split-select');
-      const labelSource = document.getElementById('label-source');
-      const labelTarget = document.getElementById('label-target');
-      const labelSplit = document.getElementById('label-split');
-      const outputEl = document.getElementById('cmd-output');
-      const copyBtn = document.getElementById('copy-btn');
+  <script src="assets/js/page-hub-1.js?v=1"></script>
 
-      const ENGINE_PRESETS = {
-        email: {
-          labels: ['Source Format', 'Target Container', 'Splitting Mode'],
-          source: [
-            ['takeout', 'Google Takeout (.zip)'],
-            ['thunderbird', 'Thunderbird (ImapMail/Mail)'],
-            ['apple', 'Apple Mail (.emlx bundle)'],
-            ['olm', 'Outlook for Mac (.olm)'],
-            ['maildir', 'Maildir++ (cur/new/tmp)'],
-            ['imap', 'Live IMAP Server (TLS)']
-          ],
-          target: [
-            ['pst', 'Outlook PST (.pst)'],
-            ['eml', 'EML Folder Tree'],
-            ['mbox', 'Standard MBOX (.mbox.gz)']
-          ],
-          split: [
-            ['none', 'Single Container'],
-            ['threads', 'Thread Clustering (20 GB)'],
-            ['year', 'Split by Year (YYYY)']
-          ],
-          defaults: ['takeout', 'pst', 'threads']
-        },
-        chrome: {
-          labels: ['Forensic Task', 'Output Format', 'Forensic Modifiers'],
-          source: [
-            ['cache-extract', 'cache extract (Payload Extraction)'],
-            ['cache-list', 'cache list (Index & Stream Audit)'],
-            ['analyze', 'analyze (User Data Snapshot)'],
-            ['report', 'report (Air-Gapped Bundle)'],
-            ['custody', 'custody (SHA-256 Merkle Manifest)']
-          ],
-          target: [
-            ['html', 'Air-Gapped HTML Report'],
-            ['json', 'Structured JSON'],
-            ['csv', 'RFC 4180 CSV Manifest'],
-            ['table', 'ANSI Terminal Table']
-          ],
-          split: [
-            ['detect-ext', 'Website Dirs + Detected Ext (--website-dirs --use-detected-ext)'],
-            ['hashes', 'SHA-256 Stream Digests (--hashes)'],
-            ['decrypt', 'Best-Effort Decryption (--decrypt)']
-          ],
-          defaults: ['cache-extract', 'html', 'detect-ext']
-        },
-        robocopy: {
-          labels: ['Subcommand', 'Built-In Preset', 'Report / Script Export'],
-          source: [
-            ['dry-run', 'dry-run (/L Preview)'],
-            ['run', 'run (Live Telemetry)'],
-            ['build', 'build (Validate & Export Scripts)'],
-            ['parse', 'parse (.rcj Job Audit)']
-          ],
-          target: [
-            ['safe-backup', 'safe-backup (/E /MT:8 /XJ)'],
-            ['dry-run-preview', 'dry-run-preview (/L /V /FP /BYTES)'],
-            ['enterprise-migration', 'enterprise-migration (/ZB /COPYALL)'],
-            ['fast-nvme', 'fast-nvme (/E /J /MT:32)'],
-            ['wan-sync', 'wan-sync (/Z /COMPRESS /IPG:20)'],
-            ['lfsm-safe', 'lfsm-safe (/LFSM:1G)'],
-            ['exact-mirror', 'exact-mirror (/MIR Guarded)'],
-            ['move-archive', 'move-archive (/MOVE Guarded)']
-          ],
-          split: [
-            ['html', 'HTML Audit Report (--report)'],
-            ['rcj', 'Export .rcj Job (--export-rcj)'],
-            ['ps1', 'PowerShell Script (--export-ps1)'],
-            ['json', 'Structured JSON (--json)']
-          ],
-          defaults: ['dry-run', 'safe-backup', 'html']
-        },
-        android: {
-          labels: ['Subcommand', 'Built-In Preset', 'Output / Flags'],
-          source: [
-            ['inspect', 'inspect (Offline Artifact)'],
-            ['dry-run', 'dry-run (Pre-Flight Plan)'],
-            ['run', 'run (Guarded Execution)'],
-            ['build', 'build (Export .a2r & Scripts)']
-          ],
-          target: [
-            ['forensic-artifact-inspect', 'forensic-artifact-inspect (Offline)'],
-            ['device-triage', 'device-triage (adb devices -l)'],
-            ['props-fingerprint', 'props-fingerprint (getprop)'],
-            ['third-party-packages', 'third-party-packages (-3 -f -i)'],
-            ['apk-install-grant', 'apk-install-grant (-r -g)'],
-            ['logcat-crash-snapshot', 'logcat-crash-snapshot (-d -t 500)'],
-            ['adb-pull-evidence', 'adb-pull-evidence (-a)'],
-            ['fastboot-flash-image', 'fastboot-flash-image (Guarded)']
-          ],
-          split: [
-            ['html', 'HTML Forensic Report (--report)'],
-            ['recipe', 'Export .a2r Recipe (--export-recipe)'],
-            ['json', 'Structured JSON (--json)']
-          ],
-          defaults: ['inspect', 'forensic-artifact-inspect', 'html']
-        },
-        forensics: {
-          labels: ['DFIR Tool', 'Evidence Source', 'Output / Custody'],
-          source: [
-            ['evtx all', 'evtx all (EVTX Channels / Files)'],
-            ['hive offline', 'hive offline (regf Registry Browser)'],
-            ['srum net', 'srum net (ESE SRUDB.dat Network)'],
-            ['artifacts prefetch', 'artifacts prefetch (SCCA / MAM .pf)'],
-            ['crash bsod', 'crash bsod (MDMP Minidump Analyzer)'],
-            ['posture security-center', 'posture security-center (WSC Bitmask)']
-          ],
-          target: [
-            ['dir', '--source .\\evidence (Offline Dir)'],
-            ['hive', '--offline .\\evidence\\NTUSER.DAT'],
-            ['srum', '--offline .\\evidence\\SRUDB.dat'],
-            ['live', 'Live Local Host']
-          ],
-          split: [
-            ['json', 'Structured JSON (--format json)'],
-            ['csv-custody', 'RFC-4180 CSV + Merkle Custody'],
-            ['html', 'Strict-CSP HTML (--format html)']
-          ],
-          defaults: ['evtx all', 'dir', 'csv-custody']
-        },
-        winctl: {
-          labels: ['Control Domain', 'Execution Mode', 'Output / Gate'],
-          source: [
-            ['display monitors', 'display monitors (CCD Topology)'],
-            ['display edid', 'display edid (VESA EDID Decoder)'],
-            ['audio view', 'audio view (CoreAudio Endpoints)'],
-            ['desktop fonts', 'desktop fonts (OpenType Parser)'],
-            ['cmd script', 'cmd script (Script DSL Preview)']
-          ],
-          target: [
-            ['live', 'Live Win32 Probe'],
-            ['edid', '--file monitor.bin (Offline EDID)'],
-            ['font', '--file font.ttf (Offline Font)']
-          ],
-          split: [
-            ['json', 'Structured JSON (--format json)'],
-            ['csv-custody', 'CSV + Merkle Custody'],
-            ['dry-run', '--dry-run Safety Preview']
-          ],
-          defaults: ['display edid', 'edid', 'csv-custody']
-        },
-        net: {
-          labels: ['Network Tool', 'Capture / Mode', 'Output / Custody'],
-          source: [
-            ['capture sniff', 'capture sniff (NDIS ETW / PCAP)'],
-            ['sockets ports', 'sockets ports (TCP/UDP Ports)'],
-            ['osint ipoffline', 'osint ipoffline (Embedded GeoIP/ASN)'],
-            ['radio wifi-profiles', 'radio wifi-profiles (R4 Redacted)']
-          ],
-          target: [
-            ['offline', '--offline (Deterministic Fixture)'],
-            ['pcap', '--offline --pcap capture.pcap'],
-            ['live', 'Live Host APIs']
-          ],
-          split: [
-            ['json', 'Structured JSON (--format json)'],
-            ['csv-custody', 'CSV + Merkle Custody'],
-            ['html', 'Strict-CSP HTML (--format html)']
-          ],
-          defaults: ['capture sniff', 'pcap', 'csv-custody']
-        },
-        sys: {
-          labels: ['System / PE Tool', 'Source Mode', 'Output Format'],
-          source: [
-            ['pe info', 'pe info (PE32/PE32+ Header)'],
-            ['pe exports', 'pe exports (Export Directory)'],
-            ['pe dotnet', 'pe dotnet (ECMA-335 .NET BSJB)'],
-            ['proc list', 'proc list (Process Snapshot)'],
-            ['hw firmware', 'hw firmware (SMBIOS / ACPI)'],
-            ['shell privacy-audit', 'shell privacy-audit (Read-Only MRU)']
-          ],
-          target: [
-            ['offline', '--offline / Binary Path'],
-            ['live', 'Live Host Probe']
-          ],
-          split: [
-            ['json', 'Structured JSON (--format json)'],
-            ['csv-custody', 'CSV + Merkle Custody'],
-            ['markdown', 'Markdown Table (--format markdown)']
-          ],
-          defaults: ['pe exports', 'offline', 'markdown']
-        },
-        fs: {
-          labels: ['Search / NTFS / Data', 'Fixture Mode', 'Output / Custody'],
-          source: [
-            ['search hash', 'search hash (5-Algo Single-Pass)'],
-            ['ntfs usn', 'ntfs usn ($UsnJrnl V2/V3 Decoder)'],
-            ['ntfs smart', 'ntfs smart (ATA/NVMe SMART)'],
-            ['data exif', 'data exif (JPEG EXIF + GPS)'],
-            ['data csv', 'data csv (CSV/TSV Viewer)']
-          ],
-          target: [
-            ['offline', '--offline (Deterministic Fixture)']
-          ],
-          split: [
-            ['csv-custody', 'CSV + Merkle Custody'],
-            ['json', 'Structured JSON (--format json)'],
-            ['html', 'Strict-CSP HTML (--format html)']
-          ],
-          defaults: ['search hash', 'offline', 'csv-custody']
-        }
-      };
-
-      let activeSchemaKey = '';
-
-      function setSelectOptions(selectEl, items, defaultVal) {
-        selectEl.innerHTML = '';
-        items.forEach(([val, text]) => {
-          const opt = document.createElement('option');
-          opt.value = val;
-          opt.textContent = text;
-          if (val === defaultVal) opt.selected = true;
-          selectEl.appendChild(opt);
-        });
-      }
-
-      function syncEngineSchema() {
-        const engine = engineEl.value;
-        const schemaKey = (engine === 'rust' || engine === 'python') ? 'email' : engine;
-        if (schemaKey === activeSchemaKey) return;
-        activeSchemaKey = schemaKey;
-        const cfg = ENGINE_PRESETS[schemaKey];
-        if (labelSource) labelSource.textContent = cfg.labels[0];
-        if (labelTarget) labelTarget.textContent = cfg.labels[1];
-        if (labelSplit) labelSplit.textContent = cfg.labels[2];
-        setSelectOptions(sourceEl, cfg.source, cfg.defaults[0]);
-        setSelectOptions(targetEl, cfg.target, cfg.defaults[1]);
-        setSelectOptions(splitEl, cfg.split, cfg.defaults[2]);
-      }
-
-      function updateCmd() {
-        syncEngineSchema();
-        const engine = engineEl.value;
-        const source = sourceEl.value;
-        const target = targetEl.value;
-        const split = splitEl.value;
-
-        let cmd = '';
-        if (engine === 'rust' || engine === 'python') {
-          let src = 'D:\\Archive\\Takeout.zip';
-          if (source === 'thunderbird') src = 'C:\\Users\\User\\AppData\\Roaming\\Thunderbird\\...\\ImapMail';
-          if (source === 'apple') src = '/Users/user/Library/Mail/...';
-          if (source === 'olm') src = 'D:\\Archive\\MacMail.olm';
-          if (source === 'maildir') src = '/var/mail/vhosts/user';
-
-          let dst = target === 'pst' ? 'D:\\Migration\\Output.pst' : (target === 'eml' ? 'D:\\Migration\\EML_Tree' : 'D:\\Migration\\Archive.mbox.gz');
-
-          if (engine === 'rust') {
-            if (source === 'imap') {
-              cmd = `mail2rust imap --host "imap.gmail.com" --port 993 --username "user@gmail.com" --output "${dst}"`;
-            } else {
-              cmd = `mail2rust ${target} "${src}" "${dst}"`;
-              if (target === 'mbox') cmd += ' --compress';
-            }
-            if (target === 'pst' && source !== 'imap') {
-              if (split === 'threads') cmd += ' --cluster-threads --max-pst-gb 20';
-              if (split === 'year') cmd += ' --split-by year';
-            }
-            cmd += ' --dedup sha256';
-          } else {
-            if (source === 'imap') {
-              cmd = `python mail2mail.py jmap --session-url "https://api.fastmail.com/jmap/session" --token "$JMAP_TOKEN" --folders "Inbox,Archive" --checkpoint "fastmail_sync.json" --out "${dst}"`;
-            } else {
-              cmd = `python mail2mail.py ${target} "${src}" "${dst}"`;
-              if (split === 'year') cmd += (target === 'pst' ? ' --split-by year' : ' --layout year');
-              cmd += ' --audit-log "audit.csv" --resume';
-            }
-          }
-        } else if (engine === 'chrome') {
-          const base = 'C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default';
-          if (source === 'cache-extract') {
-            const extFlags = split === 'detect-ext' ? '--website-dirs --use-detected-ext' : '--use-detected-ext';
-            cmd = `chrome2rust cache extract "${base}\\Cache\\Cache_Data" --output-dir "D:\\Evidence\\Cache_Extracted" ${extFlags}`;
-          } else if (source === 'cache-list') {
-            const listFmt = ['html', 'json', 'csv', 'table'].includes(target) ? target : 'table';
-            const listFlags = split === 'hashes' ? ' --hashes' : '';
-            cmd = `chrome2rust cache list "${base}\\Cache\\Cache_Data" --format ${listFmt}${listFlags}`;
-          } else if (source === 'analyze') {
-            const anaFlags = split === 'decrypt' ? '--decrypt --hashes' : '--hashes';
-            const jsonFlag = target === 'json' ? ' --json' : '';
-            cmd = `chrome2rust analyze "${base}" ${anaFlags}${jsonFlag}`;
-          } else if (source === 'report') {
-            const rptFmt = target === 'json' ? 'json' : (target === 'html' ? 'html' : 'all');
-            const rptOut = rptFmt === 'json' ? 'D:\\Evidence\\forensic_report.json' : (rptFmt === 'html' ? 'D:\\Evidence\\forensic_report.html' : 'D:\\Evidence\\forensic_bundle');
-            const decFlag = split === 'decrypt' ? ' --decrypt' : '';
-            cmd = `chrome2rust report "${base}" --format ${rptFmt} --output "${rptOut}"${decFlag}`;
-          } else {
-            const custExt = target === 'csv' ? 'csv' : 'json';
-            const jsonFlag = target === 'json' ? ' --json' : '';
-            cmd = `chrome2rust custody "${base}" --output-manifest "D:\\Evidence\\custody_manifest.${custExt}"${jsonFlag}`;
-          }
-        } else if (engine === 'robocopy') {
-          if (source === 'parse') {
-            cmd = 'robocopy2rust parse "D:\\Jobs\\backup.rcj" --rcj --json';
-          } else if (source === 'build') {
-            const buildOut = split === 'rcj'
-              ? '--export-rcj "D:\\Jobs\\backup.rcj"'
-              : (split === 'ps1'
-                ? '--export-rcj "D:\\Jobs\\backup.rcj" --export-ps1 "D:\\Jobs\\run.ps1"'
-                : (split === 'json' ? '--json' : '--export-rcj "D:\\Jobs\\backup.rcj" --export-bat "D:\\Jobs\\run.bat"'));
-            cmd = `robocopy2rust build --source "C:\\Data Src" --dest "D:\\Backup" --preset ${target} ${buildOut}`;
-          } else {
-            const isDestructive = (target === 'exact-mirror' || target === 'move-archive');
-            const yesFlag = (source === 'run' && isDestructive) ? ' --yes' : '';
-            const runOut = split === 'json' ? '--json' : '--report "D:\\Audit\\preview.html"';
-            cmd = `robocopy2rust ${source} --source "C:\\Data Src" --dest "D:\\Backup" --preset ${target}${yesFlag} ${runOut}`;
-          }
-        } else if (engine === 'android') {
-          let presetArgs = '';
-          if (target === 'apk-install-grant') presetArgs = ' --source "C:\\Apps\\sample.apk"';
-          else if (target === 'adb-pull-evidence') presetArgs = ' --source "/sdcard/Download" --target "C:\\Evidence\\Pull"';
-          else if (target === 'fastboot-flash-image') presetArgs = ' --source "C:\\Images\\boot.img" --target boot';
-          else if (target === 'forensic-artifact-inspect') presetArgs = ' --source "C:\\Evidence\\backup.ab"';
-
-          if (source === 'inspect') {
-            cmd = 'android2rust inspect "C:\\Evidence\\backup.ab" --report "D:\\Audit\\inspect_report.html" --timeline "D:\\Audit\\timeline.csv"' + (split === 'json' ? ' --json' : '');
-          } else if (source === 'build') {
-            const buildOut = split === 'json' ? ' --json' : ' --export-recipe "D:\\Jobs\\forensics.a2r"';
-            cmd = `android2rust build --preset ${target}${presetArgs} --serial R58M123456A${buildOut}`;
-          } else {
-            const yesFlag = (source === 'run' && target === 'fastboot-flash-image') ? ' --yes' : '';
-            const runOut = split === 'json' ? ' --json' : ' --report "D:\\Audit\\audit_report.html"';
-            cmd = `android2rust ${source} --preset ${target}${presetArgs} --serial R58M123456A${yesFlag}${runOut}`;
-          }
-        } else if (engine === 'forensics') {
-          const src = target === 'dir' ? ' --source .\\evidence' : (target === 'hive' ? ' --offline .\\evidence\\NTUSER.DAT' : (target === 'srum' ? ' --offline .\\evidence\\SRUDB.dat' : ''));
-          const fmt = split === 'csv-custody' ? ' --format csv --out .\\dfir.csv --custody .\\custody.json' : ` --format ${split}`;
-          cmd = `forensics2rust${src}${fmt} ${source}`;
-        } else if (engine === 'winctl') {
-          if (source === 'cmd script') {
-            cmd = `winctl2rust cmd script --script "beep 440 100" --dry-run`;
-          } else {
-            const extra = source === 'display edid' ? ' --file monitor.bin' : (source === 'desktop fonts' ? ' --file font.ttf' : '');
-            const fmt = split === 'csv-custody' ? ' --format csv --output out.csv --custody custody.json' : (split === 'dry-run' ? ' --format json' : ` --format ${split}`);
-            cmd = `winctl2rust ${source}${extra}${fmt}`;
-          }
-        } else if (engine === 'net') {
-          const src = target === 'pcap' ? ' --offline --pcap capture.pcap' : (target === 'offline' ? ' --offline' : '');
-          const fmt = split === 'csv-custody' ? ' --format csv --out sniff.csv --custody-out custody.json' : ` --format ${split}`;
-          cmd = `net2rust${src}${fmt} ${source}`;
-        } else if (engine === 'sys') {
-          const pre = (!source.startsWith('pe ') && target === 'offline') ? ' --offline' : '';
-          const pArg = source.startsWith('pe ') ? ' --path sample.exe' : '';
-          const fmt = split === 'csv-custody' ? ' --format csv --export sys.csv --custody sys.custody.json' : ` --format ${split}`;
-          cmd = `sys2rust${pre}${fmt} ${source}${pArg}`;
-        } else if (engine === 'fs') {
-          const pathArg = source === 'data exif' ? ' --path photo.jpg' : (source === 'data csv' ? ' --path sample_data.csv' : (source.startsWith('search ') ? ' --target .\\evidence' : ''));
-          const fmt = split === 'csv-custody' ? ' --format csv --export hashes.csv --custody hashes.custody.json' : ` --format ${split}`;
-          cmd = `fs2rust --offline${pathArg}${fmt} ${source}`;
-        }
-        outputEl.textContent = cmd;
-      }
-
-      [engineEl, sourceEl, targetEl, splitEl].forEach(el => el.addEventListener('change', updateCmd));
-
-      let copyTimer = null;
-      let lastMsg = '';
-      function legacyCopyHub(txt) {
-        const prev = document.activeElement;
-        const f = Object.assign(document.createElement('textarea'), { value: txt });
-        f.setAttribute('readonly', '');
-        f.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
-        document.body.append(f);
-        f.select();
-        try { return document.execCommand('copy'); }
-        finally { f.remove(); if (prev && prev.focus) prev.focus({ preventScroll: true }); }
-      }
-      async function runHubCopy() {
-        const txt = (outputEl.textContent || '').trim();
-        if (!txt) return;
-        let ok = true;
-        try { await navigator.clipboard.writeText(txt); }
-        catch { ok = legacyCopyHub(txt); }
-        const tip = copyBtn.nextElementSibling;
-        clearTimeout(copyTimer);
-        copyBtn.removeAttribute('data-copied');
-        copyBtn.removeAttribute('data-failed');
-        let msg = ok ? 'Copied' : 'Copy failed';
-        if (msg === lastMsg) msg += '\u00A0';
-        lastMsg = msg;
-        if (tip) tip.textContent = '';
-        void copyBtn.offsetWidth;
-        copyBtn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
-        if (tip) requestAnimationFrame(() => { tip.textContent = msg; });
-        copyTimer = setTimeout(() => {
-          copyBtn.removeAttribute('data-copied');
-          copyBtn.removeAttribute('data-failed');
-          if (tip) tip.textContent = '';
-        }, 2000);
-      }
-      if ('CommandEvent' in window) {
-        document.addEventListener('command', (e) => {
-          if (e.source === copyBtn && e.command === '--copy') runHubCopy();
-        }, true);
-      } else {
-        copyBtn.addEventListener('click', (e) => { if (!e.defaultPrevented) runHubCopy(); });
-      }
-
-      updateCmd();
-    });
-  </script>
-
-  <script>
-    // Offline navigation mapper: rewrite canonical URLs to local files when opened locally
-    if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[data-local-href]').forEach(a => {
-        a.setAttribute('href', a.getAttribute('data-local-href'));
-      });
-    }
-  </script>
-  <script>
-    (function initUnifiedGuapHeader() {
-      const btn = document.querySelector('.guap-menu-toggle');
-      const drawer = document.getElementById('guapMobileDrawer');
-      if (!btn || !drawer) return;
-      function setOpen(open) {
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    })();
-  </script>
-  <script defer src="/assets/guap-md3.js?v=1"></script>
+  <script src="assets/js/page-hub-2.js?v=1"></script>
+  <script src="assets/js/guap-header.js?v=1"></script>
+  <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>
 </html>

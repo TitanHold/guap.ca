@@ -1,0 +1,29 @@
+name: Verify (pull requests)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Site verification and JS syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verify site
+        run: python3 scripts/verify_site.py
+      - name: JavaScript syntax check
+        run: |
+          set -euo pipefail
+          for f in assets/*.js; do node --check "$f"; done
