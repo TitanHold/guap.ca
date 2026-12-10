@@ -3,8 +3,8 @@
 > Flagship pure-Rust single-machine offline AI and human IT administration appliance (`v0.1.0`, 7 crates, Apache-2.0) federating all 10 GUAP domain suites (`326` MCP tools: `249` read-only + `77` policy-gated mutating) behind 7 deterministic IT runbooks (6 `<200ms` live-host + Runbook #7 `usb_offline_triage`), a 6-meta-tool lazy MCP router (`~800` prompt tokens), SQLite Approval Cards, loopback-only `llama-server` inference, Merkle-verified `guap-portable` USB bundles, and dual Win32/Iced consoles.
 
 - **Portal**: https://guap.ca/guap/
-- **Repository**: https://github.com/adpaolucci/guap
-- **Wiki**: https://github.com/adpaolucci/guap/wiki
+- **Repository**: https://github.com/TitanHold/guap
+- **Wiki**: https://github.com/TitanHold/guap/wiki
 - **Workspace**: 7 Rust 2024 crates (`#![forbid(unsafe_code)]`, MSRV `1.89`, Apache-2.0, `guap-kit` powered, `guap-e2e` verified)
 - **Dual GUIs**: `guap-win32` (WinSafe zero-GPU virtual `SysListView32` console with `router.approve_card`, `router.reject_card`, `router.rollback_card` / Cockpit `1-Click Undo`) & `guap-iced` (Iced 0.14 `wgpu` + `tiny-skia` cross-platform console with Cockpit `1-Click Undo`)
 - **MCP Gateway**: `guap-mcp` / `guap mcp` (6 compact JSON-RPC 2.0 `2024-11-05` `stdio` meta-tools advertising `capabilities.experimental.guapRollback = true`, running `guap-catalog` pre-spawn JSON Schema validation across all 326 suite tools with `-32003` read-only defaults)
