@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="../assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/guap/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -66,6 +66,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -125,7 +126,7 @@
         <h1 class="hero-title">Single-Machine <span class="gradient-accent">Offline AI &amp; IT Administration</span> Appliance.</h1>
         <p class="hero-subtitle">Unifies all 10 GUAP domain suites (326 MCP tools: 249 read-only + 77 policy-gated mutating) behind 6 deterministic &lt;200ms Rust IT runbooks, an ~800-token 6-meta-tool lazy MCP router, human Approval Cards, Merkle-signed <code>guap-portable</code> USB bundles, loopback-only <code>llama-server</code> inference, and dual Win32/Iced consoles.</p>
 
-        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-d4e6f9f">
           <a href="#cli" class="btn btn-accent">Try Interactive CLI Builder &darr;</a>
           <a href="#router" class="btn btn-secondary">Inspect 6 Meta-Tools &rarr;</a>
           <a href="https://github.com/adpaolucci/guap" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Source &#8599;</a>
@@ -133,19 +134,19 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">10 / 326</div>
+            <div class="metric-val gs-39cad3b">10 / 326</div>
             <div class="metric-lbl">Suites &amp; Tools Federated</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--win32-sky);">~800 Tokens</div>
+            <div class="metric-val gs-9e893f6">~800 Tokens</div>
             <div class="metric-lbl">6-Meta-Tool Lazy Router</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-green);">127.0.0.1 Only</div>
+            <div class="metric-val gs-30b0c2b">127.0.0.1 Only</div>
             <div class="metric-lbl">Loopback-Enforced Local AI</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--md-sys-color-primary);">SHA-256/512</div>
+            <div class="metric-val gs-9fb4f93">SHA-256/512</div>
             <div class="metric-lbl">Merkle Custody &amp; Approval Cards</div>
           </div>
         </div>
@@ -424,7 +425,7 @@
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 12px;">
+        <div class="gs-e48fae4">
           <a href="https://github.com/adpaolucci/guap/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Read Full ROADMAP.md on GitHub &#8599;</a>
         </div>
       </div>
@@ -433,58 +434,12 @@
 
   <footer class="footer">
     <div class="container">
-      <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>GUAP — Generalized Utility &amp; Administration Platform</strong> &bull; Authored by <a href="https://andrew.paolucci.ca/">Andrew D. Paolucci</a> &bull; Apache-2.0</p>
-      <p style="font-size: 0.82rem; margin-bottom: 0;"><a href="https://guap.ca/" data-local-href="../index.html">Main Hub</a> &bull; <a href="https://guap.ca/guap/llms.txt">llms.txt</a> &bull; <a href="https://guap.ca/llms-full.txt">llms-full.txt</a> &bull; <a href="https://github.com/adpaolucci/guap">GitHub</a></p>
+      <p class="gs-921a80f"><strong>GUAP — Generalized Utility &amp; Administration Platform</strong> &bull; Authored by <a href="https://andrew.paolucci.ca/">Andrew D. Paolucci</a> &bull; Apache-2.0</p>
+      <p class="gs-e29d0c2"><a href="https://guap.ca/" data-local-href="../index.html">Main Hub</a> &bull; <a href="https://guap.ca/guap/llms.txt">llms.txt</a> &bull; <a href="https://guap.ca/llms-full.txt">llms-full.txt</a> &bull; <a href="https://github.com/adpaolucci/guap">GitHub</a></p>
     </div>
   </footer>
 
-  <script>
-    (function initGuapPortal() {
-      const opEl = document.getElementById('guap-op');
-      const rbEl = document.getElementById('guap-rb');
-      const outEl = document.getElementById('guap-cmd-out');
-      const copyBtn = document.getElementById('copyCmdBtn');
-
-      function update() {
-        const op = opEl.value;
-        const rb = rbEl.value;
-        if (op === 'status') outEl.textContent = 'guap status';
-        else if (op === 'runbook') outEl.textContent = `guap runbook run ${rb} --format md`;
-        else if (op === 'ask') outEl.textContent = `guap ask "Run ${rb} and summarize actionable findings."`;
-        else if (op === 'stage') outEl.textContent = 'guap stage sys2rust/hw_service_control --rationale "Disable unused Fax service" --rollback "Restore Fax to Manual" --args \'{"service_name":"Fax","action":"set_startup","startup_type":"Disabled"}\'';
-        else if (op === 'rollback') outEl.textContent = 'guap approvals rollback <card_id> --dry-run';
-        else if (op === 'bundle') outEl.textContent = 'guap bundle create --out D:\\guap-portable && guap bundle verify --dir D:\\guap-portable';
-        else if (op === 'mcp') outEl.textContent = 'guap mcp';
-      }
-      opEl.addEventListener('change', update);
-      rbEl.addEventListener('change', update);
-      update();
-
-      let timer = null;
-      async function copyText() {
-        const txt = (outEl.textContent || '').trim();
-        if (!txt) return;
-        try { await navigator.clipboard.writeText(txt); } catch { return; }
-        const tip = copyBtn.nextElementSibling;
-        clearTimeout(timer);
-        copyBtn.setAttribute('data-copied', '');
-        if (tip) tip.textContent = 'Copied';
-        timer = setTimeout(() => {
-          copyBtn.removeAttribute('data-copied');
-          if (tip) tip.textContent = '';
-        }, 2000);
-      }
-      if ('CommandEvent' in window) {
-        document.addEventListener('command', (e) => { if (e.source === copyBtn) copyText(); }, true);
-      } else {
-        copyBtn.addEventListener('click', copyText);
-      }
-
-      if (window.location.protocol === 'file:') {
-        document.querySelectorAll('a[data-local-href]').forEach(a => a.setAttribute('href', a.getAttribute('data-local-href')));
-      }
-    })();
-  </script>
+  <script src="../assets/js/page-guap-1.js?v=1"></script>
   <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>

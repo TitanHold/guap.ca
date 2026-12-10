@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="../assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/chrome2rust/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -70,6 +70,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -161,7 +162,7 @@
           A clean-room, memory-safe forensic suite and Model Context Protocol (MCP) server for the Chromium ecosystem. Inspects modern Simple Cache and legacy Blockfile streams, snapshots locked SQLite profiles with WAL/SHM sidecars, recovers LevelDB site storage, and generates air-gapped cryptographic custody bundles for AI agents and human analysts.
         </p>
 
-        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-chrome">
             Download Pre-Compiled Binaries &darr;
           </a>
@@ -175,19 +176,19 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--chrome-cyan);">Dual Engine</div>
+            <div class="metric-val gs-2c82a70">Dual Engine</div>
             <div class="metric-lbl">Simple &amp; Blockfile HTTP Caches</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--chrome-green);">60+ Formats</div>
+            <div class="metric-val gs-e7b69d8">60+ Formats</div>
             <div class="metric-lbl">Deep Magic &amp; Stream Decompression</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--rust-color);">100% Read-Only</div>
+            <div class="metric-val gs-24aaa83">100% Read-Only</div>
             <div class="metric-lbl">WAL/SHM Non-Destructive Snapshots</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">stdio MCP</div>
+            <div class="metric-val gs-39cad3b">stdio MCP</div>
             <div class="metric-lbl">27 RO + 2 Gated Mut JSON-RPC Tools</div>
           </div>
         </div>
@@ -200,7 +201,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Zero-Copy Stream Extraction</span>
           <h2 class="section-title">Dual-Backend HTTP Cache &amp; Protocol Decompression</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Parsing both modern Simple Cache and legacy Blockfile disk formats with byte-exact cryptographic integrity.
           </p>
         </div>
@@ -263,7 +264,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Non-Destructive Intelligence</span>
           <h2 class="section-title">Chrome User Data Forensic Suite</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Investigating locked browser profiles without modifying access timestamps or mutating evidence state.
           </p>
         </div>
@@ -326,7 +327,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Architectural Superiority</span>
           <h2 class="section-title">Forensic Engine Head-to-Head Comparison</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Evaluating performance, stream handling, and evidence preservation against legacy and script-based tools.
           </p>
         </div>
@@ -335,9 +336,9 @@
           <table class="comparison-table">
             <thead>
               <tr>
-                <th style="width: 25%;">Capability / Metric</th>
-                <th style="width: 40%; color: var(--chrome-cyan);">chrome2rust (Pure Rust 1.89+)</th>
-                <th style="width: 35%; color: var(--text-muted);">Legacy Cache Viewers / Hindsight</th>
+                <th class="gs-c15b25b">Capability / Metric</th>
+                <th class="gs-44857a9">chrome2rust (Pure Rust 1.89+)</th>
+                <th class="gs-4b8f9c0">Legacy Cache Viewers / Hindsight</th>
               </tr>
             </thead>
             <tbody>
@@ -398,7 +399,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Visual Console Walkthrough</span>
           <h2 class="section-title">Dual Pure-Rust Forensic Workbench</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             An interactive preview of <code>chrome2rust-win32</code> (native Win32), <code>chrome2rust-iced</code> (cross-platform), and the unified command-line workstation in action.
           </p>
         </div>
@@ -424,11 +425,11 @@
 
           <!-- Tab 1: Dual Win32 / Iced GUI Console -->
           <div class="workbench-pane active" id="tab-gui">
-            <div style="margin-bottom: 16px;">
-              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
-                Dual Pure-Rust Forensic Consoles (<code style="color: var(--chrome-cyan);">chrome2rust-win32</code> &amp; <code style="color: var(--chrome-cyan);">chrome2rust-iced</code>)
+            <div class="gs-29b7980">
+              <h3 class="gs-aca322d">
+                Dual Pure-Rust Forensic Consoles (<code class="gs-2c82a70">chrome2rust-win32</code> &amp; <code class="gs-2c82a70">chrome2rust-iced</code>)
               </h3>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+              <p class="gs-2af7854">
                 Zero-GPU native Win32 ComCtl v6 + PerMonitorV2 UI built on <code>winsafe 0.0.29</code> on Windows, paired with the cross-platform <code>iced 0.14</code> GUI (<code>wgpu</code> + <code>tiny-skia</code> CPU fallback) on Linux, macOS, and Windows (<code>chrome2rust gui --iced</code>).
               </p>
             </div>
@@ -441,29 +442,29 @@
                   <div class="console-dot green"></div>
                 </div>
                 <span>chrome2rust-win32 / chrome2rust-iced &mdash; Forensic Console [Workspace: Non-Destructive Live Snapshot]</span>
-                <span style="color: var(--chrome-green);">ACTIVE &bull; 0 MB Electron</span>
+                <span class="gs-e7b69d8">ACTIVE &bull; 0 MB Electron</span>
               </div>
               <div class="console-body">
-<span style="color: #64748b;">+-- [Tree] Local State &bull; Installed: Google Chrome v156.0.7100.4 &bull; OS Crypt: DPAPI (v10 Encrypted Key Present)</span>
-<span style="color: #64748b;">|   +-- [Profile 0] Default (Work) &bull; Size: 1.42 GB &bull; SQLite DBs: 14 &bull; WAL Buffers: Healthy</span>
-<span style="color: #64748b;">|   |   +-- [Cache] Simple Cache &bull; Entries: 14,892 &bull; Total Stream Size: 342.1 MB</span>
-<span style="color: #64748b;">|   |   +-- [History] Visits: 84,210 &bull; Deletion Gaps: 12 Detected &bull; Downloads: 1,420</span>
-<span style="color: #64748b;">|   |   +-- [Logins] Stored Accounts: 48 &bull; Plaintext/Insecure: 0 &bull; v10 Encrypted: 48</span>
-<span style="color: #64748b;">|   |   +-- [Storage] LevelDB: 46 Origins Reconstructed &bull; IndexedDB: 28 Stores</span>
-<span style="color: #64748b;">|   +-- [Profile 1] Personal &bull; Size: 680 MB &bull; SQLite DBs: 11 &bull; Status: Snapped</span>
-<span style="color: #38bdf8;">[ListView] Record 1042: https://accounts.google.com/signin/v2/challenge/pwd &bull; HTTP/2 200 OK &bull; MIME: application/json</span>
-<span style="color: #a855f7;">[PropertySheet] Pickled Headers: content-encoding: br &bull; decompressed: 42,108 B &bull; magic: JSON (UTF-8) &bull; TLS 1.3 ALPN: h2</span>
+<span class="gs-a6f4814">+-- [Tree] Local State &bull; Installed: Google Chrome v156.0.7100.4 &bull; OS Crypt: DPAPI (v10 Encrypted Key Present)</span>
+<span class="gs-a6f4814">|   +-- [Profile 0] Default (Work) &bull; Size: 1.42 GB &bull; SQLite DBs: 14 &bull; WAL Buffers: Healthy</span>
+<span class="gs-a6f4814">|   |   +-- [Cache] Simple Cache &bull; Entries: 14,892 &bull; Total Stream Size: 342.1 MB</span>
+<span class="gs-a6f4814">|   |   +-- [History] Visits: 84,210 &bull; Deletion Gaps: 12 Detected &bull; Downloads: 1,420</span>
+<span class="gs-a6f4814">|   |   +-- [Logins] Stored Accounts: 48 &bull; Plaintext/Insecure: 0 &bull; v10 Encrypted: 48</span>
+<span class="gs-a6f4814">|   |   +-- [Storage] LevelDB: 46 Origins Reconstructed &bull; IndexedDB: 28 Stores</span>
+<span class="gs-a6f4814">|   +-- [Profile 1] Personal &bull; Size: 680 MB &bull; SQLite DBs: 11 &bull; Status: Snapped</span>
+<span class="gs-38dd1c1">[ListView] Record 1042: https://accounts.google.com/signin/v2/challenge/pwd &bull; HTTP/2 200 OK &bull; MIME: application/json</span>
+<span class="gs-7909e3c">[PropertySheet] Pickled Headers: content-encoding: br &bull; decompressed: 42,108 B &bull; magic: JSON (UTF-8) &bull; TLS 1.3 ALPN: h2</span>
               </div>
             </div>
           </div>
 
           <!-- Tab 2: HTTP Cache Inspector -->
           <div class="workbench-pane" id="tab-cache">
-            <div style="margin-bottom: 16px;">
-              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
-                Simple Cache &amp; Blockfile Decompression Stream Inspector (<code style="color: var(--chrome-cyan);">chrome2rust cache</code>)
+            <div class="gs-29b7980">
+              <h3 class="gs-aca322d">
+                Simple Cache &amp; Blockfile Decompression Stream Inspector (<code class="gs-2c82a70">chrome2rust cache</code>)
               </h3>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+              <p class="gs-2af7854">
                 Sub-millisecond index traversal, CRC-32/SHA-256 stream integrity validation, and transparent multi-codec decompression.
               </p>
             </div>
@@ -476,28 +477,28 @@
                   <div class="console-dot green"></div>
                 </div>
                 <span>chrome2rust cache &mdash; Simple Cache Stream Verification</span>
-                <span style="color: var(--chrome-cyan);">STDOUT &bull; SIMD Decompression</span>
+                <span class="gs-2c82a70">STDOUT &bull; SIMD Decompression</span>
               </div>
               <div class="console-body">
-<span style="color: var(--rust-color);">$ chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes</span>
-<span style="color: #34d399;">[OK] Cache Backend Identified: Chromium Simple Cache (Stream 0 EOF Metadata + Stream 1 Payloads)</span>
-<span style="color: #cbd5e1;">Traversing 14,892 cache index entries...</span>
-<span style="color: #cbd5e1;">[Entry 0481b2] Key Hash: 4a72e81... &bull; CRC-32: 0x9f2a41d0 [MATCH] &bull; Key SHA-256 [VERIFIED]</span>
-<span style="color: #38bdf8;">  URL: https://guap.ca/assets/css/app.min.css</span>
-<span style="color: #cbd5e1;">  Server Time: Wed, 12 Nov 2026 14:22:10 GMT &bull; Last Modified: Mon, 10 Nov 2026 09:12:00 GMT</span>
-<span style="color: #cbd5e1;">  Transport Codec: Brotli (br) &bull; Compressed: 18,420 B &bull; Plaintext: 112,890 B</span>
-<span style="color: #34d399;">  Payload Carving: CSS (Cascading Style Sheet Text) &bull; Content-Type Match: YES (text/css)</span>
+<span class="gs-24aaa83">$ chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes</span>
+<span class="gs-beb672a">[OK] Cache Backend Identified: Chromium Simple Cache (Stream 0 EOF Metadata + Stream 1 Payloads)</span>
+<span class="gs-37afd7b">Traversing 14,892 cache index entries...</span>
+<span class="gs-37afd7b">[Entry 0481b2] Key Hash: 4a72e81... &bull; CRC-32: 0x9f2a41d0 [MATCH] &bull; Key SHA-256 [VERIFIED]</span>
+<span class="gs-38dd1c1">  URL: https://guap.ca/assets/css/app.min.css</span>
+<span class="gs-37afd7b">  Server Time: Wed, 12 Nov 2026 14:22:10 GMT &bull; Last Modified: Mon, 10 Nov 2026 09:12:00 GMT</span>
+<span class="gs-37afd7b">  Transport Codec: Brotli (br) &bull; Compressed: 18,420 B &bull; Plaintext: 112,890 B</span>
+<span class="gs-beb672a">  Payload Carving: CSS (Cascading Style Sheet Text) &bull; Content-Type Match: YES (text/css)</span>
               </div>
             </div>
           </div>
 
           <!-- Tab 3: WAL/SHM SQLite Snapshotter -->
           <div class="workbench-pane" id="tab-sqlite">
-            <div style="margin-bottom: 16px;">
-              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
-                Locked Profile Non-Destructive WAL/SHM Atomic Snapshotter (<code style="color: var(--chrome-cyan);">chrome2rust analyze</code>)
+            <div class="gs-29b7980">
+              <h3 class="gs-aca322d">
+                Locked Profile Non-Destructive WAL/SHM Atomic Snapshotter (<code class="gs-2c82a70">chrome2rust analyze</code>)
               </h3>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+              <p class="gs-2af7854">
                 Forensic isolation copying locked databases with active write-ahead logs, recovering deletion gaps without triggering write locks.
               </p>
             </div>
@@ -510,28 +511,28 @@
                   <div class="console-dot green"></div>
                 </div>
                 <span>chrome2rust analyze &mdash; Non-Destructive Forensic Isolation</span>
-                <span style="color: var(--rust-color);">100% READ-ONLY</span>
+                <span class="gs-24aaa83">100% READ-ONLY</span>
               </div>
               <div class="console-body">
-<span style="color: var(--rust-color);">$ chrome2rust analyze "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --hashes --json</span>
-<span style="color: #38bdf8;">[1/5] Creating atomic read-only snapshot in ephemeral sandbox...</span>
-<span style="color: #cbd5e1;">  Copied: History (24.8 MB) &bull; History-wal (4.2 MB) &bull; History-shm (32 KB)</span>
-<span style="color: #34d399;">[2/5] SQLite Replay: WAL merged into memory database. Live browser unaffected.</span>
-<span style="color: #cbd5e1;">[3/5] Auditing sqlite_sequence autoincrement pointers:</span>
-<span style="color: #fbbf24;">  visits max(id): 84,210 &bull; sqlite_sequence seq: 84,222 &bull; DELTA: 12 potential deleted visit rows</span>
-<span style="color: #34d399;">[4/5] PageTransition Chain Reconstructed: 1,420 typed &bull; 12,400 link clicks &bull; 890 auto-subframes</span>
-<span style="color: #38bdf8;">[5/5] Timeline analysis completed in 184ms. 0 disk writes made to target evidence.</span>
+<span class="gs-24aaa83">$ chrome2rust analyze "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --hashes --json</span>
+<span class="gs-38dd1c1">[1/5] Creating atomic read-only snapshot in ephemeral sandbox...</span>
+<span class="gs-37afd7b">  Copied: History (24.8 MB) &bull; History-wal (4.2 MB) &bull; History-shm (32 KB)</span>
+<span class="gs-beb672a">[2/5] SQLite Replay: WAL merged into memory database. Live browser unaffected.</span>
+<span class="gs-37afd7b">[3/5] Auditing sqlite_sequence autoincrement pointers:</span>
+<span class="gs-1bd88ce">  visits max(id): 84,210 &bull; sqlite_sequence seq: 84,222 &bull; DELTA: 12 potential deleted visit rows</span>
+<span class="gs-beb672a">[4/5] PageTransition Chain Reconstructed: 1,420 typed &bull; 12,400 link clicks &bull; 890 auto-subframes</span>
+<span class="gs-38dd1c1">[5/5] Timeline analysis completed in 184ms. 0 disk writes made to target evidence.</span>
               </div>
             </div>
           </div>
 
           <!-- Tab 4: Model Context Protocol (MCP) -->
           <div class="workbench-pane" id="tab-mcp">
-            <div style="margin-bottom: 16px;">
-              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
-                Model Context Protocol (stdio MCP) AI Agent Integration (<code style="color: var(--chrome-cyan);">chrome2rust mcp</code>)
+            <div class="gs-29b7980">
+              <h3 class="gs-aca322d">
+                Model Context Protocol (stdio MCP) AI Agent Integration (<code class="gs-2c82a70">chrome2rust mcp</code>)
               </h3>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+              <p class="gs-2af7854">
                 Exposing 29 structured forensic tools to Claude Desktop, Google Antigravity, and autonomous agent workflows over JSON-RPC 2.0.
               </p>
             </div>
@@ -544,34 +545,34 @@
                   <div class="console-dot green"></div>
                 </div>
                 <span>Claude Desktop &bull; chrome2rust-mcp stdio session</span>
-                <span style="color: var(--accent-purple);">JSON-RPC 2.0 &bull; stdio</span>
+                <span class="gs-39cad3b">JSON-RPC 2.0 &bull; stdio</span>
               </div>
               <div class="console-body">
-<span style="color: #a855f7;">Agent Request: {"jsonrpc":"2.0","method":"tools/call","params":{"name":"chrome2rust_analyze","arguments":{"path":"C:/Users/Forensic/Chrome/Default","hashes":true}},"id":1}</span>
-<span style="color: #38bdf8;">MCP Server &rarr; Client:</span>
-<span style="color: #cbd5e1;">{</span>
-<span style="color: #cbd5e1;">  "jsonrpc": "2.0",</span>
-<span style="color: #cbd5e1;">  "result": {</span>
-<span style="color: #cbd5e1;">    "browser": "Google Chrome",</span>
-<span style="color: #cbd5e1;">    "version": "156.0.7100.4",</span>
-<span style="color: #cbd5e1;">    "installed_extensions": 8,</span>
-<span style="color: #cbd5e1;">    "sideloaded_extensions": 1,</span>
-<span style="color: #fbbf24;">    "sideloaded_flag": "Warning: Extension [id: kkdmb...] installed outside Chrome Web Store (CRX unpacked)",</span>
-<span style="color: #cbd5e1;">    "merkle_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"</span>
-<span style="color: #cbd5e1;">  },</span>
-<span style="color: #cbd5e1;">  "id": 1</span>
-<span style="color: #cbd5e1;">}</span>
+<span class="gs-7909e3c">Agent Request: {"jsonrpc":"2.0","method":"tools/call","params":{"name":"chrome2rust_analyze","arguments":{"path":"C:/Users/Forensic/Chrome/Default","hashes":true}},"id":1}</span>
+<span class="gs-38dd1c1">MCP Server &rarr; Client:</span>
+<span class="gs-37afd7b">{</span>
+<span class="gs-37afd7b">  "jsonrpc": "2.0",</span>
+<span class="gs-37afd7b">  "result": {</span>
+<span class="gs-37afd7b">    "browser": "Google Chrome",</span>
+<span class="gs-37afd7b">    "version": "156.0.7100.4",</span>
+<span class="gs-37afd7b">    "installed_extensions": 8,</span>
+<span class="gs-37afd7b">    "sideloaded_extensions": 1,</span>
+<span class="gs-1bd88ce">    "sideloaded_flag": "Warning: Extension [id: kkdmb...] installed outside Chrome Web Store (CRX unpacked)",</span>
+<span class="gs-37afd7b">    "merkle_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"</span>
+<span class="gs-37afd7b">  },</span>
+<span class="gs-37afd7b">  "id": 1</span>
+<span class="gs-37afd7b">}</span>
               </div>
             </div>
           </div>
 
           <!-- Tab 5: Merkle Chain-of-Custody -->
           <div class="workbench-pane" id="tab-merkle">
-            <div style="margin-bottom: 16px;">
-              <h3 style="font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary);">
-                RFC 6234 Balanced Merkle Chain-of-Custody Manifest (<code style="color: var(--chrome-cyan);">chrome2rust custody</code>)
+            <div class="gs-29b7980">
+              <h3 class="gs-aca322d">
+                RFC 6234 Balanced Merkle Chain-of-Custody Manifest (<code class="gs-2c82a70">chrome2rust custody</code>)
               </h3>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+              <p class="gs-2af7854">
                 Deterministic balanced binary Merkle tree root hashes certifying cryptographic integrity for legal eDiscovery proceedings.
               </p>
             </div>
@@ -584,17 +585,17 @@
                   <div class="console-dot green"></div>
                 </div>
                 <span>chrome2rust custody &mdash; SHA-256 Merkle Chain-of-Custody</span>
-                <span style="color: var(--md-sys-color-primary);">RFC 6234 VALIDATED</span>
+                <span class="gs-9fb4f93">RFC 6234 VALIDATED</span>
               </div>
               <div class="console-body">
-<span style="color: var(--rust-color);">$ chrome2rust custody "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --output-manifest ./report/manifest.json</span>
-<span style="color: #34d399;">[OK] Balanced Binary Merkle Tree Verification: PASSED</span>
-<span style="color: #cbd5e1;">+-- Leaf 00: History.sqlite &bull; SHA-256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069</span>
-<span style="color: #cbd5e1;">+-- Leaf 01: Cookies.sqlite &bull; SHA-256: 9b2d89b940989bf4f9712d3127818e38d7c0f1e8a6e8f498f828a2b53b8b8098</span>
-<span style="color: #cbd5e1;">+-- Leaf 02: Login Data.db  &bull; SHA-256: 185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</span>
-<span style="color: #cbd5e1;">+-- Leaf 03: Simple_Cache/* &bull; SHA-256: 3a2c91837a4b2c1d84e9f3b7a1e0c4d28e7f1a3b5c7d9e1f3a5b7c9d1e3f5a7b</span>
-<span style="color: #38bdf8;">Root Merkle Digest (RFC 6234): 4d6a9f1c7e8b2a3d0f5e7c9b1a3d5f7e9c1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f</span>
-<span style="color: #34d399;">Chain-of-Custody Manifest generated: ./report/custody-manifest.json (10-Year Archival Stamp)</span>
+<span class="gs-24aaa83">$ chrome2rust custody "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --output-manifest ./report/manifest.json</span>
+<span class="gs-beb672a">[OK] Balanced Binary Merkle Tree Verification: PASSED</span>
+<span class="gs-37afd7b">+-- Leaf 00: History.sqlite &bull; SHA-256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069</span>
+<span class="gs-37afd7b">+-- Leaf 01: Cookies.sqlite &bull; SHA-256: 9b2d89b940989bf4f9712d3127818e38d7c0f1e8a6e8f498f828a2b53b8b8098</span>
+<span class="gs-37afd7b">+-- Leaf 02: Login Data.db  &bull; SHA-256: 185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</span>
+<span class="gs-37afd7b">+-- Leaf 03: Simple_Cache/* &bull; SHA-256: 3a2c91837a4b2c1d84e9f3b7a1e0c4d28e7f1a3b5c7d9e1f3a5b7c9d1e3f5a7b</span>
+<span class="gs-38dd1c1">Root Merkle Digest (RFC 6234): 4d6a9f1c7e8b2a3d0f5e7c9b1a3d5f7e9c1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f</span>
+<span class="gs-beb672a">Chain-of-Custody Manifest generated: ./report/custody-manifest.json (10-Year Archival Stamp)</span>
               </div>
             </div>
           </div>
@@ -608,7 +609,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Modular Rust Workspace</span>
           <h2 class="section-title">The 8 Workspace Crates</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Clean separation of concerns with zero circular dependencies across parser, core, and dual GUI frontend layers.
           </p>
         </div>
@@ -743,24 +744,24 @@
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Integration</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Empowering AI agents (Claude Desktop, Google Antigravity) with <strong>29 MCP tools</strong> (<strong>27 read-only</strong> + <strong>2 policy-gated disk-writing tools</strong>) over JSON-RPC 2.0 <code>stdio</code> (plus <code>guap-export</code> CSV/Merkle custody). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), emit <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 32px;">
-          <h3 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary);">
-            Claude Desktop Configuration (<code style="color: var(--chrome-cyan);">claude_desktop_config.json</code>)
+        <div class="gs-5be4e8a">
+          <h3 class="gs-b0f30c1">
+            Claude Desktop Configuration (<code class="gs-2c82a70">claude_desktop_config.json</code>)
           </h3>
-          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px;">
-            Add <code style="color: var(--chrome-cyan);">chrome2rust-mcp</code> to your local MCP server manifest:
+          <p class="gs-28141de">
+            Add <code class="gs-2c82a70">chrome2rust-mcp</code> to your local MCP server manifest:
           </p>
           <div class="console-window">
             <div class="code-header">
               <span>claude_desktop_config.json</span>
               <button type="button" class="copy-btn" data-copy-label="mcp-config" data-copy-target="chrome-mcp-config-code">Copy</button>
             </div>
-            <pre class="console-body" id="chrome-mcp-config-code" style="margin: 0; color: #a5f3fc;"><code>{
+            <pre class="console-body gs-05c8ee0" id="chrome-mcp-config-code"><code>{
   "mcpServers": {
     "chrome2rust": {
       "command": "chrome2rust",
@@ -824,12 +825,12 @@
             </tbody>
           </table>
         </div>
-        <details style="margin-top: 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px 22px;">
-          <summary style="cursor: pointer; font-weight: 700; color: var(--chrome-cyan);">+ 21 Multi-Browser (Firefox, Opera, Safari), Unified Aggregator &amp; Media-Carving MCP Tools (all <code>readOnlyHint: true</code>)</summary>
-          <p style="margin: 12px 0; font-size: 0.92rem; color: var(--text-secondary);">
+        <details class="gs-be2f818">
+          <summary class="gs-70487f5">+ 21 Multi-Browser (Firefox, Opera, Safari), Unified Aggregator &amp; Media-Carving MCP Tools (all <code>readOnlyHint: true</code>)</summary>
+          <p class="gs-ed6cb7c">
             Powered by <code>guap-kit</code> (<code>guap-table</code> &amp; <code>guap-export</code> CWE-1236/Merkle custody):
           </p>
-          <ul style="list-style: disc; margin-left: 20px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75;">
+          <ul class="gs-7585437">
             <li><strong>Firefox (8 tools):</strong> <code>chrome2rust_fx_cache</code>, <code>chrome2rust_fx_history</code>, <code>chrome2rust_fx_cookies</code>, <code>chrome2rust_fx_bookmarks</code>, <code>chrome2rust_fx_downloads</code>, <code>chrome2rust_fx_formhistory</code>, <code>chrome2rust_fx_addons</code>, <code>chrome2rust_fx_sessions</code> (<code>mozlz4</code>)</li>
             <li><strong>Opera &amp; Safari (5 tools):</strong> <code>chrome2rust_opera_cache</code> (Blink + <code>dcache4.url</code>), <code>chrome2rust_opera_history</code>, <code>chrome2rust_safari_cache</code> (<code>Cache.db</code>), <code>chrome2rust_safari_history</code>, <code>chrome2rust_safari_bookmarks</code> (<code>Bookmarks.plist</code>)</li>
             <li><strong>Unified &amp; Media Carving (8 tools):</strong> <code>chrome2rust_unified_history</code>, <code>chrome2rust_unified_downloads</code>, <code>chrome2rust_unified_addons</code>, <code>chrome2rust_unified_bookmarks</code>, <code>chrome2rust_unified_autofill</code>, <code>chrome2rust_search_queries</code>, <code>chrome2rust_carve_images</code> (EXIF/GPS), <code>chrome2rust_carve_video</code> (MP4/M4S/WebM/HLS)</li>
@@ -844,7 +845,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Interactive CLI Builder</span>
           <h2 class="section-title">Command-Line Interface Generator</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Construct optimized terminal commands for automated audits, cache extraction, and evidence reporting.
           </p>
         </div>
@@ -892,7 +893,7 @@
               <span>Terminal Command Preview</span>
               <button type="button" class="copy-btn" data-copy-label="cli-command" data-copy-target="cmd-output">Copy</button>
             </div>
-            <pre class="console-body" style="margin: 0; color: #38bdf8;"><code id="cmd-output">chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes --format table</code></pre>
+            <pre class="console-body gs-82fcb76"><code id="cmd-output">chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --hashes --format table</code></pre>
           </div>
         </div>
       </div>
@@ -904,7 +905,7 @@
         <div class="section-header text-center">
           <span class="section-eyebrow">Zero Runtime Dependencies</span>
           <h2 class="section-title">Pre-Compiled Standalone Binaries</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Self-contained native executables compiled with full optimizations. Zero Node.js, zero Electron, zero Python.
           </p>
         </div>
@@ -912,12 +913,12 @@
         <div class="downloads-grid">
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Windows (64-Bit)</h3>
-                <span class="badge" style="color: var(--chrome-cyan); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">MSVC</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Windows (64-Bit)</h3>
+                <span class="badge gs-7ce670d">MSVC</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
+              <p class="gs-4146c19">
                 Includes <code>chrome2rust.exe</code> (CLI), <code>chrome2rust-win32.exe</code> (WinSafe Win32 GUI), <code>chrome2rust-iced.exe</code> (Iced GUI), and <code>chrome2rust-mcp.exe</code> (MCP).
               </p>
             </div>
@@ -928,12 +929,12 @@
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Linux (64-Bit)</h3>
-                <span class="badge" style="color: var(--chrome-green); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">GLIBC</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Linux (64-Bit)</h3>
+                <span class="badge gs-b4795d5">GLIBC</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
+              <p class="gs-4146c19">
                 Includes native ELF binaries for <code>chrome2rust</code>, <code>chrome2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>chrome2rust-mcp</code>.
               </p>
             </div>
@@ -944,12 +945,12 @@
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Apple Silicon</h3>
-                <span class="badge" style="color: var(--rust-color); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">ARM64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
+                <span class="badge gs-fd87566">ARM64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1–M4)</div>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px;">
+              <div class="gs-f306c2b">aarch64-apple-darwin (M1–M4)</div>
+              <p class="gs-4146c19">
                 Optimized Mach-O ARM64 binaries (<code>chrome2rust</code>, <code>chrome2rust-iced</code>, <code>chrome2rust-mcp</code>) compiled for Apple Silicon hardware.
               </p>
             </div>
@@ -960,12 +961,12 @@
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h3>
-                <span class="badge" style="color: var(--accent-purple); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);">x86_64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
+                <span class="badge gs-8da7173">x86_64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-apple-darwin</div>
+              <p class="gs-4146c19">
                 Universal 64-bit Intel Mach-O binaries (<code>chrome2rust</code>, <code>chrome2rust-iced</code>, <code>chrome2rust-mcp</code>) plus source build via Rust 1.89+.
               </p>
             </div>
@@ -975,7 +976,7 @@
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-ee7e438">
           <a href="https://github.com/adpaolucci/chrome2rust/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             View Releases &#8599;
           </a>
@@ -987,9 +988,9 @@
           </a>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
-          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
+        <div class="gs-7e71cb2">
+          <h3 class="gs-4c64415">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
+          <p class="gs-d918432">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
           </p>
           <div class="console-window">
@@ -997,7 +998,7 @@
               <span>WinGet &amp; Homebrew Package Manifests</span>
               <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
-            <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #a7f3d0;"># Windows Package Manager (WinGet) local manifest validation
+            <pre class="console-body gs-04b8d3e" id="pkg-install-code"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\chrome2rust\0.2.2
 
 # Homebrew (macOS &amp; Linux) local formula test
@@ -1014,7 +1015,7 @@ brew test chrome2rust</pre>
         <div class="section-header">
           <span class="section-eyebrow">Community &amp; AI</span>
           <h2 class="section-title">Contributors &amp; Acknowledgments</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Every developer, systems architect, and AI collaborator who made chrome2rust possible.
           </p>
         </div>
@@ -1044,13 +1045,13 @@ brew test chrome2rust</pre>
     <section class="section section-alt" id="author">
       <div class="container">
         <div class="author-card">
-          <div style="flex: 1; min-width: 320px;">
+          <div class="gs-bbd4313">
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Built for Forensic Precision</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
+            <p class="gs-30fd695">
               Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite. Dedicated to creating high-performance, memory-safe, and mathematically verifiable tools that replace brittle scripting with robust binary implementations.
             </p>
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <div class="gs-76f227b">
               <a href="https://github.com/adpaolucci/chrome2rust" target="_blank" rel="noopener noreferrer" class="btn btn-chrome">
                 chrome2rust Repository
               </a>
@@ -1069,13 +1070,13 @@ brew test chrome2rust</pre>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h2 style="font-size: 1.4rem; margin-bottom: 12px;">
-            chrome2rust<span style="color: var(--chrome-cyan);">.rs</span>
+          <h2 class="gs-abd3e89">
+            chrome2rust<span class="gs-2c82a70">.rs</span>
           </h2>
-          <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
+          <p class="gs-45f79d6">
             High-fidelity Google Chrome cache inspector &amp; User Data forensic workstation in pure Rust. Air-gapped report bundles, Merkle chain-of-custody, dual Win32 / Iced GUIs, and Model Context Protocol (MCP) server.
           </p>
-          <div style="font-size: 0.82rem; color: var(--text-muted);">
+          <div class="gs-895d2ed">
             Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite
           </div>
         </div>
@@ -1084,17 +1085,17 @@ brew test chrome2rust</pre>
           <h3>GUAP Ecosystem</h3>
           <ul>
             <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
-            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: var(--md-sys-color-primary);">guap (Offline AI Appliance)</a></li>
-            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
-            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--md-sys-color-primary);">mail2mail (Python)</a></li>
-            <li><a href="https://guap.ca/chrome2rust/" data-local-href="index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
-            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: var(--md-sys-color-primary);">robocopy2rust (Robocopy GUI)</a></li>
-            <li><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: var(--md-sys-color-primary);">android2rust (ADB &amp; Forensics)</a></li>
-            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: var(--md-sys-color-primary);">forensics2rust (45-Tool DFIR)</a></li>
-            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: var(--md-sys-color-primary);">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
-            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: var(--md-sys-color-primary);">net2rust (Net, ETW &amp; Radio)</a></li>
-            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: var(--md-sys-color-primary);">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
-            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: var(--md-sys-color-primary);">fs2rust (Search, NTFS &amp; Data)</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="gs-9fb4f93">guap (Offline AI Appliance)</a></li>
+            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="gs-24aaa83">mail2rust (Pure Rust PST)</a></li>
+            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="gs-9fb4f93">mail2mail (Python)</a></li>
+            <li><a href="https://guap.ca/chrome2rust/" data-local-href="index.html" class="gs-2c82a70">chrome2rust (Forensics)</a></li>
+            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" class="gs-9fb4f93">robocopy2rust (Robocopy GUI)</a></li>
+            <li><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" class="gs-9fb4f93">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" class="gs-9fb4f93">forensics2rust (45-Tool DFIR)</a></li>
+            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" class="gs-9fb4f93">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" class="gs-9fb4f93">net2rust (Net, ETW &amp; Radio)</a></li>
+            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" class="gs-9fb4f93">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" class="gs-9fb4f93">fs2rust (Search, NTFS &amp; Data)</a></li>
           </ul>
         </div>
 
@@ -1113,10 +1114,10 @@ brew test chrome2rust</pre>
         <div class="footer-col">
           <h3>Specifications</h3>
           <ul>
-            <li><span style="color: var(--text-muted);">Simple Cache (Chromium)</span></li>
-            <li><span style="color: var(--text-muted);">Blockfile Cache (v2.0)</span></li>
-            <li><span style="color: var(--text-muted);">Model Context Protocol</span></li>
-            <li><span style="color: var(--text-muted);">RFC 6234 (Merkle Root)</span></li>
+            <li><span class="gs-d59bb54">Simple Cache (Chromium)</span></li>
+            <li><span class="gs-d59bb54">Blockfile Cache (v2.0)</span></li>
+            <li><span class="gs-d59bb54">Model Context Protocol</span></li>
+            <li><span class="gs-d59bb54">RFC 6234 (Merkle Root)</span></li>
           </ul>
         </div>
       </div>
@@ -1133,106 +1134,8 @@ brew test chrome2rust</pre>
   </footer>
 
   <!-- Scripts -->
-  <script>
-    // Tabbed Workbench Console Controller
-    document.querySelectorAll('.workbench-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.workbench-tab').forEach(t => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        document.querySelectorAll('.workbench-pane').forEach(p => p.classList.remove('active'));
-        
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        const targetId = tab.getAttribute('data-target');
-        const targetPane = document.getElementById(targetId);
-        if (targetPane) targetPane.classList.add('active');
-      });
-    });
-
-    // CLI Command Generator Logic
-    function updateCommand() {
-      const task = document.getElementById('cmd-subcommand').value;
-      const format = document.getElementById('cmd-format').value;
-      const flags = document.getElementById('cmd-flags').value;
-
-      let cmd = '';
-      if (task === 'cache') {
-        if (flags === 'website-dirs') {
-          cmd = 'chrome2rust cache extract "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" --output-dir ./extracted_cache --website-dirs --use-detected-ext';
-        } else {
-          const cacheFlag = flags === 'decrypt'
-            ? '--no-zero-length'
-            : (flags === 'custody' ? '--audit-manifest ./audit_manifest.csv' : '--hashes');
-          cmd = 'chrome2rust cache list "%LOCALAPPDATA%/Google/Chrome/User Data/Default/Cache/Cache_Data" ' + cacheFlag + ' --format ' + format;
-        }
-      } else if (task === 'analyze') {
-        const anaFlag = flags === 'decrypt'
-          ? '--decrypt --hashes'
-          : (flags === 'custody' ? '--audit-manifest ./audit_manifest.csv --hashes' : '--hashes');
-        cmd = 'chrome2rust analyze "%LOCALAPPDATA%/Google/Chrome/User Data/Default" ' + anaFlag + (format === 'json' ? ' --json' : '');
-      } else if (task === 'report') {
-        const rptFmt = format === 'json' ? 'json' : (format === 'csv' || format === 'table' ? 'all' : 'html');
-        const rptOut = rptFmt === 'json' ? './forensic_report.json' : (rptFmt === 'all' ? './forensic_bundle' : './forensic_report.html');
-        const rptFlag = flags === 'decrypt'
-          ? ' --decrypt'
-          : (flags === 'custody' ? ' --audit-manifest ./audit_manifest.csv' : '');
-        cmd = 'chrome2rust report "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --format ' + rptFmt + ' --output ' + rptOut + rptFlag;
-      } else if (task === 'fx') {
-        cmd = 'chrome2rust fx history "./places.sqlite" --format ' + format;
-      } else if (task === 'unified') {
-        cmd = 'chrome2rust unified history "./places.sqlite" --format csv --output ./unified.csv --custody-manifest ./custody.json';
-      } else if (task === 'carve') {
-        cmd = 'chrome2rust carve images "./Cache_Data" --format ' + format;
-      } else if (task === 'custody') {
-        cmd = 'chrome2rust custody "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --output-manifest ./audit_manifest.csv' + (format === 'json' ? ' --json' : '');
-      } else if (task === 'mcp') {
-        cmd = 'chrome2rust mcp';
-      } else if (task === 'gui') {
-        cmd = 'chrome2rust gui "%LOCALAPPDATA%/Google/Chrome/User Data/Default"' + (flags === 'decrypt' ? ' --decrypt' : '');
-      }
-
-      document.getElementById('cmd-output').innerText = cmd;
-    }
-
-    ['cmd-subcommand', 'cmd-format', 'cmd-flags'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('change', updateCommand);
-    });
-
-    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const el = document.getElementById(btn.getAttribute('data-copy-target'));
-        if (!el) return;
-        navigator.clipboard.writeText(el.innerText.trim()).then(() => {
-          btn.innerText = 'Copied!';
-          setTimeout(() => { btn.innerText = 'Copy'; }, 2000);
-        });
-      });
-    });
-
-    // Local file preview navigation helper
-    if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[data-local-href]').forEach(a => {
-        a.setAttribute('href', a.getAttribute('data-local-href'));
-      });
-    }
-  </script>
-  <script>
-    (function initUnifiedGuapHeader() {
-      const btn = document.querySelector('.guap-menu-toggle');
-      const drawer = document.getElementById('guapMobileDrawer');
-      if (!btn || !drawer) return;
-      function setOpen(open) {
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    })();
-  </script>
+  <script src="../assets/js/page-chrome2rust-1.js?v=1"></script>
+  <script src="../assets/js/guap-header.js?v=1"></script>
   <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>

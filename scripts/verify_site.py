@@ -26,7 +26,13 @@ SUITES = (
 )
 PAGES = ["index.html", "404.html"] + [f"{s}/index.html" for s in SUITES]
 BANNER_RE = re.compile(r"Active Development|Not Ready for Public Use", re.I)
-IMMUTABLE_ASSETS = ("/assets/guap-md3.css", "/assets/guap-md3.js", "/assets/guap-analytics.js")
+IMMUTABLE_ASSETS = ("assets/guap-md3.css", "assets/guap-inline.css", "assets/guap-md3.js", "assets/guap-analytics.js")
+IMMUTABLE_PREFIXES = ("assets/js/",)
+INLINE_EXEC_RE = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*type=\"application/(?:ld\+)?json\")[^>]*>", re.I)
+
+
+def is_immutable(target_rel: str) -> bool:
+    return target_rel in IMMUTABLE_ASSETS or target_rel.startswith(IMMUTABLE_PREFIXES)
 
 
 class PageParser(HTMLParser):
@@ -95,6 +101,12 @@ def main() -> int:
         dups = sorted({i for i in pp.ids if pp.ids.count(i) > 1})
         if dups:
             errors.append(f"{rel}: duplicate ids {dups[:5]}")
+        inline_styles = len(re.findall(r'\sstyle="', texts[rel]))
+        if inline_styles:
+            errors.append(f"{rel}: {inline_styles} inline style= attribute(s); use a class in assets/guap-inline.css")
+        inline_exec = INLINE_EXEC_RE.findall(texts[rel])
+        if inline_exec:
+            errors.append(f"{rel}: {len(inline_exec)} inline executable <script> block(s); move them to assets/js/")
         if pp.h1 != 1:
             errors.append(f"{rel}: expected exactly one <h1>, found {pp.h1}")
         for block in pp.jsonld:
@@ -116,8 +128,6 @@ def main() -> int:
             if parts.scheme in ("http", "https") and parts.netloc == "guap.ca" and parts.scheme != "https":
                 errors.append(f"{rel}: insecure self link {ref}")
             path = parts.path
-            if path in IMMUTABLE_ASSETS and not re.fullmatch(r"v=\d+", parts.query or ""):
-                errors.append(f"{rel}: {path} is served immutable, so it must carry a ?v=N cache-buster")
             if not path:
                 target = rel
             elif path.startswith("/"):
@@ -134,6 +144,8 @@ def main() -> int:
                     errors.append(f"{rel}: broken relative {tag} target {ref}")
                     continue
                 target = hit.resolve().relative_to(ROOT).as_posix()
+            if is_immutable(target) and not re.fullmatch(r"v=\d+", parts.query or ""):
+                errors.append(f"{rel}: {ref} is served immutable, so it must carry a ?v=N cache-buster")
             if parts.fragment and target in parsed and parts.fragment not in parsed[target].ids:
                 errors.append(f"{rel}: broken anchor {ref}")
 
