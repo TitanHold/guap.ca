@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="../assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/sys2rust/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -70,6 +70,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -153,7 +154,7 @@
         <h1 class="hero-title">48-Tool Pure-Rust <span class="gradient-accent">Process, Firmware, Shell &amp; PE</span> Suite.</h1>
         <p class="hero-subtitle">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.</p>
 
-        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-accent">Download Native Binaries &darr;</a>
           <a href="#mcp" class="btn btn-secondary">Explore 70 (48 RO + 22 Mut) MCP Catalog &rarr;</a>
           <a href="https://github.com/adpaolucci/sys2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Project Wiki &#8599;</a>
@@ -162,19 +163,19 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent);">48 Tools</div>
+            <div class="metric-val gs-b68d496">48 Tools</div>
             <div class="metric-lbl">Proc, HW, Shell &amp; PE32/.NET</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">70 MCP Tools</div>
+            <div class="metric-val gs-39cad3b">70 MCP Tools</div>
             <div class="metric-lbl">48 Read-Only + 22 Gated Mut</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--win32-sky);">Forbid Unsafe PE</div>
+            <div class="metric-val gs-9e893f6">Forbid Unsafe PE</div>
             <div class="metric-lbl">PE32+ &amp; ECMA-335 .NET Parser</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-green);">Timeout-Guarded</div>
+            <div class="metric-val gs-30b0c2b">Timeout-Guarded</div>
             <div class="metric-lbl">Deadlock-Free NtQueryObject</div>
           </div>
         </div>
@@ -187,7 +188,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Dual Pure-Rust Desktop Interfaces</span>
           <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Built on <a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing zero-copy binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
           </p>
         </div>
@@ -199,8 +200,8 @@
               <span class="gui-pill emerald">Zero GPU / RDP Safe</span>
               <span class="gui-pill accent">sys2rust-win32.exe</span>
             </div>
-            <h3 style="font-size: 1.45rem; margin-bottom: 10px;">Native Win32 Virtual Grid Console</h3>
-            <p style="font-size: 0.96rem;">Authentic Windows Common Controls v6 interface powered by <code>LVS_OWNERDATA</code> virtual <code>SysListView32</code> rendering &mdash; handles tens of thousands of rows smoothly over Windows Server RDP and headless VMs.</p>
+            <h3 class="gs-e50956d">Native Win32 Virtual Grid Console</h3>
+            <p class="gs-19a756b">Authentic Windows Common Controls v6 interface powered by <code>LVS_OWNERDATA</code> virtual <code>SysListView32</code> rendering &mdash; handles tens of thousands of rows smoothly over Windows Server RDP and headless VMs.</p>
             <ul class="gui-specs-list">
               <li><strong>Zero Electron / WebView2:</strong> No Chromium processes, zero GPU/OpenGL crashes</li>
               <li><strong>DPI &amp; Accessibility:</strong> Per-Monitor DPI v2 aware with <code>Microsoft.Windows.Common-Controls</code> 6.0.0.0 manifest</li>
@@ -214,8 +215,8 @@
               <span class="gui-pill sky">wgpu + tiny-skia</span>
               <span class="gui-pill emerald">sys2rust-iced</span>
             </div>
-            <h3 style="font-size: 1.45rem; margin-bottom: 10px;">Cross-Platform Retained Workstation</h3>
-            <p style="font-size: 0.96rem;">Identical offline forensic &amp; diagnostic inspection across Linux, macOS, and Windows (<code>sys2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
+            <h3 class="gs-e50956d">Cross-Platform Retained Workstation</h3>
+            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Linux, macOS, and Windows (<code>sys2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
             <ul class="gui-specs-list">
               <li><strong>Cross-Platform Offline Triage:</strong> Analyze Windows binary artifacts natively on macOS/Linux</li>
               <li><strong>Paginated Data Grid:</strong> Integrated <code>GuapQuery</code> filter bar, sorting, JSON tree, and hex pane</li>
@@ -232,7 +233,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Architecture &amp; R4 Clean-Room Posture</span>
           <h2 class="section-title">Pure-Rust Binary Parsers &amp; Chain-of-Custody Safety</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>396 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/adpaolucci/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
           </p>
         </div>
@@ -278,19 +279,19 @@
         <div class="section-header">
           <span class="section-eyebrow">Workflow Comparison</span>
           <h2 class="section-title" id="comparison-caption"><code>sys2rust</code> vs. Legacy Workflows</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Comparing binary coverage, offline determinism, spreadsheet/XSS sanitization, chain-of-custody verification, and agent safety across common workflows.
           </p>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="comparison-caption" class="comparison-wrapper">
-          <table class="comparison-table responsive-stacked" style="--label-2: 'sys2rust (WinSafe + Iced)'; --label-3: 'Scattered System Utilities'; --label-4: 'Ad-Hoc PowerShell / WMI';">
+          <table class="comparison-table responsive-stacked gs-9a82779">
             <thead>
               <tr>
-                <th style="width: 24%;">Capability / Metric</th>
-                <th style="width: 30%; color: var(--accent);">sys2rust (WinSafe + Iced)</th>
-                <th style="width: 23%; color: var(--text-muted);">Scattered System Utilities</th>
-                <th style="width: 23%; color: var(--text-muted);">Ad-Hoc PowerShell / WMI</th>
+                <th class="gs-253f116">Capability / Metric</th>
+                <th class="gs-145a71d">sys2rust (WinSafe + Iced)</th>
+                <th class="gs-2abb158">Scattered System Utilities</th>
+                <th class="gs-2abb158">Ad-Hoc PowerShell / WMI</th>
               </tr>
             </thead>
             <tbody>
@@ -336,7 +337,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
           <h2 class="section-title">Dual-GUI, CLI, Custody &amp; MCP Workbench</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Explore how <code>sys2rust-win32</code>, <code>sys2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>sys2rust-mcp</code> operate across the workspace.
           </p>
         </div>
@@ -352,13 +353,13 @@
 
           <div role="tabpanel" id="tab-win32" aria-labelledby="tab-win32-btn" class="workbench-pane" tabindex="0">
             <div class="workbench-pane-inner">
-              <h3 style="margin-bottom: 6px;">Zero-GPU Native Win32 Systems Console (<code>sys2rust-win32.exe</code>)</h3>
-              <p style="font-size: 0.92rem; margin-bottom: 16px;">Renders massive kernel handle, service, startup, and PE export tables instantaneously using <code>guap-gui-win32</code> (<code>LVS_OWNERDATA</code> virtual grid, zero GPU).</p>
+              <h3 class="gs-e7b1306">Zero-GPU Native Win32 Systems Console (<code>sys2rust-win32.exe</code>)</h3>
+              <p class="gs-317ffb5">Renders massive kernel handle, service, startup, and PE export tables instantaneously using <code>guap-gui-win32</code> (<code>LVS_OWNERDATA</code> virtual grid, zero GPU).</p>
               <div class="console-window">
                 <div class="console-header">
                   <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                   <span>sys2rust-win32.exe &mdash; Virtual Systems Grid</span>
-                  <span style="color: var(--accent);">Zero GPU &bull; RDP Safe &bull; 48 Tools</span>
+                  <span class="gs-b68d496">Zero GPU &bull; RDP Safe &bull; 48 Tools</span>
                 </div>
                 <div class="console-body">[Domain: pe (6)]  [Target: target\debug\sys2rust.exe]  [Filter: subsystem == WINDOWS_CUI]
 +-----------------------------------------------------------------------------------------------------+
@@ -374,13 +375,13 @@
           </div>
           <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" hidden="until-found">
             <div class="workbench-pane-inner">
-              <h3 style="margin-bottom: 6px;">Cross-Platform PE32/.NET &amp; Firmware Inspector (<code>sys2rust gui --iced</code>)</h3>
-              <p style="font-size: 0.92rem; margin-bottom: 16px;">Inspect Windows PE32/PE32+ executables, ECMA-335 <code>.NET</code> metadata streams, SMBIOS firmware dumps, and Task Scheduler XML natively on Linux, macOS, or Windows.</p>
+              <h3 class="gs-e7b1306">Cross-Platform PE32/.NET &amp; Firmware Inspector (<code>sys2rust gui --iced</code>)</h3>
+              <p class="gs-317ffb5">Inspect Windows PE32/PE32+ executables, ECMA-335 <code>.NET</code> metadata streams, SMBIOS firmware dumps, and Task Scheduler XML natively on Linux, macOS, or Windows.</p>
               <div class="console-window">
                 <div class="console-header">
                   <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                   <span>sys2rust-iced &mdash; Elm MVU Workbench</span>
-                  <span style="color: var(--accent);">wgpu + tiny-skia &bull; Offline PE/.NET</span>
+                  <span class="gs-b68d496">wgpu + tiny-skia &bull; Offline PE/.NET</span>
                 </div>
                 <div class="console-body">[Sidebar: 48 Tools] &gt; Active: pe.dotnet (SampleApp.exe) | [#![forbid(unsafe_code)] Parser]
 +----------------------+------------------------------------------------------------------------------+
@@ -395,33 +396,33 @@
           </div>
           <div role="tabpanel" id="tab-cli" aria-labelledby="tab-cli-btn" class="workbench-pane" hidden="until-found">
             <div class="workbench-pane-inner">
-              <h3 style="margin-bottom: 6px;">Cross-Platform PE32/.NET &amp; Process <code>GuapQuery</code> CLI</h3>
-              <p style="font-size: 0.92rem; margin-bottom: 16px;">Query live processes sorted by working set or run pure-Rust PE/SMBIOS/privacy inspection cross-platform.</p>
+              <h3 class="gs-e7b1306">Cross-Platform PE32/.NET &amp; Process <code>GuapQuery</code> CLI</h3>
+              <p class="gs-317ffb5">Query live processes sorted by working set or run pure-Rust PE/SMBIOS/privacy inspection cross-platform.</p>
               <div class="console-window">
                 <div class="console-header">
                   <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                   <span>sys2rust CLI &mdash; PE/.NET &amp; GuapQuery</span>
-                  <span style="color: var(--accent);">FORBID UNSAFE CODE (PE)</span>
+                  <span class="gs-b68d496">FORBID UNSAFE CODE (PE)</span>
                 </div>
-                <div class="console-body"><span style="color:#99f6e4;">PS&gt; sys2rust pe exports --path C:\Windows\System32\kernel32.dll --limit 25 --format markdown</span>
-<span style="color:#86efac;">[OK] Parsed 1,682 PE32+ exports (pure Rust, zero Windows API loader)</span>
+                <div class="console-body"><span class="gs-bc65885">PS&gt; sys2rust pe exports --path C:\Windows\System32\kernel32.dll --limit 25 --format markdown</span>
+<span class="gs-d38c49b">[OK] Parsed 1,682 PE32+ exports (pure Rust, zero Windows API loader)</span>
 
-<span style="color:#99f6e4;">PS&gt; sys2rust --filter "pid &gt; 100" --sort "working_set_bytes:desc" --limit 20 proc list</span>
+<span class="gs-bc65885">PS&gt; sys2rust --filter "pid &gt; 100" --sort "working_set_bytes:desc" --limit 20 proc list</span>
 PID 4820 | memory_mb: 312.4 | elevation: Medium | handle_count: 842</div>
               </div>
             </div>
           </div>
           <div role="tabpanel" id="tab-export" aria-labelledby="tab-export-btn" class="workbench-pane" hidden="until-found">
             <div class="workbench-pane-inner">
-              <h3 style="margin-bottom: 6px;">7-Format Sanitized Reports &amp; SHA-256/512 Custody</h3>
-              <p style="font-size: 0.92rem; margin-bottom: 16px;">Export PE analyses, firmware dumps, and shell extension inventories across 7 deterministic formats with Merkle verification.</p>
+              <h3 class="gs-e7b1306">7-Format Sanitized Reports &amp; SHA-256/512 Custody</h3>
+              <p class="gs-317ffb5">Export PE analyses, firmware dumps, and shell extension inventories across 7 deterministic formats with Merkle verification.</p>
               <div class="console-window">
                 <div class="console-header">
                   <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                   <span>sys2rust-report &mdash; Audit Bundle</span>
-                  <span style="color: var(--accent);">CWE-1236 SAFE &bull; MERKLE ROOT</span>
+                  <span class="gs-b68d496">CWE-1236 SAFE &bull; MERKLE ROOT</span>
                 </div>
-                <div class="console-body"><span style="color:#99f6e4;">PS&gt; sys2rust --offline --format csv --export pe.csv --custody pe.custody.json pe info --path sample.exe</span>
+                <div class="console-body"><span class="gs-bc65885">PS&gt; sys2rust --offline --format csv --export pe.csv --custody pe.custody.json pe info --path sample.exe</span>
 Wrote pe.csv (RFC-4180 formula-safe) + pe.custody.json
 merkle_root_sha256: 7f29b1c8...09a1e4</div>
               </div>
@@ -429,16 +430,16 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
           </div>
           <div role="tabpanel" id="tab-mcp" aria-labelledby="tab-mcp-btn" class="workbench-pane" hidden="until-found">
             <div class="workbench-pane-inner">
-              <h3 style="margin-bottom: 6px;">Policy-Gated MCP Server (<code>sys2rust-mcp</code>, 70 Endpoints)</h3>
-              <p style="font-size: 0.92rem; margin-bottom: 16px;">Exposes 48 read-only diagnostics alongside 22 policy-gated actions guarded by <code>ReadOnlyOnly</code> (<code>-32003</code>) and <code>--dry-run</code> previews.</p>
+              <h3 class="gs-e7b1306">Policy-Gated MCP Server (<code>sys2rust-mcp</code>, 70 Endpoints)</h3>
+              <p class="gs-317ffb5">Exposes 48 read-only diagnostics alongside 22 policy-gated actions guarded by <code>ReadOnlyOnly</code> (<code>-32003</code>) and <code>--dry-run</code> previews.</p>
               <div class="console-window">
                 <div class="console-header">
                   <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                   <span>sys2rust-mcp &mdash; JSON-RPC 2.0 (2024-11-05)</span>
-                  <span style="color: var(--accent);">48 RO + 22 GATED MUT</span>
+                  <span class="gs-b68d496">48 RO + 22 GATED MUT</span>
                 </div>
-                <div class="console-body"><span style="color:#a855f7;">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"proc_terminate","arguments":{"pid":9412}},"id":7}</span>
-<span style="color:#f87171;">Server &lt;- { "jsonrpc": "2.0", "error": { "code": -32003, "message": "SAFETY REFUSAL: Action 'proc_terminate' refused under PolicyMode::ReadOnlyOnly. Use dry_run=true or confirm_destructive=true." }, "id": 7 }</span></div>
+                <div class="console-body"><span class="gs-4c5cd5f">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"proc_terminate","arguments":{"pid":9412}},"id":7}</span>
+<span class="gs-e85027a">Server &lt;- { "jsonrpc": "2.0", "error": { "code": -32003, "message": "SAFETY REFUSAL: Action 'proc_terminate' refused under PolicyMode::ReadOnlyOnly. Use dry_run=true or confirm_destructive=true." }, "id": 7 }</span></div>
               </div>
             </div>
           </div>
@@ -452,7 +453,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <div class="section-header">
           <span class="section-eyebrow">Modular Cargo Workspace (10 Crates)</span>
           <h2 class="section-title">The 10 Workspace Crates</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Clean Rust 2024 Edition (MSRV <code>1.89</code>) workspace powered by <a href="https://github.com/adpaolucci/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> and audited with <code>cargo-deny</code> (Apache-2.0).
           </p>
         </div>
@@ -518,18 +519,18 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
           <h2 class="section-title">70-Endpoint Policy-Gated stdio MCP Server (48 RO + 22 Mutating)</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">Exposes <strong>48 read-only</strong> diagnostic providers and <strong>22 policy-gated mutating actions</strong> enforcing <code>ReadOnlyOnly</code> (<code>-32003</code>) before <code>-32602</code> JSON Schema validation, <code>--rollback-dir</code> snapshot persistence, and <code>guap/rollback</code> compensating undo across reversible ops.</p>
+          <p class="gs-e8dee32">Exposes <strong>48 read-only</strong> diagnostic providers and <strong>22 policy-gated mutating actions</strong> enforcing <code>ReadOnlyOnly</code> (<code>-32003</code>) before <code>-32602</code> JSON Schema validation, <code>--rollback-dir</code> snapshot persistence, and <code>guap/rollback</code> compensating undo across reversible ops.</p>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px;">
-          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
-          <p style="font-size: 0.92rem; margin-bottom: 14px;">Invoke <code>sys2rust-mcp</code> directly or pass <code>mcp</code> to the unified CLI (all diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> stays clean):</p>
+        <div class="gs-a6f4848">
+          <h3 class="gs-cdd56fa">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
+          <p class="gs-73d225a">Invoke <code>sys2rust-mcp</code> directly or pass <code>mcp</code> to the unified CLI (all diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> stays clean):</p>
           <div class="console-window">
             <div class="code-header">
               <span>mcp.json</span>
               <span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="mcp-config-code" aria-label="Copy sys2rust mcp.json configuration">Copy</button><span class="copy-tip" role="status"></span></span>
             </div>
-            <pre class="console-body" id="mcp-config-code" style="margin: 0; color: #ccfbf1;">{
+            <pre class="console-body gs-f588c48" id="mcp-config-code">{
   "mcpServers": {
     "sys2rust": {
       "command": "sys2rust-mcp",
@@ -543,7 +544,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <details class="tool-disclosure" open>
           <summary><code>sys2rust-proc</code> (13 Tools + 4 Mutating Actions) <span class="tool-count-badge">13 tools</span></summary>
           <div tabindex="0" role="region" aria-label="sys2rust-proc (13 Tools + 4 Mutating Actions)" class="mcp-table-wrap">
-            <table class="mcp-table responsive-stacked" style="--label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Mechanism'; --label-4: 'MCP Tool ID';">
+            <table class="mcp-table responsive-stacked gs-1adceb4">
               <thead>
                 <tr>
                     <th>CLI Subcommand</th>
@@ -573,7 +574,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <details class="tool-disclosure">
           <summary><code>sys2rust-hw</code> (10 Tools + 4 Mutating Actions) <span class="tool-count-badge">10 tools</span></summary>
           <div tabindex="0" role="region" aria-label="sys2rust-hw (10 Tools + 4 Mutating Actions)" class="mcp-table-wrap">
-            <table class="mcp-table responsive-stacked" style="--label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Mechanism'; --label-4: 'MCP Tool ID';">
+            <table class="mcp-table responsive-stacked gs-1adceb4">
               <thead>
                 <tr>
                     <th>CLI Subcommand</th>
@@ -600,7 +601,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <details class="tool-disclosure">
           <summary><code>sys2rust-shell</code> (19 Tools + 14 Mutating Actions) <span class="tool-count-badge">19 tools</span></summary>
           <div tabindex="0" role="region" aria-label="sys2rust-shell (19 Tools + 14 Mutating Actions)" class="mcp-table-wrap">
-            <table class="mcp-table responsive-stacked" style="--label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Scope'; --label-4: 'MCP Tool ID';">
+            <table class="mcp-table responsive-stacked gs-33b23f7">
               <thead>
                 <tr>
                     <th>CLI Subcommand</th>
@@ -636,7 +637,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <details class="tool-disclosure">
           <summary><code>sys2rust-pe</code> (6 Pure-Rust <code>#![forbid(unsafe_code)]</code> Tools) <span class="tool-count-badge">6 tools</span></summary>
           <div tabindex="0" role="region" aria-label="sys2rust-pe (6 Pure-Rust #![forbid(unsafe_code)] Tools)" class="mcp-table-wrap">
-            <table class="mcp-table responsive-stacked" style="--label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Scope / Binary Parser'; --label-4: 'MCP Tool ID';">
+            <table class="mcp-table responsive-stacked gs-1d4f6de">
               <thead>
                 <tr>
                     <th>CLI Subcommand</th>
@@ -665,7 +666,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <div class="section-header">
           <span class="section-eyebrow">Interactive CLI Builder</span>
           <h2 class="section-title">Command-Line Interface Generator</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Build deterministic <code>sys2rust</code> CLI commands with <code>GuapQuery</code> expressions and Merkle custody manifests.
           </p>
         </div>
@@ -720,7 +721,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
               <span>Generated sys2rust Command</span>
               <span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="suite-cmd-output" aria-label="Copy generated sys2rust CLI command">Copy</button><span class="copy-tip" role="status"></span></span>
             </div>
-            <pre class="console-body" id="suite-cmd-output" style="margin: 0; color: #ccfbf1;"></pre>
+            <pre class="console-body gs-f588c48" id="suite-cmd-output"></pre>
           </div>
         </div>
       </div>
@@ -732,7 +733,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <div class="section-header text-center">
           <span class="section-eyebrow">Release v0.1.0 &amp; Packaging</span>
           <h2 class="section-title">Pre-Compiled Standalone Binaries &amp; Source Build</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Self-contained executables compiled alongside <code>SHA256SUMS.txt</code>, <code>SBOM-crates.txt</code>, and ready-to-submit <strong>WinGet</strong> &amp; <strong>Homebrew</strong> manifests under <code>packaging/</code>.
           </p>
         </div>
@@ -740,12 +741,12 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <div class="downloads-grid">
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Windows (64-Bit)</h3>
-                <span class="gui-pill sky" style="border-radius: 4px;">MSVC</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Windows (64-Bit)</h3>
+                <span class="gui-pill sky gs-04208d2">MSVC</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
+              <p class="gs-1595ff8">
                 Ships <code>sys2rust.exe</code>, <code>sys2rust-win32.exe</code>, <code>sys2rust-iced.exe</code>, and <code>sys2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
@@ -754,12 +755,12 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Linux (64-Bit)</h3>
-                <span class="gui-pill emerald" style="border-radius: 4px;">GNU</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Linux (64-Bit)</h3>
+                <span class="gui-pill emerald gs-04208d2">GNU</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
+              <p class="gs-1595ff8">
                 Native ELF binaries: <code>sys2rust</code> CLI, <code>sys2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>sys2rust-mcp</code>.
               </p>
             </div>
@@ -768,12 +769,12 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Apple Silicon</h3>
-                <span class="gui-pill accent" style="border-radius: 4px;">ARM64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
+                <span class="gui-pill accent gs-04208d2">ARM64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1&ndash;M4)</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">aarch64-apple-darwin (M1&ndash;M4)</div>
+              <p class="gs-1595ff8">
                 Native Mach-O ARM64 binaries for Apple Silicon workstations (offline binary parsers, Iced GUI &amp; MCP).
               </p>
             </div>
@@ -782,12 +783,12 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h3>
-                <span class="gui-pill sky" style="border-radius: 4px;">x86_64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
+                <span class="gui-pill sky gs-04208d2">x86_64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-apple-darwin</div>
+              <p class="gs-1595ff8">
                 Intel Mac Mach-O binaries plus full compilation from source on Rust <code>1.89+</code> (Edition 2024).
               </p>
             </div>
@@ -795,15 +796,15 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
           </div>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 24px;">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Source Compilation &amp; E2E Verification</h3>
-          <p style="font-size: 0.92rem; margin-bottom: 14px;">Build all 10 crates offline alongside sibling <code>guap-kit</code>, and browse full WinGet/Homebrew manifests inside <code>packaging/</code>.</p>
+        <div class="gs-7e71cb2">
+          <h3 class="gs-4c64415">Source Compilation &amp; E2E Verification</h3>
+          <p class="gs-73d225a">Build all 10 crates offline alongside sibling <code>guap-kit</code>, and browse full WinGet/Homebrew manifests inside <code>packaging/</code>.</p>
           <div class="console-window">
             <div class="code-header">
               <span>Cargo Build &amp; E2E Check</span>
               <span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="pkg-build-code" aria-label="Copy sys2rust Cargo build commands">Copy</button><span class="copy-tip" role="status"></span></span>
             </div>
-            <pre class="console-body" id="pkg-build-code" style="margin: 0; color: #ccfbf1;">git clone https://github.com/adpaolucci/guap-kit.git
+            <pre class="console-body gs-f588c48" id="pkg-build-code">git clone https://github.com/adpaolucci/guap-kit.git
 git clone https://github.com/adpaolucci/sys2rust.git &amp;&amp; cd sys2rust
 cargo test --workspace --offline
 cargo build --workspace --release --offline</pre>
@@ -816,13 +817,13 @@ cargo build --workspace --release --offline</pre>
     <section class="section" id="author">
       <div class="container">
         <div class="author-card">
-          <div style="flex: 1; min-width: 320px;">
+          <div class="gs-bbd4313">
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
+            <p class="gs-30fd695">
               Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 396-check / 56-rule <code>guap-e2e</code> harness.
             </p>
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <div class="gs-76f227b">
               <a href="https://github.com/adpaolucci/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent">sys2rust Repository</a>
               <a href="https://github.com/adpaolucci/sys2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Project Wiki</a>
               <a href="https://guap.ca/" data-local-href="../index.html" class="btn btn-secondary">GUAP Ecosystem Hub</a>
@@ -838,26 +839,26 @@ cargo build --workspace --release --offline</pre>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h2 style="font-size: 1.4rem; margin-bottom: 12px;">sys2rust<span style="color: var(--md-sys-color-primary);">.rs</span></h2>
-          <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.</p>
-          <div style="font-size: 0.82rem; color: var(--text-muted);">Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite</div>
+          <h2 class="gs-abd3e89">sys2rust<span class="gs-9fb4f93">.rs</span></h2>
+          <p class="gs-45f79d6">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.</p>
+          <div class="gs-895d2ed">Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite</div>
         </div>
 
         <div class="footer-col">
           <h3>GUAP Ecosystem</h3>
           <ul>
-            <li><a href="https://guap.ca/" data-local-href="../index.html" style="color: var(--md-sys-color-primary);">Hub</a></li>
-            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: var(--md-sys-color-primary);">guap</a></li>
-            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--md-sys-color-primary);">mail2rust</a></li>
-            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--md-sys-color-primary);">mail2mail</a></li>
-            <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: var(--md-sys-color-primary);">chrome2rust</a></li>
-            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" style="color: var(--md-sys-color-primary);">robocopy2rust</a></li>
+            <li><a href="https://guap.ca/" data-local-href="../index.html" class="gs-9fb4f93">Hub</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="gs-9fb4f93">guap</a></li>
+            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="gs-9fb4f93">mail2rust</a></li>
+            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="gs-9fb4f93">mail2mail</a></li>
+            <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="gs-9fb4f93">chrome2rust</a></li>
+            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="../robocopy2rust/index.html" class="gs-9fb4f93">robocopy2rust</a></li>
             <li><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html">android2rust</a></li>
-            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: var(--md-sys-color-primary);">forensics2rust</a></li>
-            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: var(--md-sys-color-primary);">winctl2rust</a></li>
-            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: var(--md-sys-color-primary);">net2rust</a></li>
-            <li><a href="https://guap.ca/sys2rust/" data-local-href="index.html" style="color: var(--md-sys-color-primary);">sys2rust</a></li>
-            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: var(--md-sys-color-primary);">fs2rust</a></li>
+            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" class="gs-9fb4f93">forensics2rust</a></li>
+            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" class="gs-9fb4f93">winctl2rust</a></li>
+            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" class="gs-9fb4f93">net2rust</a></li>
+            <li><a href="https://guap.ca/sys2rust/" data-local-href="index.html" class="gs-9fb4f93">sys2rust</a></li>
+            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" class="gs-9fb4f93">fs2rust</a></li>
           </ul>
         </div>
 
@@ -876,10 +877,10 @@ cargo build --workspace --release --offline</pre>
         <div class="footer-col">
           <h3>Specifications</h3>
           <ul>
-            <li><span style="color: var(--text-muted);">PE32 / PE32+ COFF &amp; .rsrc</span></li>
-            <li><span style="color: var(--text-muted);">ECMA-335 .NET Metadata (#~)</span></li>
-            <li><span style="color: var(--text-muted);">SMBIOS / ACPI Firmware Tables</span></li>
-            <li><span style="color: var(--text-muted);">Model Context Protocol 2024-11-05</span></li>
+            <li><span class="gs-d59bb54">PE32 / PE32+ COFF &amp; .rsrc</span></li>
+            <li><span class="gs-d59bb54">ECMA-335 .NET Metadata (#~)</span></li>
+            <li><span class="gs-d59bb54">SMBIOS / ACPI Firmware Tables</span></li>
+            <li><span class="gs-d59bb54">Model Context Protocol 2024-11-05</span></li>
           </ul>
         </div>
       </div>
@@ -891,172 +892,7 @@ cargo build --workspace --release --offline</pre>
     </div>
   </footer>
 
-  <script>
-    // Accessible tabs + hidden="until-found" beforematch synchronization
-    (function initWorkbenchTabs() {
-      const tablist = document.querySelector('.workbench-nav[role="tablist"]');
-      const container = document.querySelector('.workbench-container');
-      if (!tablist || !container) return;
-      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-      const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
-
-      function selectTab(tab, moveFocus) {
-        tabs.forEach(t => {
-          const active = t === tab;
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        const targetId = tab.getAttribute('data-target');
-        panels.forEach(p => {
-          if (p.id === targetId) {
-            p.removeAttribute('hidden');
-            p.setAttribute('tabindex', '0');
-          } else {
-            p.hidden = 'until-found';
-            p.removeAttribute('tabindex');
-          }
-        });
-        tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
-        if (moveFocus) tab.focus();
-      }
-
-      tabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => selectTab(tab, false));
-        tab.addEventListener('keydown', (e) => {
-          let next = null;
-          if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
-          else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
-          else if (e.key === 'Home') next = tabs[0];
-          else if (e.key === 'End') next = tabs[tabs.length - 1];
-          if (next) {
-            e.preventDefault();
-            selectTab(next, true);
-          }
-        });
-      });
-
-      container.addEventListener('beforematch', (e) => {
-        const matched = e.target.closest('[role="tabpanel"]');
-        if (!matched) return;
-        const owner = tabs.find(t => t.getAttribute('data-target') === matched.id);
-        if (owner) selectTab(owner, false);
-      });
-
-      if (!('onbeforematch' in HTMLElement.prototype)) {
-        panels.forEach(p => { p.removeAttribute('hidden'); });
-      }
-    })();
-
-    // Invoker-command copy button with legacy fallback & VoiceOver deduplication
-    (function initCopyButtons() {
-      const timers = new WeakMap();
-      let lastMessage = '';
-
-      function legacyCopy(text) {
-        const prev = document.activeElement;
-        const field = Object.assign(document.createElement('textarea'), { value: text });
-        field.setAttribute('readonly', '');
-        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
-        document.body.append(field);
-        field.select();
-        try { return document.execCommand('copy'); }
-        finally {
-          field.remove();
-          if (prev && prev.focus) prev.focus({ preventScroll: true });
-        }
-      }
-
-      function report(button, ok) {
-        const tip = button.nextElementSibling;
-        clearTimeout(timers.get(button));
-        button.removeAttribute('data-copied');
-        button.removeAttribute('data-failed');
-        let message = ok ? 'Copied' : 'Copy failed';
-        if (message === lastMessage) message += '\u00A0';
-        lastMessage = message;
-        if (tip) tip.textContent = '';
-        void button.offsetWidth;
-        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
-        if (tip) requestAnimationFrame(() => { tip.textContent = message; });
-        timers.set(button, setTimeout(() => {
-          button.removeAttribute('data-copied');
-          button.removeAttribute('data-failed');
-          if (tip) tip.textContent = '';
-        }, 2000));
-      }
-
-      async function copyTarget(button, target) {
-        if (!target) return;
-        const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
-        if (!text) return;
-        try {
-          await navigator.clipboard.writeText(text);
-          report(button, true);
-        } catch {
-          report(button, legacyCopy(text));
-        }
-      }
-
-      if ('CommandEvent' in window) {
-        document.addEventListener('command', (e) => {
-          if (e.command && e.command.startsWith('--copy')) {
-            copyTarget(e.source, e.target);
-          }
-        }, true);
-      } else {
-        document.addEventListener('click', (e) => {
-          if (e.defaultPrevented) return;
-          const btn = e.target.closest('button[command^="--copy"]');
-          if (!btn) return;
-          const target = document.getElementById(btn.getAttribute('commandfor'));
-          if (target) copyTarget(btn, target);
-        });
-      }
-    })();
-
-    function updateSuiteCommand() {
-      const domain = document.getElementById('cli-domain').value;
-      const mode = document.getElementById('cli-mode').value;
-      const filter = document.getElementById('cli-filter').value;
-      const format = document.getElementById('cli-format').value;
-      let cmd = '';
-
-        if (domain === 'mcp') {
-          cmd = 'sys2rust mcp';
-        } else if (domain === 'action shell_privacy_audit_clean') {
-          cmd = 'sys2rust --dry-run action shell_privacy_audit_clean --args \'{"categories":["Temp"]}\'';
-        } else {
-          let isPe = domain.startsWith('pe ');
-          let pre = (mode === 'offline' && !isPe) ? ' --offline' : '';
-          let flt = (!isPe && filter === 'ws') ? ' --filter "pid > 100" --sort "working_set_bytes:desc" --limit 20' : '';
-          let fmt = format === 'csv-custody' ? ' --format csv --export out.csv --custody out.custody.json' : (format === 'markdown' ? ' --format markdown --limit 25' : (format === 'html' ? ' --format html --export out.html' : ' --format json'));
-          let tgt = isPe ? (mode === 'path-dll' ? ' --path C:\\Windows\\System32\\kernel32.dll' : ' --path sample.exe') : '';
-          cmd = 'sys2rust' + pre + flt + fmt + ' ' + domain + tgt;
-        }
-      const out = document.getElementById('suite-cmd-output');
-      if (out) out.innerText = cmd;
-    }
-    document.querySelectorAll('.cmd-select').forEach(el => el.addEventListener('change', updateSuiteCommand));
-    updateSuiteCommand();
-
-    if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[data-local-href]').forEach(a => {
-        a.setAttribute('href', a.getAttribute('data-local-href'));
-      });
-    }
-
-    (function initUnifiedGuapHeader() {
-      const btn = document.querySelector('.guap-menu-toggle');
-      const drawer = document.getElementById('guapMobileDrawer');
-      if (!btn || !drawer) return;
-      function setOpen(open) {
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    })();
-  </script>
+  <script src="../assets/js/page-sys2rust-1.js?v=1"></script>
   <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>

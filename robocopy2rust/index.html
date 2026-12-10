@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem("guap-color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <script src="../assets/js/guap-theme-init.js?v=1"></script>
   <meta name="theme-color" content="#F8F9FA">
   <link rel="canonical" href="https://guap.ca/robocopy2rust/">
   <meta name="author" content="GUAP — Generalized Utility &amp; Administration Platform">
@@ -70,6 +70,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -165,7 +166,7 @@
           A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong>. Ships both zero-GPU native Win32 (<strong>WinSafe 0.0.29</strong>) for Windows Server RDP and cross-platform <strong>Iced 0.14</strong> for Linux, macOS, and Windows.
         </p>
 
-        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-robo">
             Download v0.1.0 Binaries &darr;
           </a>
@@ -182,19 +183,19 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--robo-emerald);">Dual GUIs</div>
+            <div class="metric-val gs-83b1797">Dual GUIs</div>
             <div class="metric-lbl">WinSafe Win32 + Iced 0.14</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--win32-sky);">2.78 MiB</div>
+            <div class="metric-val gs-9e893f6">2.78 MiB</div>
             <div class="metric-lbl">Zero-GPU Win32 Release Binary</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--rust-color);">8 Presets</div>
+            <div class="metric-val gs-24aaa83">8 Presets</div>
             <div class="metric-lbl">Complete Win 10/11 Switch Model</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val" style="color: var(--accent-purple);">9 MCP Tools</div>
+            <div class="metric-val gs-39cad3b">9 MCP Tools</div>
             <div class="metric-lbl">stdio JSON-RPC + Safety Guard</div>
           </div>
         </div>
@@ -207,7 +208,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Two First-Class Pure-Rust Consoles</span>
           <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Both GUIs share the exact same <code>robocopy2rust-core</code> validation, runner, and audit report libraries &mdash; zero Electron, zero WebView2, zero Node.js, and zero .NET Framework dependencies.
           </p>
         </div>
@@ -219,8 +220,8 @@
               <span class="gui-pill sky">~2.78 MiB Binary</span>
               <span class="gui-pill rust">Windows Default GUI</span>
             </div>
-            <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>robocopy2rust-win32.exe</code></h3>
-            <p style="font-size: 0.96rem;">
+            <h3 class="gs-87d3a85"><code>robocopy2rust-win32.exe</code></h3>
+            <p class="gs-19a756b">
               Authentic native Win32 Common Controls built directly on real <code>HWND</code> handles &mdash; designed specifically for Windows desktops, elevated Administrator sessions, Hyper-V/VMware consoles, and <strong>Windows Server over RDP</strong> where GPU drivers may be absent.
             </p>
             <ul class="gui-specs-list">
@@ -237,8 +238,8 @@
               <span class="gui-pill emerald">~10.72 MiB Binary</span>
               <span class="gui-pill sky">Linux / macOS / Windows</span>
             </div>
-            <h3 style="font-size: 1.55rem; margin-bottom: 10px;"><code>robocopy2rust-iced</code></h3>
-            <p style="font-size: 0.96rem;">
+            <h3 class="gs-87d3a85"><code>robocopy2rust-iced</code></h3>
+            <p class="gs-19a756b">
               Modern retained-mode desktop workstation built on Elm Model-View-Update architecture with an embedded native window icon, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Linux, macOS, and Windows</strong> (<code>robocopy2rust gui --iced</code>).
             </p>
             <ul class="gui-specs-list">
@@ -258,7 +259,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Deterministic Core Architecture</span>
           <h2 class="section-title">Complete Microsoft Robocopy Control &amp; Safety</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Eliminating brittle batch scripts, 1,000,000-retry hangs, and backslash quoting corruption through formal schema modeling.
           </p>
         </div>
@@ -321,7 +322,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Workflow Comparison</span>
           <h2 class="section-title"><code>robocopy2rust</code> vs. Legacy Workflows</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Comparing stability, quoting safety, cross-platform reach, and auditability across Windows transfer workflows.
           </p>
         </div>
@@ -330,11 +331,11 @@
           <table class="comparison-table">
             <thead>
               <tr>
-                <th style="width: 22%;">Capability / Metric</th>
-                <th style="width: 28%; color: var(--robo-mint);">robocopy2rust (WinSafe + Iced)</th>
-                <th style="width: 16%; color: var(--text-muted);">Raw robocopy.exe</th>
-                <th style="width: 18%; color: var(--text-muted);">Legacy GUIs</th>
-                <th style="width: 16%; color: var(--text-muted);">PowerShell Scripts</th>
+                <th class="gs-f0fb063">Capability / Metric</th>
+                <th class="gs-12a88d9">robocopy2rust (WinSafe + Iced)</th>
+                <th class="gs-19ddb32">Raw robocopy.exe</th>
+                <th class="gs-4e8d41e">Legacy GUIs</th>
+                <th class="gs-19ddb32">PowerShell Scripts</th>
               </tr>
             </thead>
             <tbody>
@@ -406,7 +407,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
           <h2 class="section-title">Dual-GUI &amp; Orchestration Workbench</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Explore how <code>robocopy2rust-win32</code>, <code>robocopy2rust-iced</code>, the CLI orchestrator, and <code>robocopy2rust-mcp</code> operate end-to-end.
           </p>
         </div>
@@ -421,13 +422,13 @@
           </div>
 
           <div class="workbench-pane active" id="tab-win32">
-            <h3 style="margin-bottom: 6px;">Zero-GPU Native Win32 7-Tab Console (<code>robocopy2rust-win32.exe</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Built directly with WinSafe 0.0.29 on ComCtl v6 &amp; Per-Monitor DPI v2 &mdash; zero GPU shader dependencies for elevated Admin and Server RDP sessions.</p>
+            <h3 class="gs-e7b1306">Zero-GPU Native Win32 7-Tab Console (<code>robocopy2rust-win32.exe</code>)</h3>
+            <p class="gs-317ffb5">Built directly with WinSafe 0.0.29 on ComCtl v6 &amp; Per-Monitor DPI v2 &mdash; zero GPU shader dependencies for elevated Admin and Server RDP sessions.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>robocopy2rust-win32.exe &mdash; 7 Native TabPage Views</span>
-                <span style="color: var(--win32-sky);">2.78 MiB &bull; Zero GPU / RDP Safe</span>
+                <span class="gs-9e893f6">2.78 MiB &bull; Zero GPU / RDP Safe</span>
               </div>
               <div class="console-body">[Menu: &amp;File | &amp;Job | &amp;Execution | &amp;Help]  [Source: "C:\Data Src\\"]  [Dest: "D:\Backup"]  [&lt;--&gt; Swap]
 +---------------------------------------------------------------------------------------------------+
@@ -443,13 +444,13 @@
           </div>
 
           <div class="workbench-pane" id="tab-iced">
-            <h3 style="margin-bottom: 6px;">Cross-Platform Iced 0.14 Workstation (<code>robocopy2rust gui --iced</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> software rendering fallback.</p>
+            <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>robocopy2rust gui --iced</code>)</h3>
+            <p class="gs-317ffb5">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> software rendering fallback.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>robocopy2rust-iced &mdash; 1360x840 Elm MVU Workbench</span>
-                <span style="color: var(--robo-mint);">wgpu + tiny-skia fallback &bull; Dark/Light</span>
+                <span class="gs-f80fe08">wgpu + tiny-skia fallback &bull; Dark/Light</span>
               </div>
               <div class="console-body">[Top Toolbar] Source [...] | Dest [...] | [Swap] | [Dry-Run (/L)] | [Execute] | [Queue +] | [Theme]
 +-------------------------+-------------------------------------------------------------------------+
@@ -467,57 +468,57 @@
           </div>
 
           <div class="workbench-pane" id="tab-dryrun">
-            <h3 style="margin-bottom: 6px;">Non-Destructive <code>/L</code> Simulation &amp; SHA-256 Report (<code>robocopy2rust dry-run</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Forces <code>/L /FP /BYTES</code>, parses every file action, decodes the 0–16 bitmask exit code, and writes an air-gapped HTML report.</p>
+            <h3 class="gs-e7b1306">Non-Destructive <code>/L</code> Simulation &amp; SHA-256 Report (<code>robocopy2rust dry-run</code>)</h3>
+            <p class="gs-317ffb5">Forces <code>/L /FP /BYTES</code>, parses every file action, decodes the 0–16 bitmask exit code, and writes an air-gapped HTML report.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>robocopy2rust dry-run &mdash; List-Only Preview</span>
-                <span style="color: var(--robo-mint);">ZERO BYTES WRITTEN</span>
+                <span class="gs-f80fe08">ZERO BYTES WRITTEN</span>
               </div>
-              <div class="console-body"><span style="color: #f97316;">PS&gt; robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --report preview.html</span>
-<span style="color: #34d399;">[PREFLIGHT] 0 Errors, 0 Warnings &bull; Enforcing /L /FP /BYTES dry-run simulation</span>
+              <div class="console-body"><span class="gs-7c69840">PS&gt; robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --report preview.html</span>
+<span class="gs-beb672a">[PREFLIGHT] 0 Errors, 0 Warnings &bull; Enforcing /L /FP /BYTES dry-run simulation</span>
 [STREAM] 100%  New File         14,820,416  C:\Data Src\Q4_Archive\financial_ledger.xlsx
 [STREAM] 100%  Newer             1,042,900  C:\Data Src\Config\routing_policy.toml
 [STREAM]       *EXTRA File         524,288  D:\Backup\stale_cache.tmp
-<span style="color: #38bdf8;">[SUMMARY] Exit Code: 3 (0x03 = COPIED | EXTRA_DETECTED) -&gt; Status: SUCCESS (&lt; 8)</span>
+<span class="gs-38dd1c1">[SUMMARY] Exit Code: 3 (0x03 = COPIED | EXTRA_DETECTED) -&gt; Status: SUCCESS (&lt; 8)</span>
 [CUSTODY] Log SHA-256: 8f4e2a91c0d73e55...b918c2d0f4e3
-<span style="color: #34d399;">[REPORT] Standalone air-gapped report written to: .\preview.html</span></div>
+<span class="gs-beb672a">[REPORT] Standalone air-gapped report written to: .\preview.html</span></div>
             </div>
           </div>
 
           <div class="workbench-pane" id="tab-build">
-            <h3 style="margin-bottom: 6px;">Script Export &amp; Bidirectional Parser (<code>robocopy2rust build</code> / <code>parse</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Generates repeatable Windows <code>.rcj</code> jobs, <code>.bat</code>, <code>.ps1</code>, and elevated <code>schtasks</code> registrations cleanly.</p>
+            <h3 class="gs-e7b1306">Script Export &amp; Bidirectional Parser (<code>robocopy2rust build</code> / <code>parse</code>)</h3>
+            <p class="gs-317ffb5">Generates repeatable Windows <code>.rcj</code> jobs, <code>.bat</code>, <code>.ps1</code>, and elevated <code>schtasks</code> registrations cleanly.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>robocopy2rust build &mdash; .rcj / .ps1 / schtasks Export</span>
-                <span style="color: var(--accent-amber);">UTF-8 / UTF-16LE CODEC</span>
+                <span class="gs-6b986b2">UTF-8 / UTF-16LE CODEC</span>
               </div>
-              <div class="console-body"><span style="color: #f97316;">PS&gt; robocopy2rust build --source "C:\Data Src" --dest "D:\Backup" --preset enterprise-migration --export-rcj job.rcj --export-ps1 backup.ps1 --export-schtasks</span>
+              <div class="console-body"><span class="gs-7c69840">PS&gt; robocopy2rust build --source "C:\Data Src" --dest "D:\Backup" --preset enterprise-migration --export-rcj job.rcj --export-ps1 backup.ps1 --export-schtasks</span>
 [COMMAND] robocopy "C:\Data Src" "D:\Backup" /E /ZB /COPYALL /DCOPY:DAT /MT:16 /XJ /R:5 /W:10 /FP /TS
 [EXPORT] Wrote Robocopy Job file: job.rcj
 [EXPORT] Wrote PowerShell script (decodes 0-7 exit bitmask): backup.ps1
-<span style="color: #38bdf8;">[SCHTASKS] schtasks /Create /TN "Robocopy2Rust_Job" /TR "powershell.exe -ExecutionPolicy Bypass -File \"backup.ps1\"" /SC DAILY /ST 02:00 /RL HIGHEST</span></div>
+<span class="gs-38dd1c1">[SCHTASKS] schtasks /Create /TN "Robocopy2Rust_Job" /TR "powershell.exe -ExecutionPolicy Bypass -File \"backup.ps1\"" /SC DAILY /ST 02:00 /RL HIGHEST</span></div>
             </div>
           </div>
 
           <div class="workbench-pane" id="tab-mcp">
-            <h3 style="margin-bottom: 6px;">Model Context Protocol Safety Refusal Gate (<code>robocopy2rust-mcp</code>)</h3>
-            <p style="font-size: 0.92rem; margin-bottom: 16px;">Destructive runs triggered by AI agents without explicit human confirmation are hard-blocked at the protocol boundary.</p>
+            <h3 class="gs-e7b1306">Model Context Protocol Safety Refusal Gate (<code>robocopy2rust-mcp</code>)</h3>
+            <p class="gs-317ffb5">Destructive runs triggered by AI agents without explicit human confirmation are hard-blocked at the protocol boundary.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>robocopy2rust-mcp &mdash; JSON-RPC 2.0 (protocol 2024-11-05)</span>
-                <span style="color: var(--accent-purple);">SAFETY REFUSAL ACTIVE</span>
+                <span class="gs-39cad3b">SAFETY REFUSAL ACTIVE</span>
               </div>
-              <div class="console-body"><span style="color: #a855f7;">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"robocopy2rust_run","arguments":{"preset":"exact-mirror","source":"C:\\Src","destination":"D:\\Dst"}},"id":4}</span>
-<span style="color: #f87171;">Server &lt;- {</span>
+              <div class="console-body"><span class="gs-7909e3c">Client -&gt; {"jsonrpc":"2.0","method":"tools/call","params":{"name":"robocopy2rust_run","arguments":{"preset":"exact-mirror","source":"C:\\Src","destination":"D:\\Dst"}},"id":4}</span>
+<span class="gs-ebd2da1">Server &lt;- {</span>
   "jsonrpc": "2.0",
   "result": {
     "isError": true,
-    "content": [{ "type": "text", "text": "<span style="color: #fca5a5;">SAFETY REFUSAL: Job includes destructive flag(s) (/MIR, /PURGE). Re-run with robocopy2rust_dry_run first or set confirm_destructive=true.</span>" }]
+    "content": [{ "type": "text", "text": "<span class="gs-2b80b43">SAFETY REFUSAL: Job includes destructive flag(s) (/MIR, /PURGE). Re-run with robocopy2rust_dry_run first or set confirm_destructive=true.</span>" }]
   },
   "id": 4
 }</div>
@@ -533,7 +534,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
           <h2 class="section-title">The 7 Workspace Crates</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.89</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 28 automated unit and live-Robocopy integration tests, backed by <code>cargo-deny</code> supply-chain and license auditing.
           </p>
         </div>
@@ -569,7 +570,7 @@
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">tracing</span><span class="crate-tag">~3.30 MiB</span></div>
           </div>
 
-          <div class="crate-card" style="border-left-color: var(--win32-sky);">
+          <div class="crate-card gs-9e05c35">
             <div class="crate-header"><span class="crate-name">robocopy2rust-win32</span><span class="crate-badge">Native Win32</span></div>
             <p class="crate-desc">Zero-GPU native Win32 Common Controls console via WinSafe <code>0.0.29</code> (ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, 7 tabs, native <code>MessageBox</code>) built for Windows desktops &amp; Server RDP.</p>
             <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span><span class="crate-tag">~2.78 MiB</span></div>
@@ -590,20 +591,20 @@
         <div class="section-header">
           <span class="section-eyebrow">Model Context Protocol (2024-11-05)</span>
           <h2 class="section-title">9-Tool stdio MCP Server for AI Agents</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Safe agentic Robocopy orchestration (<strong>6 read-only</strong> + <strong>3 policy-gated mutating</strong>): inspect host binaries, validate parameters against JSON Schema (<code>-32003</code> policy refusal evaluated before <code>-32602</code> invalid-params), preview changes with <code>/L</code> dry-runs, capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops (and <code>non_restorable</code> audit receipts for irreversible ops), and guard destructive flags before execution.
           </p>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px;">
-          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
-          <p style="font-size: 0.92rem; margin-bottom: 14px;">Register via <code>robocopy2rust mcp</code> or invoke the standalone <code>robocopy2rust-mcp</code> binary directly (diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> stays clean):</p>
+        <div class="gs-a6f4848">
+          <h3 class="gs-cdd56fa">Standard Client Configuration (<code>mcp.json</code> / Smithery Ready)</h3>
+          <p class="gs-73d225a">Register via <code>robocopy2rust mcp</code> or invoke the standalone <code>robocopy2rust-mcp</code> binary directly (diagnostic logs route strictly to <code>stderr</code> so JSON-RPC <code>stdout</code> stays clean):</p>
           <div class="console-window">
             <div class="code-header">
               <span>mcp.json</span>
               <button type="button" class="copy-btn" data-copy-label="mcp-config" data-copy-target="mcp-config-code">Copy</button>
             </div>
-            <pre class="console-body" id="mcp-config-code" style="margin: 0; color: #a7f3d0;">{
+            <pre class="console-body gs-04b8d3e" id="mcp-config-code">{
   "mcpServers": {
     "robocopy2rust": {
       "command": "robocopy2rust",
@@ -648,13 +649,13 @@
         <div class="section-header">
           <span class="section-eyebrow">Protocol Specification</span>
           <h2 class="section-title">Robocopy Exit Code Bitmask Decoder (<code>0–16</code>)</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Unlike conventional tools where <code>1</code> means failure, Robocopy returns a bitmask where <strong>exit codes 0–7 indicate success</strong> and <strong>8 or higher indicate errors</strong>. Test any exit code live below:
           </p>
         </div>
 
         <div class="decoder-card">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+          <div class="gs-deb00b4">
             Interactive Bitmask Tester (Select Exit Code)
           </div>
           <div class="exit-code-buttons" id="exit-buttons"></div>
@@ -678,8 +679,8 @@
               <tr><td><code>3</code></td><td><code>0x01 | 0x02</code></td><td><span class="win-tag">SUCCESS</span></td><td>Files were copied and extra files/directories were detected in destination.</td></tr>
               <tr><td><code>4</code></td><td><code>0x04</code></td><td><span class="win-tag">SUCCESS</span></td><td>Mismatched files or directories were detected.</td></tr>
               <tr><td><code>5–7</code></td><td><code>0x01..0x04</code></td><td><span class="win-tag">SUCCESS</span></td><td>Bitwise combinations of copied, extra, and mismatched file states.</td></tr>
-              <tr><td><code>8</code></td><td><code>0x08</code></td><td><strong style="color: var(--accent-red);">ERROR</strong></td><td>Some files or directories could not be copied after retries (<code>/R:n</code>).</td></tr>
-              <tr><td><code>16</code></td><td><code>0x10</code></td><td><strong style="color: var(--accent-red);">FATAL</strong></td><td>Serious error: invalid usage, missing path, or access denied (zero files copied).</td></tr>
+              <tr><td><code>8</code></td><td><code>0x08</code></td><td><strong class="gs-df471bf">ERROR</strong></td><td>Some files or directories could not be copied after retries (<code>/R:n</code>).</td></tr>
+              <tr><td><code>16</code></td><td><code>0x10</code></td><td><strong class="gs-df471bf">FATAL</strong></td><td>Serious error: invalid usage, missing path, or access denied (zero files copied).</td></tr>
             </tbody>
           </table>
         </div>
@@ -692,7 +693,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Interactive CLI Builder</span>
           <h2 class="section-title">Command-Line Interface Generator</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Build safe, normalized <code>robocopy2rust</code> commands across all 11 subcommands and 8 built-in presets.
           </p>
         </div>
@@ -743,7 +744,7 @@
               <span>Generated robocopy2rust Command</span>
               <button type="button" class="copy-btn" data-copy-label="cli-command" data-copy-target="r2r-cmd-output">Copy</button>
             </div>
-            <pre class="console-body" id="r2r-cmd-output" style="margin: 0; color: #34d399;">robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --preset safe-backup --report preview.html</pre>
+            <pre class="console-body gs-ee39dd4" id="r2r-cmd-output">robocopy2rust dry-run --source "C:\Data Src" --dest "D:\Backup" --preset safe-backup --report preview.html</pre>
           </div>
         </div>
       </div>
@@ -755,7 +756,7 @@
         <div class="section-header text-center">
           <span class="section-eyebrow">Verified Release v0.1.0</span>
           <h2 class="section-title">Pre-Compiled Standalone Binaries</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             Self-contained native executables with zero external runtime dependencies. Verified via GitHub Actions CI &amp; Release workflows alongside <code>SHA256SUMS.txt</code>.
           </p>
         </div>
@@ -763,12 +764,12 @@
         <div class="downloads-grid">
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Windows (64-Bit)</h3>
-                <span class="gui-pill sky" style="border-radius: 4px;">MSVC</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Windows (64-Bit)</h3>
+                <span class="gui-pill sky gs-04208d2">MSVC</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-pc-windows-msvc</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
+              <p class="gs-1595ff8">
                 Includes <code>robocopy2rust.exe</code> (~3.30 MiB), <code>robocopy2rust-win32.exe</code> (~2.78 MiB), <code>robocopy2rust-iced.exe</code> (~10.72 MiB), and <code>robocopy2rust-mcp.exe</code> (~2.67 MiB).
               </p>
             </div>
@@ -779,12 +780,12 @@
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">Linux (64-Bit)</h3>
-                <span class="gui-pill emerald" style="border-radius: 4px;">GNU</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">Linux (64-Bit)</h3>
+                <span class="gui-pill emerald gs-04208d2">GNU</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-unknown-linux-gnu</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
+              <p class="gs-1595ff8">
                 Native ELF binaries: <code>robocopy2rust</code>, <code>robocopy2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>robocopy2rust-mcp</code>.
               </p>
             </div>
@@ -795,12 +796,12 @@
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Apple Silicon</h3>
-                <span class="gui-pill rust" style="border-radius: 4px;">ARM64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
+                <span class="gui-pill rust gs-04208d2">ARM64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">aarch64-apple-darwin (M1–M4)</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">aarch64-apple-darwin (M1–M4)</div>
+              <p class="gs-1595ff8">
                 Native Mach-O ARM64 binaries for Apple Silicon Mac workstations (author jobs, <code>.rcj</code>/scripts, and audit logs).
               </p>
             </div>
@@ -811,12 +812,12 @@
 
           <div class="download-card">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="font-size: 1.25rem;">macOS Intel (64-Bit)</h3>
-                <span class="gui-pill sky" style="border-radius: 4px; color: var(--accent-purple);">x86_64</span>
+              <div class="gs-35462a4">
+                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
+                <span class="gui-pill sky gs-4a6ef8f">x86_64</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">x86_64-apple-darwin</div>
-              <p style="font-size: 0.92rem; margin-bottom: 18px;">
+              <div class="gs-f306c2b">x86_64-apple-darwin</div>
+              <p class="gs-1595ff8">
                 Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source build instructions via Rust 1.89+.
               </p>
             </div>
@@ -826,7 +827,7 @@
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <div class="gs-ee7e438">
           <a href="https://github.com/adpaolucci/robocopy2rust/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             View v0.1.0 Release Notes &#8599;
           </a>
@@ -838,9 +839,9 @@
           </a>
         </div>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
-          <p style="font-size: 0.92rem; margin-bottom: 16px;">
+        <div class="gs-5140889">
+          <h3 class="gs-4c64415">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
+          <p class="gs-317ffb5">
             Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
           </p>
           <div class="console-window">
@@ -848,7 +849,7 @@
               <span>WinGet &amp; Homebrew Package Manifests</span>
               <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
-            <pre class="console-body" id="pkg-install-code" style="margin: 0; color: #a7f3d0;"># Windows Package Manager (WinGet) local manifest validation
+            <pre class="console-body gs-04b8d3e" id="pkg-install-code"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\robocopy2rust\0.1.0
 
 # Homebrew (macOS &amp; Linux) local formula test
@@ -865,7 +866,7 @@ brew test robocopy2rust</pre>
         <div class="section-header">
           <span class="section-eyebrow">Community &amp; Ecosystem</span>
           <h2 class="section-title">Contributors &amp; Acknowledgments</h2>
-          <p style="color: var(--text-secondary); font-size: 1.15rem;">
+          <p class="gs-e8dee32">
             The developers, maintainers, and open-source foundations behind <code>robocopy2rust</code>.
           </p>
         </div>
@@ -891,13 +892,13 @@ brew test robocopy2rust</pre>
     <section class="section" id="author">
       <div class="container">
         <div class="author-card">
-          <div style="flex: 1; min-width: 320px;">
+          <div class="gs-bbd4313">
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.65;">
+            <p class="gs-30fd695">
               Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite. Dedicated to replacing fragile legacy wrappers and proprietary black boxes with fast, memory-safe, auditable systems software.
             </p>
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <div class="gs-76f227b">
               <a href="https://github.com/adpaolucci/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo">
                 robocopy2rust Repository
               </a>
@@ -919,13 +920,13 @@ brew test robocopy2rust</pre>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h2 style="font-size: 1.4rem; margin-bottom: 12px;">
-            robocopy2rust<span style="color: var(--robo-emerald);">.rs</span>
+          <h2 class="gs-abd3e89">
+            robocopy2rust<span class="gs-83b1797">.rs</span>
           </h2>
-          <p style="max-width: 440px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
+          <p class="gs-45f79d6">
             Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 GUI wrapper, bidirectional CLI/.rcj orchestrator, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy.
           </p>
-          <div style="font-size: 0.82rem; color: var(--text-muted);">
+          <div class="gs-895d2ed">
             Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite
           </div>
         </div>
@@ -934,17 +935,17 @@ brew test robocopy2rust</pre>
           <h3>GUAP Ecosystem</h3>
           <ul>
             <li><a href="https://guap.ca/" data-local-href="../index.html">GUAP.CA (Hub)</a></li>
-            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" style="color: var(--md-sys-color-primary);">guap (Offline AI Appliance)</a></li>
-            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" style="color: var(--rust-color);">mail2rust (Pure Rust PST)</a></li>
-            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" style="color: var(--win32-sky);">mail2mail (Python)</a></li>
-            <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" style="color: var(--chrome-cyan);">chrome2rust (Forensics)</a></li>
-            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="index.html" style="color: var(--robo-emerald);">robocopy2rust (Robocopy GUI)</a></li>
-            <li><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" style="color: var(--md-sys-color-primary);">android2rust (ADB &amp; Forensics)</a></li>
-            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" style="color: var(--md-sys-color-primary);">forensics2rust (45-Tool DFIR)</a></li>
-            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" style="color: var(--md-sys-color-primary);">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
-            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" style="color: var(--md-sys-color-primary);">net2rust (Net, ETW &amp; Radio)</a></li>
-            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" style="color: var(--md-sys-color-primary);">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
-            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" style="color: var(--md-sys-color-primary);">fs2rust (Search, NTFS &amp; Data)</a></li>
+            <li><a href="https://guap.ca/guap/" data-local-href="../guap/index.html" class="gs-9fb4f93">guap (Offline AI Appliance)</a></li>
+            <li><a href="https://guap.ca/mail2rust/" data-local-href="../mail2rust/index.html" class="gs-24aaa83">mail2rust (Pure Rust PST)</a></li>
+            <li><a href="https://guap.ca/mail2mail/" data-local-href="../mail2mail/index.html" class="gs-9e893f6">mail2mail (Python)</a></li>
+            <li><a href="https://guap.ca/chrome2rust/" data-local-href="../chrome2rust/index.html" class="gs-2c82a70">chrome2rust (Forensics)</a></li>
+            <li><a href="https://guap.ca/robocopy2rust/" data-local-href="index.html" class="gs-83b1797">robocopy2rust (Robocopy GUI)</a></li>
+            <li><a href="https://guap.ca/android2rust/" data-local-href="../android2rust/index.html" class="gs-9fb4f93">android2rust (ADB &amp; Forensics)</a></li>
+            <li><a href="https://guap.ca/forensics2rust/" data-local-href="../forensics2rust/index.html" class="gs-9fb4f93">forensics2rust (45-Tool DFIR)</a></li>
+            <li><a href="https://guap.ca/winctl2rust/" data-local-href="../winctl2rust/index.html" class="gs-9fb4f93">winctl2rust (WinCtl, Audio &amp; EDID)</a></li>
+            <li><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" class="gs-9fb4f93">net2rust (Net, ETW &amp; Radio)</a></li>
+            <li><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" class="gs-9fb4f93">sys2rust (Proc, FW &amp; PE/.NET)</a></li>
+            <li><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" class="gs-9fb4f93">fs2rust (Search, NTFS &amp; Data)</a></li>
           </ul>
         </div>
 
@@ -963,10 +964,10 @@ brew test robocopy2rust</pre>
         <div class="footer-col">
           <h3>Specifications</h3>
           <ul>
-            <li><span style="color: var(--text-muted);">Windows 10/11 Robocopy</span></li>
-            <li><span style="color: var(--text-muted);">WinSafe 0.0.29 / ComCtl v6</span></li>
-            <li><span style="color: var(--text-muted);">Iced 0.14 (wgpu + tiny-skia)</span></li>
-            <li><span style="color: var(--text-muted);">Model Context Protocol 2024-11-05</span></li>
+            <li><span class="gs-d59bb54">Windows 10/11 Robocopy</span></li>
+            <li><span class="gs-d59bb54">WinSafe 0.0.29 / ComCtl v6</span></li>
+            <li><span class="gs-d59bb54">Iced 0.14 (wgpu + tiny-skia)</span></li>
+            <li><span class="gs-d59bb54">Model Context Protocol 2024-11-05</span></li>
           </ul>
         </div>
       </div>
@@ -983,143 +984,8 @@ brew test robocopy2rust</pre>
   </footer>
 
   <!-- Scripts -->
-  <script>
-    // Workbench Tabs
-    document.querySelectorAll('.workbench-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.workbench-tab').forEach(t => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        document.querySelectorAll('.workbench-pane').forEach(p => p.classList.remove('active'));
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        const target = document.getElementById(tab.getAttribute('data-target'));
-        if (target) target.classList.add('active');
-      });
-    });
-
-    // Interactive Copy Helper
-    function copyElementText(elId, btn) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      navigator.clipboard.writeText(el.innerText.trim()).then(() => {
-        const orig = btn.innerText;
-        btn.innerText = 'Copied!';
-        btn.style.color = '#34d399';
-        setTimeout(() => {
-          btn.innerText = orig;
-          btn.style.color = '';
-        }, 1800);
-      });
-    }
-
-    // Interactive Robocopy Exit Code Bitmask Decoder (0..=16)
-    (function initExitDecoder() {
-      const codes = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16];
-      const btnWrap = document.getElementById('exit-buttons');
-      const outEl = document.getElementById('decoder-output');
-      if (!btnWrap || !outEl) return;
-
-      function decode(code) {
-        const hex = '0x' + code.toString(16).padStart(2, '0').toUpperCase();
-        const isSuccess = code >= 0 && code < 8;
-        const severity = code >= 16 ? 'FATAL' : (code >= 8 ? 'ERROR' : 'SUCCESS');
-        const color = isSuccess ? '#34d399' : '#f87171';
-        const bits = [];
-        if (code === 0) bits.push('0x00 NO_CHANGE (Already synchronized)');
-        if (code & 1) bits.push('0x01 COPIED (One or more files copied successfully)');
-        if (code & 2) bits.push('0x02 EXTRA_FILES (Extra files/dirs detected in destination)');
-        if (code & 4) bits.push('0x04 MISMATCHES (Mismatched files/dirs detected)');
-        if (code & 8) bits.push('0x08 COPY_FAILURES (Some files/dirs failed after retries)');
-        if (code & 16) bits.push('0x10 FATAL_ERROR (Serious error / access denied / no files copied)');
-
-        outEl.innerHTML =
-          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">' +
-          '  <span><strong>Exit Code:</strong> ' + code + ' &bull; <strong>Bitmask:</strong> ' + hex + '</span>' +
-          '  <span style="color:' + color + '; font-weight:800; border:1px solid ' + color + '; padding:2px 10px; border-radius:6px;">' + severity + ' (' + (isSuccess ? 'is_success: true' : 'is_success: false') + ')</span>' +
-          '</div>' +
-          '<div><strong>Active Flags:</strong><br>' + bits.map(b => '  &bull; ' + b).join('<br>') + '</div>';
-      }
-
-      codes.forEach(c => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'exit-btn' + (c >= 8 ? ' err' : '') + (c === 3 ? ' active' : '');
-        b.textContent = 'Exit ' + c;
-        b.addEventListener('click', () => {
-          btnWrap.querySelectorAll('.exit-btn').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          decode(c);
-        });
-        btnWrap.appendChild(b);
-      });
-      decode(3);
-    })();
-
-    // CLI Generator Logic
-    function updateR2RCommand() {
-      const task = document.getElementById('r2r-task').value;
-      const preset = document.getElementById('r2r-preset').value;
-      const exp = document.getElementById('r2r-export').value;
-      const destructive = (preset === 'exact-mirror' || preset === 'move-archive');
-      let cmd = '';
-
-      if (task === 'dry-run') {
-        cmd = 'robocopy2rust dry-run --source "C:\\Data Src" --dest "D:\\Backup" --preset ' + preset;
-        cmd += exp === 'all' ? ' --report .\\audit --report-format all' : (exp === 'json' ? ' --json' : ' --report preview.html');
-      } else if (task === 'build') {
-        cmd = 'robocopy2rust build --source "C:\\Data Src" --dest "D:\\Backup" --preset ' + preset;
-        if (exp === 'ps1') cmd += ' --export-rcj job.rcj --export-ps1 backup.ps1 --export-schtasks --task-name "NightlyBackup"';
-        else if (exp === 'json') cmd += ' --json';
-        else cmd += ' --export-rcj job.rcj --export-bat backup.bat';
-      } else if (task === 'run') {
-        cmd = 'robocopy2rust run --source "C:\\Data Src" --dest "D:\\Backup" --preset ' + preset + (destructive ? ' --yes' : '');
-        cmd += exp === 'all' ? ' --report .\\audit --report-format all' : ' --report run_audit.html';
-      } else if (task === 'parse') {
-        cmd = 'robocopy2rust parse .\\legacy.rcj --rcj --json';
-      } else if (task === 'decode') {
-        cmd = 'robocopy2rust decode 3' + (exp === 'json' ? ' --json' : '');
-      } else if (task === 'report') {
-        cmd = 'robocopy2rust report --log-file nightly.log --output .\\audit_bundle --format ' + (exp === 'all' ? 'all' : 'html');
-      } else if (task === 'mcp') {
-        cmd = 'robocopy2rust mcp';
-      } else if (task === 'gui') {
-        cmd = 'robocopy2rust gui --iced --source "C:\\Data Src" --dest "D:\\Backup"';
-      }
-      document.getElementById('r2r-cmd-output').innerText = cmd;
-    }
-
-    ['r2r-task', 'r2r-preset', 'r2r-export'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('change', updateR2RCommand);
-    });
-
-    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => {
-      btn.addEventListener('click', () => copyElementText(btn.getAttribute('data-copy-target'), btn));
-    });
-
-    // Local file preview helper
-    if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[data-local-href]').forEach(a => {
-        a.setAttribute('href', a.getAttribute('data-local-href'));
-      });
-    }
-  </script>
-  <script>
-    (function initUnifiedGuapHeader() {
-      const btn = document.querySelector('.guap-menu-toggle');
-      const drawer = document.getElementById('guapMobileDrawer');
-      if (!btn || !drawer) return;
-      function setOpen(open) {
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    })();
-  </script>
+  <script src="../assets/js/page-robocopy2rust-1.js?v=1"></script>
+  <script src="../assets/js/guap-header.js?v=1"></script>
   <script defer src="/assets/guap-md3.js?v=2"></script>
   <script defer src="/assets/guap-analytics.js?v=3"></script>
 </body>

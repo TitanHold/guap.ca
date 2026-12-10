@@ -23,10 +23,16 @@ https://:version.:project.pages.dev/*
 /assets/guap-md3.css
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/guap-inline.css
+  Cache-Control: public, max-age=31536000, immutable
+
 /assets/guap-md3.js
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/guap-analytics.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/og/*
