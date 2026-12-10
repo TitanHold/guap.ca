@@ -3,8 +3,8 @@
 > Pure-Rust native Win32 (WinSafe) and Iced 0.14 GUI, bidirectional `.rcj`/CLI parser, live telemetry runner, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy (`v0.1.0`, Apache-2.0).
 
 - **Portal**: https://guap.ca/robocopy2rust/
-- **Repository**: https://github.com/adpaolucci/robocopy2rust
-- **Wiki**: https://github.com/adpaolucci/robocopy2rust/wiki
+- **Repository**: https://github.com/TitanHold/robocopy2rust
+- **Wiki**: https://github.com/TitanHold/robocopy2rust/wiki
 - **Highlights**: Bidirectional parser for 85+ Robocopy switches and `.rcj` job files, destructive `/MIR` & `/PURGE` safety guardrail validator, `/L` dry-run previewer, exit-code bitmask decoder (`0`..`16`), self-contained HTML/JSON/CSV audit reports, and 9-tool `stdio` MCP server (`6` RO + `3` policy-gated mutating enforcing `-32003` before `-32602` JSON Schema validation, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
 - **Full Ecosystem Reference**: https://guap.ca/llms-full.txt
 - **Security Contact**: https://guap.ca/.well-known/security.txt

@@ -12,32 +12,32 @@ GUAP brings together **10 application suites** (**326 MCP tools** total) plus th
 
 | Utility | Canonical Portal | GitHub Repository | Version | Crates / Modules | License | MCP Endpoints |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **mail2rust** | https://guap.ca/mail2rust/ | https://github.com/adpaolucci/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (8 RO + 7 Mut) |
-| **mail2mail** | https://guap.ca/mail2mail/ | https://github.com/adpaolucci/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 5 (3 RO + 2 Mut) |
-| **chrome2rust** | https://guap.ca/chrome2rust/ | https://github.com/adpaolucci/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (27 RO + 2 Mut) |
-| **robocopy2rust** | https://guap.ca/robocopy2rust/ | https://github.com/adpaolucci/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 (6 RO + 3 Mut) |
-| **android2rust** | https://guap.ca/android2rust/ | https://github.com/adpaolucci/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (9 RO + 4 Mut) |
-| **forensics2rust** | https://guap.ca/forensics2rust/ | https://github.com/adpaolucci/forensics2rust | `v0.1.0` | 12 Rust crates | Apache-2.0 | 45 (strictly RO) |
-| **winctl2rust** | https://guap.ca/winctl2rust/ | https://github.com/adpaolucci/winctl2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 40 (24 RO + 16 Mut) |
-| **net2rust** | https://guap.ca/net2rust/ | https://github.com/adpaolucci/net2rust | `v0.1.0` | 11 Rust crates | Apache-2.0 | 68 (55 RO + 13 Mut) |
-| **sys2rust** | https://guap.ca/sys2rust/ | https://github.com/adpaolucci/sys2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 70 (48 RO + 22 Mut) |
-| **fs2rust** | https://guap.ca/fs2rust/ | https://github.com/adpaolucci/fs2rust | `v0.1.0` | 9 Rust crates | Apache-2.0 | 32 (24 RO + 8 Mut) |
+| **mail2rust** | https://guap.ca/mail2rust/ | https://github.com/TitanHold/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (8 RO + 7 Mut) |
+| **mail2mail** | https://guap.ca/mail2mail/ | https://github.com/TitanHold/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 5 (3 RO + 2 Mut) |
+| **chrome2rust** | https://guap.ca/chrome2rust/ | https://github.com/TitanHold/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (27 RO + 2 Mut) |
+| **robocopy2rust** | https://guap.ca/robocopy2rust/ | https://github.com/TitanHold/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 (6 RO + 3 Mut) |
+| **android2rust** | https://guap.ca/android2rust/ | https://github.com/TitanHold/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (9 RO + 4 Mut) |
+| **forensics2rust** | https://guap.ca/forensics2rust/ | https://github.com/TitanHold/forensics2rust | `v0.1.0` | 12 Rust crates | Apache-2.0 | 45 (strictly RO) |
+| **winctl2rust** | https://guap.ca/winctl2rust/ | https://github.com/TitanHold/winctl2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 40 (24 RO + 16 Mut) |
+| **net2rust** | https://guap.ca/net2rust/ | https://github.com/TitanHold/net2rust | `v0.1.0` | 11 Rust crates | Apache-2.0 | 68 (55 RO + 13 Mut) |
+| **sys2rust** | https://guap.ca/sys2rust/ | https://github.com/TitanHold/sys2rust | `v0.1.0` | 10 Rust crates | Apache-2.0 | 70 (48 RO + 22 Mut) |
+| **fs2rust** | https://guap.ca/fs2rust/ | https://github.com/TitanHold/fs2rust | `v0.1.0` | 9 Rust crates | Apache-2.0 | 32 (24 RO + 8 Mut) |
 
 ---
 
 ## 2. Shared Infrastructure (`guap-kit` & `guap-e2e`)
 
-### `guap-kit` (5 Crates — `https://github.com/adpaolucci/guap-kit`)
+### `guap-kit` (5 Crates — `https://github.com/TitanHold/guap-kit`)
 - **Crates**: `guap-table` (`#![forbid(unsafe_code)]`), `guap-export` (`#![forbid(unsafe_code)]`), `guap-gui-win32`, `guap-gui-iced` (`#![forbid(unsafe_code)]`), `guap-mcp` (`#![forbid(unsafe_code)]`).
 - **Core Capabilities**: Unified `TableProvider` + `GuapQuery` filter/sort/pagination + `TableTextCompare`; 7-format deterministic exports (`csv`, `tsv`, `json`, `jsonl`, `html`, `html-vertical`, `markdown`) with CWE-1236 formula neutralization & balanced SHA-256/SHA-512 Merkle `CustodyManifest`; virtual `LVS_OWNERDATA` Win32 grid + Iced 0.14 `IcedDataGrid` with Cockpit `1-Click Undo`; and `PolicyMode::ReadOnlyOnly` (`-32003 SAFETY REFUSAL` evaluated before `-32602` JSON Schema invalid-params) JSON-RPC `2024-11-05` server with `guap/rollback` compensating undo (`capabilities.experimental.guapRollback = true`) and `RollbackSnapshot` primitives.
 
-### `guap-e2e` (4 Crates — `https://github.com/adpaolucci/guap-e2e`)
+### `guap-e2e` (4 Crates — `https://github.com/TitanHold/guap-e2e`)
 - **Crates**: `e2e-fixtures`, `e2e-tiers`, `e2e-r4`, `e2e-runner`.
 - **Verification**: Materializes **79 synthetic binary fixtures** (`65` positive + `14` corrupt), runs **396 opaque-box E2E checks** across Tiers 1–4 (34 feature groups / 236 items), and enforces **56 automated R4 exclusion rules** (zero credential extraction, zero API hooking/injection, zero plaintext Wi-Fi keys, zero retired legacy utilities) across filesystem/scripts (`.ps1`/`.sh`/`.c`/`.h`/`.ts`/`.js`), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP across all 13 code workspaces.
 
 ---
 
-## 3. Flagship Offline AI Administration Appliance (`guap` · `v0.1.0` — `https://guap.ca/guap/` · `https://github.com/adpaolucci/guap`)
+## 3. Flagship Offline AI Administration Appliance (`guap` · `v0.1.0` — `https://guap.ca/guap/` · `https://github.com/TitanHold/guap`)
 
 - **7 Pure-Rust Crates (`#![forbid(unsafe_code)]`)**: `guap-catalog`, `guap-runbooks`, `guap-router`, `guap-llm`, `guap-cli` (`guap` & `guap-mcp`), `guap-win32`, and `guap-iced`.
 - **Single-Machine & Merkle-Verified Portable Topology**: Per-host execution only (`MSI` installer or `guap-portable` USB bundle assembled via `guap bundle create` and verified via `guap bundle verify` against `portable-manifest.custody.json`) with zero cloud SaaS and zero network daemon attack surface.
