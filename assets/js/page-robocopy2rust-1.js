@@ -22,10 +22,10 @@
       navigator.clipboard.writeText(el.innerText.trim()).then(() => {
         const orig = btn.innerText;
         btn.innerText = 'Copied!';
-        btn.style.color = '#34d399';
+        btn.classList.add('guap-copied-emerald');
         setTimeout(() => {
           btn.innerText = orig;
-          btn.style.color = '';
+          btn.classList.remove('guap-copied-emerald');
         }, 1800);
       });
     }
@@ -41,7 +41,7 @@
         const hex = '0x' + code.toString(16).padStart(2, '0').toUpperCase();
         const isSuccess = code >= 0 && code < 8;
         const severity = code >= 16 ? 'FATAL' : (code >= 8 ? 'ERROR' : 'SUCCESS');
-        const color = isSuccess ? '#34d399' : '#f87171';
+        const toneCls = isSuccess ? 'guap-decoder-emerald' : 'guap-decoder-red';
         const bits = [];
         if (code === 0) bits.push('0x00 NO_CHANGE (Already synchronized)');
         if (code & 1) bits.push('0x01 COPIED (One or more files copied successfully)');
@@ -51,9 +51,9 @@
         if (code & 16) bits.push('0x10 FATAL_ERROR (Serious error / access denied / no files copied)');
 
         outEl.innerHTML =
-          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">' +
+          '<div class="guap-decoder-head">' +
           '  <span><strong>Exit Code:</strong> ' + code + ' &bull; <strong>Bitmask:</strong> ' + hex + '</span>' +
-          '  <span style="color:' + color + '; font-weight:800; border:1px solid ' + color + '; padding:2px 10px; border-radius:6px;">' + severity + ' (' + (isSuccess ? 'is_success: true' : 'is_success: false') + ')</span>' +
+          '  <span class="guap-decoder-badge ' + toneCls + '">' + severity + ' (' + (isSuccess ? 'is_success: true' : 'is_success: false') + ')</span>' +
           '</div>' +
           '<div><strong>Active Flags:</strong><br>' + bits.map(b => '  &bull; ' + b).join('<br>') + '</div>';
       }

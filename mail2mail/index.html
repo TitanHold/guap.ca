@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="mail2mail">
   <meta property="og:title" content="mail2mail — Python Email, MBOX, PST &amp; JMAP Converter">
-  <meta property="og:description" content="Universal RFC-compliant email converter in Python (v2.3.0). Bit-exact MBOX, EML, PST, JMAP, and OLM conversions, 5-tool MCP server, and zero data loss.">
+  <meta property="og:description" content="Universal RFC-compliant email converter in Python (v2.3.0). Bit-exact MBOX, EML, PST, JMAP, and OLM conversions, 8-tool MCP server, and zero data loss.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/mail2mail/">
   <meta property="og:image" content="https://guap.ca/assets/og/mail2mail.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="mail2mail — Python Email, MBOX, PST &amp; JMAP Converter">
-  <meta name="twitter:description" content="RFC-compliant Python email converter (v2.3.0) with JMAP (RFC 8620/8621), 5-tool MCP server, and native OS file pickers.">
+  <meta name="twitter:description" content="RFC-compliant Python email converter (v2.3.0) with JMAP (RFC 8620/8621), 8-tool MCP server, and native OS file pickers.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/mail2mail.png">
   <meta name="twitter:image:alt" content="mail2mail Python email, MBOX, PST, and JMAP migration suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -50,7 +50,7 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux, macOS",
     "programmingLanguage": "Python",
-    "description": "Universal RFC-compliant offline email and mailbox migration suite in Python. Solves Outlook MAPI draft bugs, provides bit-exact MBOX, EML, PST, OLM, and JMAP conversions with native OS file pickers, a 5-tool MCP server, and zero data loss.",
+    "description": "Universal RFC-compliant offline email and mailbox migration suite in Python. Solves Outlook MAPI draft bugs, provides bit-exact MBOX, EML, PST, OLM, and JMAP conversions with native OS file pickers, an 8-tool MCP server, and zero data loss.",
     "url": "https://guap.ca/mail2mail/",
     "image": "https://guap.ca/assets/og/mail2mail.png",
     "codeRepository": "https://github.com/TitanHold/mail2mail",
@@ -70,7 +70,7 @@
   </script>
   
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=1" data-local-href="../assets/guap-inline.css?v=1">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
 
 </head>
 <body>
@@ -158,7 +158,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          Universal Python 3.9+ email and mailbox migration toolkit (<strong>v2.3.0</strong>) unifying <code>mail2eml</code>, <code>mail2mbox</code>, <code>mail2pst</code>, <code>mail2jmap</code>, a 5-tool <code>stdio</code> MCP server, and native OS file pickers with hardened Outlook MAPI COM bugfixes and zero-data-loss forensic auditing.
+          Universal Python 3.9+ email and mailbox migration toolkit (<strong>v2.3.0</strong>) unifying <code>mail2eml</code>, <code>mail2mbox</code>, <code>mail2pst</code>, <code>mail2jmap</code>, an 8-tool <code>stdio</code> MCP server, and native OS file pickers with hardened Outlook MAPI COM bugfixes and zero-data-loss forensic auditing.
         </p>
 
         <div class="gs-d4e6f9f">
@@ -183,7 +183,7 @@
             <div class="metric-lbl">Zero-Data-Loss Standard</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">5 MCP Tools</div>
+            <div class="metric-val">8 MCP Tools</div>
             <div class="metric-lbl">JSON-RPC 2.0 + JMAP</div>
           </div>
           <div class="metric-card">
@@ -454,7 +454,7 @@
           <span class="section-eyebrow">Model Context Protocol</span>
           <h2 class="section-title">Model Context Protocol (MCP) Server</h2>
           <p class="gs-e8dee32">
-            Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing <strong>5 MCP tools</strong> (<strong>3 read-only</strong> + <strong>2 policy-gated mutating</strong>). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
+            Zero-dependency Python JSON-RPC 2.0 <code>stdio</code> server exposing <strong>8 MCP tools</strong> (<strong>4 read-only</strong> + <strong>4 policy-gated mutating</strong>). Defaults to <code>PolicyMode::ReadOnlyOnly</code> (returning JSON-RPC <code>-32003</code> before <code>-32602</code> pre-execution JSON Schema validation); mutating tools require <code>--allow-mutating</code> plus <code>confirm_destructive: true</code> (or non-destructive <code>dry_run: true</code> preview), capture <code>RollbackSnapshot</code> + <code>guap/rollback</code> for reversible ops, and record <code>non_restorable</code> audit receipts for irreversible ops.
           </p>
         </div>
 
@@ -498,6 +498,11 @@
               <td><strong>Read-only.</strong> Compute SHA-256 item hashes, apply sequential Bates numbering, and export tamper-evident CSV manifests.</td>
             </tr>
             <tr>
+              <td><code>mail2mail_validate</code></td>
+              <td><code>path, expected_format?, source_path?, strict?, include_deleted?, max_issues?</code></td>
+              <td><strong>Read-only.</strong> Validate generated mailbox files against RFC 4155/5322, MS-PST, OXMSG, OLM, Maildir, EMLX, and JMAP specifications, with optional source reconciliation.</td>
+            </tr>
+            <tr>
               <td><code>mail2mail_convert</code></td>
               <td><code>source, destination, target_format?, dedup?, since?, until?, dry_run?, confirm_destructive: bool</code></td>
               <td><strong>Mutating (gated).</strong> Convert mailboxes between EML, MBOX, and PST with deduplication and date filtering; enforces <code>-32003</code> <code>ReadOnlyOnly</code> default until started with <code>--allow-mutating</code> and <code>confirm_destructive: true</code>.</td>
@@ -506,6 +511,16 @@
               <td><code>mail2mail_split</code></td>
               <td><code>source, destination_dir, max_volume_mb?, split_by?, target_format?, dry_run?, confirm_destructive: bool</code></td>
               <td><strong>Mutating (gated).</strong> Split large mailboxes into volumes by size or year; enforces <code>-32003</code> <code>ReadOnlyOnly</code> default until started with <code>--allow-mutating</code> and <code>confirm_destructive: true</code>.</td>
+            </tr>
+            <tr>
+              <td><code>mail2mail_batch</code></td>
+              <td><code>manifest_path, on_error?, concurrency?, only_jobs?, skip_jobs?, checkpoint?, resume?, report?, validate_after?, dry_run?, confirm_destructive: bool</code></td>
+              <td><strong>Mutating (gated).</strong> Execute a JSON batch manifest of queued mailbox conversion jobs with dependency ordering, checkpointing, and optional post-conversion validation.</td>
+            </tr>
+            <tr>
+              <td><code>mail2mail_export_csv</code></td>
+              <td><code>kind, input_path, output_path, level?, event_type?, folder?, method?, dry_run?, confirm_destructive: bool</code></td>
+              <td><strong>Mutating (gated).</strong> Export structured JMAP telemetry JSONL logs or batch conversion queue JSON reports directly to spreadsheet-safe CSV files.</td>
             </tr>
           </tbody>
         </table>
@@ -564,7 +579,7 @@
             <span>MCP Server (AI Agents) &amp; Native Host OS File Pickers</span>
             <button type="button" class="copy-btn">Copy</button>
           </div>
-          <pre><code># Launch the 5-tool JSON-RPC 2.0 stdio MCP server or inspect schemas
+          <pre><code># Launch the 8-tool JSON-RPC 2.0 stdio MCP server or inspect schemas
 python mail2mail.py mcp
 python mail2mail.py mcp --tools
 
@@ -641,7 +656,7 @@ python mail2mail.py pick</code></pre>
     </div>
   </footer>
 
-  <script src="../assets/js/page-mail2mail-1.js?v=1"></script>
+  <script src="../assets/js/page-mail2mail-1.js?v=2"></script>
 
   <script src="../assets/js/guap-local-links.js?v=1"></script>
   <script src="../assets/js/guap-header.js?v=1"></script>
