@@ -16,7 +16,7 @@
         modalImg.src = src;
         modalCaption.innerHTML = `<strong>${title}</strong> &mdash; ${desc}`;
         modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        document.body.classList.add('guap-modal-open');
       };
       card.addEventListener('click', openCard);
       card.addEventListener('keydown', (e) => {
@@ -30,7 +30,7 @@
     function closeModal() {
       modal.classList.remove('active');
       modalImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-      document.body.style.overflow = '';
+      document.body.classList.remove('guap-modal-open');
     }
 
     closeBtn.addEventListener('click', closeModal);

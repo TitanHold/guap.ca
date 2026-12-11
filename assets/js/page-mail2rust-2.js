@@ -6,10 +6,10 @@
         navigator.clipboard.writeText(pre.innerText.trim()).then(() => {
           const original = btn.textContent;
           btn.textContent = 'Copied!';
-          btn.style.color = '#f97316';
+          btn.classList.add('guap-copied-orange');
           setTimeout(() => {
             btn.textContent = original;
-            btn.style.color = '';
+            btn.classList.remove('guap-copied-orange');
           }, 1800);
         });
       });

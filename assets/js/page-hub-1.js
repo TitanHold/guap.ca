@@ -371,7 +371,7 @@
         const prev = document.activeElement;
         const f = Object.assign(document.createElement('textarea'), { value: txt });
         f.setAttribute('readonly', '');
-        f.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        f.className = 'guap-clip-tmp';
         document.body.append(f);
         f.select();
         try { return document.execCommand('copy'); }

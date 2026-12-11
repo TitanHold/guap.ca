@@ -20,8 +20,8 @@
       navigator.clipboard.writeText(el.innerText.trim()).then(() => {
         const orig = btn.innerText;
         btn.innerText = 'Copied!';
-        btn.style.color = '#a3e635';
-        setTimeout(() => { btn.innerText = orig; btn.style.color = ''; }, 1800);
+        btn.classList.add('guap-copied-lime');
+        setTimeout(() => { btn.innerText = orig; btn.classList.remove('guap-copied-lime'); }, 1800);
       });
     }
 
@@ -44,11 +44,11 @@
       if (!btnWrap || !outEl) return;
 
       function render(item) {
-        const color = item.ok ? '#a3e635' : (item.cls === 'warn' ? '#fbbf24' : '#f87171');
+        const toneCls = item.ok ? 'guap-decoder-lime' : (item.cls === 'warn' ? 'guap-decoder-amber' : 'guap-decoder-red');
         outEl.innerHTML =
-          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">' +
+          '<div class="guap-decoder-head">' +
           '  <span><strong>Status:</strong> ' + item.code + '</span>' +
-          '  <span style="color:' + color + '; font-weight:800; border:1px solid ' + color + '; padding:2px 10px; border-radius:6px;">' + item.sev + ' (is_success: ' + item.ok + ')</span>' +
+          '  <span class="guap-decoder-badge ' + toneCls + '">' + item.sev + ' (is_success: ' + item.ok + ')</span>' +
           '</div>' +
           '<div><strong>Summary:</strong> ' + item.summary + '<br><strong>Guidance:</strong> ' + item.detail + '</div>';
       }
