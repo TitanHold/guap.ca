@@ -2,7 +2,7 @@
 ### Zero-Bloat Pure-Rust Systems Utilities & Offline AI Administration (`@adpaolucci`)
 
 > [!WARNING]
-> **Status: Active Development — Not Ready for Public Use.** GUAP is currently under active development; APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use.
+> **Status: Alpha — Active Development, Not Ready for Public Use.** GUAP is currently under active development; APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use. Beta builds are planned for Q1 2027.
 
 > Official public web hub and deep-dive technical documentation for **mail2rust**, **mail2mail**, **chrome2rust**, **robocopy2rust**, **android2rust**, **forensics2rust**, **winctl2rust**, **net2rust**, **sys2rust**, and **fs2rust** — powered by **guap-kit**, verified by **guap-e2e**, and unified by the **`guap`** single-machine offline AI administration appliance (`v0.1.0`).
 
