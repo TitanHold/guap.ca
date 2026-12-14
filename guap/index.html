@@ -416,12 +416,12 @@
             <p class="crate-desc"><code>target_mode</code> (<code>live-host</code> | <code>offline-artifact</code> | <code>dual</code>) in suite <code>metadata.json</code> manifests, <code>tools_for_profile()</code> in <code>guap-catalog</code>, and <code>available_in_profile</code> / <code>live-only</code> labeling in <code>guap-router</code> are implemented; GUI mode-compatibility badges remain planned.</p>
           </div>
           <div class="crate-card phase-done">
-            <div class="crate-name">Phase 2: Policy Lock &amp; Custody Chaining <span class="phase-tag done">(Core Implemented &middot; Mount Flags Planned)</span></div>
-            <p class="crate-desc"><code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code>), <code>--custody-dir</code> / <code>--evidence-root</code> write-separation, and <code>guap custody chain</code> / <code>verify</code> are implemented; runtime <code>ro,noexec,nosuid,nodev</code> mount-flag enforcement remains planned.</p>
+            <div class="crate-name">Phase 2: Policy Lock, Mount Verification &amp; Custody Chaining <span class="phase-tag done">(Implemented)</span></div>
+            <p class="crate-desc"><code>PolicyMode::ReadOnlyOnly</code> (<code>-32003</code>), <code>--custody-dir</code> / <code>--evidence-root</code> write-separation, fail-closed <code>ro,noexec,nosuid,nodev</code> mount-flag enforcement (<code>guap-volume</code>), and <code>guap custody chain</code> / <code>verify</code> are implemented.</p>
           </div>
           <div class="crate-card phase-partial">
-            <div class="crate-name">Phase 3: USB Bundle, Runbook #7 &amp; E2E <span class="phase-tag partial">(CLI Implemented &middot; GUI &amp; E2E Planned)</span></div>
-            <p class="crate-desc">Runbook #7 (<code>usb_offline_triage</code>) and <code>guap bundle create --profile usb-forensics</code> / <code>verify</code> are implemented; <code>tiny-skia</code> / Win32 profile &amp; mount badges and Tier-4 zero-write integrity checks in <code>guap-e2e</code> remain planned.</p>
+            <div class="crate-name">Phase 3: USB Bundle, Runbook #7 &amp; Tier-4 E2E <span class="phase-tag partial">(Core Implemented &middot; GUI Badges Planned)</span></div>
+            <p class="crate-desc">Runbook #7 (<code>usb_offline_triage</code>), <code>guap bundle create --profile usb-forensics</code> / <code>verify</code>, and Tier-4 zero-write integrity checks in <code>guap-e2e</code> are implemented; <code>tiny-skia</code> / Win32 profile &amp; mount badges remain planned.</p>
           </div>
         </div>
 
