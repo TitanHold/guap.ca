@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite</title>
-  <meta name="description" content="Pure-Rust [MS-PST] engine and email migration suite with zero Outlook dependency, 5,000 msgs/sec speed, Bates stamping, Win32/Iced GUIs, and MCP server.">
+  <meta name="description" content="Pure-Rust [MS-PST] engine and email migration suite with zero Outlook dependency, streaming B-Tree generation, Bates stamping, Win32/Iced GUIs, and MCP server.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="mail2rust">
   <meta property="og:title" content="mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite">
-  <meta property="og:description" content="Pure-Rust zero-copy MAPI/PST migration suite with zero Outlook dependency, 5,000 msgs/sec speed, Bates stamping, Win32/Iced GUIs, and MCP server.">
+  <meta property="og:description" content="Pure-Rust [MS-PST] email migration suite with zero Outlook dependency, streaming B-Tree generation, Bates stamping, Win32/Iced GUIs, and MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/mail2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/mail2rust.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite">
-  <meta name="twitter:description" content="Pure-Rust zero-copy MAPI/PST migration suite with zero Outlook dependency, 5,000 msgs/sec throughput, and MCP server.">
+  <meta name="twitter:description" content="Pure-Rust [MS-PST] email migration suite with zero Outlook dependency, streaming B-Tree generation, and MCP server.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/mail2rust.png">
   <meta name="twitter:image:alt" content="mail2rust pure-Rust MS-PST engine and email migration suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -50,7 +50,7 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux, macOS",
     "programmingLanguage": "Rust",
-    "description": "Blazing-fast zero-copy Pure Rust [MS-PST] container engine and email migration suite. 5,000 msgs/sec, zero Outlook dependency, eDiscovery Bates stamping, dual Win32/Iced desktop GUIs, and stdio MCP server.",
+    "description": "Pure-Rust [MS-PST] container engine and email migration suite with zero Outlook dependency, eDiscovery Bates stamping, dual Win32/Iced desktop GUIs, and stdio MCP server.",
     "url": "https://guap.ca/mail2rust/",
     "image": "https://guap.ca/assets/og/mail2rust.png",
     "codeRepository": "https://github.com/TitanHold/mail2rust",
@@ -154,7 +154,7 @@
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
         <h1 class="hero-title">
-          Universal Mailbox Migration &amp; <span class="gradient-rust">5,000 Emails/Sec</span> in Pure Rust
+          Universal Mailbox Migration &amp; <span class="gradient-rust">[MS-PST] Engine</span> in Pure Rust
         </h1>
 
         <p class="hero-subtitle">
@@ -178,8 +178,8 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val">1,500 – 5,000</div>
-            <div class="metric-lbl">Emails / Sec Throughput</div>
+            <div class="metric-val">Pure Rust</div>
+            <div class="metric-lbl">Streaming [MS-PST] Engine</div>
           </div>
           <div class="metric-card">
             <div class="metric-val gs-30b0c2b">&lt; 30 MB</div>
@@ -211,7 +211,7 @@
         <p>
           While <code>mail2mail</code> succeeded in curing Outlook COM automation on Windows, Python had reached an insurmountable architectural ceiling. 
           Generating Outlook PST files required classic Microsoft Outlook desktop to be installed, running, and logged in via Windows OLE COM. 
-          PST files could not be created on Linux servers, in macOS workstations, or within Docker cutover containers. Furthermore, Python's GIL and COM IPC marshaling capped throughput at ~150 emails/sec with up to 2 GB of memory usage.
+          PST files could not be created on Linux servers, in macOS workstations, or within Docker cutover containers, and COM IPC marshaling serialized throughput behind Outlook's single-threaded STA apartment.
         </p>
         <p>
           <code>mail2rust</code> addresses this directly with a
@@ -652,7 +652,7 @@
               <button type="button" class="copy-btn" data-copy-label="mail2rust-install">Copy</button>
             </div>
             <pre class="gs-ee6c1f4"><code># Windows Package Manager (WinGet) local manifest validation
-winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\mail2rust\3.5.0
+winget validate --manifest .\packaging\winget\manifests\t\TitanHold\mail2rust\3.5.0
 
 # Homebrew (macOS &amp; Linux) local formula test
 brew install --formula ./packaging/homebrew/mail2rust.rb

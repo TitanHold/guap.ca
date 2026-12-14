@@ -184,7 +184,7 @@
             <div class="metric-lbl">Deep Magic &amp; Stream Decompression</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val gs-24aaa83">100% Read-Only</div>
+            <div class="metric-val gs-24aaa83">Read-Only Default</div>
             <div class="metric-lbl">WAL/SHM Non-Destructive Snapshots</div>
           </div>
           <div class="metric-card">
@@ -511,7 +511,7 @@
                   <div class="console-dot green"></div>
                 </div>
                 <span>chrome2rust analyze &mdash; Non-Destructive Forensic Isolation</span>
-                <span class="gs-24aaa83">100% READ-ONLY</span>
+                <span class="gs-24aaa83">READ-ONLY SNAPSHOT</span>
               </div>
               <div class="console-body">
 <span class="gs-24aaa83">$ chrome2rust analyze "%LOCALAPPDATA%/Google/Chrome/User Data/Default" --hashes --json</span>
@@ -999,7 +999,7 @@
               <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
             <pre class="console-body gs-04b8d3e" id="pkg-install-code"># Windows Package Manager (WinGet) local manifest validation
-winget validate --manifest .\packaging\winget\manifests\a\adpaolucci\chrome2rust\0.2.2
+winget validate --manifest .\packaging\winget\manifests\t\TitanHold\chrome2rust\0.2.2
 
 # Homebrew (macOS &amp; Linux) local formula test
 brew install --formula ./packaging/homebrew/chrome2rust.rb
