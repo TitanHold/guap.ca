@@ -557,8 +557,8 @@
 
               <div class="stat-pills">
                 <div class="stat-pill">
-                  <div class="stat-pill-val gradient-rust">1,500 – 5,000</div>
-                  <div class="stat-pill-lbl">Emails / Sec Throughput</div>
+                  <div class="stat-pill-val gradient-rust">Pure Rust</div>
+                  <div class="stat-pill-lbl">Streaming [MS-PST] Engine</div>
                 </div>
                 <div class="stat-pill">
                   <div class="stat-pill-val gs-30b0c2b">&lt; 30 MB</div>
@@ -650,7 +650,7 @@
 
               <h3>chrome2rust</h3>
               <p>
-                Forensic-grade Chromium cache inspection, session recovery, and digital investigation toolkit. Features dual Simple/Blockfile cache decompression, 60+ magic signatures, 100% read-only WAL/SHM snapshots, multi-browser <strong>Firefox/Opera/Safari</strong> forensics, EXIF/video media carving, and a <strong>29-tool</strong> (27 RO + 2 gated mutating) <code>stdio</code> MCP server.
+                Forensic-grade Chromium cache inspection, session recovery, and digital investigation toolkit. Features dual Simple/Blockfile cache decompression, 60+ magic signatures, read-only WAL/SHM snapshots, multi-browser <strong>Firefox/Opera/Safari</strong> forensics, EXIF/video media carving, and a <strong>29-tool</strong> (27 RO + 2 gated mutating) <code>stdio</code> MCP server.
               </p>
 
               <div class="stat-pills">
@@ -964,7 +964,7 @@
                 Core pure-Rust infrastructure workspace powering downstream suites: <code>guap-table</code> (<code>TableProvider</code>, <code>GuapQuery</code> filter/sort/pagination, <code>TableTextCompare</code>), <code>guap-export</code> (7 formats with CWE-1236 formula neutralization &amp; SHA-256/512 Merkle <code>CustodyManifest</code>), <code>guap-gui-win32</code> (virtual <code>LVS_OWNERDATA</code> &amp; Cockpit <code>1-Click Undo</code>), <code>guap-gui-iced</code> (<code>IcedDataGrid</code> &amp; Cockpit <code>1-Click Undo</code>), and <code>guap-mcp</code> (<code>PolicyMode::ReadOnlyOnly</code> <code>-32003</code> policy gate evaluated before <code>-32602</code> schema validation, plus <code>guap/rollback</code> compensating undo).
               </p>
               <div class="stat-pills">
-                <div class="stat-pill"><div class="stat-pill-val gs-9fb4f93">5 Crates</div><div class="stat-pill-lbl">Table, Export, Win32, Iced, MCP</div></div>
+                <div class="stat-pill"><div class="stat-pill-val gs-9fb4f93">6 Crates</div><div class="stat-pill-lbl">Table, Export, Win32, Iced, MCP, Volume</div></div>
                 <div class="stat-pill"><div class="stat-pill-val gs-30b0c2b">7 Formats</div><div class="stat-pill-lbl">CWE-1236 &amp; Merkle Root</div></div>
               </div>
             </div>
@@ -1022,8 +1022,8 @@
             <tbody>
               <tr>
                 <th scope="row">Conversion Throughput</th>
-                <td><span class="win-tag">WIN</span> <strong>1,500 – 5,000 emails/sec</strong> (Zero-copy SIMD)</td>
-                <td>50 – 150 emails/sec (GIL &amp; COM bound)</td>
+                <td><span class="win-tag">WIN</span> <strong>Native Rust streaming [MS-PST]</strong> (zero GIL/COM)</td>
+                <td>Python runtime (GIL &amp; Outlook COM bound)</td>
               </tr>
               <tr>
                 <th scope="row">Outlook / Office Dependency</th>

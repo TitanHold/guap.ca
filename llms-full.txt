@@ -27,8 +27,8 @@ GUAP brings together **10 application suites** (**329 MCP tools** total) plus th
 
 ## 2. Shared Infrastructure (`guap-kit` & `guap-e2e`)
 
-### `guap-kit` (5 Crates — `https://github.com/TitanHold/guap-kit`)
-- **Crates**: `guap-table` (`#![forbid(unsafe_code)]`), `guap-export` (`#![forbid(unsafe_code)]`), `guap-gui-win32`, `guap-gui-iced` (`#![forbid(unsafe_code)]`), `guap-mcp` (`#![forbid(unsafe_code)]`).
+### `guap-kit` (6 Crates — `https://github.com/TitanHold/guap-kit`)
+- **Crates**: `guap-table` (`#![forbid(unsafe_code)]`), `guap-export` (`#![forbid(unsafe_code)]`), `guap-gui-win32`, `guap-gui-iced` (`#![forbid(unsafe_code)]`), `guap-mcp` (`#![forbid(unsafe_code)]`), `guap-volume`.
 - **Core Capabilities**: Unified `TableProvider` + `GuapQuery` filter/sort/pagination + `TableTextCompare`; 7-format deterministic exports (`csv`, `tsv`, `json`, `jsonl`, `html`, `html-vertical`, `markdown`) with CWE-1236 formula neutralization & balanced SHA-256/SHA-512 Merkle `CustodyManifest`; virtual `LVS_OWNERDATA` Win32 grid + Iced 0.14 `IcedDataGrid` with Cockpit `1-Click Undo`; and `PolicyMode::ReadOnlyOnly` (`-32003 SAFETY REFUSAL` evaluated before `-32602` JSON Schema invalid-params) JSON-RPC `2024-11-05` server with `guap/rollback` compensating undo (`capabilities.experimental.guapRollback = true`) and `RollbackSnapshot` primitives.
 
 ### `guap-e2e` (4 Crates — `https://github.com/TitanHold/guap-e2e`)
@@ -56,7 +56,7 @@ GUAP brings together **10 application suites** (**329 MCP tools** total) plus th
 ## 4. Application Suites
 
 ### `mail2rust` (`https://guap.ca/mail2rust/`, `v3.5.0`, 13 Crates)
-- Adds `mail2rust-outlook` (`.NK2` / `Stream_Autocomplete` inspection & gated edit, `.msg`/`.pst` attachments/stats/contacts, live/offline `regf` Office add-ins) alongside pure-Rust `[MS-PST]` B-Tree generation (`1,500–5,000 msgs/sec`), `BODY.PEEK[]` IMAP/TLS & `imap-sync`, JMAP, OAuth2 diagnostics, thread auto-splitting, Bates/Merkle audits, **22 CLI subcommands**, Dual GUIs, and **15 MCP tools** (`8` RO + `7` gated mutating across core & Outlook with pre-execution JSON Schema validation, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
+- Adds `mail2rust-outlook` (`.NK2` / `Stream_Autocomplete` inspection & gated edit, `.msg`/`.pst` attachments/stats/contacts, live/offline `regf` Office add-ins) alongside pure-Rust streaming `[MS-PST]` B-Tree generation, `BODY.PEEK[]` IMAP/TLS & `imap-sync`, JMAP, OAuth2 diagnostics, thread auto-splitting, Bates/Merkle audits, **22 CLI subcommands**, Dual GUIs, and **15 MCP tools** (`8` RO + `7` gated mutating across core & Outlook with pre-execution JSON Schema validation, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
 
 ### `mail2mail` (`https://guap.ca/mail2mail/`, `v2.3.0`, Python 3.9+, MIT)
 - Universal converter across Takeout `.zip`, MBOX, EML, Maildir++, PST, MSG, OLM, EMLX, and JMAP (RFC 8620/8621) sharing `CROSS_COMPATIBILITY_SPEC` checkpoints and **8-tool MCP server** (`4` RO + `4` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default before `-32602` JSON Schema validation, `--allow-mutating`, `confirm_destructive: true`, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
