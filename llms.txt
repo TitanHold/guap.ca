@@ -46,4 +46,5 @@
 - Author: Andrew D. Paolucci (https://andrew.paolucci.ca/ | https://github.com/adpaolucci)
 - Parent Gateway: https://paolucci.ca/
 - Security Contact (RFC 9116): https://guap.ca/.well-known/security.txt
+- Direct Messaging: +1-437-332-1211 (please contact via Telegram `TitanHoldCA` at https://t.me/TitanHoldCA or Signal)
 - Sitemap: https://guap.ca/sitemap.xml
