@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI</title>
-  <meta name="description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/SQLite forensics engine, .a2r job orchestrator, air-gapped audit reports, WPD/MTP mobile search, and 13-tool MCP.">
+  <title>android2rust — Pure-Rust ADB, Fastboot &amp; Android Forensics</title>
+  <meta name="description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="android2rust">
-  <meta property="og:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI">
-  <meta property="og:description" content="100% pure-Rust dual-GUI wrapper (WinSafe Win32 + Iced 0.14), offline APK/.ab/SQLite forensics engine, .a2r orchestrator, WPD/MTP file search, and 13-tool stdio MCP server.">
+  <meta property="og:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Android Forensics">
+  <meta property="og:description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/android2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/android2rust.png">
@@ -28,8 +28,8 @@
   <meta property="og:image:alt" content="android2rust pure-Rust ADB, Fastboot, and offline forensics GUI">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Forensics GUI">
-  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, offline APK/.ab/SQLite forensic inspector, 12 CLI subcommands, WPD/MTP mobile search, and 13-tool MCP.">
+  <meta name="twitter:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Android Forensics">
+  <meta name="twitter:description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/android2rust.png">
   <meta name="twitter:image:alt" content="android2rust pure-Rust ADB, Fastboot, and offline forensics GUI">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -39,34 +39,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": [
-      "SoftwareApplication",
-      "SoftwareSourceCode"
-    ],
-    "name": "android2rust",
-    "softwareVersion": "0.1.0",
-    "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
-    "applicationCategory": "DeveloperApplication",
-    "programmingLanguage": "Rust",
-    "description": "100% pure-Rust native Win32 (WinSafe) and cross-platform Iced ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensic workstation, bidirectional job orchestrator, CLI, WPD/MTP file search, and 13-tool MCP server.",
-    "url": "https://guap.ca/android2rust/",
-    "image": "https://guap.ca/assets/og/android2rust.png",
-    "codeRepository": "https://github.com/TitanHold/android2rust",
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "author": {
-      "@type": "Organization",
-      "@id": "https://guap.ca/#org",
-      "name": "GUAP — Generalized Utility & Administration Platform",
-      "url": "https://guap.ca/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GUAP.CA",
+          "item": "https://guap.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "android2rust",
+          "item": "https://guap.ca/android2rust/"
+        }
+      ]
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://guap.ca/android2rust/#app",
+      "name": "android2rust",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "applicationCategory": "SecurityApplication",
+      "programmingLanguage": "Rust",
+      "description": "Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.",
+      "url": "https://guap.ca/android2rust/",
+      "image": "https://guap.ca/assets/og/android2rust.png",
+      "codeRepository": "https://github.com/TitanHold/android2rust",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/"
+      },
+      "isPartOf": {
+        "@id": "https://guap.ca/#website"
+      },
+      "sameAs": [
+        "https://github.com/TitanHold/android2rust",
+        "https://github.com/TitanHold/android2rust/wiki"
+      ]
     }
-  }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
@@ -116,7 +139,7 @@
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#decoder" class="guap-page-link">Decoder</a>
           <a href="#cli" class="guap-page-link">CLI</a>
-          <a href="#downloads" class="guap-page-link">Downloads</a>
+          <a href="#downloads" class="guap-page-link">Build</a>
         </div>
 
         <div class="guap-nav-actions">
@@ -138,7 +161,7 @@
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#decoder" class="guap-mobile-link">Decoder</a>
         <a href="#cli" class="guap-mobile-link">CLI</a>
-        <a href="#downloads" class="guap-mobile-link">Downloads</a>
+        <a href="#downloads" class="guap-mobile-link">Build</a>
         <a href="https://github.com/TitanHold/android2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">Wiki &#8599;</a>
         <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">v0.1.0 &bull; GitHub &#8599;</a>
       </div>
@@ -150,7 +173,7 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; Dual Native GUIs (Win32 + Iced 0.14) &bull; 13-Tool MCP Server
+          Alpha Pre-Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; Dual Native GUIs (Win32 + Iced 0.14) &bull; 13-Tool MCP Server
         </div>
 
         <div role="status" class="md3-dev-banner">
@@ -165,9 +188,7 @@
         </p>
 
         <div class="gs-d4e6f9f">
-          <a href="#downloads" class="btn btn-android">
-            Download v0.1.0 Binaries &darr;
-          </a>
+          <a href="#downloads" class="btn btn-android">Build from Source &darr;</a>
           <a href="#preview" class="btn btn-secondary">
             Inspect Dual-GUI &amp; Forensics Workbench
           </a>
@@ -743,11 +764,10 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
     <section class="section" id="downloads">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-eyebrow">Release v0.1.0 &amp; Source Build</span>
-          <h2 class="section-title">Pre-Compiled Standalone Binaries &amp; Packaging</h2>
+          <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
+          <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Self-contained native executables with zero external runtime dependencies. Packaged via GitHub Actions Release workflows (<code>release.yml</code>) alongside <code>SHA256SUMS.txt</code>.
-          </p>
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
         </div>
 
         <div class="downloads-grid">
@@ -762,9 +782,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
                 Includes <code>android2rust.exe</code> (~3.70 MiB), <code>android2rust-win32.exe</code> (~3.14 MiB), <code>android2rust-iced.exe</code> (~11.03 MiB), and <code>android2rust-mcp.exe</code> (~3.03 MiB).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/android2rust/releases/latest/download/android2rust-x86_64-pc-windows-msvc.zip" class="btn btn-android btn-sm">
-              Download .ZIP &darr;
-            </a>
+            <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -778,9 +796,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
                 Native ELF binaries: <code>android2rust</code> CLI, <code>android2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>android2rust-mcp</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/android2rust/releases/latest/download/android2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-android btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -794,9 +810,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
                 Native Mach-O ARM64 binaries for Apple Silicon Mac workstations (ADB/Fastboot control, offline forensics, and MCP).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/android2rust/releases/latest/download/android2rust-aarch64-apple-darwin.tar.gz" class="btn btn-android btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -810,19 +824,15 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
                 Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source compilation via Rust <code>1.89+</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/android2rust/releases/latest/download/android2rust-x86_64-apple-darwin.tar.gz" class="btn btn-android btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Build from Source &#8599;</a>
           </div>
         </div>
 
         <div class="gs-ee7e438">
-          <a href="https://github.com/TitanHold/android2rust/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            View GitHub Releases &#8599;
+          <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            View Source on GitHub &#8599;
           </a>
-          <a href="https://github.com/TitanHold/android2rust/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            Download Checksums (SHA256SUMS.txt) &#8599;
-          </a>
+          <a href="https://github.com/TitanHold/android2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Build &amp; Wiki Guide &#8599;</a>
           <a href="https://github.com/TitanHold/android2rust/tree/main/packaging" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             Browse packaging/ Manifests &#8599;
           </a>
@@ -966,7 +976,7 @@ cargo build --workspace --release</pre>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 adpaolucci / Android2Rust Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
+        <div>&copy; 2026 TitanHold / GUAP Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
         <div>Hosted globally on pure static Cloudflare Pages.</div>
       </div>
     </div>

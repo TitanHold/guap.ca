@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>robocopy2rust — Native Win32 &amp; Iced Robocopy GUI &amp; MCP</title>
-  <meta name="description" content="Pure-Rust native Win32 (WinSafe) and Iced GUI, bidirectional CLI/.rcj parser, live telemetry runner, offline audit reports, and 9-tool Robocopy MCP server.">
+  <meta name="description" content="Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="robocopy2rust">
   <meta property="og:title" content="robocopy2rust — Native Win32 &amp; Iced Robocopy GUI &amp; MCP">
-  <meta property="og:description" content="100% pure-Rust dual-GUI wrapper (WinSafe Win32 + Iced 0.14), bidirectional CLI/.rcj parser, live telemetry runner, and 9-tool MCP server for Robocopy.">
+  <meta property="og:description" content="Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/robocopy2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/robocopy2rust.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="robocopy2rust — Native Win32 &amp; Iced Robocopy GUI &amp; MCP">
-  <meta name="twitter:description" content="Zero-GPU WinSafe Win32 GUI, cross-platform Iced 0.14 UI, 11 CLI subcommands, and 9-tool MCP server for Microsoft Robocopy.">
+  <meta name="twitter:description" content="Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/robocopy2rust.png">
   <meta name="twitter:image:alt" content="robocopy2rust native Win32 and Iced Robocopy GUI and MCP server">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -39,34 +39,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": [
-      "SoftwareApplication",
-      "SoftwareSourceCode"
-    ],
-    "name": "robocopy2rust",
-    "softwareVersion": "0.1.0",
-    "operatingSystem": "Windows, Linux, macOS",
-    "applicationCategory": "UtilitiesApplication",
-    "programmingLanguage": "Rust",
-    "description": "100% pure-Rust native Win32 (WinSafe) and cross-platform Iced GUI wrapper, bidirectional job orchestrator, live runner, offline auditor, CLI, and MCP server for Microsoft Robocopy.",
-    "url": "https://guap.ca/robocopy2rust/",
-    "image": "https://guap.ca/assets/og/robocopy2rust.png",
-    "codeRepository": "https://github.com/TitanHold/robocopy2rust",
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "author": {
-      "@type": "Organization",
-      "@id": "https://guap.ca/#org",
-      "name": "GUAP — Generalized Utility & Administration Platform",
-      "url": "https://guap.ca/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GUAP.CA",
+          "item": "https://guap.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "robocopy2rust",
+          "item": "https://guap.ca/robocopy2rust/"
+        }
+      ]
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://guap.ca/robocopy2rust/#app",
+      "name": "robocopy2rust",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "applicationCategory": "SystemApplication",
+      "programmingLanguage": "Rust",
+      "description": "Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.",
+      "url": "https://guap.ca/robocopy2rust/",
+      "image": "https://guap.ca/assets/og/robocopy2rust.png",
+      "codeRepository": "https://github.com/TitanHold/robocopy2rust",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/"
+      },
+      "isPartOf": {
+        "@id": "https://guap.ca/#website"
+      },
+      "sameAs": [
+        "https://github.com/TitanHold/robocopy2rust",
+        "https://github.com/TitanHold/robocopy2rust/wiki"
+      ]
     }
-  }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
@@ -118,7 +141,7 @@
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#exit-codes" class="guap-page-link">Exit Codes</a>
           <a href="#cli-builder" class="guap-page-link">CLI</a>
-          <a href="#downloads" class="guap-page-link">Downloads</a>
+          <a href="#downloads" class="guap-page-link">Build</a>
         </div>
 
         <div class="guap-nav-actions">
@@ -140,7 +163,7 @@
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#exit-codes" class="guap-mobile-link">Exit Codes</a>
         <a href="#cli-builder" class="guap-mobile-link">CLI</a>
-        <a href="#downloads" class="guap-mobile-link">Downloads</a>
+        <a href="#downloads" class="guap-mobile-link">Build</a>
         <a href="https://github.com/TitanHold/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">Wiki &#8599;</a>
         <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">GitHub Repo &#8599;</a>
       </div>
@@ -167,9 +190,7 @@
         </p>
 
         <div class="gs-d4e6f9f">
-          <a href="#downloads" class="btn btn-robo">
-            Download v0.1.0 Binaries &darr;
-          </a>
+          <a href="#downloads" class="btn btn-robo">Build from Source &darr;</a>
           <a href="#workbench" class="btn btn-secondary">
             Inspect Dual-GUI Workbench
           </a>
@@ -757,8 +778,7 @@
           <span class="section-eyebrow">Verified Release v0.1.0</span>
           <h2 class="section-title">Pre-Compiled Standalone Binaries</h2>
           <p class="gs-e8dee32">
-            Self-contained native executables with zero external runtime dependencies. Verified via GitHub Actions CI &amp; Release workflows alongside <code>SHA256SUMS.txt</code>.
-          </p>
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
         </div>
 
         <div class="downloads-grid">
@@ -773,9 +793,7 @@
                 Includes <code>robocopy2rust.exe</code> (~3.30 MiB), <code>robocopy2rust-win32.exe</code> (~2.78 MiB), <code>robocopy2rust-iced.exe</code> (~10.72 MiB), and <code>robocopy2rust-mcp.exe</code> (~2.67 MiB).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/robocopy2rust/releases/latest/download/robocopy2rust-x86_64-pc-windows-msvc.zip" class="btn btn-robo btn-sm">
-              Download .ZIP &darr;
-            </a>
+            <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -789,9 +807,7 @@
                 Native ELF binaries: <code>robocopy2rust</code>, <code>robocopy2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>robocopy2rust-mcp</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/robocopy2rust/releases/latest/download/robocopy2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-robo btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -805,9 +821,7 @@
                 Native Mach-O ARM64 binaries for Apple Silicon Mac workstations (author jobs, <code>.rcj</code>/scripts, and audit logs).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/robocopy2rust/releases/latest/download/robocopy2rust-aarch64-apple-darwin.tar.gz" class="btn btn-robo btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -821,9 +835,7 @@
                 Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source build instructions via Rust 1.89+.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/robocopy2rust/releases/latest/download/robocopy2rust-x86_64-apple-darwin.tar.gz" class="btn btn-robo btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Build from Source &#8599;</a>
           </div>
         </div>
 
@@ -831,9 +843,7 @@
           <a href="https://github.com/TitanHold/robocopy2rust/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             View v0.1.0 Release Notes &#8599;
           </a>
-          <a href="https://github.com/TitanHold/robocopy2rust/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            Download Checksums (SHA256SUMS.txt) &#8599;
-          </a>
+          <a href="https://github.com/TitanHold/robocopy2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Build &amp; Wiki Guide &#8599;</a>
           <a href="https://github.com/TitanHold/robocopy2rust/tree/main/packaging" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             Browse packaging/ Manifests &#8599;
           </a>
@@ -974,7 +984,7 @@ brew test robocopy2rust</pre>
 
       <div class="footer-bottom">
         <div>
-          &copy; 2026 adpaolucci / Robocopy2Rust Contributors. Released under the Apache License, Version 2.0 (see NOTICE).
+          &copy; 2026 TitanHold / GUAP Contributors. Released under the Apache License, Version 2.0 (see NOTICE).
         </div>
         <div>
           Hosted globally on pure static Cloudflare Pages.

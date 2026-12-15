@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>guap — Single-Machine Pure-Rust Offline AI &amp; IT Administration Appliance</title>
-  <meta name="description" content="Flagship pure-Rust single-machine IT administration appliance federating all 10 GUAP suites (329 MCP tools) with 6 deterministic offline runbooks, a 6-meta-tool lazy MCP router, human Approval Cards, Merkle-verified guap-portable USB packaging, and dual Win32/Iced consoles.">
+  <title>guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP</title>
+  <meta name="description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="guap">
-  <meta property="og:title" content="guap — Single-Machine Pure-Rust Offline AI &amp; IT Administration Appliance">
-  <meta property="og:description" content="Federates all 10 GUAP domain suites (329 MCP tools) behind 6 deterministic offline runbooks, a 6-meta-tool lazy MCP gateway, SQLite Approval Cards, loopback llama-server inference, and dual Win32/Iced consoles.">
+  <meta property="og:title" content="guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP">
+  <meta property="og:description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/guap/">
   <meta property="og:image" content="https://guap.ca/assets/og/guap.png">
@@ -28,9 +28,10 @@
   <meta property="og:image:alt" content="guap flagship single-machine offline AI administration appliance">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="guap — Single-Machine Pure-Rust Offline AI &amp; IT Administration Appliance">
-  <meta name="twitter:description" content="Federates all 10 GUAP domain suites (329 MCP tools) behind 6 deterministic offline runbooks, a 6-meta-tool lazy MCP gateway, human Approval Cards, and Merkle-verified USB packaging.">
+  <meta name="twitter:title" content="guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP">
+  <meta name="twitter:description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/guap.png">
+  <meta name="twitter:image:alt" content="guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP">
   <meta name="twitter:creator" content="@adpaolucci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,31 +39,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
-    "name": "guap",
-    "softwareVersion": "0.1.0",
-    "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
-    "applicationCategory": "SystemApplication",
-    "programmingLanguage": "Rust",
-    "description": "Flagship pure-Rust single-machine offline AI and human IT administration appliance federating all 10 GUAP suites (329 MCP tools) with deterministic runbooks, lazy MCP routing, SQLite Approval Cards, and dual Win32/Iced GUIs.",
-    "url": "https://guap.ca/guap/",
-    "image": "https://guap.ca/assets/og/guap.png",
-    "codeRepository": "https://github.com/TitanHold/guap",
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "author": {
-      "@type": "Organization",
-      "@id": "https://guap.ca/#org",
-      "name": "GUAP — Generalized Utility & Administration Platform",
-      "url": "https://guap.ca/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GUAP.CA",
+          "item": "https://guap.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "guap",
+          "item": "https://guap.ca/guap/"
+        }
+      ]
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://guap.ca/guap/#app",
+      "name": "guap",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "applicationCategory": "SystemApplication",
+      "programmingLanguage": "Rust",
+      "description": "Single-machine pure-Rust offline AI & IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.",
+      "url": "https://guap.ca/guap/",
+      "image": "https://guap.ca/assets/og/guap.png",
+      "codeRepository": "https://github.com/TitanHold/guap",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/"
+      },
+      "isPartOf": {
+        "@id": "https://guap.ca/#website"
+      },
+      "sameAs": [
+        "https://github.com/TitanHold/guap",
+        "https://github.com/TitanHold/guap/wiki"
+      ]
     }
-  }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
@@ -111,9 +138,22 @@
           <a href="https://github.com/TitanHold/guap/wiki" target="_blank" rel="noopener noreferrer" class="guap-action-btn">Wiki</a>
           <a href="https://github.com/TitanHold/guap" target="_blank" rel="noopener noreferrer" class="guap-action-btn">v0.1.0 &bull; GitHub</a>
           <button type="button" class="md3-theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme"><span class="md3-icon-dark material-symbols-outlined" aria-hidden="true">dark_mode</span><span class="md3-icon-light material-symbols-outlined" aria-hidden="true">light_mode</span></button>
+          <button type="button" class="guap-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="guapMobileDrawer">&#9776;</button>
         </div>
       </div>
     </nav>
+
+    <div class="guap-mobile-drawer" id="guapMobileDrawer">
+      <div class="guap-mobile-grid">
+        <a href="#runbooks" class="guap-mobile-link">7 Runbooks</a>
+        <a href="#router" class="guap-mobile-link">6-Meta-Tool Router</a>
+        <a href="#guis" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#architecture" class="guap-mobile-link">7 Crates</a>
+        <a href="#cli" class="guap-mobile-link">Interactive CLI</a>
+        <a href="https://github.com/TitanHold/guap/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">Wiki &#8599;</a>
+        <a href="https://github.com/TitanHold/guap" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">GitHub &#8599;</a>
+      </div>
+    </div>
   </header>
 
   <main id="main-content">
@@ -124,7 +164,7 @@
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> GUAP is currently under active development; APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use.
         </div>
         <h1 class="hero-title">Single-Machine <span class="gradient-accent">Offline AI &amp; IT Administration</span> Appliance.</h1>
-        <p class="hero-subtitle">Unifies all 10 GUAP domain suites (329 MCP tools: 250 read-only + 79 policy-gated mutating) behind 6 deterministic offline Rust IT runbooks, an ~800-token 6-meta-tool lazy MCP router, human Approval Cards, Merkle-signed <code>guap-portable</code> USB bundles, loopback-only <code>llama-server</code> inference, and dual Win32/Iced consoles.</p>
+        <p class="hero-subtitle">Unifies all 10 GUAP domain suites (329 MCP tools: 250 read-only + 79 policy-gated mutating) behind 7 deterministic offline Rust IT runbooks, an ~800-token 6-meta-tool lazy MCP router, human Approval Cards, Merkle-signed <code>guap-portable</code> USB bundles, loopback-only <code>llama-server</code> inference, and dual Win32/Iced consoles.</p>
 
         <div class="gs-d4e6f9f">
           <a href="#cli" class="btn btn-accent">Try Interactive CLI Builder &darr;</a>
@@ -309,7 +349,7 @@
         </div>
         <div class="crates-grid">
           <div class="crate-card"><div class="crate-name">guap-catalog</div><p class="crate-desc">Portable, sibling, and PATH discovery across all 10 suites with pre-spawn JSON Schema validation and bounded-timeout JSON-RPC stdio client.</p></div>
-          <div class="crate-card"><div class="crate-name">guap-runbooks</div><p class="crate-desc">Six deterministic IT triage pipelines with Merkle CustodyManifest sidecar generation.</p></div>
+          <div class="crate-card"><div class="crate-name">guap-runbooks</div><p class="crate-desc">Seven deterministic IT triage pipelines (6 live-host + Runbook #7 usb_offline_triage) with Merkle CustodyManifest sidecar generation.</p></div>
           <div class="crate-card"><div class="crate-name">guap-router</div><p class="crate-desc">6-meta-tool lazy MCP gateway, SQLite Approval Cards, <code>router.rollback_card</code> / <code>guap/rollback</code> compensating undo (<code>.rollback.receipt.json</code> / <code>.rollback.custody.json</code>), Job Profiles, and custody audit ledger.</p></div>
           <div class="crate-card"><div class="crate-name">guap-llm</div><p class="crate-desc">Loopback-enforced HTTP/1.1 client, bundled llama-server supervisor, and multi-turn OpenAI tool agent.</p></div>
           <div class="crate-card"><div class="crate-name">guap-cli</div><p class="crate-desc">Unified <code>guap</code> CLI (including <code>guap approvals rollback &lt;card_id&gt; [--dry-run]</code>), standalone <code>guap-mcp</code> server (<code>capabilities.experimental.guapRollback = true</code>), and Merkle-signed <code>guap-portable</code> bundle builder/verifier.</p></div>
@@ -348,6 +388,7 @@
                 <option value="storage_and_backup_audit">storage_and_backup_audit</option>
                 <option value="network_and_lan_triage">network_and_lan_triage</option>
                 <option value="mail_browser_device_rescue">mail_browser_device_rescue</option>
+                <option value="usb_offline_triage">usb_offline_triage (Runbook #7 — usb-forensics)</option>
               </select>
             </div>
           </div>
@@ -434,12 +475,13 @@
 
   <footer class="footer">
     <div class="container">
-      <p class="gs-921a80f"><strong>GUAP — Generalized Utility &amp; Administration Platform</strong> &bull; Authored by <a href="https://andrew.paolucci.ca/">Andrew D. Paolucci</a> &bull; Apache-2.0</p>
-      <p class="gs-e29d0c2"><a href="https://guap.ca/" data-local-href="../index.html">Main Hub</a> &bull; <a href="https://guap.ca/guap/llms.txt">llms.txt</a> &bull; <a href="https://guap.ca/llms-full.txt">llms-full.txt</a> &bull; <a href="https://github.com/TitanHold/guap">GitHub</a></p>
+      <p class="gs-921a80f"><strong>GUAP — Generalized Utility &amp; Administration Platform</strong> &bull; <a href="https://titanhold.ca/">TitanHold</a> &bull; Authored by <a href="https://andrew.paolucci.ca/">Andrew D. Paolucci</a> &bull; Apache-2.0</p>
+      <p class="gs-e29d0c2"><a href="https://guap.ca/" data-local-href="../index.html">Main Hub</a> &bull; <a href="https://titanhold.ca/">TitanHold</a> &bull; <a href="https://titaniumos.org/">TitaniumOS</a> &bull; <a href="https://offutt.ca/">Offutt</a> &bull; <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://guap.ca/guap/llms.txt">llms.txt</a> &bull; <a href="https://guap.ca/llms-full.txt">llms-full.txt</a> &bull; <a href="https://github.com/TitanHold/guap">GitHub</a></p>
     </div>
   </footer>
 
   <script src="../assets/js/page-guap-1.js?v=1"></script>
+  <script src="../assets/js/guap-header.js?v=1"></script>
   <script defer src="/assets/guap-md3.js?v=2"></script>
 </body>
 </html>

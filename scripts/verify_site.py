@@ -180,6 +180,30 @@ def main() -> int:
         if hit:
             errors.append(f"{path.relative_to(ROOT)}: Google tag or Zaraz reference {hit.group(0)!r}")
 
+
+    # Enforce Active Development notice across all llms*.txt manifests
+    llms_files = [ROOT / "llms.txt", ROOT / "llms-full.txt"] + [ROOT / s / "llms.txt" for s in SUITES]
+    for lp in llms_files:
+        if not lp.is_file():
+            errors.append(f"missing AEO manifest {lp.relative_to(ROOT)}")
+        elif not BANNER_RE.search(lp.read_text(encoding="utf-8")):
+            errors.append(f"{lp.relative_to(ROOT)}: missing active-development notice")
+
+    # Enforce zero orphaned per-portal sitemaps
+    for orphan in ["sitemap-hub.xml"] + [f"{s}/sitemap.xml" for s in SUITES]:
+        if (ROOT / orphan).exists():
+            errors.append(f"orphaned legacy sitemap present: {orphan}")
+
+    # Enforce zero broken pre-release binary download links, internal codenames, or protected-title violations
+    paolucci_eng_re = re.compile(r"(?:paolucci.{0,180}\bengineers?\b|\bengineers?\b.{0,180}paolucci)", re.I | re.S)
+    for rel, html_txt in texts.items():
+        if "/releases/latest/download/" in html_txt:
+            errors.append(f"{rel}: contains pre-release /releases/latest/download/ binary link during Alpha")
+        if "Argon 4" in html_txt:
+            errors.append(f"{rel}: contains internal model codename 'Argon 4'")
+        if paolucci_eng_re.search(re.sub(r"<[^>]+>", " ", html_txt)):
+            errors.append(f"{rel}: protected title violation ('engineer' near Paolucci)")
+
     for err in errors:
         print(f"[FAIL] {err}")
     if errors:

@@ -1,5 +1,7 @@
 # robocopy2rust — Native Win32 & Iced Robocopy GUI & MCP
 
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
 > Pure-Rust native Win32 (WinSafe) and Iced 0.14 GUI, bidirectional `.rcj`/CLI parser, live telemetry runner, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy (`v0.1.0`, Apache-2.0).
 
 - **Portal**: https://guap.ca/robocopy2rust/

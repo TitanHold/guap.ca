@@ -1,5 +1,7 @@
 # android2rust — Pure-Rust ADB, Fastboot, WPD/MTP & Offline Forensics
 
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
 > Pure-Rust WinSafe Win32 + Iced 0.14 ADB/Fastboot GUI, offline `.apk`/`.ab`/`ABX`/`bugreport`/SQLite inspector, WPD/MTP mobile file search, and 13-tool MCP server (`9` RO + `4` policy-gated mutating) (`v0.1.0`, 8 crates, Apache-2.0).
 
 - **Portal**: https://guap.ca/android2rust/
