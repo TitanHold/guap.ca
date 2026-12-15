@@ -1,6 +1,8 @@
 # mail2rust — Pure-Rust [MS-PST] & Email Migration Suite
 
-> Blazing-fast zero-copy Pure-Rust `[MS-PST]` container engine, Outlook `.NK2`/`.msg` forensics & email migration suite (`v3.5.0`, 13 crates, Apache-2.0).
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
+> Streaming pure-Rust `[MS-PST]` container engine, Outlook `.NK2`/`.msg` forensics & email migration suite (`v3.5.0`, 13 crates, Apache-2.0).
 
 - **Portal**: https://guap.ca/mail2rust/
 - **Repository**: https://github.com/TitanHold/mail2rust

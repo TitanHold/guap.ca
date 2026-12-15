@@ -1,5 +1,7 @@
 # guap — Single-Machine Pure-Rust Offline AI & IT Administration Appliance
 
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
 > Flagship pure-Rust single-machine offline AI and human IT administration appliance (`v0.1.0`, 7 crates, Apache-2.0) federating all 10 GUAP domain suites (`329` MCP tools: `250` read-only + `79` policy-gated mutating) behind 7 deterministic offline IT runbooks (6 live-host + Runbook #7 `usb_offline_triage`), a 6-meta-tool lazy MCP router (`~800` prompt tokens), SQLite Approval Cards, loopback-only `llama-server` inference, Merkle-verified `guap-portable` USB bundles, and dual Win32/Iced consoles.
 
 - **Portal**: https://guap.ca/guap/

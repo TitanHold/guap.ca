@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>sys2rust — 48-Tool Pure-Rust Windows Process, Hardware, Shell &amp; PE/.NET Suite</title>
-  <meta name="description" content="100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.">
+  <title>sys2rust — Pure-Rust Windows Process, Firmware &amp; PE Suite</title>
+  <meta name="description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="sys2rust">
-  <meta property="og:title" content="sys2rust — 48-Tool Pure-Rust Windows Process, Hardware, Shell &amp; PE/.NET Suite">
-  <meta property="og:description" content="100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.">
+  <meta property="og:title" content="sys2rust — Pure-Rust Windows Process, Firmware &amp; PE Suite">
+  <meta property="og:description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/sys2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/sys2rust.png">
@@ -28,8 +28,8 @@
   <meta property="og:image:alt" content="sys2rust 48-tool pure-Rust process hardware shell and PE/.NET suite">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="sys2rust — 48-Tool Pure-Rust Windows Process, Hardware, Shell &amp; PE/.NET Suite">
-  <meta name="twitter:description" content="100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.">
+  <meta name="twitter:title" content="sys2rust — Pure-Rust Windows Process, Firmware &amp; PE Suite">
+  <meta name="twitter:description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/sys2rust.png">
   <meta name="twitter:image:alt" content="sys2rust 48-tool pure-Rust process hardware shell and PE/.NET suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -40,32 +40,55 @@
 
   <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GUAP.CA",
+          "item": "https://guap.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "sys2rust",
+          "item": "https://guap.ca/sys2rust/"
+        }
+      ]
+    },
+    {
+      "@type": [
         "SoftwareApplication",
         "SoftwareSourceCode"
-    ],
-    "name": "sys2rust",
-    "softwareVersion": "0.1.0",
-    "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
-    "applicationCategory": "DeveloperApplication",
-    "programmingLanguage": "Rust",
-    "description": "100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware & hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.",
-    "url": "https://guap.ca/sys2rust/",
-    "image": "https://guap.ca/assets/og/sys2rust.png",
-    "codeRepository": "https://github.com/TitanHold/sys2rust",
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "author": {
+      ],
+      "@id": "https://guap.ca/sys2rust/#app",
+      "name": "sys2rust",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "applicationCategory": "SystemApplication",
+      "programmingLanguage": "Rust",
+      "description": "48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.",
+      "url": "https://guap.ca/sys2rust/",
+      "image": "https://guap.ca/assets/og/sys2rust.png",
+      "codeRepository": "https://github.com/TitanHold/sys2rust",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
         "@type": "Organization",
-        "@id": "https://guap.ca/#org",
-        "name": "GUAP \u2014 Generalized Utility & Administration Platform",
-        "url": "https://guap.ca/"
-    },
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/"
+      },
+      "isPartOf": {
+        "@id": "https://guap.ca/#website"
+      },
+      "sameAs": [
+        "https://github.com/TitanHold/sys2rust",
+        "https://github.com/TitanHold/sys2rust/wiki"
+      ]
     }
+  ]
 }
   </script>
 
@@ -115,7 +138,7 @@
           <a href="#architecture" class="guap-page-link">10 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#cli" class="guap-page-link">CLI</a>
-          <a href="#downloads" class="guap-page-link">Downloads</a>
+          <a href="#downloads" class="guap-page-link">Build</a>
         </div>
 
         <div class="guap-nav-actions">
@@ -136,7 +159,7 @@
         <a href="#architecture" class="guap-mobile-link">10 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#cli" class="guap-mobile-link">CLI</a>
-        <a href="#downloads" class="guap-mobile-link">Downloads</a>
+        <a href="#downloads" class="guap-mobile-link">Build</a>
         <a href="https://github.com/TitanHold/sys2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">Wiki &#8599;</a>
         <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">v0.1.0 &bull; GitHub &#8599;</a>
       </div>
@@ -147,7 +170,7 @@
     <!-- Hero -->
     <section class="hero-section">
       <div class="container">
-        <div class="hero-tag">v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; 10 Crates &bull; 70-Endpoint Policy-Gated MCP</div>
+        <div class="hero-tag">Alpha Pre-Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; 10 Crates &bull; 70-Endpoint Policy-Gated MCP</div>
         <div role="status" class="md3-dev-banner">
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
@@ -155,7 +178,7 @@
         <p class="hero-subtitle">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.</p>
 
         <div class="gs-d4e6f9f">
-          <a href="#downloads" class="btn btn-accent">Download Native Binaries &darr;</a>
+          <a href="#downloads" class="btn btn-accent">Build from Source &darr;</a>
           <a href="#mcp" class="btn btn-secondary">Explore 70 (48 RO + 22 Mut) MCP Catalog &rarr;</a>
           <a href="https://github.com/TitanHold/sys2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Project Wiki &#8599;</a>
           <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Source &#8599;</a>
@@ -189,7 +212,7 @@
           <span class="section-eyebrow">Dual Pure-Rust Desktop Interfaces</span>
           <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
           <p class="gs-e8dee32">
-            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing zero-copy binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
+            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
           </p>
         </div>
 
@@ -731,10 +754,10 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
     <section class="section section-alt" id="downloads">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-eyebrow">Release v0.1.0 &amp; Packaging</span>
-          <h2 class="section-title">Pre-Compiled Standalone Binaries &amp; Source Build</h2>
+          <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
+          <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Self-contained executables compiled alongside <code>SHA256SUMS.txt</code>, <code>SBOM-crates.txt</code>, and ready-to-submit <strong>WinGet</strong> &amp; <strong>Homebrew</strong> manifests under <code>packaging/</code>.
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Homebrew</strong> manifests under <code>packaging/</code>.
           </p>
         </div>
 
@@ -750,7 +773,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
                 Ships <code>sys2rust.exe</code>, <code>sys2rust-win32.exe</code>, <code>sys2rust-iced.exe</code>, and <code>sys2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/sys2rust/releases/latest/download/sys2rust-x86_64-pc-windows-msvc.zip" class="btn btn-accent btn-sm">Download .ZIP &darr;</a>
+            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -764,7 +787,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
                 Native ELF binaries: <code>sys2rust</code> CLI, <code>sys2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>sys2rust-mcp</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/sys2rust/releases/latest/download/sys2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -778,7 +801,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
                 Native Mach-O ARM64 binaries for Apple Silicon workstations (offline binary parsers, Iced GUI &amp; MCP).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/sys2rust/releases/latest/download/sys2rust-aarch64-apple-darwin.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -792,7 +815,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
                 Intel Mac Mach-O binaries plus full compilation from source on Rust <code>1.89+</code> (Edition 2024).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/sys2rust/releases/latest/download/sys2rust-x86_64-apple-darwin.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
         </div>
 
@@ -886,7 +909,7 @@ cargo build --workspace --release --offline</pre>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 adpaolucci / GUAP Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
+        <div>&copy; 2026 TitanHold / GUAP Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
         <div>Hosted globally on pure static Cloudflare Pages.</div>
       </div>
     </div>

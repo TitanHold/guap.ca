@@ -8,12 +8,12 @@
 
 ## 1. Ecosystem Overview (`https://guap.ca/`)
 
-GUAP brings together **10 application suites** (**329 MCP tools** total) plus the shared **`guap-kit`** foundation, **`guap-e2e`** verification harness, and the flagship **`guap`** single-machine offline AI administration appliance (`v0.1.0`, https://guap.ca/guap/): protocol-compliant, zero-data-loss binary container parsers, read-only DFIR workstations, network/system/filesystem diagnostics, dual native desktop GUIs (zero-GPU Win32 `winsafe` + cross-platform `iced 0.14`), and policy-gated JSON-RPC 2.0 `stdio` Model Context Protocol (`2024-11-05`) servers:
+GUAP brings together **10 application suites** (**329 MCP tools** total) plus the shared **`guap-kit`** foundation, **`guap-e2e`** verification harness, and the flagship **`guap`** single-machine offline AI administration appliance (`v0.1.0`, https://guap.ca/guap/): protocol-compliant, checksum-verified binary container parsers, read-only DFIR workstations, network/system/filesystem diagnostics, dual native desktop GUIs (zero-GPU Win32 `winsafe` + cross-platform `iced 0.14`), and policy-gated JSON-RPC 2.0 `stdio` Model Context Protocol (`2024-11-05`) servers:
 
 | Utility | Canonical Portal | GitHub Repository | Version | Crates / Modules | License | MCP Endpoints |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **mail2rust** | https://guap.ca/mail2rust/ | https://github.com/TitanHold/mail2rust | `v3.5.0` | 13 Rust crates | Apache-2.0 | 15 (8 RO + 7 Mut) |
-| **mail2mail** | https://guap.ca/mail2mail/ | https://github.com/TitanHold/mail2mail | `v2.3.0` | Python 3.9+ | MIT | 8 (4 RO + 4 Mut) |
+| **mail2mail** | https://guap.ca/mail2mail/ | https://github.com/TitanHold/mail2mail | `v2.3.0` | Python 3.10+ | MIT | 8 (4 RO + 4 Mut) |
 | **chrome2rust** | https://guap.ca/chrome2rust/ | https://github.com/TitanHold/chrome2rust | `v0.2.2` | 8 Rust crates | Apache-2.0 | 29 (27 RO + 2 Mut) |
 | **robocopy2rust** | https://guap.ca/robocopy2rust/ | https://github.com/TitanHold/robocopy2rust | `v0.1.0` | 7 Rust crates | Apache-2.0 | 9 (6 RO + 3 Mut) |
 | **android2rust** | https://guap.ca/android2rust/ | https://github.com/TitanHold/android2rust | `v0.1.0` | 8 Rust crates | Apache-2.0 | 13 (9 RO + 4 Mut) |
@@ -58,7 +58,7 @@ GUAP brings together **10 application suites** (**329 MCP tools** total) plus th
 ### `mail2rust` (`https://guap.ca/mail2rust/`, `v3.5.0`, 13 Crates)
 - Adds `mail2rust-outlook` (`.NK2` / `Stream_Autocomplete` inspection & gated edit, `.msg`/`.pst` attachments/stats/contacts, live/offline `regf` Office add-ins) alongside pure-Rust streaming `[MS-PST]` B-Tree generation, `BODY.PEEK[]` IMAP/TLS & `imap-sync`, JMAP, OAuth2 diagnostics, thread auto-splitting, Bates/Merkle audits, **22 CLI subcommands**, Dual GUIs, and **15 MCP tools** (`8` RO + `7` gated mutating across core & Outlook with pre-execution JSON Schema validation, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
 
-### `mail2mail` (`https://guap.ca/mail2mail/`, `v2.3.0`, Python 3.9+, MIT)
+### `mail2mail` (`https://guap.ca/mail2mail/`, `v2.3.0`, Python 3.10+, MIT)
 - Universal converter across Takeout `.zip`, MBOX, EML, Maildir++, PST, MSG, OLM, EMLX, and JMAP (RFC 8620/8621) sharing `CROSS_COMPATIBILITY_SPEC` checkpoints and **8-tool MCP server** (`4` RO + `4` policy-gated mutating enforcing `-32003` `ReadOnlyOnly` default before `-32602` JSON Schema validation, `--allow-mutating`, `confirm_destructive: true`, `RollbackSnapshot` + `guap/rollback` for reversible ops, and `non_restorable` audit receipts for irreversible ops).
 
 ### `chrome2rust` (`https://guap.ca/chrome2rust/`, `v0.2.2`, 8 Crates)
@@ -89,8 +89,10 @@ GUAP brings together **10 application suites** (**329 MCP tools** total) plus th
 
 ## 5. Contact & Security Verification
 
+- **Organization**: TitanHold (`https://titanhold.ca/` | `https://github.com/TitanHold`)
+- **Sister Properties**: TitaniumOS (`https://titaniumos.org/`) | Offutt (`https://offutt.ca/`)
 - **Author**: Andrew D. Paolucci (`https://andrew.paolucci.ca/` | `https://paolucci.ca/`)
-- **Email**: `andrew@paolucci.ca`
+- **Security Email**: `security@titanhold.ca`
 - **Direct Messaging**: `+1-437-332-1211` (please contact via Telegram `TitanHoldCA` at https://t.me/TitanHoldCA or Signal)
 - **PGP Key**: `0xC82DD658FDA61CF1` (`https://andrew.paolucci.ca/pgp_key.asc`)
 - **Security Contact (RFC 9116)**: https://guap.ca/.well-known/security.txt

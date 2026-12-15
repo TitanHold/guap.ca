@@ -1,5 +1,7 @@
 # fs2rust — 24-Tool Pure-Rust Filesystem Search, NTFS/USN/SMART & Structured Data Suite
 
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
 > 100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.
 
 - **Portal**: https://guap.ca/fs2rust/

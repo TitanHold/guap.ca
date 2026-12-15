@@ -1,5 +1,7 @@
 # sys2rust — 48-Tool Pure-Rust Windows Process, Hardware, Shell & PE/.NET Suite
 
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
 > 100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware & hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.
 
 - **Portal**: https://guap.ca/sys2rust/

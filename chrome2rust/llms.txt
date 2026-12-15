@@ -1,5 +1,7 @@
 # chrome2rust — Pure-Rust Browser Forensics & 29-Tool MCP Server
 
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
 > High-fidelity Pure-Rust Chromium, Firefox, Opera & Safari cache/User Data forensic suite (`v0.2.2`, 8 crates, Apache-2.0).
 
 - **Portal**: https://guap.ca/chrome2rust/
