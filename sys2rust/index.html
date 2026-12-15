@@ -751,13 +751,53 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
     </section>
 
     <!-- Downloads -->
+    <!-- GUAP-ALPHA-SCREENSHOTS-START -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.15-a062</span>
+          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <p class="gs-e8dee32">
+            Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.15-a062</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
+          </p>
+        </div>
+
+        <div class="screenshots-grid">
+          <div class="screenshot-card">
+            <div class="screenshot-thumb">
+              <a href="/assets/screenshots/sys2rust/sys2rust-win32.png" data-local-href="../assets/screenshots/sys2rust/sys2rust-win32.png" target="_blank" rel="noopener noreferrer">
+                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/sys2rust/sys2rust-win32.png" data-local-src="../assets/screenshots/sys2rust/sys2rust-win32.png" alt="sys2rust Win32 native GUI v1 Alpha screenshot">
+              </a>
+            </div>
+            <div class="screenshot-desc">
+              <h3><code>sys2rust-win32.exe</code> (Native Win32)</h3>
+              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
+            </div>
+          </div>
+
+          <div class="screenshot-card">
+            <div class="screenshot-thumb">
+              <a href="/assets/screenshots/sys2rust/sys2rust-iced.png" data-local-href="../assets/screenshots/sys2rust/sys2rust-iced.png" target="_blank" rel="noopener noreferrer">
+                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/sys2rust/sys2rust-iced.png" data-local-src="../assets/screenshots/sys2rust/sys2rust-iced.png" alt="sys2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
+              </a>
+            </div>
+            <div class="screenshot-desc">
+              <h3><code>sys2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via <code>wgpu</code> / <code>tiny-skia</code> CPU fallback.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- GUAP-ALPHA-SCREENSHOTS-END -->
+
     <section class="section section-alt" id="downloads">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
           <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Linux Homebrew</strong> manifests under <code>packaging/</code>.
+            Initial <strong>v1 Alpha pre-release binaries</strong> (<code>2026.12.15-a062</code>) are live on GitHub Releases with SHA-256 checksums ahead of the planned Q1 2027 Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Linux Homebrew</strong> manifests under <code>packaging/</code>.
           </p>
         </div>
 
@@ -773,7 +813,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
                 Ships <code>sys2rust.exe</code>, <code>sys2rust-win32.exe</code>, <code>sys2rust-iced.exe</code>, and <code>sys2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
+            <a href="https://github.com/TitanHold/sys2rust/releases/tag/2026.12.15-a062" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.15-a062) &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -787,7 +827,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
                 Native ELF binaries: <code>sys2rust</code> CLI, <code>sys2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>sys2rust-mcp</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
+            <a href="https://github.com/TitanHold/sys2rust/releases/tag/2026.12.15-a062" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.15-a062) &#8599;</a>
           </div>
         </div>
 
