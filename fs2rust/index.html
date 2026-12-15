@@ -704,13 +704,53 @@ custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
     </section>
 
     <!-- Downloads -->
+    <!-- GUAP-ALPHA-SCREENSHOTS-START -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.15-6c03</span>
+          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <p class="gs-e8dee32">
+            Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.15-6c03</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
+          </p>
+        </div>
+
+        <div class="screenshots-grid">
+          <div class="screenshot-card">
+            <div class="screenshot-thumb">
+              <a href="/assets/screenshots/fs2rust/fs2rust-win32.png" data-local-href="../assets/screenshots/fs2rust/fs2rust-win32.png" target="_blank" rel="noopener noreferrer">
+                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/fs2rust/fs2rust-win32.png" data-local-src="../assets/screenshots/fs2rust/fs2rust-win32.png" alt="fs2rust Win32 native GUI v1 Alpha screenshot">
+              </a>
+            </div>
+            <div class="screenshot-desc">
+              <h3><code>fs2rust-win32.exe</code> (Native Win32)</h3>
+              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
+            </div>
+          </div>
+
+          <div class="screenshot-card">
+            <div class="screenshot-thumb">
+              <a href="/assets/screenshots/fs2rust/fs2rust-iced.png" data-local-href="../assets/screenshots/fs2rust/fs2rust-iced.png" target="_blank" rel="noopener noreferrer">
+                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/fs2rust/fs2rust-iced.png" data-local-src="../assets/screenshots/fs2rust/fs2rust-iced.png" alt="fs2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
+              </a>
+            </div>
+            <div class="screenshot-desc">
+              <h3><code>fs2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via <code>wgpu</code> / <code>tiny-skia</code> CPU fallback.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- GUAP-ALPHA-SCREENSHOTS-END -->
+
     <section class="section section-alt" id="downloads">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
           <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Linux Homebrew</strong> manifests under <code>packaging/</code>.
+            Initial <strong>v1 Alpha pre-release binaries</strong> (<code>2026.12.15-6c03</code>) are live on GitHub Releases with SHA-256 checksums ahead of the planned Q1 2027 Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Linux Homebrew</strong> manifests under <code>packaging/</code>.
           </p>
         </div>
 
@@ -726,7 +766,7 @@ custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
                 Ships <code>fs2rust.exe</code>, <code>fs2rust-win32.exe</code>, <code>fs2rust-iced.exe</code>, and <code>fs2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/fs2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
+            <a href="https://github.com/TitanHold/fs2rust/releases/tag/2026.12.15-6c03" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.15-6c03) &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -740,7 +780,7 @@ custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
                 Native ELF binaries: <code>fs2rust</code> CLI, <code>fs2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>fs2rust-mcp</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/fs2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
+            <a href="https://github.com/TitanHold/fs2rust/releases/tag/2026.12.15-6c03" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.15-6c03) &#8599;</a>
           </div>
         </div>
 
