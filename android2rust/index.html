@@ -66,7 +66,7 @@
       ],
       "@id": "https://guap.ca/android2rust/#app",
       "name": "android2rust",
-      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SecurityApplication",
       "programmingLanguage": "Rust",
       "description": "Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.",
@@ -255,11 +255,11 @@
             <div class="gui-pill-row">
               <span class="gui-pill lime">Iced 0.14 (Elm MVU)</span>
               <span class="gui-pill lime">~11.03 MiB Binary</span>
-              <span class="gui-pill sky">Linux / macOS / Windows</span>
+              <span class="gui-pill sky">Windows / Linux</span>
             </div>
             <h3 class="gs-87d3a85"><code>android2rust-iced</code></h3>
             <p class="gs-19a756b">
-              Consistent cross-platform retained-mode workstation built on Elm Model-View-Update architecture, shipping identically on <strong>Linux (X11/Wayland), macOS, and Windows</strong> (<code>android2rust gui --iced</code>) with zero-CPU idle polling.
+              Consistent cross-platform retained-mode workstation built on Elm Model-View-Update architecture, shipping identically on <strong>Windows (x86_64) and Linux (X11/Wayland)</strong> (<code>android2rust gui --iced</code>) with zero-CPU idle polling.
             </p>
             <ul class="gui-specs-list">
               <li><strong>Hardware GPU + Software Fallback:</strong> Renders natively via <code>wgpu</code> with automatic <code>tiny-skia</code> CPU rasterizer fallback (<code>ICED_BACKEND=tiny-skia</code>).</li>
@@ -374,7 +374,7 @@
               </tr>
               <tr>
                 <td><strong>Cross-Platform Reach</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Native Iced 0.14 on Linux, macOS, Windows (<code>tiny-skia</code>)</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Native Iced 0.14 on Linux &amp; Windows (<code>tiny-skia</code>)</strong></td>
                 <td>Full IDE required</td>
                 <td>Chromium bundle per OS</td>
                 <td>Fragmented <code>.bat</code> / <code>.sh</code> scripts</td>
@@ -452,7 +452,7 @@
 
           <div class="workbench-pane" id="tab-iced">
             <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>android2rust gui --iced</code>)</h3>
-            <p class="gs-317ffb5">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> CPU rendering fallback.</p>
+            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> CPU rendering fallback.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
@@ -597,7 +597,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-iced</span><span class="crate-badge">Cross-Platform GUI</span></div>
-            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Linux, macOS, and Windows (~11.03 MiB).</p>
+            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Windows and Linux (~11.03 MiB).</p>
             <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.18</span></div>
           </div>
         </div>
@@ -767,7 +767,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
           <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
           <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
         </div>
 
         <div class="downloads-grid">
@@ -798,34 +798,6 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
             </div>
             <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Build from Source &#8599;</a>
           </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
-                <span class="gui-pill amber gs-04208d2">ARM64</span>
-              </div>
-              <div class="gs-f306c2b">aarch64-apple-darwin (M1–M4)</div>
-              <p class="gs-1595ff8">
-                Native Mach-O ARM64 binaries for Apple Silicon Mac workstations (ADB/Fastboot control, offline forensics, and MCP).
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Build from Source &#8599;</a>
-          </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
-                <span class="gui-pill sky gs-4a6ef8f">x86_64</span>
-              </div>
-              <div class="gs-f306c2b">x86_64-apple-darwin</div>
-              <p class="gs-1595ff8">
-                Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source compilation via Rust <code>1.89+</code>.
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Build from Source &#8599;</a>
-          </div>
         </div>
 
         <div class="gs-ee7e438">
@@ -839,19 +811,19 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         </div>
 
         <div class="gs-5140889">
-          <h3 class="gs-4c64415">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
+          <h3 class="gs-4c64415">WinGet, Linux Homebrew &amp; Supply-Chain Verification</h3>
           <p class="gs-317ffb5">
-            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
+            Ready-to-submit <strong>WinGet</strong> and <strong>Linux Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
           </p>
           <div class="console-window">
             <div class="code-header">
-              <span>WinGet, Homebrew &amp; Cargo Build</span>
+              <span>WinGet, Linux Homebrew &amp; Cargo Build</span>
               <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
             <pre class="console-body gs-6c34a3c" id="pkg-install-code"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\t\TitanHold\android2rust\0.1.0
 
-# Homebrew (macOS &amp; Linux) local formula test
+# Homebrew (Linux; macOS not supported) local formula test
 brew install --formula ./packaging/homebrew/android2rust.rb
 brew test android2rust
 

@@ -66,7 +66,7 @@
       ],
       "@id": "https://guap.ca/chrome2rust/#app",
       "name": "chrome2rust",
-      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SecurityApplication",
       "programmingLanguage": "Rust",
       "description": "Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, dual GUIs, and 29 MCP tools.",
@@ -451,7 +451,7 @@
                 Dual Pure-Rust Forensic Consoles (<code class="gs-2c82a70">chrome2rust-win32</code> &amp; <code class="gs-2c82a70">chrome2rust-iced</code>)
               </h3>
               <p class="gs-2af7854">
-                Zero-GPU native Win32 ComCtl v6 + PerMonitorV2 UI built on <code>winsafe 0.0.29</code> on Windows, paired with the cross-platform <code>iced 0.14</code> GUI (<code>wgpu</code> + <code>tiny-skia</code> CPU fallback) on Linux, macOS, and Windows (<code>chrome2rust gui --iced</code>).
+                Zero-GPU native Win32 ComCtl v6 + PerMonitorV2 UI built on <code>winsafe 0.0.29</code> on Windows, paired with the cross-platform <code>iced 0.14</code> GUI (<code>wgpu</code> + <code>tiny-skia</code> CPU fallback) on Windows and Linux (<code>chrome2rust gui --iced</code>).
               </p>
             </div>
 
@@ -747,7 +747,7 @@
               <span class="crate-badge">Cross-Platform GUI</span>
             </div>
             <p class="crate-desc">
-              Cross-platform desktop GUI for Linux, macOS, and Windows (<code>chrome2rust gui --iced</code>) built on pure-Rust <code>iced 0.14</code> with <code>wgpu</code> and <code>tiny-skia</code> CPU fallback.
+              Cross-platform desktop GUI for Windows and Linux (<code>chrome2rust gui --iced</code>) built on pure-Rust <code>iced 0.14</code> with <code>wgpu</code> and <code>tiny-skia</code> CPU fallback.
             </p>
             <div class="crate-tags">
               <span class="crate-tag">iced 0.14</span>
@@ -927,7 +927,7 @@
           <span class="section-eyebrow">Zero Runtime Dependencies</span>
           <h2 class="section-title">Pre-Compiled Standalone Binaries</h2>
           <p class="gs-e8dee32">
-            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
         </div>
 
         <div class="downloads-grid">
@@ -958,34 +958,6 @@
             </div>
             <a href="https://github.com/TitanHold/chrome2rust" target="_blank" rel="noopener noreferrer" class="btn btn-chrome btn-sm">Build from Source &#8599;</a>
           </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
-                <span class="badge gs-fd87566">ARM64</span>
-              </div>
-              <div class="gs-f306c2b">aarch64-apple-darwin (M1–M4)</div>
-              <p class="gs-4146c19">
-                Optimized Mach-O ARM64 binaries (<code>chrome2rust</code>, <code>chrome2rust-iced</code>, <code>chrome2rust-mcp</code>) compiled for Apple Silicon hardware.
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/chrome2rust" target="_blank" rel="noopener noreferrer" class="btn btn-chrome btn-sm">Build from Source &#8599;</a>
-          </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
-                <span class="badge gs-8da7173">x86_64</span>
-              </div>
-              <div class="gs-f306c2b">x86_64-apple-darwin</div>
-              <p class="gs-4146c19">
-                Universal 64-bit Intel Mach-O binaries (<code>chrome2rust</code>, <code>chrome2rust-iced</code>, <code>chrome2rust-mcp</code>) plus source build via Rust 1.89+.
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/chrome2rust" target="_blank" rel="noopener noreferrer" class="btn btn-chrome btn-sm">Build from Source &#8599;</a>
-          </div>
         </div>
 
         <div class="gs-ee7e438">
@@ -999,19 +971,19 @@
         </div>
 
         <div class="gs-7e71cb2">
-          <h3 class="gs-4c64415">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
+          <h3 class="gs-4c64415">WinGet, Linux Homebrew &amp; Supply-Chain Verification</h3>
           <p class="gs-d918432">
-            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
+            Ready-to-submit <strong>WinGet</strong> and <strong>Linux Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>).
           </p>
           <div class="console-window">
             <div class="code-header">
-              <span>WinGet &amp; Homebrew Package Manifests</span>
+              <span>WinGet &amp; Linux Homebrew Package Manifests</span>
               <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
             <pre class="console-body gs-04b8d3e" id="pkg-install-code"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\t\TitanHold\chrome2rust\0.2.2
 
-# Homebrew (macOS &amp; Linux) local formula test
+# Homebrew (Linux; macOS not supported) local formula test
 brew install --formula ./packaging/homebrew/chrome2rust.rb
 brew test chrome2rust</pre>
           </div>

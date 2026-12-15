@@ -66,7 +66,7 @@
       ],
       "@id": "https://guap.ca/robocopy2rust/#app",
       "name": "robocopy2rust",
-      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SystemApplication",
       "programmingLanguage": "Rust",
       "description": "Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.",
@@ -186,7 +186,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong>. Ships both zero-GPU native Win32 (<strong>WinSafe 0.0.29</strong>) for Windows Server RDP and cross-platform <strong>Iced 0.14</strong> for Linux, macOS, and Windows.
+          A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong>. Ships both zero-GPU native Win32 (<strong>WinSafe 0.0.29</strong>) for Windows Server RDP and cross-platform <strong>Iced 0.14</strong> for Windows and Linux.
         </p>
 
         <div class="gs-d4e6f9f">
@@ -257,11 +257,11 @@
             <div class="gui-pill-row">
               <span class="gui-pill emerald">Iced 0.14 (Elm MVU)</span>
               <span class="gui-pill emerald">~10.72 MiB Binary</span>
-              <span class="gui-pill sky">Linux / macOS / Windows</span>
+              <span class="gui-pill sky">Windows / Linux</span>
             </div>
             <h3 class="gs-87d3a85"><code>robocopy2rust-iced</code></h3>
             <p class="gs-19a756b">
-              Modern retained-mode desktop workstation built on Elm Model-View-Update architecture with an embedded native window icon, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Linux, macOS, and Windows</strong> (<code>robocopy2rust gui --iced</code>).
+              Modern retained-mode desktop workstation built on Elm Model-View-Update architecture with an embedded native window icon, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Windows (x86_64) and Linux (x86_64)</strong> (<code>robocopy2rust gui --iced</code>).
             </p>
             <ul class="gui-specs-list">
               <li><strong>Automatic Software Fallback:</strong> Hardware-accelerated <code>wgpu</code> with built-in <code>tiny-skia</code> CPU rasterizer (<code>ICED_BACKEND=tiny-skia</code>).</li>
@@ -369,7 +369,7 @@
               </tr>
               <tr>
                 <td><strong>Cross-Platform Parity</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Unified Iced 0.14 UI on Linux, macOS, Windows</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Unified Iced 0.14 UI on Windows &amp; Linux</strong></td>
                 <td>Windows only</td>
                 <td>Windows only</td>
                 <td>PowerShell only</td>
@@ -466,7 +466,7 @@
 
           <div class="workbench-pane" id="tab-iced">
             <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>robocopy2rust gui --iced</code>)</h3>
-            <p class="gs-317ffb5">Elm MVU UI running across Linux, macOS, and Windows with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> software rendering fallback.</p>
+            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> software rendering fallback.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
@@ -599,7 +599,7 @@
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">robocopy2rust-iced</span><span class="crate-badge">Cross-Platform GUI</span></div>
-            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Linux, macOS, and Windows.</p>
+            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Windows and Linux.</p>
             <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.18</span></div>
           </div>
         </div>
@@ -778,7 +778,7 @@
           <span class="section-eyebrow">Verified Release v0.1.0</span>
           <h2 class="section-title">Pre-Compiled Standalone Binaries</h2>
           <p class="gs-e8dee32">
-            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
         </div>
 
         <div class="downloads-grid">
@@ -809,34 +809,6 @@
             </div>
             <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Build from Source &#8599;</a>
           </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
-                <span class="gui-pill rust gs-04208d2">ARM64</span>
-              </div>
-              <div class="gs-f306c2b">aarch64-apple-darwin (M1–M4)</div>
-              <p class="gs-1595ff8">
-                Native Mach-O ARM64 binaries for Apple Silicon Mac workstations (author jobs, <code>.rcj</code>/scripts, and audit logs).
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Build from Source &#8599;</a>
-          </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
-                <span class="gui-pill sky gs-4a6ef8f">x86_64</span>
-              </div>
-              <div class="gs-f306c2b">x86_64-apple-darwin</div>
-              <p class="gs-1595ff8">
-                Universal 64-bit Intel Mach-O binaries for Intel Mac systems plus full source build instructions via Rust 1.89+.
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Build from Source &#8599;</a>
-          </div>
         </div>
 
         <div class="gs-ee7e438">
@@ -850,19 +822,19 @@
         </div>
 
         <div class="gs-5140889">
-          <h3 class="gs-4c64415">WinGet, Homebrew &amp; Supply-Chain Verification</h3>
+          <h3 class="gs-4c64415">WinGet, Linux Homebrew &amp; Supply-Chain Verification</h3>
           <p class="gs-317ffb5">
-            Ready-to-submit <strong>WinGet</strong> and <strong>Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
+            Ready-to-submit <strong>WinGet</strong> and <strong>Linux Homebrew</strong> manifests live inside <code>packaging/</code>, while every workspace build is audited against advisories and Apache-2.0 compatible dependency licenses via <code>cargo-deny</code> (<code>deny.toml</code>). Release archives embed <code>SBOM-crates.txt</code>, and Windows <code>x86_64</code> MSVC release builds enable <code>/STACK:16777216</code>, Control Flow Guard (CFG), and <code>/CETCOMPAT</code> Shadow Stack mitigations.
           </p>
           <div class="console-window">
             <div class="code-header">
-              <span>WinGet &amp; Homebrew Package Manifests</span>
+              <span>WinGet &amp; Linux Homebrew Package Manifests</span>
               <button type="button" class="copy-btn" data-copy-label="pkg-install" data-copy-target="pkg-install-code">Copy</button>
             </div>
             <pre class="console-body gs-04b8d3e" id="pkg-install-code"># Windows Package Manager (WinGet) local manifest validation
 winget validate --manifest .\packaging\winget\manifests\t\TitanHold\robocopy2rust\0.1.0
 
-# Homebrew (macOS &amp; Linux) local formula test
+# Homebrew (Linux; macOS not supported) local formula test
 brew install --formula ./packaging/homebrew/robocopy2rust.rb
 brew test robocopy2rust</pre>
           </div>
@@ -892,7 +864,7 @@ brew test robocopy2rust</pre>
           </div>
           <div class="feature-card">
             <h3>Open-Source AI Collaboration</h3>
-            <p>Rapid test generation, comprehensive 12-page Project Wiki documentation, and cross-platform CI matrix verification for Windows, Linux, and macOS targets.</p>
+            <p>Rapid test generation, comprehensive 12-page Project Wiki documentation, and cross-platform CI matrix verification for Windows and Linux targets.</p>
           </div>
         </div>
       </div>
