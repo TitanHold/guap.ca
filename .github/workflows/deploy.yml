@@ -55,6 +55,7 @@ jobs:
           test -f "${STAGE_DIR}/_redirects"
           test -f "${STAGE_DIR}/0f85466a71e1ecfb3990175cbf93243f.txt"
           test -f "${STAGE_DIR}/.well-known/security.txt"
+          test -f "${STAGE_DIR}/.well-known/mta-sts.txt"
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
