@@ -43,11 +43,13 @@ jobs:
             --exclude='README.md' \
             --exclude='.gitignore' \
             --exclude='.gitattributes' \
+            --exclude='.mailmap' \
             --exclude='scripts' \
             ./ "${STAGE_DIR}/"
           test ! -e "${STAGE_DIR}/README.md"
           test ! -e "${STAGE_DIR}/.gitignore"
           test ! -e "${STAGE_DIR}/.gitattributes"
+          test ! -e "${STAGE_DIR}/.mailmap"
           test ! -e "${STAGE_DIR}/scripts"
           test -f "${STAGE_DIR}/_headers"
           test -f "${STAGE_DIR}/_redirects"

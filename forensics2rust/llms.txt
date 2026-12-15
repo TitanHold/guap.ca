@@ -1,5 +1,7 @@
 # forensics2rust — 45-Tool Pure-Rust Read-Only Windows DFIR Suite
 
+> **Status: Active Development — Not Ready for Public Use.** This GUAP project is in Alpha pre-release; APIs, CLI flags, schemas, and packaging may change without notice. Public Beta builds are planned for Q1 2027.
+
 > 100% pure-Rust, strictly read-only 45-tool Windows DFIR suite parsing EVTX BinXML, offline Registry hives (regf/hbin), ESE SRUDB.dat, Prefetch, JumpLists, MDMP crashes & Windows posture, with dual Win32/Iced GUIs and a 45-tool MCP server.
 
 - **Portal**: https://guap.ca/forensics2rust/

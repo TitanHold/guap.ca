@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>winctl2rust — 22-Tool Pure-Rust Non-Hooking Windows Control, CoreAudio &amp; Display Suite</title>
-  <meta name="description" content="100% pure-Rust 22-tool non-hooking Windows command scripting, CoreAudio routing, DDC/CI &amp; VESA EDID display topology, and HWND desktop inspection suite with dual Win32/Iced GUIs and 40-tool policy-gated MCP server.">
+  <title>winctl2rust — Non-Hooking Windows Control &amp; Audio | GUAP</title>
+  <meta name="description" content="Non-hooking 22-tool pure-Rust Windows automation, CoreAudio, DDC/CI display, and desktop inspection suite with rollback, dual GUIs, and 40 MCP tools.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="winctl2rust">
-  <meta property="og:title" content="winctl2rust — 22-Tool Pure-Rust Non-Hooking Windows Control, CoreAudio &amp; Display Suite">
-  <meta property="og:description" content="100% pure-Rust 22-tool non-hooking Windows command scripting, CoreAudio routing, DDC/CI &amp; VESA EDID display topology, and HWND desktop inspection suite with dual Win32/Iced GUIs and 40-tool policy-gated MCP server.">
+  <meta property="og:title" content="winctl2rust — Non-Hooking Windows Control &amp; Audio | GUAP">
+  <meta property="og:description" content="Non-hooking 22-tool pure-Rust Windows automation, CoreAudio, DDC/CI display, and desktop inspection suite with rollback, dual GUIs, and 40 MCP tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/winctl2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/winctl2rust.png">
@@ -28,8 +28,8 @@
   <meta property="og:image:alt" content="winctl2rust 22-tool pure-Rust non-hooking Windows control suite">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="winctl2rust — 22-Tool Pure-Rust Non-Hooking Windows Control, CoreAudio &amp; Display Suite">
-  <meta name="twitter:description" content="100% pure-Rust 22-tool non-hooking Windows command scripting, CoreAudio routing, DDC/CI &amp; VESA EDID display topology, and HWND desktop inspection suite with dual Win32/Iced GUIs and 40-tool policy-gated MCP server.">
+  <meta name="twitter:title" content="winctl2rust — Non-Hooking Windows Control &amp; Audio | GUAP">
+  <meta name="twitter:description" content="Non-hooking 22-tool pure-Rust Windows automation, CoreAudio, DDC/CI display, and desktop inspection suite with rollback, dual GUIs, and 40 MCP tools.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/winctl2rust.png">
   <meta name="twitter:image:alt" content="winctl2rust 22-tool pure-Rust non-hooking Windows control suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -40,32 +40,55 @@
 
   <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GUAP.CA",
+          "item": "https://guap.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "winctl2rust",
+          "item": "https://guap.ca/winctl2rust/"
+        }
+      ]
+    },
+    {
+      "@type": [
         "SoftwareApplication",
         "SoftwareSourceCode"
-    ],
-    "name": "winctl2rust",
-    "softwareVersion": "0.1.0",
-    "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
-    "applicationCategory": "UtilitiesApplication",
-    "programmingLanguage": "Rust",
-    "description": "100% pure-Rust 22-tool non-hooking Windows command scripting, CoreAudio routing, DDC/CI & VESA EDID display topology, and HWND desktop inspection suite with dual Win32/Iced GUIs and 40-tool policy-gated MCP server.",
-    "url": "https://guap.ca/winctl2rust/",
-    "image": "https://guap.ca/assets/og/winctl2rust.png",
-    "codeRepository": "https://github.com/TitanHold/winctl2rust",
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "author": {
+      ],
+      "@id": "https://guap.ca/winctl2rust/#app",
+      "name": "winctl2rust",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "applicationCategory": "SystemApplication",
+      "programmingLanguage": "Rust",
+      "description": "Non-hooking 22-tool pure-Rust Windows automation, CoreAudio, DDC/CI display, and desktop inspection suite with rollback, dual GUIs, and 40 MCP tools.",
+      "url": "https://guap.ca/winctl2rust/",
+      "image": "https://guap.ca/assets/og/winctl2rust.png",
+      "codeRepository": "https://github.com/TitanHold/winctl2rust",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
         "@type": "Organization",
-        "@id": "https://guap.ca/#org",
-        "name": "GUAP \u2014 Generalized Utility & Administration Platform",
-        "url": "https://guap.ca/"
-    },
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/"
+      },
+      "isPartOf": {
+        "@id": "https://guap.ca/#website"
+      },
+      "sameAs": [
+        "https://github.com/TitanHold/winctl2rust",
+        "https://github.com/TitanHold/winctl2rust/wiki"
+      ]
     }
+  ]
 }
   </script>
 
@@ -115,7 +138,7 @@
           <a href="#architecture" class="guap-page-link">10 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#cli" class="guap-page-link">CLI</a>
-          <a href="#downloads" class="guap-page-link">Downloads</a>
+          <a href="#downloads" class="guap-page-link">Build</a>
         </div>
 
         <div class="guap-nav-actions">
@@ -136,7 +159,7 @@
         <a href="#architecture" class="guap-mobile-link">10 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#cli" class="guap-mobile-link">CLI</a>
-        <a href="#downloads" class="guap-mobile-link">Downloads</a>
+        <a href="#downloads" class="guap-mobile-link">Build</a>
         <a href="https://github.com/TitanHold/winctl2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">Wiki &#8599;</a>
         <a href="https://github.com/TitanHold/winctl2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">v0.1.0 &bull; GitHub &#8599;</a>
       </div>
@@ -147,7 +170,7 @@
     <!-- Hero -->
     <section class="hero-section">
       <div class="container">
-        <div class="hero-tag">v0.1.0 Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; 10 Crates &bull; 40-Endpoint Policy-Gated MCP</div>
+        <div class="hero-tag">Alpha Pre-Release &bull; Pure Rust 2024 (MSRV 1.89) &bull; 10 Crates &bull; 40-Endpoint Policy-Gated MCP</div>
         <div role="status" class="md3-dev-banner">
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
@@ -155,7 +178,7 @@
         <p class="hero-subtitle">100% pure-Rust 22-tool non-hooking Windows command scripting, CoreAudio routing, DDC/CI &amp; VESA EDID display topology, and HWND desktop inspection suite with dual Win32/Iced GUIs and 40-tool policy-gated MCP server.</p>
 
         <div class="gs-d4e6f9f">
-          <a href="#downloads" class="btn btn-accent">Download Native Binaries &darr;</a>
+          <a href="#downloads" class="btn btn-accent">Build from Source &darr;</a>
           <a href="#mcp" class="btn btn-secondary">Explore 40 (24 RO + 16 Mut) MCP Catalog &rarr;</a>
           <a href="https://github.com/TitanHold/winctl2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Project Wiki &#8599;</a>
           <a href="https://github.com/TitanHold/winctl2rust" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Source &#8599;</a>
@@ -189,7 +212,7 @@
           <span class="section-eyebrow">Dual Pure-Rust Desktop Interfaces</span>
           <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
           <p class="gs-e8dee32">
-            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing zero-copy binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
+            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
           </p>
         </div>
 
@@ -705,10 +728,10 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
     <section class="section section-alt" id="downloads">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-eyebrow">Release v0.1.0 &amp; Packaging</span>
-          <h2 class="section-title">Pre-Compiled Standalone Binaries &amp; Source Build</h2>
+          <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
+          <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Self-contained executables compiled alongside <code>SHA256SUMS.txt</code>, <code>SBOM-crates.txt</code>, and ready-to-submit <strong>WinGet</strong> &amp; <strong>Homebrew</strong> manifests under <code>packaging/</code>.
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Homebrew</strong> manifests under <code>packaging/</code>.
           </p>
         </div>
 
@@ -724,7 +747,7 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
                 Ships <code>winctl2rust.exe</code>, <code>winctl2rust-win32.exe</code>, <code>winctl2rust-iced.exe</code>, and <code>winctl2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/winctl2rust/releases/latest/download/winctl2rust-x86_64-pc-windows-msvc.zip" class="btn btn-accent btn-sm">Download .ZIP &darr;</a>
+            <a href="https://github.com/TitanHold/winctl2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -738,7 +761,7 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
                 Native ELF binaries: <code>winctl2rust</code> CLI, <code>winctl2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>winctl2rust-mcp</code>.
               </p>
             </div>
-            <a href="https://github.com/TitanHold/winctl2rust/releases/latest/download/winctl2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+            <a href="https://github.com/TitanHold/winctl2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -752,7 +775,7 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
                 Native Mach-O ARM64 binaries for Apple Silicon workstations (offline binary parsers, Iced GUI &amp; MCP).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/winctl2rust/releases/latest/download/winctl2rust-aarch64-apple-darwin.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+            <a href="https://github.com/TitanHold/winctl2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -766,7 +789,7 @@ Action audit log: actions.jsonl (0 mutations performed)</div>
                 Intel Mac Mach-O binaries plus full compilation from source on Rust <code>1.89+</code> (Edition 2024).
               </p>
             </div>
-            <a href="https://github.com/TitanHold/winctl2rust/releases/latest/download/winctl2rust-x86_64-apple-darwin.tar.gz" class="btn btn-accent btn-sm">Download .TAR.GZ &darr;</a>
+            <a href="https://github.com/TitanHold/winctl2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
         </div>
 
@@ -860,7 +883,7 @@ cargo build --workspace --release --offline</pre>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 adpaolucci / GUAP Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
+        <div>&copy; 2026 TitanHold / GUAP Contributors. Released under the Apache License, Version 2.0 (see NOTICE).</div>
         <div>Hosted globally on pure static Cloudflare Pages.</div>
       </div>
     </div>

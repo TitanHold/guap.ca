@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite</title>
-  <meta name="description" content="Pure-Rust [MS-PST] engine and email migration suite with zero Outlook dependency, streaming B-Tree generation, Bates stamping, Win32/Iced GUIs, and MCP server.">
+  <title>mail2rust — Offline Pure-Rust PST &amp; Email Migration | GUAP</title>
+  <meta name="description" content="Pure-Rust offline PST, MBOX, Maildir, MSG, OLM &amp; EML converter without Outlook, featuring dual Win32/Iced GUIs, Merkle audits, and a 15-tool MCP server.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="mail2rust">
-  <meta property="og:title" content="mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite">
-  <meta property="og:description" content="Pure-Rust [MS-PST] email migration suite with zero Outlook dependency, streaming B-Tree generation, Bates stamping, Win32/Iced GUIs, and MCP server.">
+  <meta property="og:title" content="mail2rust — Offline Pure-Rust PST &amp; Email Migration | GUAP">
+  <meta property="og:description" content="Pure-Rust offline PST, MBOX, Maildir, MSG, OLM &amp; EML converter without Outlook, featuring dual Win32/Iced GUIs, Merkle audits, and a 15-tool MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/mail2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/mail2rust.png">
@@ -28,8 +28,8 @@
   <meta property="og:image:alt" content="mail2rust pure-Rust MS-PST engine and email migration suite">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="mail2rust — Pure-Rust [MS-PST] &amp; Email Migration Suite">
-  <meta name="twitter:description" content="Pure-Rust [MS-PST] email migration suite with zero Outlook dependency, streaming B-Tree generation, and MCP server.">
+  <meta name="twitter:title" content="mail2rust — Offline Pure-Rust PST &amp; Email Migration | GUAP">
+  <meta name="twitter:description" content="Pure-Rust offline PST, MBOX, Maildir, MSG, OLM &amp; EML converter without Outlook, featuring dual Win32/Iced GUIs, Merkle audits, and a 15-tool MCP server.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/mail2rust.png">
   <meta name="twitter:image:alt" content="mail2rust pure-Rust MS-PST engine and email migration suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -39,34 +39,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": [
-      "SoftwareApplication",
-      "SoftwareSourceCode"
-    ],
-    "name": "mail2rust",
-    "softwareVersion": "3.5.0",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows, Linux, macOS",
-    "programmingLanguage": "Rust",
-    "description": "Pure-Rust [MS-PST] container engine and email migration suite with zero Outlook dependency, eDiscovery Bates stamping, dual Win32/Iced desktop GUIs, and stdio MCP server.",
-    "url": "https://guap.ca/mail2rust/",
-    "image": "https://guap.ca/assets/og/mail2rust.png",
-    "codeRepository": "https://github.com/TitanHold/mail2rust",
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "author": {
-      "@type": "Organization",
-      "@id": "https://guap.ca/#org",
-      "name": "GUAP — Generalized Utility & Administration Platform",
-      "url": "https://guap.ca/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GUAP.CA",
+          "item": "https://guap.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "mail2rust",
+          "item": "https://guap.ca/mail2rust/"
+        }
+      ]
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://guap.ca/mail2rust/#app",
+      "name": "mail2rust",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "applicationCategory": "UtilitiesApplication",
+      "programmingLanguage": "Rust",
+      "description": "Pure-Rust offline PST, MBOX, Maildir, MSG, OLM & EML converter without Outlook, featuring dual Win32/Iced GUIs, Merkle audits, and a 15-tool MCP server.",
+      "url": "https://guap.ca/mail2rust/",
+      "image": "https://guap.ca/assets/og/mail2rust.png",
+      "codeRepository": "https://github.com/TitanHold/mail2rust",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/"
+      },
+      "isPartOf": {
+        "@id": "https://guap.ca/#website"
+      },
+      "sameAs": [
+        "https://github.com/TitanHold/mail2rust",
+        "https://github.com/TitanHold/mail2rust/wiki"
+      ]
     }
-  }
+  ]
+}
   </script>
   
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
@@ -115,7 +138,7 @@
           <a href="#innovations" class="guap-page-link">Innovations</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#screenshots" class="guap-page-link">Dual GUIs</a>
-          <a href="#downloads" class="guap-page-link">Downloads</a>
+          <a href="#downloads" class="guap-page-link">Build</a>
         </div>
 
         <div class="guap-nav-actions">
@@ -135,7 +158,7 @@
         <a href="#innovations" class="guap-mobile-link">Innovations</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#screenshots" class="guap-mobile-link">Dual GUIs</a>
-        <a href="#downloads" class="guap-mobile-link">Downloads</a>
+        <a href="#downloads" class="guap-mobile-link">Build</a>
         <a href="https://github.com/TitanHold/mail2rust/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">Wiki &#8599;</a>
         <a href="https://github.com/TitanHold/mail2rust" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">v3.5.0 &bull; GitHub &#8599;</a>
       </div>
@@ -162,9 +185,7 @@
         </p>
 
         <div class="gs-d4e6f9f">
-          <a href="#downloads" class="btn btn-rust">
-            Download Pre-Compiled Binaries &darr;
-          </a>
+          <a href="#downloads" class="btn btn-rust">Build from Source &darr;</a>
           <a href="#ms-pst" class="btn btn-secondary">
             Inspect [MS-PST] Specs
           </a>
@@ -182,8 +203,8 @@
             <div class="metric-lbl">Streaming [MS-PST] Engine</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val gs-30b0c2b">&lt; 30 MB</div>
-            <div class="metric-lbl">Static Memory Footprint</div>
+            <div class="metric-val gs-30b0c2b">Streaming I/O</div>
+            <div class="metric-lbl">No Office / COM Runtime</div>
           </div>
           <div class="metric-card">
             <div class="metric-val">0</div>
@@ -191,7 +212,7 @@
           </div>
           <div class="metric-card">
             <div class="metric-val gs-39cad3b">70,000+</div>
-            <div class="metric-lbl">Mutational Fuzz Tests Passed</div>
+            <div class="metric-lbl">Fuzz Iterations Passed</div>
           </div>
         </div>
       </div>
@@ -268,7 +289,7 @@
           </div>
           <div class="feature-card">
             <h3>mail2rust-eml</h3>
-            <p>Zero-copy EML file hierarchy exporter supporting <code>folder</code>, <code>year</code>, <code>month</code>, and <code>flat</code> layout modes.</p>
+            <p>Streaming EML file hierarchy exporter supporting <code>folder</code>, <code>year</code>, <code>month</code>, and <code>flat</code> layout modes.</p>
           </div>
           <div class="feature-card">
             <h3>mail2rust-mbox</h3>
@@ -347,7 +368,7 @@
           </div>
 
           <div class="feature-card">
-            <h3>70,000+ Mutational Fuzz Tests</h3>
+            <h3>70,000+ Fuzz Iterations</h3>
             <p>Deterministic PRNG fuzzing running 70,000+ iterations across malformed MIME headers, truncated CFB sectors, and corrupt B-Trees with 0 panics or crashes.</p>
           </div>
 
@@ -564,7 +585,7 @@
       <div class="lightbox-content">
         <button id="lightbox-close" class="lightbox-close" aria-label="Close screenshot preview">&times;</button>
         <div class="lightbox-img-wrap">
-          <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Enlarged screenshot">
+          <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Enlarged screenshot" width="1200" height="800">
         </div>
         <div class="lightbox-footer">
           <div id="lightbox-caption" class="gs-000a351"></div>
@@ -576,11 +597,10 @@
     <section class="section" id="downloads">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">v3.5.0 &bull; Zero Runtime Dependencies</span>
-          <h2 class="section-title">Pre-Compiled Release Packages</h2>
+          <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
+          <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Self-contained native executables compiled for all major operating systems.
-          </p>
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.</p>
         </div>
 
         <div class="downloads-grid">
@@ -590,9 +610,7 @@
               <div class="gs-1ddeb86">x86_64-pc-windows-msvc</div>
               <p class="gs-5c90859">Includes <code>mail2rust.exe</code> (CLI), <code>mail2rust-win32.exe</code> (WinSafe Win32 GUI), <code>mail2rust-iced.exe</code> (Iced GUI), and <code>mail2rust-mcp.exe</code> (MCP).</p>
             </div>
-            <a href="https://github.com/TitanHold/mail2rust/releases/latest/download/mail2rust-x86_64-pc-windows-msvc.zip" class="btn btn-rust btn-sm">
-              Download .ZIP &darr;
-            </a>
+            <a href="https://github.com/TitanHold/mail2rust" target="_blank" rel="noopener noreferrer" class="btn btn-rust btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -601,9 +619,7 @@
               <div class="gs-1ddeb86">x86_64-unknown-linux-gnu</div>
               <p class="gs-5c90859">Includes native ELF binaries for <code>mail2rust</code>, <code>mail2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>mail2rust-mcp</code>.</p>
             </div>
-            <a href="https://github.com/TitanHold/mail2rust/releases/latest/download/mail2rust-x86_64-unknown-linux-gnu.tar.gz" class="btn btn-rust btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/mail2rust" target="_blank" rel="noopener noreferrer" class="btn btn-rust btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -612,9 +628,7 @@
               <div class="gs-1ddeb86">aarch64-apple-darwin (M1/M2/M3/M4)</div>
               <p class="gs-5c90859">Native ARM64 binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) optimized for modern Apple Silicon Macs.</p>
             </div>
-            <a href="https://github.com/TitanHold/mail2rust/releases/latest/download/mail2rust-aarch64-apple-darwin.tar.gz" class="btn btn-rust btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/mail2rust" target="_blank" rel="noopener noreferrer" class="btn btn-rust btn-sm">Build from Source &#8599;</a>
           </div>
 
           <div class="download-card">
@@ -623,19 +637,15 @@
               <div class="gs-1ddeb86">x86_64-apple-darwin</div>
               <p class="gs-5c90859">Native x86_64 Mach-O binaries (<code>mail2rust</code>, <code>mail2rust-iced</code>, <code>mail2rust-mcp</code>) for Intel Mac workstations plus Rust 1.89+ source build.</p>
             </div>
-            <a href="https://github.com/TitanHold/mail2rust/releases/latest/download/mail2rust-x86_64-apple-darwin.tar.gz" class="btn btn-rust btn-sm">
-              Download .TAR.GZ &darr;
-            </a>
+            <a href="https://github.com/TitanHold/mail2rust" target="_blank" rel="noopener noreferrer" class="btn btn-rust btn-sm">Build from Source &#8599;</a>
           </div>
         </div>
 
         <div class="gs-ee7e438">
-          <a href="https://github.com/TitanHold/mail2rust/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            View Releases &#8599;
+          <a href="https://github.com/TitanHold/mail2rust" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            View Source on GitHub &#8599;
           </a>
-          <a href="https://github.com/TitanHold/mail2rust/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            Download Checksums (SHA256SUMS.txt) &#8599;
-          </a>
+          <a href="https://github.com/TitanHold/mail2rust/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Build &amp; Wiki Guide &#8599;</a>
           <a href="https://github.com/TitanHold/mail2rust/tree/main/packaging" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             Browse packaging/ Manifests &#8599;
           </a>
@@ -693,7 +703,7 @@ brew test mail2rust</code></pre>
       </div>
     </div>
     <div class="container gs-9e76b7e">
-      &copy; 2026 adpaolucci / Mail2Rust Contributors. Open-source under the Apache License, Version 2.0.
+      &copy; 2026 TitanHold / GUAP Contributors. Open-source under the Apache License, Version 2.0.
     </div>
   </footer>
 

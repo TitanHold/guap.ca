@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GUAP.CA — Generalized Utility &amp; Administration Platform</title>
-  <meta name="description" content="GUAP (Generalized Utility &amp; Administration Platform): 10 zero-bloat Rust &amp; Python systems suites, dual Win32/Iced GUIs, 329 MCP tools, and the flagship guap v0.1.0 single-machine offline AI administration appliance.">
+  <title>GUAP.CA — Pure-Rust Windows DFIR, PST, Robocopy &amp; AI Admin</title>
+  <meta name="description" content="Open-source pure-Rust &amp; Python systems suites (329 MCP tools) for Windows DFIR, offline PST migration, Robocopy GUI, and offline AI admin.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="GUAP.CA">
-  <meta property="og:title" content="GUAP.CA — Generalized Utility &amp; Administration Platform">
-  <meta property="og:description" content="10 pure-Rust &amp; Python systems suites (329 MCP tools) for DFIR, migration, networking, Win32 control &amp; NTFS, unified by an offline AI administration appliance.">
+  <meta property="og:title" content="GUAP.CA — Pure-Rust Windows DFIR, PST, Robocopy &amp; AI Admin">
+  <meta property="og:description" content="Open-source pure-Rust &amp; Python systems suites (329 MCP tools) for Windows DFIR, offline PST migration, Robocopy GUI, and offline AI admin.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/">
   <meta property="og:image" content="https://guap.ca/assets/og/guap.png">
@@ -28,8 +28,8 @@
   <meta property="og:image:alt" content="GUAP.CA — Generalized Utility &amp; Administration Platform card">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GUAP.CA — Generalized Utility &amp; Administration Platform">
-  <meta name="twitter:description" content="10 pure-Rust &amp; Python systems suites (329 MCP tools) for DFIR, migration, network telemetry, Win32 control &amp; NTFS, unified by an offline AI administration appliance.">
+  <meta name="twitter:title" content="GUAP.CA — Pure-Rust Windows DFIR, PST, Robocopy &amp; AI Admin">
+  <meta name="twitter:description" content="Open-source pure-Rust &amp; Python systems suites (329 MCP tools) for Windows DFIR, offline PST migration, Robocopy GUI, and offline AI admin.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/guap.png">
   <meta name="twitter:image:alt" content="GUAP.CA — Generalized Utility &amp; Administration Platform card">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -65,6 +65,9 @@
           "url": "https://andrew.paolucci.ca/"
         },
         "sameAs": [
+          "https://titanhold.ca/",
+          "https://titaniumos.org/",
+          "https://offutt.ca/",
           "https://github.com/TitanHold",
           "https://paolucci.ca/"
         ]
@@ -457,7 +460,7 @@
               </p>
               <ul class="appliance-list">
                 <li><code>guap_host_summary</code> &mdash; OS, hardware, SMART alerts, network &amp; suite inventory.</li>
-                <li><code>guap_run_runbook</code> &mdash; Executes one of 6 core IT runbooks into a compact digest.</li>
+                <li><code>guap_run_runbook</code> &mdash; Executes one of 7 deterministic IT runbooks into a compact digest.</li>
                 <li><code>guap_find_tools</code> &mdash; Keyword/domain search returning top <code>1..=5</code> JSON schemas.</li>
                 <li><code>guap_call_readonly</code> &mdash; Calls any <code>readOnlyHint: true</code> tool filtered via <code>GuapQuery</code>.</li>
                 <li><code>guap_stage_fix</code> &mdash; Runs <code>dry_run</code>, snapshots state &amp; queues an Approval Card.</li>
@@ -472,7 +475,7 @@
                 <span class="badge badge-emerald">Deterministic Offline</span>
                 <span class="badge badge-subdomain">guap-runbooks</span>
               </div>
-              <h3>6 Core v1 Rust IT Runbooks</h3>
+              <h3>7 Deterministic Rust IT Runbooks</h3>
               <p>
                 Pre-composed multi-suite diagnostic pipelines collect structured, deterministic offline snapshots before the local model synthesizes findings or stages a targeted fix.
               </p>
@@ -552,7 +555,7 @@
 
               <h3>mail2rust</h3>
               <p>
-                An ultra-fast, memory-safe, zero-dependency email migration suite featuring a ground-up pure Rust <strong>[MS-PST]</strong> container engine, conversation thread auto-splitting, dual pure-Rust GUIs (<strong>WinSafe 0.0.29</strong> Win32 &amp; <strong>Iced 0.14</strong>), Outlook <code>.NK2</code>/add-in forensics (<strong>13 crates</strong>), and a <strong>15-tool</strong> <code>stdio</code> MCP server.
+                A streaming, memory-safe, zero-dependency email migration suite featuring a ground-up pure Rust <strong>[MS-PST]</strong> container engine, conversation thread auto-splitting, dual pure-Rust GUIs (<strong>WinSafe 0.0.29</strong> Win32 &amp; <strong>Iced 0.14</strong>), Outlook <code>.NK2</code>/add-in forensics (<strong>13 crates</strong>), and a <strong>15-tool</strong> <code>stdio</code> MCP server.
               </p>
 
               <div class="stat-pills">
@@ -561,8 +564,8 @@
                   <div class="stat-pill-lbl">Streaming [MS-PST] Engine</div>
                 </div>
                 <div class="stat-pill">
-                  <div class="stat-pill-val gs-30b0c2b">&lt; 30 MB</div>
-                  <div class="stat-pill-lbl">Static Memory Footprint</div>
+                  <div class="stat-pill-val gs-30b0c2b">Streaming</div>
+                  <div class="stat-pill-lbl">Zero Office / COM Runtime</div>
                 </div>
                 <div class="stat-pill">
                   <div class="stat-pill-val">0</div>
@@ -570,7 +573,7 @@
                 </div>
                 <div class="stat-pill">
                   <div class="stat-pill-val gs-39cad3b">70,000+</div>
-                  <div class="stat-pill-lbl">Mutational Fuzz Tests</div>
+                  <div class="stat-pill-lbl">Mutational Fuzz Iterations</div>
                 </div>
               </div>
             </div>
@@ -586,6 +589,7 @@
                 <a href="https://github.com/TitanHold/mail2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
+                <a href="https://github.com/TitanHold/mail2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -594,7 +598,7 @@
           <article class="app-card python-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-python">Python 3.9+</span>
+                <span class="badge badge-python">Python 3.10+</span>
                 <span class="badge badge-subdomain">guap.ca/mail2mail</span>
                 <span class="badge badge-python">MIT &bull; MCP &amp; JMAP</span>
               </div>
@@ -635,6 +639,7 @@
                 <a href="https://github.com/TitanHold/mail2mail" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
+                <a href="https://github.com/TitanHold/mail2mail/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -684,6 +689,7 @@
                 <a href="https://github.com/TitanHold/chrome2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
+                <a href="https://github.com/TitanHold/chrome2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -733,6 +739,7 @@
                 <a href="https://github.com/TitanHold/robocopy2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
+                <a href="https://github.com/TitanHold/robocopy2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -782,6 +789,7 @@
                 <a href="https://github.com/TitanHold/android2rust" target="_blank" rel="noopener" class="btn btn-secondary">
                   GitHub
                 </a>
+                <a href="https://github.com/TitanHold/android2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -811,6 +819,7 @@
               <div class="card-actions">
                 <a href="https://guap.ca/forensics2rust/" data-local-href="forensics2rust/index.html" class="btn btn-forensics"><span>Explore forensics2rust</span> &rarr;</a>
                 <a href="https://github.com/TitanHold/forensics2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+                <a href="https://github.com/TitanHold/forensics2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -841,6 +850,7 @@
               <div class="card-actions">
                 <a href="https://guap.ca/winctl2rust/" data-local-href="winctl2rust/index.html" class="btn btn-winctl"><span>Explore winctl2rust</span> &rarr;</a>
                 <a href="https://github.com/TitanHold/winctl2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+                <a href="https://github.com/TitanHold/winctl2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -871,6 +881,7 @@
               <div class="card-actions">
                 <a href="https://guap.ca/net2rust/" data-local-href="net2rust/index.html" class="btn btn-net"><span>Explore net2rust</span> &rarr;</a>
                 <a href="https://github.com/TitanHold/net2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+                <a href="https://github.com/TitanHold/net2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -901,6 +912,7 @@
               <div class="card-actions">
                 <a href="https://guap.ca/sys2rust/" data-local-href="sys2rust/index.html" class="btn btn-sys"><span>Explore sys2rust</span> &rarr;</a>
                 <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+                <a href="https://github.com/TitanHold/sys2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -931,6 +943,7 @@
               <div class="card-actions">
                 <a href="https://guap.ca/fs2rust/" data-local-href="fs2rust/index.html" class="btn btn-fs"><span>Explore fs2rust</span> &rarr;</a>
                 <a href="https://github.com/TitanHold/fs2rust" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+                <a href="https://github.com/TitanHold/fs2rust/wiki" target="_blank" rel="noopener" class="btn btn-secondary">Wiki &#8599;</a>
               </div>
             </div>
           </article>
@@ -955,13 +968,13 @@
           <article class="app-card infra-card">
             <div>
               <div class="card-badge-row">
-                <span class="badge badge-purple">5 Shared Crates</span>
+                <span class="badge badge-purple">6 Shared Crates</span>
                 <span class="badge badge-subdomain">github.com/TitanHold/guap-kit</span>
                 <span class="badge badge-purple">Apache-2.0</span>
               </div>
               <h3>guap-kit</h3>
               <p>
-                Core pure-Rust infrastructure workspace powering downstream suites: <code>guap-table</code> (<code>TableProvider</code>, <code>GuapQuery</code> filter/sort/pagination, <code>TableTextCompare</code>), <code>guap-export</code> (7 formats with CWE-1236 formula neutralization &amp; SHA-256/512 Merkle <code>CustodyManifest</code>), <code>guap-gui-win32</code> (virtual <code>LVS_OWNERDATA</code> &amp; Cockpit <code>1-Click Undo</code>), <code>guap-gui-iced</code> (<code>IcedDataGrid</code> &amp; Cockpit <code>1-Click Undo</code>), and <code>guap-mcp</code> (<code>PolicyMode::ReadOnlyOnly</code> <code>-32003</code> policy gate evaluated before <code>-32602</code> schema validation, plus <code>guap/rollback</code> compensating undo).
+                Core pure-Rust infrastructure workspace powering downstream suites: <code>guap-table</code> (<code>TableProvider</code>, <code>GuapQuery</code> filter/sort/pagination, <code>TableTextCompare</code>), <code>guap-export</code> (7 formats with CWE-1236 formula neutralization &amp; SHA-256/512 Merkle <code>CustodyManifest</code>), <code>guap-gui-win32</code> (virtual <code>LVS_OWNERDATA</code> &amp; Cockpit <code>1-Click Undo</code>), <code>guap-gui-iced</code> (<code>IcedDataGrid</code> &amp; Cockpit <code>1-Click Undo</code>), <code>guap-volume</code> (fail-closed read-only evidence mount verification), and <code>guap-mcp</code> (<code>PolicyMode::ReadOnlyOnly</code> <code>-32003</code> policy gate evaluated before <code>-32602</code> schema validation, plus <code>guap/rollback</code> compensating undo).
               </p>
               <div class="stat-pills">
                 <div class="stat-pill"><div class="stat-pill-val gs-9fb4f93">6 Crates</div><div class="stat-pill-lbl">Table, Export, Win32, Iced, MCP, Volume</div></div>
@@ -1016,7 +1029,7 @@
               <tr>
                 <th class="gs-c15b25b">Capability / Metric</th>
                 <th class="gs-006c85f">mail2rust (Pure Rust 1.89+)</th>
-                <th class="gs-bc98679">mail2mail (Python 3.9+)</th>
+                <th class="gs-bc98679">mail2mail (Python 3.10+)</th>
               </tr>
             </thead>
             <tbody>
@@ -1037,8 +1050,8 @@
               </tr>
               <tr>
                 <th scope="row">Memory Footprint</th>
-                <td><span class="win-tag">WIN</span> <strong>&lt; 30 MB</strong> static memory</td>
-                <td>200 MB – 2.0 GB (Python GC &amp; COM buffers)</td>
+                <td><span class="win-tag">WIN</span> <strong>Native Rust streaming</strong> (no GC/COM overhead; not yet benchmarked)</td>
+                <td>Python GC &amp; Outlook COM runtime buffers</td>
               </tr>
               <tr>
                 <th scope="row">PST Splitting Mode</th>
@@ -1097,7 +1110,7 @@
                 <option value="net">net2rust (Pure Rust — 55-Tool Net, ETW Capture, LAN &amp; Radio)</option>
                 <option value="sys">sys2rust (Pure Rust — 48-Tool Process, Firmware, Shell &amp; PE)</option>
                 <option value="fs">fs2rust (Pure Rust — 24-Tool Search, NTFS/USN &amp; Data)</option>
-                <option value="python">mail2mail (Python 3.9+ — Universal Email)</option>
+                <option value="python">mail2mail (Python 3.10+ — Universal Email)</option>
               </select>
             </div>
 
@@ -1220,9 +1233,13 @@
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 GUAP.CA Contributors. Released under MIT &amp; Apache-2.0 Licenses.</div>
+        <div>&copy; 2026 TitanHold / GUAP Contributors. Released under MIT &amp; Apache-2.0 Licenses.</div>
         <div class="gs-da1352f">
-          <span>Zero-Data-Loss Standards</span>
+          <a href="https://titanhold.ca/" class="gs-9cfc365">TitanHold</a>
+          <span>&bull;</span>
+          <a href="https://titaniumos.org/" class="gs-9cfc365">TitaniumOS</a>
+          <span>&bull;</span>
+          <a href="https://offutt.ca/" class="gs-9cfc365">Offutt</a>
           <span>&bull;</span>
           <a href="https://t.me/TitanHoldCA" target="_blank" rel="noopener noreferrer" class="gs-9cfc365">Telegram (TitanHoldCA) / Signal: +1 (437) 332-1211</a>
           <span>&bull;</span>

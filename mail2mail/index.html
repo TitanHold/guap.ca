@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mail2mail — Python Email, MBOX, PST &amp; JMAP Converter</title>
-  <meta name="description" content="RFC-compliant Python email converter (v2.3.0) for MBOX, EML, PST, OLM, and JMAP. Fixes Outlook MAPI bugs with native pickers, MCP server, and zero loss.">
+  <title>mail2mail — Offline Python Email, PST &amp; JMAP Converter</title>
+  <meta name="description" content="Universal Python 3.10+ offline email and mailbox converter for MBOX, EML, PST, MSG, OLM, Maildir, Takeout, and JMAP with SHA-256 audits and 8 MCP tools.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="mail2mail">
-  <meta property="og:title" content="mail2mail — Python Email, MBOX, PST &amp; JMAP Converter">
-  <meta property="og:description" content="Universal RFC-compliant email converter in Python (v2.3.0). Bit-exact MBOX, EML, PST, JMAP, and OLM conversions, 8-tool MCP server, and zero data loss.">
+  <meta property="og:title" content="mail2mail — Offline Python Email, PST &amp; JMAP Converter">
+  <meta property="og:description" content="Universal Python 3.10+ offline email and mailbox converter for MBOX, EML, PST, MSG, OLM, Maildir, Takeout, and JMAP with SHA-256 audits and 8 MCP tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/mail2mail/">
   <meta property="og:image" content="https://guap.ca/assets/og/mail2mail.png">
@@ -28,8 +28,8 @@
   <meta property="og:image:alt" content="mail2mail Python email, MBOX, PST, and JMAP migration suite">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="mail2mail — Python Email, MBOX, PST &amp; JMAP Converter">
-  <meta name="twitter:description" content="RFC-compliant Python email converter (v2.3.0) with JMAP (RFC 8620/8621), 8-tool MCP server, and native OS file pickers.">
+  <meta name="twitter:title" content="mail2mail — Offline Python Email, PST &amp; JMAP Converter">
+  <meta name="twitter:description" content="Universal Python 3.10+ offline email and mailbox converter for MBOX, EML, PST, MSG, OLM, Maildir, Takeout, and JMAP with SHA-256 audits and 8 MCP tools.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/mail2mail.png">
   <meta name="twitter:image:alt" content="mail2mail Python email, MBOX, PST, and JMAP migration suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -39,34 +39,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": [
-      "SoftwareApplication",
-      "SoftwareSourceCode"
-    ],
-    "name": "mail2mail",
-    "softwareVersion": "2.3.0",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows, Linux, macOS",
-    "programmingLanguage": "Python",
-    "description": "Universal RFC-compliant offline email and mailbox migration suite in Python. Solves Outlook MAPI draft bugs, provides bit-exact MBOX, EML, PST, OLM, and JMAP conversions with native OS file pickers, an 8-tool MCP server, and zero data loss.",
-    "url": "https://guap.ca/mail2mail/",
-    "image": "https://guap.ca/assets/og/mail2mail.png",
-    "codeRepository": "https://github.com/TitanHold/mail2mail",
-    "license": "https://opensource.org/licenses/MIT",
-    "author": {
-      "@type": "Organization",
-      "@id": "https://guap.ca/#org",
-      "name": "GUAP — Generalized Utility & Administration Platform",
-      "url": "https://guap.ca/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GUAP.CA",
+          "item": "https://guap.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "mail2mail",
+          "item": "https://guap.ca/mail2mail/"
+        }
+      ]
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://guap.ca/mail2mail/#app",
+      "name": "mail2mail",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "applicationCategory": "UtilitiesApplication",
+      "programmingLanguage": "Python",
+      "description": "Universal Python 3.10+ offline email and mailbox converter for MBOX, EML, PST, MSG, OLM, Maildir, Takeout, and JMAP with SHA-256 audits and 8 MCP tools.",
+      "url": "https://guap.ca/mail2mail/",
+      "image": "https://guap.ca/assets/og/mail2mail.png",
+      "codeRepository": "https://github.com/TitanHold/mail2mail",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/"
+      },
+      "isPartOf": {
+        "@id": "https://guap.ca/#website"
+      },
+      "sameAs": [
+        "https://github.com/TitanHold/mail2mail",
+        "https://github.com/TitanHold/mail2mail/wiki"
+      ]
     }
-  }
+  ]
+}
   </script>
   
   <link rel="stylesheet" href="/assets/guap-md3.css?v=1" data-local-href="../assets/guap-md3.css?v=1">
@@ -105,7 +128,7 @@
       <div class="guap-header-inner">
         <a href="https://guap.ca/mail2mail/" data-local-href="index.html" class="guap-brand">
           <span>mail2mail<span class="guap-brand-domain">.py</span></span>
-          <span class="guap-brand-badge">Python 3.9+</span>
+          <span class="guap-brand-badge">Python 3.10+</span>
         </a>
 
         <div class="guap-page-links">
@@ -154,11 +177,11 @@
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
         <h1 class="hero-title">
-          Conquering Outlook MAPI &amp; The <span class="gradient-python">Zero-Data-Loss</span> Standard
+          Conquering Outlook MAPI &amp; The <span class="gradient-python">Checksum-Verified</span> Standard
         </h1>
 
         <p class="hero-subtitle">
-          Universal Python 3.9+ email and mailbox migration toolkit (<strong>v2.3.0</strong>) unifying <code>mail2eml</code>, <code>mail2mbox</code>, <code>mail2pst</code>, <code>mail2jmap</code>, an 8-tool <code>stdio</code> MCP server, and native OS file pickers with hardened Outlook MAPI COM bugfixes and zero-data-loss forensic auditing.
+          Universal Python 3.10+ email and mailbox migration toolkit (<strong>v2.3.0</strong>) unifying <code>mail2eml</code>, <code>mail2mbox</code>, <code>mail2pst</code>, <code>mail2jmap</code>, an 8-tool <code>stdio</code> MCP server, and native OS file pickers with hardened Outlook MAPI COM bugfixes and checksum-verified forensic auditing.
         </p>
 
         <div class="gs-d4e6f9f">
@@ -180,7 +203,7 @@
           </div>
           <div class="metric-card">
             <div class="metric-val gs-30b0c2b">100%</div>
-            <div class="metric-lbl">Zero-Data-Loss Standard</div>
+            <div class="metric-lbl">SHA-256 Verified Migration Standard</div>
           </div>
           <div class="metric-card">
             <div class="metric-val">8 MCP Tools</div>
@@ -603,15 +626,15 @@ python mail2mail.py pick</code></pre>
         <div class="features-grid">
           <div class="feature-card">
             <h3>mail2mail Maintainers (@adpaolucci)</h3>
-            <p>Project architecture and maintenance. Directed the unified CLI suite, established the Zero-Data-Loss Standard, and resolved Outlook MAPI draft bugs.</p>
+            <p>Project architecture and maintenance. Directed the unified CLI suite, established the SHA-256 Verified Migration Standard, and resolved Outlook MAPI draft bugs.</p>
           </div>
           <div class="feature-card">
             <h3>Antigravity (Google DeepMind)</h3>
-            <p>Agentic AI technical collaborator. Implemented MAPI draft flag resolution, zero-data-loss fallback spools, Takeout X-Gmail-Labels parser, and deduplication engine.</p>
+            <p>Agentic AI technical collaborator. Implemented MAPI draft flag resolution, checksum-verified fallback spools, Takeout X-Gmail-Labels parser, and deduplication engine.</p>
           </div>
           <div class="feature-card">
-            <h3>Argon 4 (Anthropic)</h3>
-            <p>Predecessor AI collaborator. Authored the initial architectural foundation, multi-format streaming engine, and comprehensive RFC compliance specifications.</p>
+            <h3>Open-Source &amp; AI Collaborators</h3>
+            <p>AI-assisted development and review contributors who helped scaffold the multi-format streaming engine, RFC test suite, and protocol documentation.</p>
           </div>
           <div class="feature-card">
             <h3>Rick Madson (@madsonrick)</h3>
@@ -646,7 +669,7 @@ python mail2mail.py pick</code></pre>
           <li class="gs-16949d4"><a href="https://guap.ca/net2rust/" data-local-href="../net2rust/index.html" class="gs-9fb4f93">guap.ca/net2rust (Net, ETW &amp; Radio)</a></li>
           <li class="gs-16949d4"><a href="https://guap.ca/sys2rust/" data-local-href="../sys2rust/index.html" class="gs-9fb4f93">guap.ca/sys2rust (Proc, FW &amp; PE/.NET)</a></li>
           <li class="gs-16949d4"><a href="https://guap.ca/fs2rust/" data-local-href="../fs2rust/index.html" class="gs-9fb4f93">guap.ca/fs2rust (Search, NTFS &amp; Data)</a></li>
-          <li class="gs-16949d4"><a href="https://github.com/TitanHold/mail2mail/wiki" target="_blank" rel="noopener">Protocol Engineering Wiki</a></li>
+          <li class="gs-16949d4"><a href="https://github.com/TitanHold/mail2mail/wiki" target="_blank" rel="noopener">Protocol &amp; Architecture Wiki</a></li>
           <li class="gs-16949d4"><a href="https://github.com/TitanHold/mail2mail" target="_blank" rel="noopener">GitHub Repository</a></li>
         </ul>
       </div>
