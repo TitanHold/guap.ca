@@ -91,6 +91,7 @@ GUAP brings together **10 application suites** (**329 MCP tools** total) plus th
 
 - **Author**: Andrew D. Paolucci (`https://andrew.paolucci.ca/` | `https://paolucci.ca/`)
 - **Email**: `andrew@paolucci.ca`
+- **Direct Messaging**: `+1-437-332-1211` (please contact via Telegram `TitanHoldCA` at https://t.me/TitanHoldCA or Signal)
 - **PGP Key**: `0xC82DD658FDA61CF1` (`https://andrew.paolucci.ca/pgp_key.asc`)
 - **Security Contact (RFC 9116)**: https://guap.ca/.well-known/security.txt
 - **Sitemap**: https://guap.ca/sitemap.xml (covering `guap.ca`, `guap.ca/guap/`, and all 10 `guap.ca/<suite>/` portals)
