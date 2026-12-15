@@ -53,6 +53,7 @@ jobs:
           test ! -e "${STAGE_DIR}/scripts"
           test -f "${STAGE_DIR}/_headers"
           test -f "${STAGE_DIR}/_redirects"
+          test -f "${STAGE_DIR}/0f85466a71e1ecfb3990175cbf93243f.txt"
           test -f "${STAGE_DIR}/.well-known/security.txt"
 
       - name: Deploy to Cloudflare Pages
@@ -61,3 +62,12 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy ${{ runner.temp }}/guap-pages-dist --project-name=guap
+
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: >-
+          python3 scripts/submit_indexnow.py
+          --host guap.ca
+          --key-file 0f85466a71e1ecfb3990175cbf93243f.txt
+          --sitemap sitemap.xml
+          --wait 5
