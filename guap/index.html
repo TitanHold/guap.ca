@@ -66,7 +66,7 @@
       ],
       "@id": "https://guap.ca/guap/#app",
       "name": "guap",
-      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SystemApplication",
       "programmingLanguage": "Rust",
       "description": "Single-machine pure-Rust offline AI & IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.",
@@ -332,7 +332,7 @@
           <div class="gui-card iced">
             <h3><code>guap-iced</code> — Cross-Platform Elm-Architecture Console</h3>
             <ul class="gui-specs-list">
-              <li>Windows, Linux, and macOS via <code>iced 0.14</code> (<code>wgpu</code> + automatic <code>tiny-skia</code> CPU fallback)</li>
+              <li>Windows and Linux via <code>iced 0.14</code> (<code>wgpu</code> + automatic <code>tiny-skia</code> CPU fallback)</li>
               <li>Interactive <code>GuapQuery</code> filter bar, regex toggle, sorting, pagination, JSON schema inspector &amp; Cockpit <code>1-Click Undo</code></li>
               <li>7-format CWE-1236-safe table export via <code>guap-export</code></li>
             </ul>
@@ -434,7 +434,7 @@
               </tr>
               <tr>
                 <th scope="row">Execution &amp; Mounts</th>
-                <td>Native Win32/WMI/ETW, Linux POSIX/procfs/sysfs, or macOS APIs.</td>
+                <td>Native Win32/WMI/ETW or Linux POSIX/procfs/sysfs APIs (macOS is currently not supported for the time being).</td>
                 <td>Minimal Linux Live-Boot USB; evidence mounted <code>ro,noexec,nosuid,nodev</code> at <code>/mnt/evidence/&lt;case_id&gt;/</code>.</td>
               </tr>
               <tr>

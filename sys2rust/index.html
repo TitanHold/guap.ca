@@ -66,7 +66,7 @@
       ],
       "@id": "https://guap.ca/sys2rust/#app",
       "name": "sys2rust",
-      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland), macOS 12+",
+      "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SystemApplication",
       "programmingLanguage": "Rust",
       "description": "48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.",
@@ -239,9 +239,9 @@
               <span class="gui-pill emerald">sys2rust-iced</span>
             </div>
             <h3 class="gs-e50956d">Cross-Platform Retained Workstation</h3>
-            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Linux, macOS, and Windows (<code>sys2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
+            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Windows and Linux (<code>sys2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
             <ul class="gui-specs-list">
-              <li><strong>Cross-Platform Offline Triage:</strong> Analyze Windows binary artifacts natively on macOS/Linux</li>
+              <li><strong>Cross-Platform Offline Triage:</strong> Analyze Windows binary artifacts natively on Linux &amp; Windows</li>
               <li><strong>Paginated Data Grid:</strong> Integrated <code>GuapQuery</code> filter bar, sorting, JSON tree, and hex pane</li>
               <li><strong>One-Click Audit Bundle:</strong> Exports 7 RFC-4180/CSP-safe formats with SHA-256/512 Merkle roots</li>
             </ul>
@@ -399,7 +399,7 @@
           <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" hidden="until-found">
             <div class="workbench-pane-inner">
               <h3 class="gs-e7b1306">Cross-Platform PE32/.NET &amp; Firmware Inspector (<code>sys2rust gui --iced</code>)</h3>
-              <p class="gs-317ffb5">Inspect Windows PE32/PE32+ executables, ECMA-335 <code>.NET</code> metadata streams, SMBIOS firmware dumps, and Task Scheduler XML natively on Linux, macOS, or Windows.</p>
+              <p class="gs-317ffb5">Inspect Windows PE32/PE32+ executables, ECMA-335 <code>.NET</code> metadata streams, SMBIOS firmware dumps, and Task Scheduler XML natively on Windows or Linux.</p>
               <div class="console-window">
                 <div class="console-header">
                   <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
@@ -757,7 +757,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
           <span class="section-eyebrow">Alpha Pre-Release &bull; Build from Source</span>
           <h2 class="section-title">Supported Build Targets &amp; Source Compilation</h2>
           <p class="gs-e8dee32">
-            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Homebrew</strong> manifests under <code>packaging/</code>.
+            Pre-compiled Policy G10 signed binaries are deferred until the planned Q1 2027 Public Beta. Platform Support: Windows (x86_64) and Linux (x86_64). macOS is currently not supported for the time being. Compile and verify from source on Rust <code>1.89+</code> alongside sibling <code>guap-kit</code>.<strong>WinGet</strong> &amp; <strong>Linux Homebrew</strong> manifests under <code>packaging/</code>.
           </p>
         </div>
 
@@ -789,39 +789,11 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
             </div>
             <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
           </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Apple Silicon</h3>
-                <span class="gui-pill accent gs-04208d2">ARM64</span>
-              </div>
-              <div class="gs-f306c2b">aarch64-apple-darwin (M1&ndash;M4)</div>
-              <p class="gs-1595ff8">
-                Native Mach-O ARM64 binaries for Apple Silicon workstations (offline binary parsers, Iced GUI &amp; MCP).
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
-          </div>
-
-          <div class="download-card">
-            <div>
-              <div class="gs-35462a4">
-                <h3 class="gs-9be6c76">macOS Intel (64-Bit)</h3>
-                <span class="gui-pill sky gs-04208d2">x86_64</span>
-              </div>
-              <div class="gs-f306c2b">x86_64-apple-darwin</div>
-              <p class="gs-1595ff8">
-                Intel Mac Mach-O binaries plus full compilation from source on Rust <code>1.89+</code> (Edition 2024).
-              </p>
-            </div>
-            <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Build from Source &#8599;</a>
-          </div>
         </div>
 
         <div class="gs-7e71cb2">
           <h3 class="gs-4c64415">Source Compilation &amp; E2E Verification</h3>
-          <p class="gs-73d225a">Build all 10 crates offline alongside sibling <code>guap-kit</code>, and browse full WinGet/Homebrew manifests inside <code>packaging/</code>.</p>
+          <p class="gs-73d225a">Build all 10 crates offline alongside sibling <code>guap-kit</code>, and browse full WinGet &amp; Linux Homebrew manifests inside <code>packaging/</code>.</p>
           <div class="console-window">
             <div class="code-header">
               <span>Cargo Build &amp; E2E Check</span>
