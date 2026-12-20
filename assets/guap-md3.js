@@ -86,5 +86,9 @@
       var localTarget = el.getAttribute("data-local-href");
       if (localTarget) el.setAttribute("href", localTarget);
     });
+    document.querySelectorAll("[data-local-src]").forEach(function (el) {
+      var localSrc = el.getAttribute("data-local-src");
+      if (localSrc) el.setAttribute("src", localSrc);
+    });
   }
 })();

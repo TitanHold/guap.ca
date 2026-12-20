@@ -11,10 +11,18 @@
       card.setAttribute('tabindex', '0');
       const openCard = () => {
         const src = card.getAttribute('data-img');
-        const title = card.getAttribute('data-title');
-        const desc = card.getAttribute('data-desc');
+        const title = card.getAttribute('data-title') || '';
+        const desc = card.getAttribute('data-desc') || '';
+        if (!src) return;
         modalImg.src = src;
-        modalCaption.innerHTML = `<strong>${title}</strong> &mdash; ${desc}`;
+        modalImg.alt = title;
+        modalCaption.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = title;
+        modalCaption.appendChild(strong);
+        if (desc) {
+          modalCaption.appendChild(document.createTextNode(' \u2014 ' + desc));
+        }
         modal.classList.add('active');
         document.body.classList.add('guap-modal-open');
       };
