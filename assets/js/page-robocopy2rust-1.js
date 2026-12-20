@@ -120,5 +120,8 @@
       document.querySelectorAll('a[data-local-href]').forEach(a => {
         a.setAttribute('href', a.getAttribute('data-local-href'));
       });
+      document.querySelectorAll('img[data-local-src]').forEach(img => {
+        img.setAttribute('src', img.getAttribute('data-local-src'));
+      });
     }
   

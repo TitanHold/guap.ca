@@ -134,7 +134,7 @@
           cmd = 'net2rust --dry-run action osint.set-dns.apply --args \'{"interface":"Ethernet","servers":["9.9.9.9"]}\'';
         } else {
           let src = mode === 'pcap' ? ' --offline --pcap capture.pcap' : (mode === 'offline' ? ' --offline' : '');
-          let flt = filter === 'tcp' ? ' --filter "protocol == TCP"' : '';
+          let flt = filter === 'tcp' ? ' --filter "protocol == TCP"' : (filter === 'dry-run' ? ' --dry-run' : '');
           let fmt = format === 'csv-custody' ? ' --format csv --out sniff.csv --custody-out custody.json' : (format === 'html' ? ' --format html --out net_report.html' : (format === 'table' ? ' --format table' : ' --format json'));
           cmd = 'net2rust' + src + flt + fmt + ' ' + domain;
         }
@@ -147,6 +147,9 @@
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
         a.setAttribute('href', a.getAttribute('data-local-href'));
+      });
+      document.querySelectorAll('img[data-local-src]').forEach(img => {
+        img.setAttribute('src', img.getAttribute('data-local-src'));
       });
     }
 

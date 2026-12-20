@@ -135,7 +135,7 @@
         } else {
           let isPe = domain.startsWith('pe ');
           let pre = (mode === 'offline' && !isPe) ? ' --offline' : '';
-          let flt = (!isPe && filter === 'ws') ? ' --filter "pid > 100" --sort "working_set_bytes:desc" --limit 20' : '';
+          let flt = (!isPe && filter === 'ws') ? ' --filter "pid > 100" --sort "working_set_bytes:desc" --limit 20' : (filter === 'dry-run' ? ' --dry-run' : '');
           let fmt = format === 'csv-custody' ? ' --format csv --export out.csv --custody out.custody.json' : (format === 'markdown' ? ' --format markdown --limit 25' : (format === 'html' ? ' --format html --export out.html' : ' --format json'));
           let tgt = isPe ? (mode === 'path-dll' ? ' --path C:\\Windows\\System32\\kernel32.dll' : ' --path sample.exe') : '';
           cmd = 'sys2rust' + pre + flt + fmt + ' ' + domain + tgt;
@@ -149,6 +149,9 @@
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
         a.setAttribute('href', a.getAttribute('data-local-href'));
+      });
+      document.querySelectorAll('img[data-local-src]').forEach(img => {
+        img.setAttribute('src', img.getAttribute('data-local-src'));
       });
     }
 

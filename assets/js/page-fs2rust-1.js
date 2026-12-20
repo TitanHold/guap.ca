@@ -136,8 +136,14 @@
           cmd = 'fs2rust data diff --offline --left left.csv --right right.csv --format ' + (format === 'csv-custody' ? 'csv' : format);
         } else {
           let fmt = format === 'csv-custody' ? ' --format csv --export out.csv --custody out.custody.json' : ' --format ' + format;
-          let pathArg = domain === 'data csv' ? ' --path sample_data.csv' : (domain === 'data exif' ? ' --path photo.jpg' : (domain.startsWith('search ') ? ' --target .\\evidence' : ''));
-          let flt = filter === 'ext' ? ' --filter "size_bytes > 1024"' : '';
+          let pathArg = mode === 'csv'
+            ? ' --path sample_data.csv'
+            : (mode === 'jpg'
+              ? ' --path photo.jpg'
+              : (mode === 'evidence'
+                ? ' --target .\\evidence'
+                : (domain === 'data csv' ? ' --path sample_data.csv' : (domain === 'data exif' ? ' --path photo.jpg' : (domain.startsWith('search ') ? ' --target .\\evidence' : '')))));
+          let flt = filter === 'ext' ? ' --filter "size_bytes > 1024"' : (filter === 'dry-run' ? ' --dry-run' : '');
           cmd = 'fs2rust --offline' + pathArg + flt + fmt + ' ' + domain;
         }
       const out = document.getElementById('suite-cmd-output');
@@ -149,6 +155,9 @@
     if (window.location.protocol === 'file:') {
       document.querySelectorAll('a[data-local-href]').forEach(a => {
         a.setAttribute('href', a.getAttribute('data-local-href'));
+      });
+      document.querySelectorAll('img[data-local-src]').forEach(img => {
+        img.setAttribute('src', img.getAttribute('data-local-src'));
       });
     }
 
