@@ -11,6 +11,7 @@ and `_headers` sanity. Exits 1 on any error.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -32,7 +33,10 @@ IMMUTABLE_PREFIXES = ("assets/js/",)
 INLINE_EXEC_RE = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*type=\"application/(?:ld\+)?json\")[^>]*>", re.I)
 INDEXNOW_KEY = "0f85466a71e1ecfb3990175cbf93243f"
 PAOLUCCI_ENG_RE = re.compile(r"(?:paolucci.{0,180}\bengineers?\b|\bengineers?\b.{0,180}paolucci)", re.I | re.S)
-PERSONAL_PHONE_RE = re.compile(r"\b416[-.\s]?276[-.\s]?2021\b")
+NA_PHONE_RE = re.compile(r"\b(?:\+?1[-.\s]?)?\(?(\d{3})\)?[-.\s]?(\d{3})[-.\s]?(\d{4})\b")
+RESTRICTED_PERSONAL_PHONE_SHA256 = frozenset({
+    "5b918063475c4ab77de2dbe76bb21602320a21d40278ae76ad1fc69f86f27a2e",
+})
 PRIVATE_LEAK_RE = re.compile(r"\b(?:Argon 4|guap-ai|Plane\s*2)\b", re.I)
 
 
@@ -105,8 +109,11 @@ def check_public_hygiene(label: str, text: str, errors: list[str], *, strip_tags
     leak = PRIVATE_LEAK_RE.search(text)
     if leak:
         errors.append(f"{label}: contains restricted internal/private reference {leak.group(0)!r}")
-    if PERSONAL_PHONE_RE.search(text):
-        errors.append(f"{label}: contains personal paolucci.ca phone number (<REDACTED_PHONE>) on a TitanHold property")
+    for match in NA_PHONE_RE.finditer(text):
+        digits = f"{match.group(1)}{match.group(2)}{match.group(3)}"
+        if hashlib.sha256(digits.encode("ascii")).hexdigest() in RESTRICTED_PERSONAL_PHONE_SHA256:
+            errors.append(f"{label}: contains restricted personal paolucci.ca phone number on a TitanHold property")
+            break
     plain = re.sub(r"<[^>]+>", " ", text) if strip_tags else text
     if PAOLUCCI_ENG_RE.search(plain):
         errors.append(f"{label}: protected title violation ('engineer' near Paolucci)")
