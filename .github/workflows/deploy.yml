@@ -17,6 +17,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     name: Deploy to Cloudflare Pages
+    environment: production
     timeout-minutes: 15
     permissions:
       contents: read
@@ -41,12 +42,14 @@ jobs:
             --exclude='.git' \
             --exclude='.github' \
             --exclude='README.md' \
+            --exclude='LICENSE' \
             --exclude='.gitignore' \
             --exclude='.gitattributes' \
             --exclude='.mailmap' \
             --exclude='scripts' \
             ./ "${STAGE_DIR}/"
           test ! -e "${STAGE_DIR}/README.md"
+          test ! -e "${STAGE_DIR}/LICENSE"
           test ! -e "${STAGE_DIR}/.gitignore"
           test ! -e "${STAGE_DIR}/.gitattributes"
           test ! -e "${STAGE_DIR}/.mailmap"

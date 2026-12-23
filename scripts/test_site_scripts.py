@@ -3,9 +3,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import submit_indexnow
 import verify_site
@@ -25,17 +27,40 @@ class VerifySiteTests(unittest.TestCase):
 
     def test_public_hygiene_catches_leaks_and_protected_title(self) -> None:
         errors: list[str] = []
-        verify_site.check_public_hygiene(
-            "index.html",
-            "<p>Plane 2 guap-ai 416-276-2021 Andrew Paolucci engineer /releases/latest/download/a.zip</p>",
-            errors,
-            strip_tags=True,
-        )
+        synthetic_digest = hashlib.sha256(b"5550199999").hexdigest()
+        with mock.patch.object(
+            verify_site,
+            "RESTRICTED_PERSONAL_PHONE_SHA256",
+            frozenset({synthetic_digest}),
+        ):
+            verify_site.check_public_hygiene(
+                "index.html",
+                "<p>Plane 2 guap-ai 555-019-9999 Andrew Paolucci engineer /releases/latest/download/a.zip</p>",
+                errors,
+                strip_tags=True,
+            )
         joined = "\n".join(errors)
         self.assertIn("/releases/latest/download/", joined)
         self.assertIn("restricted internal/private reference", joined)
-        self.assertIn("416-276-2021", joined)
+        self.assertIn("contains restricted personal paolucci.ca phone number on a TitanHold property", joined)
+        self.assertNotIn("555-019-9999", joined)
         self.assertIn("protected title violation", joined)
+
+    def test_public_hygiene_catches_formatted_restricted_phone_variants(self) -> None:
+        synthetic_digest = hashlib.sha256(b"5550199999").hexdigest()
+        with mock.patch.object(
+            verify_site,
+            "RESTRICTED_PERSONAL_PHONE_SHA256",
+            frozenset({synthetic_digest}),
+        ):
+            for variant in ("(555) 019-9999", "+1-555-019-9999", "tel:+15550199999", "555.019.9999"):
+                errors: list[str] = []
+                verify_site.check_public_hygiene("index.html", f"<p>Call {variant}</p>", errors, strip_tags=True)
+                self.assertEqual(
+                    errors,
+                    ["index.html: contains restricted personal paolucci.ca phone number on a TitanHold property"],
+                    f"Expected variant {variant!r} to be flagged",
+                )
 
     def test_public_hygiene_allows_clean_text(self) -> None:
         errors: list[str] = []
