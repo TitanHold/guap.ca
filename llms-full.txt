@@ -25,7 +25,7 @@ GUAP brings together **10 application suites** (**329 MCP tools** total) plus th
 
 ---
 
-## 2. Shared Infrastructure (`guap-kit` & `guap-e2e`)
+## 2. Shared Infrastructure (`guap-kit`, `guap-e2e` & `guap-code`)
 
 ### `guap-kit` (6 Crates — `https://github.com/TitanHold/guap-kit`)
 - **Crates**: `guap-table` (`#![forbid(unsafe_code)]`), `guap-export` (`#![forbid(unsafe_code)]`), `guap-gui-win32`, `guap-gui-iced` (`#![forbid(unsafe_code)]`), `guap-mcp` (`#![forbid(unsafe_code)]`), `guap-volume`.
@@ -34,6 +34,9 @@ GUAP brings together **10 application suites** (**329 MCP tools** total) plus th
 ### `guap-e2e` (4 Crates — `https://github.com/TitanHold/guap-e2e`)
 - **Crates**: `e2e-fixtures`, `e2e-tiers`, `e2e-r4`, `e2e-runner`.
 - **Verification**: Materializes **79 synthetic binary fixtures** (`65` positive + `14` corrupt), runs **396 opaque-box E2E checks** across Tiers 1–4 (34 feature groups / 236 items), and enforces **56 automated R4 exclusion rules** (zero credential extraction, zero API hooking/injection, zero plaintext Wi-Fi keys, zero retired legacy utilities) across filesystem/scripts (`.ps1`/`.sh`/`.c`/`.h`/`.ts`/`.js`), Rust AST, PE/ELF/Mach-O binaries, CLI, and live MCP across all 13 code workspaces.
+
+### `guap-code` (Python, Apache-2.0 — `https://github.com/TitanHold/guap-code`)
+- **Purpose**: Open-weight code-analysis model training pipeline (Rust first, plus C/C++, Python, TS/JS, Java, and Go) with two provenance streams (Stream A verified, Stream B distilled) emitting GGUF models for the containable local GUAP stack.
 
 ---
 

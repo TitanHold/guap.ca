@@ -39,6 +39,7 @@
 
 - **guap-kit** (`6` crates, Apache-2.0): Shared `TableProvider` + `GuapQuery` engine (`guap-table`), 7-format CWE-1236-safe exporter + SHA-256/512 Merkle `CustodyManifest` (`guap-export`), reusable virtual Win32 `LVS_OWNERDATA` & Iced `0.14` grids with Cockpit `1-Click Undo` (`guap-gui-win32`, `guap-gui-iced`), read-only host-volume mount verification (`guap-volume`), and `PolicyMode::ReadOnlyOnly` (`-32003 SAFETY REFUSAL` evaluated before `-32602` JSON Schema invalid-params) JSON-RPC `2024-11-05` server with `guap/rollback` (`capabilities.experimental.guapRollback = true`) (`guap-mcp`). Repo: https://github.com/TitanHold/guap-kit | Wiki: https://github.com/TitanHold/guap-kit/wiki
 - **guap-e2e** (`4` crates, Apache-2.0): Cross-workspace verification harness materializing **79 synthetic binary fixtures** (`65` positive + `14` corrupt), running **396 opaque-box checks** across Tiers 1–4, and enforcing **56 R4 clean-room compliance rules** across PE, ELF, Mach-O, `.ps1`/`.sh`/`.c`/`.h`/`.ts`/`.js`, Rust AST, CLI, and live MCP across all 13 code workspaces (`0` violations). Repo: https://github.com/TitanHold/guap-e2e | Wiki: https://github.com/TitanHold/guap-e2e/wiki
+- **guap-code** (Python, Apache-2.0): Open-weight code-analysis models (Rust first) trained with two provenance streams (verified & distilled), emitting GGUF models for the containable local GUAP stack. Repo: https://github.com/TitanHold/guap-code
 
 ## Discovery, Author & Security
 
