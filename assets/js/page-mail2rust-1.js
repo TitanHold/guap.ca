@@ -37,7 +37,7 @@
 
     function closeModal() {
       modal.classList.remove('active');
-      modalImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      modalImg.removeAttribute('src');
       document.body.classList.remove('guap-modal-open');
     }
 

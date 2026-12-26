@@ -37,10 +37,10 @@
   :root {
     color-scheme: light dark;
 
-    /* Typography */
-    --md-sys-typescale-plain: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --md-sys-typescale-brand: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --md-sys-typescale-mono: 'Roboto Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+    /* Typography (system font stack — zero external CDN fetches) */
+    --md-sys-typescale-plain: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --md-sys-typescale-brand: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --md-sys-typescale-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
 
     /* Shape Scale */
     --md-sys-shape-corner-xs: 4px;
@@ -547,23 +547,11 @@
     color: var(--md-sys-color-on-surface);
   }
 
-  /* Material Symbols Outlined */
-  .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined';
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.25rem;
-    line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    word-wrap: normal;
-    direction: ltr;
-    user-select: none;
-    vertical-align: middle;
+  /* Theme toggle inline SVG icon sizing */
+  .md3-theme-toggle svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex-shrink: 0;
   }
 
   h1, h2, h3, h4 {

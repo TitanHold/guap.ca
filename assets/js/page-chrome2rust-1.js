@@ -71,9 +71,18 @@
       btn.addEventListener('click', () => {
         const el = document.getElementById(btn.getAttribute('data-copy-target'));
         if (!el) return;
+        const orig = btn.innerText;
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+          btn.innerText = 'Copy failed';
+          setTimeout(() => { btn.innerText = orig; }, 2000);
+          return;
+        }
         navigator.clipboard.writeText(el.innerText.trim()).then(() => {
           btn.innerText = 'Copied!';
-          setTimeout(() => { btn.innerText = 'Copy'; }, 2000);
+          setTimeout(() => { btn.innerText = orig; }, 2000);
+        }).catch(() => {
+          btn.innerText = 'Copy failed';
+          setTimeout(() => { btn.innerText = orig; }, 2000);
         });
       });
     });

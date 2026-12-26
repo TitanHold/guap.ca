@@ -19,15 +19,23 @@
     function copyElementText(elId, btn) {
       const el = document.getElementById(elId);
       if (!el) return;
+      const orig = btn.innerText;
+      const showFailed = () => {
+        btn.innerText = 'Copy failed';
+        setTimeout(() => { btn.innerText = orig; }, 1800);
+      };
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+        showFailed();
+        return;
+      }
       navigator.clipboard.writeText(el.innerText.trim()).then(() => {
-        const orig = btn.innerText;
         btn.innerText = 'Copied!';
         btn.classList.add('guap-copied-emerald');
         setTimeout(() => {
           btn.innerText = orig;
           btn.classList.remove('guap-copied-emerald');
         }, 1800);
-      });
+      }).catch(showFailed);
     }
 
     // Interactive Robocopy Exit Code Bitmask Decoder (0..=16)

@@ -1,6 +1,6 @@
-# 'unsafe-inline' in script-src is required while Cloudflare Bot Fight Mode JS detections
-# inject an inline challenge/detection <script> at the edge; https://fonts.googleapis.com
-# and https://fonts.gstatic.com are used by Material Symbols / Roboto <link> stylesheets.
+# Strict self-only CSP (zero 'unsafe-inline', zero external font CDNs) with COEP: require-corp.
+# Ensure Cloudflare Bot Fight Mode edge JS detection injection is disabled for guap.ca so no
+# inline edge <script> is injected at runtime.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -8,8 +8,9 @@
   Permissions-Policy: accelerometer=(), autoplay=(), bluetooth=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests;
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests;
 
 https://guap.pages.dev/*
   X-Robots-Tag: noindex, nofollow

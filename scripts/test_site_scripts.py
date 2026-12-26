@@ -72,8 +72,60 @@ class VerifySiteTests(unittest.TestCase):
         )
         self.assertEqual(errors, [])
 
+    def test_resolve_blocks_path_traversal(self) -> None:
+        self.assertIsNone(verify_site.resolve(verify_site.ROOT, "/../README.md"))
+        self.assertIsNone(verify_site.resolve(verify_site.ROOT, "/%2e%2e/index.html"))
+
+    def test_script_validator_catches_evasion_and_external(self) -> None:
+        errors: list[str] = []
+        sv = verify_site._ScriptTagValidator("bad.html", errors)
+        sv.feed('<script title="a>b">alert(1)</script><script src="https://evil.example/a.js"></script>')
+        sv.finalize()
+        self.assertTrue(any("inline executable <script>" in e for e in errors), errors)
+        self.assertTrue(any("external or unsafe <script" in e for e in errors), errors)
+
+    def test_security_txt_rejects_expired(self) -> None:
+        from datetime import datetime, timezone
+
+        errors: list[str] = []
+        verify_site.validate_security_txt(
+            verify_site.ROOT / ".well-known/security.txt",
+            errors,
+            now=datetime(2028, 1, 1, tzinfo=timezone.utc),
+        )
+        self.assertTrue(any("in the past" in e for e in errors), errors)
+
 
 class SubmitIndexNowTests(unittest.TestCase):
+    def test_endpoint_validation_no_redirect_and_closes_http_error(self) -> None:
+        import io
+        import urllib.error
+
+        for bad in (
+            "http://api.indexnow.org/indexnow",
+            "file:///etc/passwd",
+            "https://evil.example/indexnow",
+            "https://user:pass@api.indexnow.org/indexnow",
+        ):
+            with self.assertRaises(ValueError, msg=bad):
+                submit_indexnow.validate_endpoint(bad)
+        self.assertIsNone(
+            submit_indexnow._NoRedirectHandler().redirect_request(None, None, 307, "Temp", {}, "https://evil.example/")
+        )
+        closed = {"flag": False}
+
+        class TrackingHTTPError(urllib.error.HTTPError):
+            def close(self) -> None:
+                closed["flag"] = True
+                super().close()
+
+        err = TrackingHTTPError("https://api.indexnow.org/indexnow", 429, "Rate", hdrs=None, fp=io.BytesIO(b"slow"))
+        fake_opener = mock.Mock()
+        fake_opener.open.side_effect = err
+        with mock.patch.object(submit_indexnow, "_build_opener", return_value=fake_opener):
+            status, body = submit_indexnow.submit("https://api.indexnow.org/indexnow", {"host": "guap.ca"}, 5.0)
+        self.assertEqual((status, body), (429, "slow"))
+        self.assertTrue(closed["flag"])
     def test_load_key_and_sitemap_urls(self) -> None:
         key_file = verify_site.ROOT / f"{verify_site.INDEXNOW_KEY}.txt"
         sitemap = verify_site.ROOT / "sitemap.xml"
