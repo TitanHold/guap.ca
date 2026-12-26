@@ -17,12 +17,22 @@
     function copyElementText(elId, btn) {
       const el = document.getElementById(elId);
       if (!el) return;
-      navigator.clipboard.writeText(el.innerText.trim()).then(() => {
-        const orig = btn.innerText;
+      const text = el.innerText.trim();
+      const orig = btn.innerText;
+      const showCopied = () => {
         btn.innerText = 'Copied!';
         btn.classList.add('guap-copied-lime');
         setTimeout(() => { btn.innerText = orig; btn.classList.remove('guap-copied-lime'); }, 1800);
-      });
+      };
+      const showFailed = () => {
+        btn.innerText = 'Copy failed';
+        setTimeout(() => { btn.innerText = orig; }, 1800);
+      };
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+        showFailed();
+        return;
+      }
+      navigator.clipboard.writeText(text).then(showCopied).catch(showFailed);
     }
 
     (function initStatusDecoder() {
@@ -71,8 +81,14 @@
     function updateA2RCommand() {
       const task = document.getElementById('a2r-task').value;
       const preset = document.getElementById('a2r-preset').value;
-      const serial = (document.getElementById('a2r-serial').value || '').trim();
+      const serialRaw = (document.getElementById('a2r-serial').value || '').trim();
       const exp = document.getElementById('a2r-export').value;
+      if (serialRaw && !/^[A-Za-z0-9._:-]{1,64}$/.test(serialRaw)) {
+        document.getElementById('a2r-cmd-output').innerText =
+          '# Invalid device serial (allowed: A-Z, a-z, 0-9, ., _, :, -, max 64 chars)';
+        return;
+      }
+      const serial = serialRaw;
       const serialArg = serial ? (' --serial ' + serial) : '';
       const destructive = (preset === 'fastboot-flash-image');
       let presetPathArgs = '';

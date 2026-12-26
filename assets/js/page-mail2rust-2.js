@@ -3,15 +3,23 @@
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const pre = btn.closest('.code-block').querySelector('pre');
+        const original = btn.textContent;
+        const showFailed = () => {
+          btn.textContent = 'Copy failed';
+          setTimeout(() => { btn.textContent = original; }, 1800);
+        };
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+          showFailed();
+          return;
+        }
         navigator.clipboard.writeText(pre.innerText.trim()).then(() => {
-          const original = btn.textContent;
           btn.textContent = 'Copied!';
           btn.classList.add('guap-copied-orange');
           setTimeout(() => {
             btn.textContent = original;
             btn.classList.remove('guap-copied-orange');
           }, 1800);
-        });
+        }).catch(showFailed);
       });
     });
 
