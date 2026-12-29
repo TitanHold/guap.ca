@@ -2,50 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://guap.ca/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/guap/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/mail2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/mail2mail/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/chrome2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/robocopy2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/android2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/forensics2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/winctl2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/net2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/sys2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://guap.ca/fs2rust/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
