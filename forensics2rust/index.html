@@ -232,7 +232,7 @@
           <div class="gui-card iced">
             <div class="gui-pill-row">
               <span class="gui-pill accent">Iced 0.14 (Elm MVU)</span>
-              <span class="gui-pill sky">wgpu + tiny-skia</span>
+              <span class="gui-pill sky">tiny-skia</span>
               <span class="gui-pill emerald">forensics2rust-iced</span>
             </div>
             <h3 class="gs-e50956d">Cross-Platform Retained Workstation</h3>
@@ -397,12 +397,12 @@
           <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" hidden="until-found">
             <div class="workbench-pane-inner">
               <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 DFIR Workstation (<code>forensics2rust gui --iced</code>)</h3>
-              <p class="gs-317ffb5">Inspect Windows evidence images (<code>NTUSER.DAT</code>, <code>Security.evtx</code>, <code>SRUDB.dat</code>, <code>memory.dmp</code>, <code>.pf</code>) natively on Windows or Linux via <code>wgpu</code> or <code>tiny-skia</code> CPU fallback.</p>
+              <p class="gs-317ffb5">Inspect Windows evidence images (<code>NTUSER.DAT</code>, <code>Security.evtx</code>, <code>SRUDB.dat</code>, <code>memory.dmp</code>, <code>.pf</code>) natively on Windows or Linux via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
               <div class="console-window">
                 <div class="console-header">
                   <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                   <span>forensics2rust-iced &mdash; Elm MVU Paginated Grid</span>
-                  <span class="gs-b68d496">wgpu + tiny-skia &bull; Win/Linux</span>
+                  <span class="gs-b68d496">tiny-skia &bull; Win/Linux</span>
                 </div>
                 <div class="console-body">[Sidebar: 45 Tools] &gt; Active: hive.offline (D:\Cases\IR-2026\NTUSER.DAT) | [Offline Mode: Active]
 +----------------------+------------------------------------------------------------------------------+
@@ -540,7 +540,7 @@ Wrote 4 category tables + custody_manifest.json
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">forensics2rust-iced</span><span class="crate-badge">Iced 0.14</span></div>
-            <p class="crate-desc">Cross-platform retained-mode Iced 0.14 workstation (<code>wgpu</code> + <code>tiny-skia</code> CPU fallback) for Windows and Linux.</p>
+            <p class="crate-desc">Cross-platform retained-mode Iced 0.14 workstation (pure-Rust <code>tiny-skia</code> CPU renderer) for Windows and Linux.</p>
             <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span></div>
           </div>
         </div>
@@ -811,7 +811,7 @@ Wrote 4 category tables + custody_manifest.json
             </div>
             <div class="screenshot-desc">
               <h3><code>forensics2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via <code>wgpu</code> / <code>tiny-skia</code> CPU fallback.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
             </div>
           </div>
         </div>
@@ -852,7 +852,7 @@ Wrote 4 category tables + custody_manifest.json
               </div>
               <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
               <p class="gs-1595ff8">
-                Native ELF binaries: <code>forensics2rust</code> CLI, <code>forensics2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>forensics2rust-mcp</code>.
+                Native ELF binaries: <code>forensics2rust</code> CLI, <code>forensics2rust-iced</code> (<code>tiny-skia</code>), and <code>forensics2rust-mcp</code>.
               </p>
             </div>
             <a href="https://github.com/TitanHold/forensics2rust/releases/tag/2026.12.20-4e17" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.20-4e17) &#8599;</a>

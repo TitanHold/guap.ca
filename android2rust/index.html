@@ -259,7 +259,7 @@
               Consistent cross-platform retained-mode workstation built on Elm Model-View-Update architecture, shipping identically on <strong>Windows (x86_64) and Linux (X11/Wayland)</strong> (<code>android2rust gui --iced</code>) with zero-CPU idle polling.
             </p>
             <ul class="gui-specs-list">
-              <li><strong>Hardware GPU + Software Fallback:</strong> Renders natively via <code>wgpu</code> with automatic <code>tiny-skia</code> CPU rasterizer fallback (<code>ICED_BACKEND=tiny-skia</code>).</li>
+              <li><strong>Zero-GPU Pure-Rust Rendering:</strong> Renders via the <code>tiny-skia</code> CPU rasterizer with no hardware GPU driver dependency.</li>
               <li><strong>Light &amp; Dark Themes:</strong> Instant Light/Dark switcher in the top toolbar plus <code>rfd 0.18</code> native file pickers and <code>arboard 3.6</code> clipboard integration.</li>
               <li><strong>8 Workspace Tabs + 6 Modals:</strong> Sidebar presets, live validation counts, batch execution queue, 200-run history, Task Scheduler modal, and Status Decoder modal.</li>
               <li><strong>Cross-OS Offline Forensics:</strong> Inspect local <code>.apk</code>, <code>.ab</code>, SQLite <code>.db</code>, and <code>shared_prefs</code> XML artifacts cleanly even without Android Platform-Tools installed.</li>
@@ -449,12 +449,12 @@
 
           <div class="workbench-pane" id="tab-iced">
             <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>android2rust gui --iced</code>)</h3>
-            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> CPU rendering fallback.</p>
+            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with pure-Rust <code>tiny-skia</code> CPU rendering.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>android2rust-iced &mdash; 1360x840 Elm MVU Workbench</span>
-                <span class="gs-47ffd14">wgpu + tiny-skia fallback &bull; Dark/Light</span>
+                <span class="gs-47ffd14">tiny-skia CPU renderer &bull; Dark/Light</span>
               </div>
               <div class="console-body">[Top Toolbar] [Op Picker] | [Transport] | [Serial] | [Source/File] | [Target/Out] | [Dry-Run] | [Run] | [Theme]
 +-------------------------+-------------------------------------------------------------------------+
@@ -594,7 +594,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">android2rust-iced</span><span class="crate-badge">Cross-Platform GUI</span></div>
-            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Windows and Linux (~11.03 MiB).</p>
+            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with pure-Rust <code>tiny-skia</code> CPU rendering, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Windows and Linux (~11.03 MiB).</p>
             <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.18</span></div>
           </div>
         </div>
@@ -790,7 +790,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
             </div>
             <div class="screenshot-desc">
               <h3><code>android2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via <code>wgpu</code> / <code>tiny-skia</code> CPU fallback.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
             </div>
           </div>
         </div>
@@ -830,7 +830,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               </div>
               <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
               <p class="gs-1595ff8">
-                Native ELF binaries: <code>android2rust</code> CLI, <code>android2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>android2rust-mcp</code>.
+                Native ELF binaries: <code>android2rust</code> CLI, <code>android2rust-iced</code> (<code>tiny-skia</code>), and <code>android2rust-mcp</code>.
               </p>
             </div>
             <a href="https://github.com/TitanHold/android2rust/releases/tag/2026.12.20-b058" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Download v1 Alpha (2026.12.20-b058) &#8599;</a>
@@ -978,7 +978,7 @@ cargo build --workspace --release</pre>
           <ul>
             <li><span class="gs-d59bb54">Android Platform-Tools (ADB/Fastboot)</span></li>
             <li><span class="gs-d59bb54">WinSafe 0.0.29 / ComCtl v6</span></li>
-            <li><span class="gs-d59bb54">Iced 0.14 (wgpu + tiny-skia)</span></li>
+            <li><span class="gs-d59bb54">Iced 0.14 (tiny-skia)</span></li>
             <li><span class="gs-d59bb54">Model Context Protocol 2024-11-05</span></li>
           </ul>
         </div>
