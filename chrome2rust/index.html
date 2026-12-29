@@ -448,7 +448,7 @@
                 Dual Pure-Rust Forensic Consoles (<code class="gs-2c82a70">chrome2rust-win32</code> &amp; <code class="gs-2c82a70">chrome2rust-iced</code>)
               </h3>
               <p class="gs-2af7854">
-                Zero-GPU native Win32 ComCtl v6 + PerMonitorV2 UI built on <code>winsafe 0.0.29</code> on Windows, paired with the cross-platform <code>iced 0.14</code> GUI (<code>wgpu</code> + <code>tiny-skia</code> CPU fallback) on Windows and Linux (<code>chrome2rust gui --iced</code>).
+                Zero-GPU native Win32 ComCtl v6 + PerMonitorV2 UI built on <code>winsafe 0.0.29</code> on Windows, paired with the cross-platform <code>iced 0.14</code> GUI (pure-Rust <code>tiny-skia</code> CPU renderer) on Windows and Linux (<code>chrome2rust gui --iced</code>).
               </p>
             </div>
 
@@ -744,11 +744,11 @@
               <span class="crate-badge">Cross-Platform GUI</span>
             </div>
             <p class="crate-desc">
-              Cross-platform desktop GUI for Windows and Linux (<code>chrome2rust gui --iced</code>) built on pure-Rust <code>iced 0.14</code> with <code>wgpu</code> and <code>tiny-skia</code> CPU fallback.
+              Cross-platform desktop GUI for Windows and Linux (<code>chrome2rust gui --iced</code>) built on pure-Rust <code>iced 0.14</code> with pure-Rust <code>tiny-skia</code> CPU rendering.
             </p>
             <div class="crate-tags">
               <span class="crate-tag">iced 0.14</span>
-              <span class="crate-tag">wgpu</span>
+              <span class="crate-tag">tiny-skia</span>
               <span class="crate-tag">tiny-skia</span>
             </div>
           </div>
@@ -950,7 +950,7 @@
             </div>
             <div class="screenshot-desc">
               <h3><code>chrome2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via <code>wgpu</code> / <code>tiny-skia</code> CPU fallback.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
             </div>
           </div>
         </div>
@@ -990,7 +990,7 @@
               </div>
               <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
               <p class="gs-4146c19">
-                Includes native ELF binaries for <code>chrome2rust</code>, <code>chrome2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>chrome2rust-mcp</code>.
+                Includes native ELF binaries for <code>chrome2rust</code>, <code>chrome2rust-iced</code> (<code>tiny-skia</code>), and <code>chrome2rust-mcp</code>.
               </p>
             </div>
             <a href="https://github.com/TitanHold/chrome2rust/releases/tag/2026.12.20-d7f5" target="_blank" rel="noopener noreferrer" class="btn btn-chrome btn-sm">Download v1 Alpha (2026.12.20-d7f5) &#8599;</a>

@@ -261,7 +261,7 @@
               Modern retained-mode desktop workstation built on Elm Model-View-Update architecture with an embedded native window icon, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Windows (x86_64) and Linux (x86_64)</strong> (<code>robocopy2rust gui --iced</code>).
             </p>
             <ul class="gui-specs-list">
-              <li><strong>Automatic Software Fallback:</strong> Hardware-accelerated <code>wgpu</code> with built-in <code>tiny-skia</code> CPU rasterizer (<code>ICED_BACKEND=tiny-skia</code>).</li>
+              <li><strong>Zero-GPU Pure-Rust Rendering:</strong> Uses the built-in <code>tiny-skia</code> CPU rasterizer with no hardware GPU driver dependency.</li>
               <li><strong>Light &amp; Dark Themes:</strong> One-click <code>Theme::Light</code> / <code>Theme::Dark</code> switcher in the top toolbar with near-0% idle CPU.</li>
               <li><strong>8 Workspace Tabs + 6 Modals:</strong> Sidebar presets &amp; live error/warning counts, 50,000-line log ring buffer, and modal overlays for imports, Task Scheduler, and exit codes.</li>
               <li><strong>Cross-OS Job Authoring:</strong> Author, validate, import UTF-8/UTF-16 <code>.rcj</code> files, and inspect archived logs from any OS.</li>
@@ -463,12 +463,12 @@
 
           <div class="workbench-pane" id="tab-iced">
             <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>robocopy2rust gui --iced</code>)</h3>
-            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with hardware <code>wgpu</code> and automatic <code>tiny-skia</code> software rendering fallback.</p>
+            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with pure-Rust <code>tiny-skia</code> CPU rendering.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
                 <span>robocopy2rust-iced &mdash; 1360x840 Elm MVU Workbench</span>
-                <span class="gs-f80fe08">wgpu + tiny-skia fallback &bull; Dark/Light</span>
+                <span class="gs-f80fe08">tiny-skia CPU renderer &bull; Dark/Light</span>
               </div>
               <div class="console-body">[Top Toolbar] Source [...] | Dest [...] | [Swap] | [Dry-Run (/L)] | [Execute] | [Queue +] | [Theme]
 +-------------------------+-------------------------------------------------------------------------+
@@ -596,7 +596,7 @@
 
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">robocopy2rust-iced</span><span class="crate-badge">Cross-Platform GUI</span></div>
-            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with <code>wgpu</code> + <code>tiny-skia</code> CPU fallback, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Windows and Linux.</p>
+            <p class="crate-desc">Cross-platform Elm MVU GUI on Iced <code>0.14</code> with pure-Rust <code>tiny-skia</code> CPU rendering, Light/Dark themes, 8 workspace tabs, and 6 modal overlays across Windows and Linux.</p>
             <div class="crate-tags"><span class="crate-tag">iced 0.14</span><span class="crate-tag">tiny-skia</span><span class="crate-tag">rfd 0.18</span></div>
           </div>
         </div>
@@ -801,7 +801,7 @@
             </div>
             <div class="screenshot-desc">
               <h3><code>robocopy2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via <code>wgpu</code> / <code>tiny-skia</code> CPU fallback.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
             </div>
           </div>
         </div>
@@ -841,7 +841,7 @@
               </div>
               <div class="gs-f306c2b">x86_64-unknown-linux-gnu</div>
               <p class="gs-1595ff8">
-                Native ELF binaries: <code>robocopy2rust</code>, <code>robocopy2rust-iced</code> (<code>wgpu</code> + <code>tiny-skia</code>), and <code>robocopy2rust-mcp</code>.
+                Native ELF binaries: <code>robocopy2rust</code>, <code>robocopy2rust-iced</code> (<code>tiny-skia</code>), and <code>robocopy2rust-mcp</code>.
               </p>
             </div>
             <a href="https://github.com/TitanHold/robocopy2rust/releases/tag/2026.12.20-6f99" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Download v1 Alpha (2026.12.20-6f99) &#8599;</a>
@@ -985,7 +985,7 @@ brew test robocopy2rust</pre>
           <ul>
             <li><span class="gs-d59bb54">Windows 10/11 Robocopy</span></li>
             <li><span class="gs-d59bb54">WinSafe 0.0.29 / ComCtl v6</span></li>
-            <li><span class="gs-d59bb54">Iced 0.14 (wgpu + tiny-skia)</span></li>
+            <li><span class="gs-d59bb54">Iced 0.14 (tiny-skia)</span></li>
             <li><span class="gs-d59bb54">Model Context Protocol 2024-11-05</span></li>
           </ul>
         </div>
