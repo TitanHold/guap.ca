@@ -462,6 +462,23 @@ def verify_repo(root: Path = ROOT, *, now: datetime | None = None) -> tuple[list
         css_txt = css_path.read_text(encoding="utf-8")
         if CSS_EXT_URL_RE.search(css_txt):
             errors.append(f"{css_path.relative_to(root).as_posix()}: external or data: url() forbidden")
+        if css_path.name == "guap-md3.css":
+            crate_hdr = re.search(r"(?ms)\.crate-header\s*\{([^}]*)\}", css_txt)
+            if not crate_hdr or "flex-wrap: wrap" not in crate_hdr.group(1):
+                errors.append("assets/guap-md3.css: .crate-header must include flex-wrap: wrap for narrow viewports")
+
+    for rel, html_txt in texts.items():
+        if 'class="guap-eco-brand"' in html_txt:
+            brand_block = re.search(r'<a[^>]*class="guap-eco-brand"[^>]*>(.*?)</a>', html_txt, re.S)
+            if brand_block:
+                for span_m in re.finditer(r"<span([^>]*)>", brand_block.group(1)):
+                    attrs = span_m.group(1)
+                    if "guap-eco-wordmark" not in attrs and "guap-brand-domain" not in attrs and "guap-eco-tagline" not in attrs:
+                        errors.append(f"{rel}: .guap-eco-brand tagline span missing class='guap-eco-tagline'")
+        for tbl_m in re.finditer(r'<table\b[^>]*class="[^"]*\bformats-table\b[^"]*"', html_txt):
+            before = html_txt[max(0, tbl_m.start() - 180) : tbl_m.start()]
+            if "mcp-table-wrap" not in before and "comparison-wrapper" not in before:
+                errors.append(f"{rel}: <table class='formats-table'> must be wrapped in .mcp-table-wrap or .comparison-wrapper")
 
     # No Google Analytics, Google Tag Manager or Zaraz: analytics is Cloudflare Web Analytics only.
     tracker = re.compile(r"googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|\bgtag\s*\(|\bzaraz\.track\b|\bG-[A-Z0-9]{8,12}\b|\bGTM-[A-Z0-9]{4,}\b")
