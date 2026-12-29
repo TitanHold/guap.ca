@@ -1096,6 +1096,10 @@
 
   @media (max-width: 600px) {
     .guap-action-hide-xs { display: none; }
+    .guap-header-inner { gap: 8px; padding-inline: 12px; }
+    .guap-brand { min-inline-size: 0; font-size: clamp(0.92rem, 4.2vw, 1.125rem); }
+    .guap-nav-actions { gap: 6px; }
+    .guap-action-btn { padding: 5px 10px; font-size: 0.78rem; }
   }
 
   /* ---- Active Development Status Banner ---- */
@@ -1577,6 +1581,7 @@
   .feature-title,
   .crate-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;

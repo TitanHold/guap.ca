@@ -95,6 +95,33 @@ class VerifySiteTests(unittest.TestCase):
         )
         self.assertTrue(any("in the past" in e for e in errors), errors)
 
+    def test_mobile_layout_hygiene_checks_catch_regressions(self) -> None:
+        import shutil
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for item in verify_site.ROOT.iterdir():
+                if item.name in {".git", "__pycache__"}:
+                    continue
+                target = root / item.name
+                if item.is_dir():
+                    shutil.copytree(item, target)
+                else:
+                    shutil.copy2(item, target)
+            guap_idx = root / "guap/index.html"
+            guap_idx.write_text(
+                guap_idx.read_text(encoding="utf-8").replace('class="guap-eco-tagline"', ""),
+                encoding="utf-8",
+            )
+            m2m_idx = root / "mail2mail/index.html"
+            m2m_idx.write_text(
+                m2m_idx.read_text(encoding="utf-8").replace('class="mcp-table-wrap"', 'class="plain-box"'),
+                encoding="utf-8",
+            )
+            errors, _ = verify_site.verify_repo(root)
+            self.assertTrue(any("guap-eco-tagline" in e for e in errors), errors)
+            self.assertTrue(any("formats-table" in e for e in errors), errors)
+
 
 class SubmitIndexNowTests(unittest.TestCase):
     def test_endpoint_validation_no_redirect_and_closes_http_error(self) -> None:
