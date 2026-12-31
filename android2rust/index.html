@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>android2rust — Pure-Rust ADB, Fastboot &amp; Android Forensics</title>
-  <meta name="description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
+  <meta name="description" content="Pure-Rust Iced 0.14 (tiny-skia) ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="android2rust">
   <meta property="og:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Android Forensics">
-  <meta property="og:description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
+  <meta property="og:description" content="Pure-Rust Iced 0.14 (tiny-skia) ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/android2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/android2rust.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="android2rust — Pure-Rust ADB, Fastboot &amp; Android Forensics">
-  <meta name="twitter:description" content="Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
+  <meta name="twitter:description" content="Pure-Rust Iced 0.14 (tiny-skia) ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/android2rust.png">
   <meta name="twitter:image:alt" content="android2rust pure-Rust ADB, Fastboot, and offline forensics GUI">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -66,7 +66,7 @@
       "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SecurityApplication",
       "programmingLanguage": "Rust",
-      "description": "Pure-Rust Win32 and Iced ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.",
+      "description": "Pure-Rust Iced 0.14 (tiny-skia) ADB/Fastboot GUI, offline APK/.ab/ABX/SQLite Android forensic inspector, WPD/MTP search, and 13-tool stdio MCP server.",
       "url": "https://guap.ca/android2rust/",
       "image": "https://guap.ca/assets/og/android2rust.png",
       "codeRepository": "https://github.com/TitanHold/android2rust",
@@ -90,7 +90,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=3" data-local-href="../assets/guap-md3.css?v=3">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=3" data-local-href="../assets/guap-inline.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -128,11 +128,11 @@
         </a>
 
         <div class="guap-page-links">
-          <a href="#guis" class="guap-page-link">Dual GUIs</a>
+          <a href="#guis" class="guap-page-link">Iced 0.14 GUI</a>
           <a href="#capabilities" class="guap-page-link">Capabilities</a>
           <a href="#benchmarks" class="guap-page-link">Comparison</a>
           <a href="#preview" class="guap-page-link">Workbench</a>
-          <a href="#architecture" class="guap-page-link">8 Crates</a>
+          <a href="#architecture" class="guap-page-link">7 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#decoder" class="guap-page-link">Decoder</a>
           <a href="#cli" class="guap-page-link">CLI</a>
@@ -150,11 +150,11 @@
 
     <div class="guap-mobile-drawer" id="guapMobileDrawer">
       <div class="guap-mobile-grid">
-        <a href="#guis" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#guis" class="guap-mobile-link">Iced 0.14 GUI</a>
         <a href="#capabilities" class="guap-mobile-link">Capabilities</a>
         <a href="#benchmarks" class="guap-mobile-link">Comparison</a>
         <a href="#preview" class="guap-mobile-link">Workbench</a>
-        <a href="#architecture" class="guap-mobile-link">8 Crates</a>
+        <a href="#architecture" class="guap-mobile-link">7 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#decoder" class="guap-mobile-link">Decoder</a>
         <a href="#cli" class="guap-mobile-link">CLI</a>
@@ -170,7 +170,7 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          Alpha Pre-Release &bull; Pure Rust 2024 (MSRV 1.92) &bull; Dual Native GUIs (Win32 + Iced 0.14) &bull; 13-Tool MCP Server
+          Alpha Pre-Release &bull; Pure Rust 2024 (MSRV 1.92) &bull; Iced 0.14 (tiny-skia) GUI &bull; 13-Tool MCP Server
         </div>
 
         <div role="status" class="md3-dev-banner">
@@ -187,7 +187,7 @@
         <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-android">Build from Source &darr;</a>
           <a href="#preview" class="btn btn-secondary">
-            Inspect Dual-GUI &amp; Forensics Workbench
+            Inspect Iced 0.14 &amp; Forensics Workbench
           </a>
           <a href="#mcp" class="btn btn-secondary">
             Explore 13-Tool MCP Server &rarr;
@@ -199,8 +199,8 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val gs-47ffd14">2 Native GUIs</div>
-            <div class="metric-lbl">WinSafe Win32 + Iced 0.14</div>
+            <div class="metric-val gs-47ffd14">Iced 0.14</div>
+            <div class="metric-lbl">tiny-skia CPU Rasterizer</div>
           </div>
           <div class="metric-card">
             <div class="metric-val gs-9e893f6">27 Operations</div>
@@ -218,48 +218,30 @@
       </div>
     </section>
 
-    <!-- Dual Desktop Consoles Section -->
+    <!-- Unified Desktop Console Section -->
     <section class="section" id="guis">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Two First-Class Pure-Rust Consoles</span>
-          <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
+          <span class="section-eyebrow">Cross-Platform Pure-Rust Console</span>
+          <h2 class="section-title">Unified Iced 0.14 Console (<code>tiny-skia</code>)</h2>
           <p class="gs-e8dee32">
-            Both GUIs share the exact same <code>android2rust-core</code> parser, offline forensics engine, runner, and audit report libraries &mdash; zero Electron, zero WebView2, zero Node.js, and zero JVM/Python dependencies.
+            Shares the exact same <code>android2rust-core</code> parser, offline forensics engine, runner, and audit report libraries &mdash; zero Electron, zero WebView2, zero Node.js, and zero JVM/Python dependencies.
           </p>
         </div>
 
         <div class="dual-gui-grid">
-          <div class="gui-card win32">
-            <div class="gui-pill-row">
-              <span class="gui-pill sky">WinSafe 0.0.29</span>
-              <span class="gui-pill sky">~3.14 MiB Binary</span>
-              <span class="gui-pill rust">Windows Default GUI</span>
-            </div>
-            <h3 class="gs-87d3a85"><code>android2rust-win32.exe</code></h3>
-            <p class="gs-19a756b">
-              Authentic native Win32 Common Controls built directly on real <code>HWND</code> handles &mdash; designed specifically for Windows desktops, elevated Administrator sessions, Hyper-V/VMware consoles, and <strong>Windows Server over RDP</strong> where GPU acceleration is unavailable.
-            </p>
-            <ul class="gui-specs-list">
-              <li><strong>ComCtl v6 &amp; Per-Monitor DPI v2:</strong> Crisp native scaling, embedded manifests, and Vista+ COM dialogs (<code>IFileOpenDialog</code> / <code>IFileSaveDialog</code>).</li>
-              <li><strong>Zero-GPU GDI Rendering:</strong> Zero OpenGL or DirectX shader crashes in headless VMs or RDP sessions.</li>
-              <li><strong>7 Native TabPages &amp; Relay:</strong> Designer &amp; Diagnostics, ADB &amp; Packages, Transfer &amp; Logcat, Fastboot &amp; Flash, Forensics &amp; Artifacts, Live Console &amp; Records, and Batch &amp; History, driven by <code>run_ui_thread</code>.</li>
-              <li><strong>Native OS Confirmation Gate:</strong> Native Win32 <code>MessageBox</code> destructive prompt blocks unguarded flashes, erases, unlocks, and uninstalls.</li>
-            </ul>
-          </div>
-
           <div class="gui-card iced">
             <div class="gui-pill-row">
               <span class="gui-pill lime">Iced 0.14 (Elm MVU)</span>
-              <span class="gui-pill lime">~11.03 MiB Binary</span>
+              <span class="gui-pill lime">tiny-skia CPU</span>
               <span class="gui-pill sky">Windows / Linux</span>
             </div>
             <h3 class="gs-87d3a85"><code>android2rust-iced</code></h3>
             <p class="gs-19a756b">
-              Consistent cross-platform retained-mode workstation built on Elm Model-View-Update architecture, shipping identically on <strong>Windows (x86_64) and Linux (X11/Wayland)</strong> (<code>android2rust gui --iced</code>) with zero-CPU idle polling.
+              Consistent cross-platform retained-mode workstation built on Elm Model-View-Update architecture, shipping identically on <strong>Windows (x86_64) and Linux (X11/Wayland)</strong> (<code>android2rust gui</code> / <code>android2rust gui --iced</code>) with zero-CPU idle polling.
             </p>
             <ul class="gui-specs-list">
-              <li><strong>Zero-GPU Pure-Rust Rendering:</strong> Renders via the <code>tiny-skia</code> CPU rasterizer with no hardware GPU driver dependency.</li>
+              <li><strong>Zero-GPU Pure-Rust Rendering:</strong> Renders via the <code>tiny-skia</code> CPU software rasterizer with no hardware GPU driver dependency &mdash; safe over Windows Server RDP and headless VMs.</li>
               <li><strong>Light &amp; Dark Themes:</strong> Instant Light/Dark switcher in the top toolbar plus <code>rfd 0.18</code> native file pickers and <code>arboard 3.6</code> clipboard integration.</li>
               <li><strong>8 Workspace Tabs + 6 Modals:</strong> Sidebar presets, live validation counts, batch execution queue, 200-run history, Task Scheduler modal, and Status Decoder modal.</li>
               <li><strong>Cross-OS Offline Forensics:</strong> Inspect local <code>.apk</code>, <code>.ab</code>, SQLite <code>.db</code>, and <code>shared_prefs</code> XML artifacts cleanly even without Android Platform-Tools installed.</li>
@@ -348,7 +330,7 @@
             <thead>
               <tr>
                 <th class="gs-f0fb063">Capability / Metric</th>
-                <th class="gs-b57ec74">android2rust (WinSafe + Iced)</th>
+                <th class="gs-b57ec74">android2rust (Iced 0.14)</th>
                 <th class="gs-4e8d41e">Android Studio Explorer</th>
                 <th class="gs-cc282de">Electron / WebView Wrappers</th>
                 <th class="gs-cc282de">abe.jar / androguard + CLI</th>
@@ -357,7 +339,7 @@
             <tbody>
               <tr>
                 <td><strong>Windows Native &amp; RDP Stability</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Zero-GPU Win32 (~3.14 MiB) &mdash; zero OpenGL crash risk</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Zero-GPU <code>tiny-skia</code> CPU renderer &mdash; zero OpenGL crash risk</strong></td>
                 <td>Heavy JVM IDE (~2 GB+ RAM)</td>
                 <td>Chromium process overhead</td>
                 <td>Console CLI only</td>
@@ -411,45 +393,23 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
-          <h2 class="section-title">Dual-GUI, Offline Forensics &amp; MCP Workbench</h2>
+          <h2 class="section-title">Iced 0.14, Offline Forensics &amp; MCP Workbench</h2>
           <p class="gs-e8dee32">
-            Inspect how <code>android2rust-win32</code>, <code>android2rust-iced</code>, the pure-Rust forensic scanner, script exporters, and <code>android2rust-mcp</code> operate together.
+            Inspect how <code>android2rust-iced</code>, the pure-Rust forensic scanner, script exporters, and <code>android2rust-mcp</code> operate together.
           </p>
         </div>
 
         <div class="workbench-container">
           <div class="workbench-nav" role="tablist">
-            <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
-            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
             <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-forensics">&#128270; Pure-Rust Offline Forensics</button>
             <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-fastboot">&#128196; Fastboot Dry-Run &amp; Exports</button>
             <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; MCP Destructive Safety Gate</button>
           </div>
 
-          <div class="workbench-pane active" id="tab-win32">
-            <h3 class="gs-e7b1306">Zero-GPU Native Win32 7-Tab Console (<code>android2rust-win32.exe</code>)</h3>
-            <p class="gs-317ffb5">Native Win32 Common Controls via WinSafe 0.0.29 with ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, and <code>run_ui_thread</code> telemetry relay.</p>
-            <div class="console-window">
-              <div class="console-header">
-                <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
-                <span>android2rust-win32.exe &mdash; 7 Native TabPage Views</span>
-                <span class="gs-9e893f6">~3.14 MiB &bull; Zero GPU / RDP Safe</span>
-              </div>
-              <div class="console-body">[Menu: &amp;File | &amp;Job | &amp;Execution | &amp;Help]  [Op: adb install]  [Serial: R58M123]  [Src: "C:\Builds\app.apk"]
-+---------------------------------------------------------------------------------------------------+
-| [1. Designer &amp; Diagnostics] [2. ADB &amp; Packages] [3. Transfer &amp; Logcat] [4. Fastboot &amp; Flash]      |
-| [5. Forensics &amp; Artifacts]  [6. Live Console &amp; Records]                [7. Batch &amp; History]       |
-+---------------------------------------------------------------------------------------------------+
-| Command Preview: adb -s R58M123 install -r -g "C:\Builds\app.apk"                                 |
-| Validation ListView: [OK] 0 Errors, 0 Warnings &bull; Local APK exists &bull; Safe transfer flags           |
-| Worker Relay: mpsc::Receiver -&gt; wnd.run_ui_thread(...) &bull; Destructive Guard: Native OS MessageBox |
-+---------------------------------------------------------------------------------------------------+</div>
-            </div>
-          </div>
-
-          <div class="workbench-pane" id="tab-iced">
-            <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>android2rust gui --iced</code>)</h3>
-            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+          <div class="workbench-pane active" id="tab-iced">
+            <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>android2rust-iced</code>)</h3>
+            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
@@ -543,7 +503,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
-          <h2 class="section-title">The 8 Workspace Crates</h2>
+          <h2 class="section-title">The 7 Workspace Crates</h2>
           <p class="gs-e8dee32">
             Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.92</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 47 automated unit tests, and <code>cargo-deny</code> supply-chain and license auditing.
           </p>
@@ -584,12 +544,6 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
             <div class="crate-header"><span class="crate-name">android2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
             <p class="crate-desc">Unified CLI binary (<code>android2rust</code>, ~3.70 MiB) delivering 14 subcommands adding <code>mtp</code> (WPD/MTP Mobile File Search) &amp; <code>diff</code> alongside <code>presets</code>, <code>build</code>, <code>parse</code>, <code>decode</code>, <code>inspect</code>, <code>dry-run</code>, <code>run</code>, <code>profile</code>, <code>report</code>, <code>env</code>, <code>mcp</code>, <code>gui</code>, two-stage Ctrl+C cancellation, and automatic GUI dispatch.</p>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">ctrlc 3.4</span><span class="crate-tag">tracing</span></div>
-          </div>
-
-          <div class="crate-card gs-9e05c35">
-            <div class="crate-header"><span class="crate-name">android2rust-win32</span><span class="crate-badge">Native Win32</span></div>
-            <p class="crate-desc">Zero-GPU native Win32 Common Controls console via WinSafe <code>0.0.29</code> (ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, 7 tabs, native <code>MessageBox</code>) built for Windows desktops &amp; Server RDP (~3.14 MiB).</p>
-            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span><span class="crate-tag">~3.14 MiB</span></div>
           </div>
 
           <div class="crate-card">
@@ -763,7 +717,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.20-b058</span>
-          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <h2 class="section-title">Verified Iced 0.14 GUI Screenshot</h2>
           <p class="gs-e8dee32">
             Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.20-b058</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
           </p>
@@ -772,25 +726,13 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
         <div class="screenshots-grid">
           <div class="screenshot-card">
             <div class="screenshot-thumb">
-              <a href="/assets/screenshots/android2rust/android2rust-win32.png" data-local-href="../assets/screenshots/android2rust/android2rust-win32.png" target="_blank" rel="noopener noreferrer">
-                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/android2rust/android2rust-win32.png" data-local-src="../assets/screenshots/android2rust/android2rust-win32.png" alt="android2rust Win32 native GUI v1 Alpha screenshot">
-              </a>
-            </div>
-            <div class="screenshot-desc">
-              <h3><code>android2rust-win32.exe</code> (Native Win32)</h3>
-              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
-            </div>
-          </div>
-
-          <div class="screenshot-card">
-            <div class="screenshot-thumb">
               <a href="/assets/screenshots/android2rust/android2rust-iced.png" data-local-href="../assets/screenshots/android2rust/android2rust-iced.png" target="_blank" rel="noopener noreferrer">
                 <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/android2rust/android2rust-iced.png" data-local-src="../assets/screenshots/android2rust/android2rust-iced.png" alt="android2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
               </a>
             </div>
             <div class="screenshot-desc">
               <h3><code>android2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             </div>
           </div>
         </div>
@@ -816,7 +758,7 @@ SHA-256  : 9c41f77e208b63a1...d12f0891aa02
               </div>
               <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
               <p class="gs-1595ff8">
-                Includes <code>android2rust.exe</code> (~3.70 MiB), <code>android2rust-win32.exe</code> (~3.14 MiB), <code>android2rust-iced.exe</code> (~11.03 MiB), and <code>android2rust-mcp.exe</code> (~3.03 MiB).
+                Includes <code>android2rust.exe</code> (~3.70 MiB), <code>android2rust-iced.exe</code> (~11.03 MiB, <code>Iced 0.14</code> <code>tiny-skia</code>), and <code>android2rust-mcp.exe</code> (~3.03 MiB).
               </p>
             </div>
             <a href="https://github.com/TitanHold/android2rust/releases/tag/2026.12.20-b058" target="_blank" rel="noopener noreferrer" class="btn btn-android btn-sm">Download v1 Alpha (2026.12.20-b058) &#8599;</a>
@@ -864,7 +806,7 @@ winget validate --manifest .\packaging\winget\manifests\t\TitanHold\android2rust
 brew install --formula ./packaging/homebrew/android2rust.rb
 brew test android2rust
 
-# Build all 8 crates from source (Rust 1.92+ / 2024 edition)
+# Build all 7 crates from source (Rust 1.92+ / 2024 edition)
 cargo test --workspace
 cargo build --workspace --release</pre>
           </div>
@@ -886,11 +828,11 @@ cargo build --workspace --release</pre>
         <div class="features-grid">
           <div class="feature-card">
             <h3>android2rust Maintainers (@adpaolucci)</h3>
-            <p>Core workspace architecture and maintenance, covering the 8-crate workspace, WinSafe/Iced dual-GUI implementation, offline APK/.ab/SQLite forensics scanner, and safety gates.</p>
+            <p>Core workspace architecture and maintenance, covering the 7-crate workspace, Iced 0.14 GUI implementation, offline APK/.ab/SQLite forensics scanner, and safety gates.</p>
           </div>
           <div class="feature-card">
-            <h3>WinSafe &amp; Iced Rust Ecosystems</h3>
-            <p>Powered by Rodrigo Cesar de Freitas Dias's <code>winsafe</code> for authentic zero-GPU Win32 bindings and H&eacute;ctor Ram&oacute;n's <code>iced</code> framework for clean cross-platform Elm MVU rendering.</p>
+            <h3>Iced &amp; Pure-Rust Ecosystems</h3>
+            <p>Powered by H&eacute;ctor Ram&oacute;n's <code>iced</code> framework and <code>tiny-skia</code> CPU software rasterizer for clean cross-platform Elm MVU rendering.</p>
           </div>
           <div class="feature-card">
             <h3>Open-Source Tooling &amp; QA</h3>
@@ -936,7 +878,7 @@ cargo build --workspace --release</pre>
             android2rust<span class="gs-47ffd14">.rs</span>
           </h2>
           <p class="gs-45f79d6">
-            Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensics workstation, WPD/MTP search, and 13-tool MCP server.
+            Pure-Rust Iced 0.14 (<code>tiny-skia</code>) ADB/Fastboot GUI wrapper, offline APK/.ab/SQLite forensics workstation, WPD/MTP search, and 13-tool MCP server.
           </p>
           <div class="gs-895d2ed">
             Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite
@@ -977,8 +919,7 @@ cargo build --workspace --release</pre>
           <h3>Specifications</h3>
           <ul>
             <li><span class="gs-d59bb54">Android Platform-Tools (ADB/Fastboot)</span></li>
-            <li><span class="gs-d59bb54">WinSafe 0.0.29 / ComCtl v6</span></li>
-            <li><span class="gs-d59bb54">Iced 0.14 (tiny-skia)</span></li>
+            <li><span class="gs-d59bb54">Iced 0.14 (tiny-skia CPU rasterizer)</span></li>
             <li><span class="gs-d59bb54">Model Context Protocol 2024-11-05</span></li>
           </ul>
         </div>
