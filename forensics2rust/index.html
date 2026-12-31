@@ -90,7 +90,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=3" data-local-href="../assets/guap-md3.css?v=3">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=3" data-local-href="../assets/guap-inline.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -128,11 +128,11 @@
         </a>
 
         <div class="guap-page-links">
-          <a href="#guis" class="guap-page-link">Dual GUIs</a>
+          <a href="#guis" class="guap-page-link">Iced 0.14 GUI</a>
           <a href="#capabilities" class="guap-page-link">Capabilities</a>
           <a href="#benchmarks" class="guap-page-link">Comparison</a>
           <a href="#preview" class="guap-page-link">Workbench</a>
-          <a href="#architecture" class="guap-page-link">12 Crates</a>
+          <a href="#architecture" class="guap-page-link">11 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#cli" class="guap-page-link">CLI</a>
           <a href="#downloads" class="guap-page-link">Build</a>
@@ -149,11 +149,11 @@
 
     <div class="guap-mobile-drawer" id="guapMobileDrawer">
       <div class="guap-mobile-grid">
-        <a href="#guis" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#guis" class="guap-mobile-link">Iced 0.14 GUI</a>
         <a href="#capabilities" class="guap-mobile-link">Capabilities</a>
         <a href="#benchmarks" class="guap-mobile-link">Comparison</a>
         <a href="#preview" class="guap-mobile-link">Workbench</a>
-        <a href="#architecture" class="guap-mobile-link">12 Crates</a>
+        <a href="#architecture" class="guap-mobile-link">11 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#cli" class="guap-mobile-link">CLI</a>
         <a href="#downloads" class="guap-mobile-link">Build</a>
@@ -167,12 +167,12 @@
     <!-- Hero -->
     <section class="hero-section">
       <div class="container">
-        <div class="hero-tag">Alpha Pre-Release &bull; Pure Rust 2024 (MSRV 1.92) &bull; 12 Crates &bull; Strictly Read-Only 45-Tool MCP Server</div>
+        <div class="hero-tag">Alpha Pre-Release &bull; Pure Rust 2024 (MSRV 1.92) &bull; 11 Crates &bull; Strictly Read-Only 45-Tool MCP Server</div>
         <div role="status" class="md3-dev-banner">
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
         <h1 class="hero-title">45-Tool Read-Only Windows <span class="gradient-accent">DFIR &amp; Timeline Suite</span> in Pure Rust.</h1>
-        <p class="hero-subtitle">100% pure-Rust, strictly read-only 45-tool Windows DFIR suite parsing EVTX BinXML, offline Registry hives (regf/hbin), ESE SRUDB.dat, Prefetch, JumpLists, MDMP crashes &amp; Windows posture, with dual Win32/Iced GUIs and a 45-tool MCP server.</p>
+        <p class="hero-subtitle">100% pure-Rust, strictly read-only 45-tool Windows DFIR suite parsing EVTX BinXML, offline Registry hives (regf/hbin), ESE SRUDB.dat, Prefetch, JumpLists, MDMP crashes &amp; Windows posture, with a unified Iced 0.14 (<code>tiny-skia</code>) GUI and a 45-tool MCP server.</p>
 
         <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-accent">Build from Source &darr;</a>
@@ -202,41 +202,26 @@
       </div>
     </section>
 
-    <!-- Dual Native GUIs -->
+    <!-- Unified Native GUI -->
     <section class="section" id="guis">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Dual Pure-Rust Desktop Interfaces</span>
-          <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
+          <span class="section-eyebrow">Cross-Platform Pure-Rust Desktop Interface</span>
+          <h2 class="section-title">Unified Iced 0.14 Console (<code>tiny-skia</code>)</h2>
           <p class="gs-e8dee32">
-            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
+            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across Windows and Linux.
           </p>
         </div>
 
         <div class="dual-gui-grid">
-          <div class="gui-card win32">
-            <div class="gui-pill-row">
-              <span class="gui-pill sky">WinSafe 0.0.29</span>
-              <span class="gui-pill emerald">Zero GPU / RDP Safe</span>
-              <span class="gui-pill accent">forensics2rust-win32.exe</span>
-            </div>
-            <h3 class="gs-e50956d">Native Win32 Virtual Grid Console</h3>
-            <p class="gs-19a756b">Authentic Windows Common Controls v6 interface powered by <code>LVS_OWNERDATA</code> virtual <code>SysListView32</code> rendering &mdash; handles tens of thousands of rows smoothly over Windows Server RDP and headless VMs.</p>
-            <ul class="gui-specs-list">
-              <li><strong>Zero Electron / WebView2:</strong> No Chromium processes, zero GPU/OpenGL crashes</li>
-              <li><strong>DPI &amp; Accessibility:</strong> Per-Monitor DPI v2 aware with <code>Microsoft.Windows.Common-Controls</code> 6.0.0.0 manifest</li>
-              <li><strong>Detail + Hex Inspector:</strong> Side-by-side record properties and raw byte dump</li>
-            </ul>
-          </div>
-
           <div class="gui-card iced">
             <div class="gui-pill-row">
               <span class="gui-pill accent">Iced 0.14 (Elm MVU)</span>
-              <span class="gui-pill sky">tiny-skia</span>
+              <span class="gui-pill sky">tiny-skia CPU</span>
               <span class="gui-pill emerald">forensics2rust-iced</span>
             </div>
             <h3 class="gs-e50956d">Cross-Platform Retained Workstation</h3>
-            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Windows and Linux (<code>forensics2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
+            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Windows and Linux (<code>forensics2rust gui</code> / <code>forensics2rust gui --iced</code>) with zero-GPU <code>tiny-skia</code> CPU software rendering &mdash; safe over Windows Server RDP and headless VMs.</p>
             <ul class="gui-specs-list">
               <li><strong>Cross-Platform Offline Triage:</strong> Analyze Windows binary artifacts natively on Linux &amp; Windows</li>
               <li><strong>Paginated Data Grid:</strong> Integrated <code>GuapQuery</code> filter bar, sorting, JSON tree, and hex pane</li>
@@ -254,7 +239,7 @@
           <span class="section-eyebrow">Architecture &amp; R4 Clean-Room Posture</span>
           <h2 class="section-title">Pure-Rust Binary Parsers &amp; Chain-of-Custody Safety</h2>
           <p class="gs-e8dee32">
-            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>396 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/TitanHold/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
+            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>385 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/TitanHold/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
           </p>
         </div>
 
@@ -309,7 +294,7 @@
             <thead>
               <tr>
                 <th class="gs-253f116">Capability / Metric</th>
-                <th class="gs-145a71d">forensics2rust (WinSafe + Iced)</th>
+                <th class="gs-145a71d">forensics2rust (Iced 0.14)</th>
                 <th class="gs-2abb158">Scattered Legacy GUIs</th>
                 <th class="gs-2abb158">Ad-Hoc PowerShell / Python</th>
               </tr>
@@ -329,7 +314,7 @@
               </tr>
               <tr>
                 <th><strong>Windows Native &amp; RDP Safety</strong></th>
-                <td><span class="win-tag">WIN</span> <strong>Zero-GPU WinSafe Win32 (~LVS_OWNERDATA) + Iced 0.14 CPU fallback</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Zero-GPU Iced 0.14 (<code>tiny-skia</code> CPU software rasterizer)</strong></td>
                 <td>Multiple GUI binaries without virtual lists</td>
                 <td>Console text only</td>
               </tr>
@@ -356,45 +341,21 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
-          <h2 class="section-title">Dual-GUI, CLI, Custody &amp; MCP Workbench</h2>
+          <h2 class="section-title">Iced 0.14, CLI, Custody &amp; MCP Workbench</h2>
           <p class="gs-e8dee32">
-            Explore how <code>forensics2rust-win32</code>, <code>forensics2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>forensics2rust-mcp</code> operate across the workspace.
+            Explore how <code>forensics2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>forensics2rust-mcp</code> operate across the workspace.
           </p>
         </div>
 
         <div class="workbench-container">
           <div class="workbench-nav" role="tablist" aria-label="forensics2rust workbench views">
-            <button type="button" role="tab" id="tab-win32-btn" aria-selected="true" class="workbench-tab" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
-            <button type="button" role="tab" id="tab-iced-btn" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" id="tab-iced-btn" aria-selected="true" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
             <button type="button" role="tab" id="tab-cli-btn" aria-selected="false" class="workbench-tab" data-target="tab-cli">&#128270; GuapQuery &amp; Diff CLI</button>
             <button type="button" role="tab" id="tab-export-btn" aria-selected="false" class="workbench-tab" data-target="tab-export">&#128196; 7-Format Merkle Exports</button>
             <button type="button" role="tab" id="tab-mcp-btn" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; 45-Tool Read-Only MCP</button>
           </div>
 
-          <div role="tabpanel" id="tab-win32" aria-labelledby="tab-win32-btn" class="workbench-pane" tabindex="0">
-            <div class="workbench-pane-inner">
-              <h3 class="gs-e7b1306">Zero-GPU Native Win32 DFIR Console (<code>forensics2rust-win32.exe</code>)</h3>
-              <p class="gs-317ffb5">Powered by <code>guap-gui-win32</code> (<code>LVS_OWNERDATA</code> virtual <code>SysListView32</code>, ComCtl v6, Per-Monitor DPI v2) for instantaneous 25,000+ event scrolling over RDP and offline evidence folders.</p>
-              <div class="console-window">
-                <div class="console-header">
-                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
-                  <span>forensics2rust-win32.exe &mdash; 45-Tool DFIR Virtual Grid</span>
-                  <span class="gs-b68d496">Zero GPU &bull; RDP Safe &bull; Read-Only</span>
-                </div>
-                <div class="console-body">[Mode: Offline Directory: D:\Cases\IR-2026\Evidence]  [Filter: event_id == 4688 AND process contains "powershell"]
-+-----------------------------------------------------------------------------------------------------+
-| Category Filter: [evtx (14)] [hive (6)] [srum (4)] [artifacts (14)] [crash (3)] [posture (4)]       |
-+-----------------------------------------------------------------------------------------------------+
-| Row    | Timestamp (UTC)          | Source / Channel   | Process / Key             | Digest / Meta |
-| 00001  | 2026-11-26T08:14:22.104Z | Security.evtx #4688| powershell.exe (PID 4180) | High / Parent |
-| 00002  | 2026-11-26T08:14:23.019Z | PowerShell #4104   | ScriptBlock ID a91c...    | Logged Block  |
-| 00003  | 2026-11-26T08:14:25.441Z | MAM Prefetch (.pf) | POWERSHELL.EXE-31F0A.pf   | Run Count: 14 |
-+-----------------------------------------------------------------------------------------------------+
-| Inspector: Signed GuapExport -&gt; custody_manifest.json (SHA-256 + SHA-512 balanced Merkle root)       |</div>
-              </div>
-            </div>
-          </div>
-          <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" hidden="until-found">
+          <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" tabindex="0">
             <div class="workbench-pane-inner">
               <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 DFIR Workstation (<code>forensics2rust gui --iced</code>)</h3>
               <p class="gs-317ffb5">Inspect Windows evidence images (<code>NTUSER.DAT</code>, <code>Security.evtx</code>, <code>SRUDB.dat</code>, <code>memory.dmp</code>, <code>.pf</code>) natively on Windows or Linux via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
@@ -475,8 +436,8 @@ Wrote 4 category tables + custody_manifest.json
     <section class="section" id="architecture">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Modular Cargo Workspace (12 Crates)</span>
-          <h2 class="section-title">The 12 Workspace Crates</h2>
+          <span class="section-eyebrow">Modular Cargo Workspace (11 Crates)</span>
+          <h2 class="section-title">The 11 Workspace Crates</h2>
           <p class="gs-e8dee32">
             Clean Rust 2024 Edition (MSRV <code>1.92</code>) workspace powered by <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> and audited with <code>cargo-deny</code> (Apache-2.0).
           </p>
@@ -532,11 +493,6 @@ Wrote 4 category tables + custody_manifest.json
             <div class="crate-header"><span class="crate-name">forensics2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
             <p class="crate-desc">Unified clap CLI exposing all 45 subcommands, GuapQuery --filter/--sort, diff, multi-table export, diag, mcp, and gui.</p>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">GuapQuery</span></div>
-          </div>
-          <div class="crate-card">
-            <div class="crate-header"><span class="crate-name">forensics2rust-win32</span><span class="crate-badge">Native Win32</span></div>
-            <p class="crate-desc">Zero-GPU native Win32 virtual list console via WinSafe 0.0.29 &amp; guap-gui-win32 with ComCtl v6 manifest.</p>
-            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span></div>
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">forensics2rust-iced</span><span class="crate-badge">Iced 0.14</span></div>
@@ -784,7 +740,7 @@ Wrote 4 category tables + custody_manifest.json
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.20-4e17</span>
-          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <h2 class="section-title">Verified Iced 0.14 GUI Screenshot</h2>
           <p class="gs-e8dee32">
             Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.20-4e17</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
           </p>
@@ -793,25 +749,13 @@ Wrote 4 category tables + custody_manifest.json
         <div class="screenshots-grid">
           <div class="screenshot-card">
             <div class="screenshot-thumb">
-              <a href="/assets/screenshots/forensics2rust/forensics2rust-win32.png" data-local-href="../assets/screenshots/forensics2rust/forensics2rust-win32.png" target="_blank" rel="noopener noreferrer">
-                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/forensics2rust/forensics2rust-win32.png" data-local-src="../assets/screenshots/forensics2rust/forensics2rust-win32.png" alt="forensics2rust Win32 native GUI v1 Alpha screenshot">
-              </a>
-            </div>
-            <div class="screenshot-desc">
-              <h3><code>forensics2rust-win32.exe</code> (Native Win32)</h3>
-              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
-            </div>
-          </div>
-
-          <div class="screenshot-card">
-            <div class="screenshot-thumb">
               <a href="/assets/screenshots/forensics2rust/forensics2rust-iced.png" data-local-href="../assets/screenshots/forensics2rust/forensics2rust-iced.png" target="_blank" rel="noopener noreferrer">
                 <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/forensics2rust/forensics2rust-iced.png" data-local-src="../assets/screenshots/forensics2rust/forensics2rust-iced.png" alt="forensics2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
               </a>
             </div>
             <div class="screenshot-desc">
               <h3><code>forensics2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             </div>
           </div>
         </div>
@@ -838,7 +782,7 @@ Wrote 4 category tables + custody_manifest.json
               </div>
               <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
               <p class="gs-1595ff8">
-                Ships <code>forensics2rust.exe</code>, <code>forensics2rust-win32.exe</code>, <code>forensics2rust-iced.exe</code>, and <code>forensics2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
+                Ships <code>forensics2rust.exe</code>, <code>forensics2rust-iced.exe</code> (<code>Iced 0.14</code> <code>tiny-skia</code>), and <code>forensics2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
             <a href="https://github.com/TitanHold/forensics2rust/releases/tag/2026.12.20-4e17" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.20-4e17) &#8599;</a>
@@ -861,7 +805,7 @@ Wrote 4 category tables + custody_manifest.json
 
         <div class="gs-7e71cb2">
           <h3 class="gs-4c64415">Source Compilation &amp; E2E Verification</h3>
-          <p class="gs-73d225a">Build all 12 crates offline alongside sibling <code>guap-kit</code>, and browse full WinGet &amp; Linux Homebrew manifests inside <code>packaging/</code>.</p>
+          <p class="gs-73d225a">Build all 11 crates offline alongside sibling <code>guap-kit</code>, and browse full WinGet &amp; Linux Homebrew manifests inside <code>packaging/</code>.</p>
           <div class="console-window">
             <div class="code-header">
               <span>Cargo Build &amp; E2E Check</span>
@@ -884,7 +828,7 @@ cargo build --workspace --release --offline</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
             <p class="gs-30fd695">
-              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 396-check / 56-rule <code>guap-e2e</code> harness.
+              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 385-check / 56-rule <code>guap-e2e</code> harness.
             </p>
             <div class="gs-76f227b">
               <a href="https://github.com/TitanHold/forensics2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent">forensics2rust Repository</a>
@@ -903,7 +847,7 @@ cargo build --workspace --release --offline</pre>
       <div class="footer-grid">
         <div class="footer-col">
           <h2 class="gs-abd3e89">forensics2rust<span class="gs-9fb4f93">.rs</span></h2>
-          <p class="gs-45f79d6">100% pure-Rust, strictly read-only 45-tool Windows DFIR suite parsing EVTX BinXML, offline Registry hives (regf/hbin), ESE SRUDB.dat, Prefetch, JumpLists, MDMP crashes &amp; Windows posture, with dual Win32/Iced GUIs and a 45-tool MCP server.</p>
+          <p class="gs-45f79d6">100% pure-Rust, strictly read-only 45-tool Windows DFIR suite parsing EVTX BinXML, offline Registry hives (regf/hbin), ESE SRUDB.dat, Prefetch, JumpLists, MDMP crashes &amp; Windows posture, with unified Iced 0.14 (<code>tiny-skia</code>) GUI and a 45-tool MCP server.</p>
           <div class="gs-895d2ed">Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite</div>
         </div>
 

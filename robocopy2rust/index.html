@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>robocopy2rust — Native Win32 &amp; Iced Robocopy GUI &amp; MCP</title>
-  <meta name="description" content="Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
+  <title>robocopy2rust — Pure-Rust Iced 0.14 Robocopy GUI &amp; MCP</title>
+  <meta name="description" content="Pure-Rust Iced 0.14 (tiny-skia) GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,21 +17,21 @@
 
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="robocopy2rust">
-  <meta property="og:title" content="robocopy2rust — Native Win32 &amp; Iced Robocopy GUI &amp; MCP">
-  <meta property="og:description" content="Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
+  <meta property="og:title" content="robocopy2rust — Pure-Rust Iced 0.14 Robocopy GUI &amp; MCP">
+  <meta property="og:description" content="Pure-Rust Iced 0.14 (tiny-skia) GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/robocopy2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/robocopy2rust.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="robocopy2rust native Win32 and Iced Robocopy GUI and MCP server">
+  <meta property="og:image:alt" content="robocopy2rust Iced 0.14 Robocopy GUI and MCP server">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="robocopy2rust — Native Win32 &amp; Iced Robocopy GUI &amp; MCP">
-  <meta name="twitter:description" content="Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
+  <meta name="twitter:title" content="robocopy2rust — Pure-Rust Iced 0.14 Robocopy GUI &amp; MCP">
+  <meta name="twitter:description" content="Pure-Rust Iced 0.14 (tiny-skia) GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/robocopy2rust.png">
-  <meta name="twitter:image:alt" content="robocopy2rust native Win32 and Iced Robocopy GUI and MCP server">
+  <meta name="twitter:image:alt" content="robocopy2rust Iced 0.14 Robocopy GUI and MCP server">
   <meta name="twitter:creator" content="@adpaolucci">
 
 
@@ -66,7 +66,7 @@
       "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SystemApplication",
       "programmingLanguage": "Rust",
-      "description": "Pure-Rust native Win32 and Iced GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.",
+      "description": "Pure-Rust Iced 0.14 (tiny-skia) GUI wrapper, .rcj job orchestrator, /L dry-run guardrail, offline log auditor, and 9-tool MCP server for Robocopy.",
       "url": "https://guap.ca/robocopy2rust/",
       "image": "https://guap.ca/assets/og/robocopy2rust.png",
       "codeRepository": "https://github.com/TitanHold/robocopy2rust",
@@ -90,7 +90,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=3" data-local-href="../assets/guap-md3.css?v=3">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=3" data-local-href="../assets/guap-inline.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -130,11 +130,11 @@
         </a>
 
         <div class="guap-page-links">
-          <a href="#dual-gui" class="guap-page-link">Dual GUIs</a>
+          <a href="#dual-gui" class="guap-page-link">Iced 0.14 GUI</a>
           <a href="#capabilities" class="guap-page-link">Switches</a>
           <a href="#benchmark" class="guap-page-link">Benchmark</a>
           <a href="#workbench" class="guap-page-link">Workbench</a>
-          <a href="#crates" class="guap-page-link">7 Crates</a>
+          <a href="#crates" class="guap-page-link">6 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#exit-codes" class="guap-page-link">Exit Codes</a>
           <a href="#cli-builder" class="guap-page-link">CLI</a>
@@ -152,11 +152,11 @@
 
     <div class="guap-mobile-drawer" id="guapMobileDrawer">
       <div class="guap-mobile-grid">
-        <a href="#dual-gui" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#dual-gui" class="guap-mobile-link">Iced 0.14 GUI</a>
         <a href="#capabilities" class="guap-mobile-link">Switches</a>
         <a href="#benchmark" class="guap-mobile-link">Benchmark</a>
         <a href="#workbench" class="guap-mobile-link">Workbench</a>
-        <a href="#crates" class="guap-mobile-link">7 Crates</a>
+        <a href="#crates" class="guap-mobile-link">6 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#exit-codes" class="guap-mobile-link">Exit Codes</a>
         <a href="#cli-builder" class="guap-mobile-link">CLI</a>
@@ -172,24 +172,24 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-tag">
-          Dual Pure-Rust Win32 (WinSafe) &amp; Iced 0.14 Consoles &bull; Zero Electron / WebView2 / .NET
+          Pure-Rust Iced 0.14 (tiny-skia) Console &bull; Zero Electron / WebView2 / .NET
         </div>
 
         <div role="status" class="md3-dev-banner">
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
         <h1 class="hero-title">
-          Native Win32 &amp; Cross-Platform <span class="gradient-robo">Robocopy Suite</span> &amp; MCP Server
+          Cross-Platform Pure-Rust <span class="gradient-robo">Robocopy Suite</span> &amp; MCP Server
         </h1>
 
         <p class="hero-subtitle">
-          A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong>. Ships both zero-GPU native Win32 (<strong>WinSafe 0.0.29</strong>) for Windows Server RDP and cross-platform <strong>Iced 0.14</strong> for Windows and Linux.
+          A 100% pure-Rust desktop GUI wrapper, bidirectional command &amp; <code>.rcj</code> job orchestrator, live telemetry runner, offline audit reporter, CLI, and 9-tool Model Context Protocol (MCP) server for Microsoft <strong>Robocopy</strong>. Powered by <strong>Iced 0.14</strong> (<code>tiny-skia</code> CPU software rasterizer) across Windows and Linux.
         </p>
 
         <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-robo">Build from Source &darr;</a>
           <a href="#workbench" class="btn btn-secondary">
-            Inspect Dual-GUI Workbench
+            Inspect Iced 0.14 Workbench
           </a>
           <a href="#mcp" class="btn btn-secondary">
             Explore 9-Tool MCP Server &rarr;
@@ -201,12 +201,12 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-val gs-83b1797">Dual GUIs</div>
-            <div class="metric-lbl">WinSafe Win32 + Iced 0.14</div>
+            <div class="metric-val gs-83b1797">Iced 0.14</div>
+            <div class="metric-lbl">tiny-skia CPU Rasterizer</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val gs-9e893f6">2.78 MiB</div>
-            <div class="metric-lbl">Zero-GPU Win32 Release Binary</div>
+            <div class="metric-val gs-9e893f6">6 Crates</div>
+            <div class="metric-lbl">Zero-GPU Modular Workspace</div>
           </div>
           <div class="metric-card">
             <div class="metric-val gs-24aaa83">8 Presets</div>
@@ -220,36 +220,18 @@
       </div>
     </section>
 
-    <!-- Dual Desktop Consoles Section -->
+    <!-- Unified Desktop Console Section -->
     <section class="section" id="dual-gui">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Two First-Class Pure-Rust Consoles</span>
-          <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
+          <span class="section-eyebrow">Cross-Platform Pure-Rust Console</span>
+          <h2 class="section-title">Unified Iced 0.14 Console (<code>tiny-skia</code>)</h2>
           <p class="gs-e8dee32">
-            Both GUIs share the exact same <code>robocopy2rust-core</code> validation, runner, and audit report libraries &mdash; zero Electron, zero WebView2, zero Node.js, and zero .NET Framework dependencies.
+            Shares the exact same <code>robocopy2rust-core</code> validation, runner, and audit report libraries &mdash; zero Electron, zero WebView2, zero Node.js, and zero .NET Framework dependencies.
           </p>
         </div>
 
         <div class="dual-gui-grid">
-          <div class="gui-card win32">
-            <div class="gui-pill-row">
-              <span class="gui-pill sky">WinSafe 0.0.29</span>
-              <span class="gui-pill sky">~2.78 MiB Binary</span>
-              <span class="gui-pill rust">Windows Default GUI</span>
-            </div>
-            <h3 class="gs-87d3a85"><code>robocopy2rust-win32.exe</code></h3>
-            <p class="gs-19a756b">
-              Authentic native Win32 Common Controls built directly on real <code>HWND</code> handles &mdash; designed specifically for Windows desktops, elevated Administrator sessions, Hyper-V/VMware consoles, and <strong>Windows Server over RDP</strong> where GPU drivers may be absent.
-            </p>
-            <ul class="gui-specs-list">
-              <li><strong>ComCtl v6, Per-Monitor DPI v2 &amp; Icons:</strong> Embedded app manifests and native Win32 <code>.ico</code> resources for crisp scaling across MSVC and MinGW toolchains.</li>
-              <li><strong>Zero-GPU GDI Rendering:</strong> Zero OpenGL/DirectX shader crashes in headless VMs or remote desktop sessions.</li>
-              <li><strong>Vista+ COM Dialogs:</strong> Uses native <code>IFileOpenDialog</code> &amp; <code>IFileSaveDialog</code> plus <code>arboard</code> clipboard copy.</li>
-              <li><strong>7 Native TabPages &amp; Relay:</strong> <code>mpsc</code> worker stream marshaled safely onto the UI loop via <code>run_ui_thread</code>, with native OS <code>MessageBox</code> destructive prompts.</li>
-            </ul>
-          </div>
-
           <div class="gui-card iced">
             <div class="gui-pill-row">
               <span class="gui-pill emerald">Iced 0.14 (Elm MVU)</span>
@@ -258,10 +240,10 @@
             </div>
             <h3 class="gs-87d3a85"><code>robocopy2rust-iced</code></h3>
             <p class="gs-19a756b">
-              Modern retained-mode desktop workstation built on Elm Model-View-Update architecture with an embedded native window icon, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Windows (x86_64) and Linux (x86_64)</strong> (<code>robocopy2rust gui --iced</code>).
+              Modern retained-mode desktop workstation built on Elm Model-View-Update architecture with an embedded native window icon, bringing full Windows job design, <code>.rcj</code> import/export, switch diagnostics, and log auditing identically to <strong>Windows (x86_64) and Linux (x86_64)</strong> (<code>robocopy2rust gui</code> / <code>robocopy2rust gui --iced</code>).
             </p>
             <ul class="gui-specs-list">
-              <li><strong>Zero-GPU Pure-Rust Rendering:</strong> Uses the built-in <code>tiny-skia</code> CPU rasterizer with no hardware GPU driver dependency.</li>
+              <li><strong>Zero-GPU Pure-Rust Rendering:</strong> Uses the built-in <code>tiny-skia</code> CPU software rasterizer with no hardware GPU driver dependency &mdash; safe over Windows Server RDP and headless VMs.</li>
               <li><strong>Light &amp; Dark Themes:</strong> One-click <code>Theme::Light</code> / <code>Theme::Dark</code> switcher in the top toolbar with near-0% idle CPU.</li>
               <li><strong>8 Workspace Tabs + 6 Modals:</strong> Sidebar presets &amp; live error/warning counts, 50,000-line log ring buffer, and modal overlays for imports, Task Scheduler, and exit codes.</li>
               <li><strong>Cross-OS Job Authoring:</strong> Author, validate, import UTF-8/UTF-16 <code>.rcj</code> files, and inspect archived logs from any OS.</li>
@@ -350,7 +332,7 @@
             <thead>
               <tr>
                 <th class="gs-f0fb063">Capability / Metric</th>
-                <th class="gs-12a88d9">robocopy2rust (WinSafe + Iced)</th>
+                <th class="gs-12a88d9">robocopy2rust (Iced 0.14)</th>
                 <th class="gs-19ddb32">Raw robocopy.exe</th>
                 <th class="gs-4e8d41e">Legacy GUIs</th>
                 <th class="gs-19ddb32">PowerShell Scripts</th>
@@ -359,7 +341,7 @@
             <tbody>
               <tr>
                 <td><strong>Windows Native &amp; RDP Stability</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Authentic Win32 (<code>winsafe</code>) &mdash; zero GPU/OpenGL crash risk</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Zero-GPU <code>tiny-skia</code> CPU rasterizer &mdash; zero GPU/OpenGL crash risk</strong></td>
                 <td>Console only</td>
                 <td>.NET Framework / WinForms</td>
                 <td>None</td>
@@ -424,46 +406,23 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
-          <h2 class="section-title">Dual-GUI &amp; Orchestration Workbench</h2>
+          <h2 class="section-title">Iced 0.14 &amp; Orchestration Workbench</h2>
           <p class="gs-e8dee32">
-            Explore how <code>robocopy2rust-win32</code>, <code>robocopy2rust-iced</code>, the CLI orchestrator, and <code>robocopy2rust-mcp</code> operate end-to-end.
+            Explore how <code>robocopy2rust-iced</code>, the CLI orchestrator, and <code>robocopy2rust-mcp</code> operate end-to-end.
           </p>
         </div>
 
         <div class="workbench-container">
           <div class="workbench-nav" role="tablist">
-            <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
-            <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
             <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-dryrun">&#128269; Safe /L Dry-Run &amp; Diff</button>
             <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-build">&#128196; .rcj &amp; Script Exports</button>
             <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; MCP Destructive Gate</button>
           </div>
 
-          <div class="workbench-pane active" id="tab-win32">
-            <h3 class="gs-e7b1306">Zero-GPU Native Win32 7-Tab Console (<code>robocopy2rust-win32.exe</code>)</h3>
-            <p class="gs-317ffb5">Built directly with WinSafe 0.0.29 on ComCtl v6 &amp; Per-Monitor DPI v2 &mdash; zero GPU shader dependencies for elevated Admin and Server RDP sessions.</p>
-            <div class="console-window">
-              <div class="console-header">
-                <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
-                <span>robocopy2rust-win32.exe &mdash; 7 Native TabPage Views</span>
-                <span class="gs-9e893f6">2.78 MiB &bull; Zero GPU / RDP Safe</span>
-              </div>
-              <div class="console-body">[Menu: &amp;File | &amp;Job | &amp;Execution | &amp;Help]  [Source: "C:\Data Src\\"]  [Dest: "D:\Backup"]  [&lt;--&gt; Swap]
-+---------------------------------------------------------------------------------------------------+
-| [1. Designer &amp; Diagnostics] [2. Copy &amp; Transfer] [3. File Selection] [4. Throttle &amp; Retry]        |
-| [5. Logging &amp; Jobs]         [6. Live Console &amp; Diff]                 [7. Batch &amp; History]         |
-+---------------------------------------------------------------------------------------------------+
-| Preset: [Safe Incremental Backup (safe-backup)] &bull; Switches: /E /MT:8 /XJ /R:3 /W:5 /ETA          |
-| Command Preview: robocopy "C:\Data Src\\" "D:\Backup" /E /MT:8 /XJ /R:3 /W:5 /ETA                 |
-| Validation ListView: [OK] 0 Errors, 0 Warnings &bull; Trailing backslash normalized for Win32 argvW   |
-| Worker Relay: mpsc::Receiver -> wnd.run_ui_thread(...) &bull; Destructive Guard: Native OS MessageBox  |
-+---------------------------------------------------------------------------------------------------+</div>
-            </div>
-          </div>
-
-          <div class="workbench-pane" id="tab-iced">
-            <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>robocopy2rust gui --iced</code>)</h3>
-            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+          <div class="workbench-pane active" id="tab-iced">
+            <h3 class="gs-e7b1306">Cross-Platform Iced 0.14 Workstation (<code>robocopy2rust-iced</code>)</h3>
+            <p class="gs-317ffb5">Elm MVU UI running across Windows and Linux with pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             <div class="console-window">
               <div class="console-header">
                 <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
@@ -546,12 +505,12 @@
       </div>
     </section>
 
-    <!-- 7 Workspace Crates Section -->
+    <!-- 6 Workspace Crates Section -->
     <section class="section" id="crates">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Modular Pure-Rust Workspace</span>
-          <h2 class="section-title">The 7 Workspace Crates</h2>
+          <h2 class="section-title">The 6 Workspace Crates</h2>
           <p class="gs-e8dee32">
             Clean crate boundaries built on Rust 2024 Edition (MSRV <code>1.92</code>) with <code>#![forbid(unsafe_code)]</code> across core &amp; tooling crates, 28 automated unit and live-Robocopy integration tests, backed by <code>cargo-deny</code> supply-chain and license auditing.
           </p>
@@ -586,12 +545,6 @@
             <div class="crate-header"><span class="crate-name">robocopy2rust-cli</span><span class="crate-badge">Unified CLI</span></div>
             <p class="crate-desc">Unified CLI binary (<code>robocopy2rust</code>) delivering 11 subcommands (<code>presets</code>, <code>build</code>, <code>parse</code>, <code>decode</code>, <code>dry-run</code>, <code>run</code>, <code>profile</code>, <code>report</code>, <code>env</code>, <code>mcp</code>, <code>gui</code>), two-stage Ctrl+C cancellation, and automatic GUI dispatch.</p>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">tracing</span><span class="crate-tag">~3.30 MiB</span></div>
-          </div>
-
-          <div class="crate-card gs-9e05c35">
-            <div class="crate-header"><span class="crate-name">robocopy2rust-win32</span><span class="crate-badge">Native Win32</span></div>
-            <p class="crate-desc">Zero-GPU native Win32 Common Controls console via WinSafe <code>0.0.29</code> (ComCtl v6, Per-Monitor DPI v2, Vista+ COM dialogs, 7 tabs, native <code>MessageBox</code>) built for Windows desktops &amp; Server RDP.</p>
-            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span><span class="crate-tag">~2.78 MiB</span></div>
           </div>
 
           <div class="crate-card">
@@ -774,7 +727,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.20-6f99</span>
-          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <h2 class="section-title">Verified Iced 0.14 GUI Screenshot</h2>
           <p class="gs-e8dee32">
             Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.20-6f99</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
           </p>
@@ -783,25 +736,13 @@
         <div class="screenshots-grid">
           <div class="screenshot-card">
             <div class="screenshot-thumb">
-              <a href="/assets/screenshots/robocopy2rust/robocopy2rust-win32.png" data-local-href="../assets/screenshots/robocopy2rust/robocopy2rust-win32.png" target="_blank" rel="noopener noreferrer">
-                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/robocopy2rust/robocopy2rust-win32.png" data-local-src="../assets/screenshots/robocopy2rust/robocopy2rust-win32.png" alt="robocopy2rust Win32 native GUI v1 Alpha screenshot">
-              </a>
-            </div>
-            <div class="screenshot-desc">
-              <h3><code>robocopy2rust-win32.exe</code> (Native Win32)</h3>
-              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
-            </div>
-          </div>
-
-          <div class="screenshot-card">
-            <div class="screenshot-thumb">
               <a href="/assets/screenshots/robocopy2rust/robocopy2rust-iced.png" data-local-href="../assets/screenshots/robocopy2rust/robocopy2rust-iced.png" target="_blank" rel="noopener noreferrer">
                 <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/robocopy2rust/robocopy2rust-iced.png" data-local-src="../assets/screenshots/robocopy2rust/robocopy2rust-iced.png" alt="robocopy2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
               </a>
             </div>
             <div class="screenshot-desc">
               <h3><code>robocopy2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             </div>
           </div>
         </div>
@@ -827,7 +768,7 @@
               </div>
               <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
               <p class="gs-1595ff8">
-                Includes <code>robocopy2rust.exe</code> (~3.30 MiB), <code>robocopy2rust-win32.exe</code> (~2.78 MiB), <code>robocopy2rust-iced.exe</code> (~10.72 MiB), and <code>robocopy2rust-mcp.exe</code> (~2.67 MiB).
+                Includes <code>robocopy2rust.exe</code> (~3.30 MiB), <code>robocopy2rust-iced.exe</code> (~10.72 MiB, <code>Iced 0.14</code> <code>tiny-skia</code>), and <code>robocopy2rust-mcp.exe</code> (~2.67 MiB).
               </p>
             </div>
             <a href="https://github.com/TitanHold/robocopy2rust/releases/tag/2026.12.20-6f99" target="_blank" rel="noopener noreferrer" class="btn btn-robo btn-sm">Download v1 Alpha (2026.12.20-6f99) &#8599;</a>
@@ -893,11 +834,11 @@ brew test robocopy2rust</pre>
         <div class="features-grid">
           <div class="feature-card">
             <h3>robocopy2rust Maintainers (@adpaolucci)</h3>
-            <p>Core workspace architecture and maintenance, covering the 7-crate workspace, WinSafe/Iced dual-GUI implementation, bidirectional parser, and safety guards.</p>
+            <p>Core workspace architecture and maintenance, covering the 6-crate workspace, Iced 0.14 GUI implementation, bidirectional parser, and safety guards.</p>
           </div>
           <div class="feature-card">
-            <h3>WinSafe &amp; Iced Rust Ecosystems</h3>
-            <p>Powered by Rodrigo Cesar de Freitas Dias's <code>winsafe</code> for authentic zero-GPU Win32 bindings and Héctor Ramón's <code>iced</code> framework for clean cross-platform Elm MVU rendering.</p>
+            <h3>Iced &amp; Pure-Rust Ecosystems</h3>
+            <p>Powered by Héctor Ramón's <code>iced</code> framework and <code>tiny-skia</code> CPU software rasterizer for clean cross-platform Elm MVU rendering.</p>
           </div>
           <div class="feature-card">
             <h3>Open-Source AI Collaboration</h3>
@@ -943,7 +884,7 @@ brew test robocopy2rust</pre>
             robocopy2rust<span class="gs-83b1797">.rs</span>
           </h2>
           <p class="gs-45f79d6">
-            Pure-Rust native Win32 (WinSafe) &amp; cross-platform Iced 0.14 GUI wrapper, bidirectional CLI/.rcj orchestrator, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy.
+            Pure-Rust Iced 0.14 (<code>tiny-skia</code>) GUI wrapper, bidirectional CLI/.rcj orchestrator, offline audit reporter, and 9-tool MCP server for Microsoft Robocopy.
           </p>
           <div class="gs-895d2ed">
             Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite
@@ -984,8 +925,7 @@ brew test robocopy2rust</pre>
           <h3>Specifications</h3>
           <ul>
             <li><span class="gs-d59bb54">Windows 10/11 Robocopy</span></li>
-            <li><span class="gs-d59bb54">WinSafe 0.0.29 / ComCtl v6</span></li>
-            <li><span class="gs-d59bb54">Iced 0.14 (tiny-skia)</span></li>
+            <li><span class="gs-d59bb54">Iced 0.14 (tiny-skia CPU rasterizer)</span></li>
             <li><span class="gs-d59bb54">Model Context Protocol 2024-11-05</span></li>
           </ul>
         </div>

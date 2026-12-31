@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>fs2rust — Pure-Rust File Search, NTFS/USN &amp; SMART | GUAP</title>
-  <meta name="description" content="24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with 32 MCP tools.">
+  <meta name="description" content="24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with Iced 0.14 GUI and 32 MCP tools.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="fs2rust">
   <meta property="og:title" content="fs2rust — Pure-Rust File Search, NTFS/USN &amp; SMART | GUAP">
-  <meta property="og:description" content="24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with 32 MCP tools.">
+  <meta property="og:description" content="24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with Iced 0.14 GUI and 32 MCP tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/fs2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/fs2rust.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="fs2rust — Pure-Rust File Search, NTFS/USN &amp; SMART | GUAP">
-  <meta name="twitter:description" content="24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with 32 MCP tools.">
+  <meta name="twitter:description" content="24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with Iced 0.14 GUI and 32 MCP tools.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/fs2rust.png">
   <meta name="twitter:image:alt" content="fs2rust 24-tool pure-Rust filesystem search NTFS and structured data suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -66,7 +66,7 @@
       "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "UtilitiesApplication",
       "programmingLanguage": "Rust",
-      "description": "24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with 32 MCP tools.",
+      "description": "24-tool pure-Rust filesystem suite for search, multi-algorithm hashing, NTFS USN journal, ADS, SMART telemetry, and CSV/EXIF data with Iced 0.14 GUI and 32 MCP tools.",
       "url": "https://guap.ca/fs2rust/",
       "image": "https://guap.ca/assets/og/fs2rust.png",
       "codeRepository": "https://github.com/TitanHold/fs2rust",
@@ -90,7 +90,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=3" data-local-href="../assets/guap-md3.css?v=3">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=3" data-local-href="../assets/guap-inline.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -128,7 +128,7 @@
         </a>
 
         <div class="guap-page-links">
-          <a href="#guis" class="guap-page-link">Dual GUIs</a>
+          <a href="#guis" class="guap-page-link">Iced 0.14 GUI</a>
           <a href="#capabilities" class="guap-page-link">Capabilities</a>
           <a href="#benchmarks" class="guap-page-link">Comparison</a>
           <a href="#preview" class="guap-page-link">Workbench</a>
@@ -149,7 +149,7 @@
 
     <div class="guap-mobile-drawer" id="guapMobileDrawer">
       <div class="guap-mobile-grid">
-        <a href="#guis" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#guis" class="guap-mobile-link">Iced 0.14 GUI</a>
         <a href="#capabilities" class="guap-mobile-link">Capabilities</a>
         <a href="#benchmarks" class="guap-mobile-link">Comparison</a>
         <a href="#preview" class="guap-mobile-link">Workbench</a>
@@ -172,7 +172,7 @@
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
         <h1 class="hero-title">24-Tool Pure-Rust <span class="gradient-accent">Search, NTFS/USN &amp; Data</span> Suite.</h1>
-        <p class="hero-subtitle">100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.</p>
+        <p class="hero-subtitle">100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with unified Iced 0.14 (<code>tiny-skia</code>) GUI and 32-endpoint policy-gated MCP server.</p>
 
         <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-accent">Build from Source &darr;</a>
@@ -202,41 +202,26 @@
       </div>
     </section>
 
-    <!-- Dual Native GUIs -->
+    <!-- Unified Native GUI -->
     <section class="section" id="guis">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Dual Pure-Rust Desktop Interfaces</span>
-          <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
+          <span class="section-eyebrow">Cross-Platform Pure-Rust Desktop Interface</span>
+          <h2 class="section-title">Unified Iced 0.14 Console (<code>tiny-skia</code>)</h2>
           <p class="gs-e8dee32">
-            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
+            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across Windows and Linux.
           </p>
         </div>
 
         <div class="dual-gui-grid">
-          <div class="gui-card win32">
-            <div class="gui-pill-row">
-              <span class="gui-pill sky">WinSafe 0.0.29</span>
-              <span class="gui-pill emerald">Zero GPU / RDP Safe</span>
-              <span class="gui-pill accent">fs2rust-win32.exe</span>
-            </div>
-            <h3 class="gs-e50956d">Native Win32 Virtual Grid Console</h3>
-            <p class="gs-19a756b">Authentic Windows Common Controls v6 interface powered by <code>LVS_OWNERDATA</code> virtual <code>SysListView32</code> rendering &mdash; handles tens of thousands of rows smoothly over Windows Server RDP and headless VMs.</p>
-            <ul class="gui-specs-list">
-              <li><strong>Zero Electron / WebView2:</strong> No Chromium processes, zero GPU/OpenGL crashes</li>
-              <li><strong>DPI &amp; Accessibility:</strong> Per-Monitor DPI v2 aware with <code>Microsoft.Windows.Common-Controls</code> 6.0.0.0 manifest</li>
-              <li><strong>Detail + Hex Inspector:</strong> Side-by-side record properties and raw byte dump</li>
-            </ul>
-          </div>
-
           <div class="gui-card iced">
             <div class="gui-pill-row">
               <span class="gui-pill accent">Iced 0.14 (Elm MVU)</span>
-              <span class="gui-pill sky">tiny-skia</span>
+              <span class="gui-pill sky">tiny-skia CPU</span>
               <span class="gui-pill emerald">fs2rust-iced</span>
             </div>
             <h3 class="gs-e50956d">Cross-Platform Retained Workstation</h3>
-            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Windows and Linux (<code>fs2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
+            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Windows and Linux (<code>fs2rust gui</code> / <code>fs2rust gui --iced</code>) with zero-GPU <code>tiny-skia</code> CPU software rendering &mdash; safe over Windows Server RDP and headless VMs.</p>
             <ul class="gui-specs-list">
               <li><strong>Cross-Platform Offline Triage:</strong> Analyze Windows binary artifacts natively on Linux &amp; Windows</li>
               <li><strong>Paginated Data Grid:</strong> Integrated <code>GuapQuery</code> filter bar, sorting, JSON tree, and hex pane</li>
@@ -254,7 +239,7 @@
           <span class="section-eyebrow">Architecture &amp; R4 Clean-Room Posture</span>
           <h2 class="section-title">Pure-Rust Binary Parsers &amp; Chain-of-Custody Safety</h2>
           <p class="gs-e8dee32">
-            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>396 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/TitanHold/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
+            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>385 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/TitanHold/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
           </p>
         </div>
 
@@ -286,8 +271,8 @@
           </div>
           <div class="feature-card">
             <div class="feature-icon-badge" aria-hidden="true">&#128421;</div>
-            <h3 class="feature-title">Mockable FileSystemOps &amp; Dual GUIs</h3>
-            <p>All search &amp; data tools run on pure-Rust cross-platform <code>FileSystemOps</code> mocks and <code>--offline</code> binary fixtures inside both WinSafe Win32 and Iced 0.14 GUIs.</p>
+            <h3 class="feature-title">Mockable FileSystemOps &amp; Iced 0.14 GUI</h3>
+            <p>All search &amp; data tools run on pure-Rust cross-platform <code>FileSystemOps</code> mocks and <code>--offline</code> binary fixtures inside the cross-platform Iced 0.14 (<code>tiny-skia</code>) GUI.</p>
           </div>
         </div>
       </div>
@@ -309,7 +294,7 @@
             <thead>
               <tr>
                 <th class="gs-253f116">Capability / Metric</th>
-                <th class="gs-145a71d">fs2rust (WinSafe + Iced)</th>
+                <th class="gs-145a71d">fs2rust (Iced 0.14)</th>
                 <th class="gs-2abb158">Legacy Search / Disk Tools</th>
                 <th class="gs-2abb158">Ad-Hoc PowerShell Scripts</th>
               </tr>
@@ -356,44 +341,21 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
-          <h2 class="section-title">Dual-GUI, CLI, Custody &amp; MCP Workbench</h2>
+          <h2 class="section-title">Iced 0.14, CLI, Custody &amp; MCP Workbench</h2>
           <p class="gs-e8dee32">
-            Explore how <code>fs2rust-win32</code>, <code>fs2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>fs2rust-mcp</code> operate across the workspace.
+            Explore how <code>fs2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>fs2rust-mcp</code> operate across the workspace.
           </p>
         </div>
 
         <div class="workbench-container">
           <div class="workbench-nav" role="tablist" aria-label="fs2rust workbench views">
-            <button type="button" role="tab" id="tab-win32-btn" aria-selected="true" class="workbench-tab" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
-            <button type="button" role="tab" id="tab-iced-btn" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" id="tab-iced-btn" aria-selected="true" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
             <button type="button" role="tab" id="tab-cli-btn" aria-selected="false" class="workbench-tab" data-target="tab-cli">&#128270; Multi-Hash, EXIF &amp; Diff CLI</button>
             <button type="button" role="tab" id="tab-export-btn" aria-selected="false" class="workbench-tab" data-target="tab-export">&#128196; Neutralized Tables &amp; Merkle</button>
             <button type="button" role="tab" id="tab-mcp-btn" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; 32-Endpoint Policy Gate</button>
           </div>
 
-          <div role="tabpanel" id="tab-win32" aria-labelledby="tab-win32-btn" class="workbench-pane" tabindex="0">
-            <div class="workbench-pane-inner">
-              <h3 class="gs-e7b1306">Zero-GPU Native Win32 Storage Console (<code>fs2rust-win32.exe</code>)</h3>
-              <p class="gs-317ffb5">Uses <code>guap-gui-win32</code> (<code>LVS_OWNERDATA</code> virtual <code>SysListView32</code>) to browse hundreds of thousands of search hits, <code>$UsnJrnl</code> records, or CSV rows over RDP.</p>
-              <div class="console-window">
-                <div class="console-header">
-                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
-                  <span>fs2rust-win32.exe &mdash; Virtual Storage &amp; NTFS Grid</span>
-                  <span class="gs-b68d496">Zero GPU &bull; RDP Safe &bull; Single-Pass Hash</span>
-                </div>
-                <div class="console-body">[Domain: search.hash]  [Target: D:\Cases\Evidence_Disk]  [Alg: MD5+SHA1+SHA256+SHA512+CRC32]
-+-----------------------------------------------------------------------------------------------------+
-| Categories: [search (6)] [ntfs (11)] [data (7)]                                                     |
-+-----------------------------------------------------------------------------------------------------+
-| File Path                 | Size (B)   | CRC32    | SHA-256 (Prefix)    | ADS / Shortcut Status     |
-| report_2026.pdf           | 1,402,118  | 8C1A9F02 | e3b0c44298fc1c14... | Zone.Identifier (26 B)    |
-| photo_gps.jpg             | 3,841,920  | 41D0E771 | 9f86d081884c7d65... | EXIF APP1 + GPS IFD Valid |
-+-----------------------------------------------------------------------------------------------------+
-| Export: hashes.csv (CWE-1236 protected) + hashes.custody.json (SHA-256 &amp; SHA-512 Merkle Root)       |</div>
-              </div>
-            </div>
-          </div>
-          <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" hidden="until-found">
+          <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" tabindex="0">
             <div class="workbench-pane-inner">
               <h3 class="gs-e7b1306">Cross-Platform Data, EXIF &amp; USN Inspector (<code>fs2rust gui --iced</code>)</h3>
               <p class="gs-317ffb5">Inspect CSV/TSV diffs, JPEG EXIF GPS tags, vCard/LDIF address books, ATA SMART 512B blobs, and <code>usnjrnl_j.bin</code> files natively across Windows and Linux.</p>
@@ -513,9 +475,9 @@ custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">--offline</span></div>
           </div>
           <div class="crate-card">
-            <div class="crate-header"><span class="crate-name">fs2rust-win32</span><span class="crate-badge">Native Win32</span></div>
-            <p class="crate-desc">Zero-GPU native Win32 virtual list console via WinSafe 0.0.29 &amp; guap-gui-win32 with ComCtl v6 manifest.</p>
-            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span></div>
+            <div class="crate-header"><span class="crate-name">fs2rust-os</span><span class="crate-badge">OS FFI Layer</span></div>
+            <p class="crate-desc">Bounded Windows FFI adapter isolating live NTFS/volume/property probes from pure-Rust crates.</p>
+            <div class="crate-tags"><span class="crate-tag">windows 0.62</span><span class="crate-tag">FFI isolation</span></div>
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">fs2rust-iced</span><span class="crate-badge">Iced 0.14</span></div>
@@ -706,7 +668,7 @@ custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.20-a307</span>
-          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <h2 class="section-title">Verified Iced 0.14 GUI Screenshot</h2>
           <p class="gs-e8dee32">
             Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.20-a307</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
           </p>
@@ -715,25 +677,13 @@ custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
         <div class="screenshots-grid">
           <div class="screenshot-card">
             <div class="screenshot-thumb">
-              <a href="/assets/screenshots/fs2rust/fs2rust-win32.png" data-local-href="../assets/screenshots/fs2rust/fs2rust-win32.png" target="_blank" rel="noopener noreferrer">
-                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/fs2rust/fs2rust-win32.png" data-local-src="../assets/screenshots/fs2rust/fs2rust-win32.png" alt="fs2rust Win32 native GUI v1 Alpha screenshot">
-              </a>
-            </div>
-            <div class="screenshot-desc">
-              <h3><code>fs2rust-win32.exe</code> (Native Win32)</h3>
-              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
-            </div>
-          </div>
-
-          <div class="screenshot-card">
-            <div class="screenshot-thumb">
               <a href="/assets/screenshots/fs2rust/fs2rust-iced.png" data-local-href="../assets/screenshots/fs2rust/fs2rust-iced.png" target="_blank" rel="noopener noreferrer">
                 <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/fs2rust/fs2rust-iced.png" data-local-src="../assets/screenshots/fs2rust/fs2rust-iced.png" alt="fs2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
               </a>
             </div>
             <div class="screenshot-desc">
               <h3><code>fs2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             </div>
           </div>
         </div>
@@ -760,7 +710,7 @@ custody_manifest.json verified across 24 tool outputs (SHA-256 + SHA-512)</div>
               </div>
               <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
               <p class="gs-1595ff8">
-                Ships <code>fs2rust.exe</code>, <code>fs2rust-win32.exe</code>, <code>fs2rust-iced.exe</code>, and <code>fs2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
+                Ships <code>fs2rust.exe</code>, <code>fs2rust-iced.exe</code> (<code>Iced 0.14</code> <code>tiny-skia</code>), and <code>fs2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
             <a href="https://github.com/TitanHold/fs2rust/releases/tag/2026.12.20-a307" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.20-a307) &#8599;</a>
@@ -806,7 +756,7 @@ cargo build --workspace --release --offline</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
             <p class="gs-30fd695">
-              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 396-check / 56-rule <code>guap-e2e</code> harness.
+              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 385-check / 56-rule <code>guap-e2e</code> harness.
             </p>
             <div class="gs-76f227b">
               <a href="https://github.com/TitanHold/fs2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent">fs2rust Repository</a>
@@ -825,7 +775,7 @@ cargo build --workspace --release --offline</pre>
       <div class="footer-grid">
         <div class="footer-col">
           <h2 class="gs-abd3e89">fs2rust<span class="gs-9fb4f93">.rs</span></h2>
-          <p class="gs-45f79d6">100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with dual Win32/Iced GUIs and 32-endpoint policy-gated MCP server.</p>
+          <p class="gs-45f79d6">100% pure-Rust 24-tool filesystem search, single-pass multi-hashing, NTFS $UsnJrnl/ADS/SMART telemetry, and CSV/EXIF/HTML/vCard data suite with unified Iced 0.14 (<code>tiny-skia</code>) GUI and 32-endpoint policy-gated MCP server.</p>
           <div class="gs-895d2ed">Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite</div>
         </div>
 

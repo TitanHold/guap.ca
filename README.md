@@ -15,11 +15,11 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 | Canonical URL | Purpose | File Served |
 |---|---|---|
 | **[guap.ca](https://guap.ca/)** | Main Platform Hub & Shared Infrastructure (`guap-kit`, `guap-e2e`) | `index.html` |
-| **[guap.ca/guap/](https://guap.ca/guap/)** | Flagship Offline AI + Human IT Administration Appliance (`v0.1.0`, 7 Crates, 6-Meta-Tool Lazy Router) | `guap/index.html` |
-| **[guap.ca/mail2rust/](https://guap.ca/mail2rust/)** | Pure-Rust `[MS-PST]` Engine, `.NK2`/Office Add-ins, Dual GUIs & 15-Tool MCP | `mail2rust/index.html` |
+| **[guap.ca/guap/](https://guap.ca/guap/)** | Flagship Offline AI + Human IT Administration Appliance (`v0.1.0`, 6 Crates, 6-Meta-Tool Lazy Router) | `guap/index.html` |
+| **[guap.ca/mail2rust/](https://guap.ca/mail2rust/)** | Pure-Rust `[MS-PST]` Engine, `.NK2`/Office Add-ins, Iced `0.14` GUI & 15-Tool MCP | `mail2rust/index.html` |
 | **[guap.ca/mail2mail/](https://guap.ca/mail2mail/)** | Python Email, JMAP, Native Picker & Forensic Migration Suite + 8-Tool MCP | `mail2mail/index.html` |
-| **[guap.ca/chrome2rust/](https://guap.ca/chrome2rust/)** | Multi-Browser Cache/DB Inspector, EXIF/Video Carving, Dual GUIs & 29-Tool MCP | `chrome2rust/index.html` |
-| **[guap.ca/robocopy2rust/](https://guap.ca/robocopy2rust/)** | Native Win32 (`WinSafe`) & Iced `0.14` GUI + 9-Tool MCP for Robocopy | `robocopy2rust/index.html` |
+| **[guap.ca/chrome2rust/](https://guap.ca/chrome2rust/)** | Multi-Browser Cache/DB Inspector, EXIF/Video Carving, Iced `0.14` GUI & 29-Tool MCP | `chrome2rust/index.html` |
+| **[guap.ca/robocopy2rust/](https://guap.ca/robocopy2rust/)** | Iced `0.14` (`tiny-skia`) GUI + 9-Tool MCP for Robocopy | `robocopy2rust/index.html` |
 | **[guap.ca/android2rust/](https://guap.ca/android2rust/)** | ADB/Fastboot GUI, Offline APK/`.ab`/ABX Forensics, WPD/MTP Search & 13-Tool MCP | `android2rust/index.html` |
 | **[guap.ca/forensics2rust/](https://guap.ca/forensics2rust/)** | 45-Tool Strictly Read-Only Windows DFIR Suite (EVTX, `regf`, ESE, Artifacts, MDMP) | `forensics2rust/index.html` |
 | **[guap.ca/winctl2rust/](https://guap.ca/winctl2rust/)** | 22-Tool Non-Hooking Windows Control, CoreAudio, DDC/CI & VESA EDID Suite + 40-Tool MCP | `winctl2rust/index.html` |
@@ -35,7 +35,7 @@ This repository powers the entire **guap.ca** platform hosted strictly on **pure
 - **Bundled Offline Inference (`guap-llm`):** Pairs CPU/Vulkan `llama-server` with a compact `guap-admin` GGUF and `guap-mcp` `stdio` exposure for external MCP clients.
 - **`~800`-Token Lazy Router (`guap-router`) & 7 Deterministic Runbooks (`guap-runbooks`):** Runs deterministic offline Rust IT runbooks first (`health_and_security_posture`, `slowdown_and_startup_triage`, `crash_and_event_postmortem`, `storage_and_backup_audit`, `network_and_lan_triage`, `mail_browser_device_rescue`), lazy-loads `1..=5` matching tool schemas across the 329-tool index, and caps payloads with `GuapQuery`.
 - **Tiered Autonomy, Schema Validation & Compensating Rollback:** Read-only endpoints (`250`) run freely; mutating actions (`79`) pass pre-execution JSON Schema validation (`-32003` policy refusal evaluated before `-32602` invalid-params), `dry_run`, and capture a reversible pre-fix `RollbackSnapshot` in a Merkle `CustodyManifest` before human **Approval Card** sign-off (`guap approvals approve <card_id>`). Executed reversible cards support `guap/rollback` compensating undo, mid-flight batch recovery, Cockpit `1-Click Undo` (`router.rollback_card`), and `guap approvals rollback <card_id> [--dry-run]`, while unattended OS Task Scheduler jobs execute only pre-approved deterministic **Job Profiles**.
-- **Shared Verification (`guap-e2e`):** Cross-workspace harness materializing **79 synthetic binary fixtures** (`65` positive + `14` corrupt), running **396 opaque-box Tier 1–4 checks**, and enforcing **56 automated R4 clean-room compliance rules** (`0` violations).
+- **Shared Verification (`guap-e2e`):** Cross-workspace harness materializing **79 synthetic binary fixtures** (`65` positive + `14` corrupt), running **385 opaque-box Tier 1–4 checks**, and enforcing **56 automated R4 clean-room compliance rules** (`0` violations).
 - **Dual-Mode Architecture (`live-host` + `usb-forensics`):** `guap` provides a hard-locked read-only Live-Boot-USB forensic profile (`usb-forensics.toml`, `-32003` refusal on writes, fail-closed `ro,noexec,nosuid,nodev` evidence mount verification via `guap-volume`), Runbook #7 (`usb_offline_triage`), Tier-4 zero-write verification in `guap-e2e`, and pre-boot to post-boot Merkle custody chaining (`guap/ROADMAP.md`).
 
 ---

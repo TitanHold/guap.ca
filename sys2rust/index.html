@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>sys2rust — Pure-Rust Windows Process, Firmware &amp; PE Suite</title>
-  <meta name="description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.">
+  <meta name="description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with Iced 0.14 GUI and 70 MCP tools.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="sys2rust">
   <meta property="og:title" content="sys2rust — Pure-Rust Windows Process, Firmware &amp; PE Suite">
-  <meta property="og:description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.">
+  <meta property="og:description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with Iced 0.14 GUI and 70 MCP tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/sys2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/sys2rust.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="sys2rust — Pure-Rust Windows Process, Firmware &amp; PE Suite">
-  <meta name="twitter:description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.">
+  <meta name="twitter:description" content="48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with Iced 0.14 GUI and 70 MCP tools.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/sys2rust.png">
   <meta name="twitter:image:alt" content="sys2rust 48-tool pure-Rust process hardware shell and PE/.NET suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -66,7 +66,7 @@
       "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SystemApplication",
       "programmingLanguage": "Rust",
-      "description": "48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with 70 MCP tools.",
+      "description": "48-tool pure-Rust Windows systems suite for processes, handles, services, SMBIOS/ACPI, ShellEx, and safe PE32/PE32+/.NET analysis with Iced 0.14 GUI and 70 MCP tools.",
       "url": "https://guap.ca/sys2rust/",
       "image": "https://guap.ca/assets/og/sys2rust.png",
       "codeRepository": "https://github.com/TitanHold/sys2rust",
@@ -90,7 +90,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=3" data-local-href="../assets/guap-md3.css?v=3">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=3" data-local-href="../assets/guap-inline.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -128,7 +128,7 @@
         </a>
 
         <div class="guap-page-links">
-          <a href="#guis" class="guap-page-link">Dual GUIs</a>
+          <a href="#guis" class="guap-page-link">Iced 0.14 GUI</a>
           <a href="#capabilities" class="guap-page-link">Capabilities</a>
           <a href="#benchmarks" class="guap-page-link">Comparison</a>
           <a href="#preview" class="guap-page-link">Workbench</a>
@@ -149,7 +149,7 @@
 
     <div class="guap-mobile-drawer" id="guapMobileDrawer">
       <div class="guap-mobile-grid">
-        <a href="#guis" class="guap-mobile-link">Dual GUIs</a>
+        <a href="#guis" class="guap-mobile-link">Iced 0.14 GUI</a>
         <a href="#capabilities" class="guap-mobile-link">Capabilities</a>
         <a href="#benchmarks" class="guap-mobile-link">Comparison</a>
         <a href="#preview" class="guap-mobile-link">Workbench</a>
@@ -172,7 +172,7 @@
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
         </div>
         <h1 class="hero-title">48-Tool Pure-Rust <span class="gradient-accent">Process, Firmware, Shell &amp; PE</span> Suite.</h1>
-        <p class="hero-subtitle">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.</p>
+        <p class="hero-subtitle">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with unified Iced 0.14 (<code>tiny-skia</code>) GUI and 70-endpoint MCP server.</p>
 
         <div class="gs-d4e6f9f">
           <a href="#downloads" class="btn btn-accent">Build from Source &darr;</a>
@@ -202,41 +202,26 @@
       </div>
     </section>
 
-    <!-- Dual Native GUIs -->
+    <!-- Unified Native GUI -->
     <section class="section" id="guis">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Dual Pure-Rust Desktop Interfaces</span>
-          <h2 class="section-title">Zero-GPU Native Win32 &amp; Cross-Platform Iced 0.14</h2>
+          <span class="section-eyebrow">Cross-Platform Pure-Rust Desktop Interface</span>
+          <h2 class="section-title">Unified Iced 0.14 Console (<code>tiny-skia</code>)</h2>
           <p class="gs-e8dee32">
-            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-win32</code> &amp; <code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across two purpose-built desktop binaries.
+            Built on <a href="https://github.com/TitanHold/guap-kit" target="_blank" rel="noopener noreferrer"><code>guap-kit</code></a> (<code>guap-gui-iced</code>), sharing streaming binary parsers, <code>GuapQuery</code> expressions, and 7-format <code>guap-export</code> Merkle custody across Windows and Linux.
           </p>
         </div>
 
         <div class="dual-gui-grid">
-          <div class="gui-card win32">
-            <div class="gui-pill-row">
-              <span class="gui-pill sky">WinSafe 0.0.29</span>
-              <span class="gui-pill emerald">Zero GPU / RDP Safe</span>
-              <span class="gui-pill accent">sys2rust-win32.exe</span>
-            </div>
-            <h3 class="gs-e50956d">Native Win32 Virtual Grid Console</h3>
-            <p class="gs-19a756b">Authentic Windows Common Controls v6 interface powered by <code>LVS_OWNERDATA</code> virtual <code>SysListView32</code> rendering &mdash; handles tens of thousands of rows smoothly over Windows Server RDP and headless VMs.</p>
-            <ul class="gui-specs-list">
-              <li><strong>Zero Electron / WebView2:</strong> No Chromium processes, zero GPU/OpenGL crashes</li>
-              <li><strong>DPI &amp; Accessibility:</strong> Per-Monitor DPI v2 aware with <code>Microsoft.Windows.Common-Controls</code> 6.0.0.0 manifest</li>
-              <li><strong>Detail + Hex Inspector:</strong> Side-by-side record properties and raw byte dump</li>
-            </ul>
-          </div>
-
           <div class="gui-card iced">
             <div class="gui-pill-row">
               <span class="gui-pill accent">Iced 0.14 (Elm MVU)</span>
-              <span class="gui-pill sky">tiny-skia</span>
+              <span class="gui-pill sky">tiny-skia CPU</span>
               <span class="gui-pill emerald">sys2rust-iced</span>
             </div>
             <h3 class="gs-e50956d">Cross-Platform Retained Workstation</h3>
-            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Windows and Linux (<code>sys2rust gui --iced</code>) with automatic <code>tiny-skia</code> CPU software rendering fallback.</p>
+            <p class="gs-19a756b">Identical offline forensic &amp; diagnostic inspection across Windows and Linux (<code>sys2rust gui</code> / <code>sys2rust gui --iced</code>) with zero-GPU <code>tiny-skia</code> CPU software rendering &mdash; safe over Windows Server RDP and headless VMs.</p>
             <ul class="gui-specs-list">
               <li><strong>Cross-Platform Offline Triage:</strong> Analyze Windows binary artifacts natively on Linux &amp; Windows</li>
               <li><strong>Paginated Data Grid:</strong> Integrated <code>GuapQuery</code> filter bar, sorting, JSON tree, and hex pane</li>
@@ -254,7 +239,7 @@
           <span class="section-eyebrow">Architecture &amp; R4 Clean-Room Posture</span>
           <h2 class="section-title">Pure-Rust Binary Parsers &amp; Chain-of-Custody Safety</h2>
           <p class="gs-e8dee32">
-            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>396 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/TitanHold/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
+            Decoupled domain parsers verified against <strong>79 deterministic fixtures</strong>, <strong>385 E2E checks</strong>, and <strong>56 automated R4 exclusion rules</strong> in <a href="https://github.com/TitanHold/guap-e2e" target="_blank" rel="noopener noreferrer"><code>guap-e2e</code></a>.
           </p>
         </div>
 
@@ -309,7 +294,7 @@
             <thead>
               <tr>
                 <th class="gs-253f116">Capability / Metric</th>
-                <th class="gs-145a71d">sys2rust (WinSafe + Iced)</th>
+                <th class="gs-145a71d">sys2rust (Iced 0.14)</th>
                 <th class="gs-2abb158">Scattered System Utilities</th>
                 <th class="gs-2abb158">Ad-Hoc PowerShell / WMI</th>
               </tr>
@@ -356,44 +341,21 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Interactive Console Walkthrough</span>
-          <h2 class="section-title">Dual-GUI, CLI, Custody &amp; MCP Workbench</h2>
+          <h2 class="section-title">Iced 0.14, CLI, Custody &amp; MCP Workbench</h2>
           <p class="gs-e8dee32">
-            Explore how <code>sys2rust-win32</code>, <code>sys2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>sys2rust-mcp</code> operate across the workspace.
+            Explore how <code>sys2rust-iced</code>, pure-Rust CLI parsers, <code>guap-export</code>, and <code>sys2rust-mcp</code> operate across the workspace.
           </p>
         </div>
 
         <div class="workbench-container">
           <div class="workbench-nav" role="tablist" aria-label="sys2rust workbench views">
-            <button type="button" role="tab" id="tab-win32-btn" aria-selected="true" class="workbench-tab" data-target="tab-win32">&#128187; WinSafe Win32 Console</button>
-            <button type="button" role="tab" id="tab-iced-btn" aria-selected="false" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
+            <button type="button" role="tab" id="tab-iced-btn" aria-selected="true" class="workbench-tab" data-target="tab-iced">&#127912; Cross-Platform Iced 0.14</button>
             <button type="button" role="tab" id="tab-cli-btn" aria-selected="false" class="workbench-tab" data-target="tab-cli">&#128270; Pure-Rust PE &amp; Query CLI</button>
             <button type="button" role="tab" id="tab-export-btn" aria-selected="false" class="workbench-tab" data-target="tab-export">&#128196; Forensic Custody Exports</button>
             <button type="button" role="tab" id="tab-mcp-btn" aria-selected="false" class="workbench-tab" data-target="tab-mcp">&#129302; 70-Endpoint Policy Gate</button>
           </div>
 
-          <div role="tabpanel" id="tab-win32" aria-labelledby="tab-win32-btn" class="workbench-pane" tabindex="0">
-            <div class="workbench-pane-inner">
-              <h3 class="gs-e7b1306">Zero-GPU Native Win32 Systems Console (<code>sys2rust-win32.exe</code>)</h3>
-              <p class="gs-317ffb5">Renders massive kernel handle, service, startup, and PE export tables instantaneously using <code>guap-gui-win32</code> (<code>LVS_OWNERDATA</code> virtual grid, zero GPU).</p>
-              <div class="console-window">
-                <div class="console-header">
-                  <div class="console-dots"><div class="console-dot red"></div><div class="console-dot yellow"></div><div class="console-dot green"></div></div>
-                  <span>sys2rust-win32.exe &mdash; Virtual Systems Grid</span>
-                  <span class="gs-b68d496">Zero GPU &bull; RDP Safe &bull; 48 Tools</span>
-                </div>
-                <div class="console-body">[Domain: pe (6)]  [Target: target\debug\sys2rust.exe]  [Filter: subsystem == WINDOWS_CUI]
-+-----------------------------------------------------------------------------------------------------+
-| Categories: [proc (13)] [hw (10)] [shell (19)] [pe (6)]                                             |
-+-----------------------------------------------------------------------------------------------------+
-| Metric / Section | Machine / Arch | Characteristics / Details             | Check / Authenticode    |
-| COFF Header      | AMD64 (0x8664) | 6 Sections | ImageBase 0x140000000   | CFG Enabled + /CETCOMPAT|
-| .rsrc Tree       | Level 1..3     | RT_MANIFEST (ComCtl v6.0.0.0 active)  | SHA-256 + SHA-512 OK    |
-| Exports          | kernel32.dll   | 1,682 named ordinals + forwarders     | #![forbid(unsafe_code)] |
-+-----------------------------------------------------------------------------------------------------+</div>
-              </div>
-            </div>
-          </div>
-          <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" hidden="until-found">
+          <div role="tabpanel" id="tab-iced" aria-labelledby="tab-iced-btn" class="workbench-pane" tabindex="0">
             <div class="workbench-pane-inner">
               <h3 class="gs-e7b1306">Cross-Platform PE32/.NET &amp; Firmware Inspector (<code>sys2rust gui --iced</code>)</h3>
               <p class="gs-317ffb5">Inspect Windows PE32/PE32+ executables, ECMA-335 <code>.NET</code> metadata streams, SMBIOS firmware dumps, and Task Scheduler XML natively on Windows or Linux.</p>
@@ -520,9 +482,9 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
             <div class="crate-tags"><span class="crate-tag">clap 4.6</span><span class="crate-tag">GuapQuery</span></div>
           </div>
           <div class="crate-card">
-            <div class="crate-header"><span class="crate-name">sys2rust-win32</span><span class="crate-badge">Native Win32</span></div>
-            <p class="crate-desc">Zero-GPU native Win32 virtual list console via WinSafe 0.0.29 &amp; guap-gui-win32 with ComCtl v6 manifest.</p>
-            <div class="crate-tags"><span class="crate-tag">winsafe 0.0.29</span><span class="crate-tag">zero-gpu</span></div>
+            <div class="crate-header"><span class="crate-name">sys2rust-os</span><span class="crate-badge">OS FFI Layer</span></div>
+            <p class="crate-desc">Bounded Windows FFI adapter isolating live Win32/NT API probes from pure-Rust domain crates.</p>
+            <div class="crate-tags"><span class="crate-tag">windows 0.62</span><span class="crate-tag">FFI isolation</span></div>
           </div>
           <div class="crate-card">
             <div class="crate-header"><span class="crate-name">sys2rust-iced</span><span class="crate-badge">Iced 0.14</span></div>
@@ -753,7 +715,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.20-d4ab</span>
-          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <h2 class="section-title">Verified Iced 0.14 GUI Screenshot</h2>
           <p class="gs-e8dee32">
             Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.20-d4ab</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
           </p>
@@ -762,25 +724,13 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
         <div class="screenshots-grid">
           <div class="screenshot-card">
             <div class="screenshot-thumb">
-              <a href="/assets/screenshots/sys2rust/sys2rust-win32.png" data-local-href="../assets/screenshots/sys2rust/sys2rust-win32.png" target="_blank" rel="noopener noreferrer">
-                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/sys2rust/sys2rust-win32.png" data-local-src="../assets/screenshots/sys2rust/sys2rust-win32.png" alt="sys2rust Win32 native GUI v1 Alpha screenshot">
-              </a>
-            </div>
-            <div class="screenshot-desc">
-              <h3><code>sys2rust-win32.exe</code> (Native Win32)</h3>
-              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
-            </div>
-          </div>
-
-          <div class="screenshot-card">
-            <div class="screenshot-thumb">
               <a href="/assets/screenshots/sys2rust/sys2rust-iced.png" data-local-href="../assets/screenshots/sys2rust/sys2rust-iced.png" target="_blank" rel="noopener noreferrer">
                 <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/sys2rust/sys2rust-iced.png" data-local-src="../assets/screenshots/sys2rust/sys2rust-iced.png" alt="sys2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
               </a>
             </div>
             <div class="screenshot-desc">
               <h3><code>sys2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             </div>
           </div>
         </div>
@@ -807,7 +757,7 @@ merkle_root_sha256: 7f29b1c8...09a1e4</div>
               </div>
               <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
               <p class="gs-1595ff8">
-                Ships <code>sys2rust.exe</code>, <code>sys2rust-win32.exe</code>, <code>sys2rust-iced.exe</code>, and <code>sys2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
+                Ships <code>sys2rust.exe</code>, <code>sys2rust-iced.exe</code> (<code>Iced 0.14</code> <code>tiny-skia</code>), and <code>sys2rust-mcp.exe</code> with CFG &amp; <code>/CETCOMPAT</code>.
               </p>
             </div>
             <a href="https://github.com/TitanHold/sys2rust/releases/tag/2026.12.20-d4ab" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download v1 Alpha (2026.12.20-d4ab) &#8599;</a>
@@ -853,7 +803,7 @@ cargo build --workspace --release --offline</pre>
             <span class="section-eyebrow">Systems Architecture</span>
             <h2 class="section-title">Part of the GUAP Open-Source Suite</h2>
             <p class="gs-30fd695">
-              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 396-check / 56-rule <code>guap-e2e</code> harness.
+              Part of the <strong>GUAP (Generalized Utility &amp; Administration Platform)</strong> open-source systems suite, built on <code>guap-kit</code> and continuously verified by the 385-check / 56-rule <code>guap-e2e</code> harness.
             </p>
             <div class="gs-76f227b">
               <a href="https://github.com/TitanHold/sys2rust" target="_blank" rel="noopener noreferrer" class="btn btn-accent">sys2rust Repository</a>
@@ -872,7 +822,7 @@ cargo build --workspace --release --offline</pre>
       <div class="footer-grid">
         <div class="footer-col">
           <h2 class="gs-abd3e89">sys2rust<span class="gs-9fb4f93">.rs</span></h2>
-          <p class="gs-45f79d6">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with 70-endpoint MCP server.</p>
+          <p class="gs-45f79d6">100% pure-Rust 48-tool Windows process/ETW inspector, SMBIOS/ACPI firmware &amp; hardware inventory, shell/registry extension auditor, and #![forbid(unsafe_code)] PE32/PE32+/ECMA-335 .NET parser with unified Iced 0.14 (<code>tiny-skia</code>) GUI and 70-endpoint MCP server.</p>
           <div class="gs-895d2ed">Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite</div>
         </div>
 

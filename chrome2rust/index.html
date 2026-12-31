@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>chrome2rust — Pure-Rust Browser Forensics &amp; MCP | GUAP</title>
-  <meta name="description" content="Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, dual GUIs, and 29 MCP tools.">
+  <meta name="description" content="Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, Iced 0.14 GUI, and 29 MCP tools.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="chrome2rust">
   <meta property="og:title" content="chrome2rust — Pure-Rust Browser Forensics &amp; MCP | GUAP">
-  <meta property="og:description" content="Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, dual GUIs, and 29 MCP tools.">
+  <meta property="og:description" content="Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, Iced 0.14 GUI, and 29 MCP tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/chrome2rust/">
   <meta property="og:image" content="https://guap.ca/assets/og/chrome2rust.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="chrome2rust — Pure-Rust Browser Forensics &amp; MCP | GUAP">
-  <meta name="twitter:description" content="Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, dual GUIs, and 29 MCP tools.">
+  <meta name="twitter:description" content="Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, Iced 0.14 GUI, and 29 MCP tools.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/chrome2rust.png">
   <meta name="twitter:image:alt" content="chrome2rust pure-Rust Chrome cache inspector and forensic suite">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -66,7 +66,7 @@
       "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SecurityApplication",
       "programmingLanguage": "Rust",
-      "description": "Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, dual GUIs, and 29 MCP tools.",
+      "description": "Read-only pure-Rust multi-browser (Chromium, Firefox, Opera, Safari) cache and profile forensic workstation, media carver, Iced 0.14 GUI, and 29 MCP tools.",
       "url": "https://guap.ca/chrome2rust/",
       "image": "https://guap.ca/assets/og/chrome2rust.png",
       "codeRepository": "https://github.com/TitanHold/chrome2rust",
@@ -90,7 +90,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=3" data-local-href="../assets/guap-md3.css?v=3">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=3" data-local-href="../assets/guap-inline.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -133,8 +133,8 @@
           <a href="#cache-engine" class="guap-page-link">Cache Engine</a>
           <a href="#forensics" class="guap-page-link">User Data</a>
           <a href="#benchmark" class="guap-page-link">Benchmark</a>
-          <a href="#workbench" class="guap-page-link">Dual GUIs</a>
-          <a href="#crates" class="guap-page-link">8 Crates</a>
+          <a href="#workbench" class="guap-page-link">Iced GUI</a>
+          <a href="#crates" class="guap-page-link">7 Crates</a>
           <a href="#mcp" class="guap-page-link">MCP</a>
           <a href="#cli-builder" class="guap-page-link">CLI</a>
           <a href="#downloads" class="guap-page-link">Build</a>
@@ -153,8 +153,8 @@
         <a href="#cache-engine" class="guap-mobile-link">Cache Engine</a>
         <a href="#forensics" class="guap-mobile-link">User Data</a>
         <a href="#benchmark" class="guap-mobile-link">Benchmark</a>
-        <a href="#workbench" class="guap-mobile-link">Dual GUIs</a>
-        <a href="#crates" class="guap-mobile-link">8 Crates</a>
+        <a href="#workbench" class="guap-mobile-link">Iced GUI</a>
+        <a href="#crates" class="guap-mobile-link">7 Crates</a>
         <a href="#mcp" class="guap-mobile-link">MCP</a>
         <a href="#cli-builder" class="guap-mobile-link">CLI</a>
         <a href="#downloads" class="guap-mobile-link">Build</a>
@@ -392,7 +392,7 @@
               </tr>
               <tr>
                 <td><strong>Desktop GUI Console</strong></td>
-                <td><span class="win-tag">WIN</span> <strong>Dual Pure-Rust GUIs: WinSafe Win32 + Iced (0 MB Electron)</strong></td>
+                <td><span class="win-tag">WIN</span> <strong>Pure-Rust Iced 0.14 GUI (tiny-skia, 0 MB Electron)</strong></td>
                 <td>Web-based local server or legacy MFC Windows-only executable</td>
               </tr>
               <tr>
@@ -416,16 +416,16 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Visual Console Walkthrough</span>
-          <h2 class="section-title">Dual Pure-Rust Forensic Workbench</h2>
+          <h2 class="section-title">Pure-Rust Forensic Workbench</h2>
           <p class="gs-e8dee32">
-            An interactive preview of <code>chrome2rust-win32</code> (native Win32), <code>chrome2rust-iced</code> (cross-platform), and the unified command-line workstation in action.
+            An interactive preview of <code>chrome2rust-iced</code> (Iced 0.14 <code>tiny-skia</code>) and the unified command-line workstation in action.
           </p>
         </div>
 
         <div class="workbench-container">
           <div class="workbench-nav" role="tablist">
             <button type="button" role="tab" aria-selected="true" class="workbench-tab active" data-target="tab-gui">
-              <span>&#128187;</span> Dual Win32 / Iced GUI
+              <span>&#128187;</span> Iced 0.14 GUI
             </button>
             <button type="button" role="tab" aria-selected="false" class="workbench-tab" data-target="tab-cache">
               <span>&#128451;</span> HTTP Cache Inspector
@@ -441,14 +441,14 @@
             </button>
           </div>
 
-          <!-- Tab 1: Dual Win32 / Iced GUI Console -->
+          <!-- Tab 1: Iced 0.14 GUI Console -->
           <div class="workbench-pane active" id="tab-gui">
             <div class="gs-29b7980">
               <h3 class="gs-aca322d">
-                Dual Pure-Rust Forensic Consoles (<code class="gs-2c82a70">chrome2rust-win32</code> &amp; <code class="gs-2c82a70">chrome2rust-iced</code>)
+                Pure-Rust Forensic Console (<code class="gs-2c82a70">chrome2rust-iced</code>)
               </h3>
               <p class="gs-2af7854">
-                Zero-GPU native Win32 ComCtl v6 + PerMonitorV2 UI built on <code>winsafe 0.0.29</code> on Windows, paired with the cross-platform <code>iced 0.14</code> GUI (pure-Rust <code>tiny-skia</code> CPU renderer) on Windows and Linux (<code>chrome2rust gui --iced</code>).
+                Cross-platform <code>iced 0.14</code> GUI rendered with the pure-Rust <code>tiny-skia</code> CPU software rasterizer on Windows and Linux (<code>chrome2rust gui</code> / <code>chrome2rust gui --iced</code>).
               </p>
             </div>
 
@@ -459,7 +459,7 @@
                   <div class="console-dot yellow"></div>
                   <div class="console-dot green"></div>
                 </div>
-                <span>chrome2rust-win32 / chrome2rust-iced &mdash; Forensic Console [Workspace: Non-Destructive Live Snapshot]</span>
+                <span>chrome2rust-iced &mdash; Forensic Console [Workspace: Non-Destructive Live Snapshot]</span>
                 <span class="gs-e7b69d8">ACTIVE &bull; 0 MB Electron</span>
               </div>
               <div class="console-body">
@@ -626,9 +626,9 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Modular Rust Workspace</span>
-          <h2 class="section-title">The 8 Workspace Crates</h2>
+          <h2 class="section-title">The 7 Workspace Crates</h2>
           <p class="gs-e8dee32">
-            Clean separation of concerns with zero circular dependencies across parser, core, and dual GUI frontend layers.
+            Clean separation of concerns with zero circular dependencies across parser, core, and Iced 0.14 GUI frontend layers.
           </p>
         </div>
 
@@ -720,21 +720,6 @@
             <div class="crate-tags">
               <span class="crate-tag">clap 4.6</span>
               <span class="crate-tag">tracing</span>
-            </div>
-          </div>
-
-          <div class="crate-card">
-            <div class="crate-header">
-              <span class="crate-name">chrome2rust-win32</span>
-              <span class="crate-badge">Win32 GUI</span>
-            </div>
-            <p class="crate-desc">
-              Zero-GPU native Win32 desktop forensic console built on <code>winsafe 0.0.29</code> with ComCtl v6, PerMonitorV2 DPI awareness, 8 forensic tabs, and native clipboard support.
-            </p>
-            <div class="crate-tags">
-              <span class="crate-tag">winsafe 0.0.29</span>
-              <span class="crate-tag">ComCtl v6</span>
-              <span class="crate-tag">arboard</span>
             </div>
           </div>
 
@@ -881,7 +866,7 @@
                 <option value="unified">unified history &mdash; Cross-Browser Aggregator</option>
                 <option value="carve">carve images &mdash; Cached EXIF &amp; Media Carving</option>
                 <option value="mcp">mcp &mdash; Start Model Context Protocol Server</option>
-                <option value="gui">gui &mdash; Launch Dual Win32 / Iced GUI Console</option>
+                <option value="gui">gui &mdash; Launch Iced 0.14 GUI Console</option>
               </select>
             </div>
 
@@ -923,7 +908,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.20-d7f5</span>
-          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <h2 class="section-title">Verified Iced 0.14 GUI Screenshot</h2>
           <p class="gs-e8dee32">
             Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.20-d7f5</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
           </p>
@@ -932,25 +917,13 @@
         <div class="screenshots-grid">
           <div class="screenshot-card">
             <div class="screenshot-thumb">
-              <a href="/assets/screenshots/chrome2rust/chrome2rust-win32.png" data-local-href="../assets/screenshots/chrome2rust/chrome2rust-win32.png" target="_blank" rel="noopener noreferrer">
-                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/chrome2rust/chrome2rust-win32.png" data-local-src="../assets/screenshots/chrome2rust/chrome2rust-win32.png" alt="chrome2rust Win32 native GUI v1 Alpha screenshot">
-              </a>
-            </div>
-            <div class="screenshot-desc">
-              <h3><code>chrome2rust-win32.exe</code> (Native Win32)</h3>
-              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
-            </div>
-          </div>
-
-          <div class="screenshot-card">
-            <div class="screenshot-thumb">
               <a href="/assets/screenshots/chrome2rust/chrome2rust-iced.png" data-local-href="../assets/screenshots/chrome2rust/chrome2rust-iced.png" target="_blank" rel="noopener noreferrer">
                 <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/chrome2rust/chrome2rust-iced.png" data-local-src="../assets/screenshots/chrome2rust/chrome2rust-iced.png" alt="chrome2rust Iced 0.14 cross-platform GUI v1 Alpha screenshot">
               </a>
             </div>
             <div class="screenshot-desc">
               <h3><code>chrome2rust-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             </div>
           </div>
         </div>
@@ -976,7 +949,7 @@
               </div>
               <div class="gs-f306c2b">x86_64-pc-windows-msvc</div>
               <p class="gs-4146c19">
-                Includes <code>chrome2rust.exe</code> (CLI), <code>chrome2rust-win32.exe</code> (WinSafe Win32 GUI), <code>chrome2rust-iced.exe</code> (Iced GUI), and <code>chrome2rust-mcp.exe</code> (MCP).
+                Includes <code>chrome2rust.exe</code> (CLI), <code>chrome2rust-iced.exe</code> (Iced 0.14 GUI), and <code>chrome2rust-mcp.exe</code> (MCP).
               </p>
             </div>
             <a href="https://github.com/TitanHold/chrome2rust/releases/tag/2026.12.20-d7f5" target="_blank" rel="noopener noreferrer" class="btn btn-chrome btn-sm">Download v1 Alpha (2026.12.20-d7f5) &#8599;</a>
@@ -1042,7 +1015,7 @@ brew test chrome2rust</pre>
         <div class="features-grid">
           <div class="feature-card">
             <h3>chrome2rust Maintainers (@adpaolucci)</h3>
-            <p>Core workspace architecture and maintenance, covering the clean-room dual-cache parser, locked profile snapshotting, Merkle custody engine, and dual Win32 / Iced GUIs.</p>
+            <p>Core workspace architecture and maintenance, covering the clean-room dual-cache parser, locked profile snapshotting, Merkle custody engine, and Iced 0.14 GUI.</p>
           </div>
           <div class="feature-card">
             <h3>Antigravity (Google DeepMind)</h3>
@@ -1054,7 +1027,7 @@ brew test chrome2rust</pre>
           </div>
           <div class="feature-card">
             <h3>Rust Ecosystem &amp; Community</h3>
-            <p>The maintainers of <code>winsafe</code>, <code>iced</code>, <code>rusqlite</code>, <code>brotli</code>, <code>ruzstd</code>, and <code>clap</code> enabling safe, zero-cost systems software.</p>
+            <p>The maintainers of <code>iced</code>, <code>tiny-skia</code>, <code>rusqlite</code>, <code>brotli</code>, <code>ruzstd</code>, and <code>clap</code> enabling safe, zero-cost systems software.</p>
           </div>
         </div>
       </div>
@@ -1093,7 +1066,7 @@ brew test chrome2rust</pre>
             chrome2rust<span class="gs-2c82a70">.rs</span>
           </h2>
           <p class="gs-45f79d6">
-            High-fidelity Google Chrome cache inspector &amp; User Data forensic workstation in pure Rust. Air-gapped report bundles, Merkle chain-of-custody, dual Win32 / Iced GUIs, and Model Context Protocol (MCP) server.
+            High-fidelity Google Chrome cache inspector &amp; User Data forensic workstation in pure Rust. Air-gapped report bundles, Merkle chain-of-custody, Iced 0.14 GUI, and Model Context Protocol (MCP) server.
           </p>
           <div class="gs-895d2ed">
             Part of the GUAP (Generalized Utility &amp; Administration Platform) open-source suite

@@ -41,7 +41,7 @@
 .gs-33b23f7.gs-33b23f7.gs-33b23f7.gs-33b23f7.gs-33b23f7 { --label-1: 'CLI Subcommand'; --label-2: 'Diagnostic Scope'; --label-3: 'Scope'; --label-4: 'MCP Tool ID'; }
 .gs-35462a4.gs-35462a4.gs-35462a4.gs-35462a4.gs-35462a4 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .gs-37afd7b.gs-37afd7b.gs-37afd7b.gs-37afd7b.gs-37afd7b { color: #cbd5e1; }
-.gs-387cf06.gs-387cf06.gs-387cf06.gs-387cf06.gs-387cf06 { --label-2: 'forensics2rust (WinSafe + Iced)'; --label-3: 'Scattered Legacy GUIs'; --label-4: 'Ad-Hoc PowerShell / Python'; }
+.gs-387cf06.gs-387cf06.gs-387cf06.gs-387cf06.gs-387cf06 { --label-2: 'forensics2rust (Iced 0.14)'; --label-3: 'Scattered Legacy GUIs'; --label-4: 'Ad-Hoc PowerShell / Python'; }
 .gs-38dd1c1.gs-38dd1c1.gs-38dd1c1.gs-38dd1c1.gs-38dd1c1 { color: #38bdf8; }
 .gs-39cad3b.gs-39cad3b.gs-39cad3b.gs-39cad3b.gs-39cad3b { color: var(--accent-purple); }
 .gs-3ec9698.gs-3ec9698.gs-3ec9698.gs-3ec9698.gs-3ec9698 { width: 40%; }
@@ -67,7 +67,7 @@
 .gs-5c90859.gs-5c90859.gs-5c90859.gs-5c90859.gs-5c90859 { font-size: 0.9rem; }
 .gs-5f9dffa.gs-5f9dffa.gs-5f9dffa.gs-5f9dffa.gs-5f9dffa { padding: 6px 16px; font-size: 0.9rem; }
 .gs-67b66ba.gs-67b66ba.gs-67b66ba.gs-67b66ba.gs-67b66ba { width: 34%; }
-.gs-69bd34b.gs-69bd34b.gs-69bd34b.gs-69bd34b.gs-69bd34b { --label-2: 'winctl2rust (WinSafe + Iced)'; --label-3: 'Legacy Ad-Hoc Utilities'; --label-4: 'Raw PowerShell / COM Scripts'; }
+.gs-69bd34b.gs-69bd34b.gs-69bd34b.gs-69bd34b.gs-69bd34b { --label-2: 'winctl2rust (Iced 0.14)'; --label-3: 'Legacy Ad-Hoc Utilities'; --label-4: 'Raw PowerShell / COM Scripts'; }
 .gs-6b986b2.gs-6b986b2.gs-6b986b2.gs-6b986b2.gs-6b986b2 { color: var(--accent-amber); }
 .gs-6c34a3c.gs-6c34a3c.gs-6c34a3c.gs-6c34a3c.gs-6c34a3c { margin: 0; color: #d9f99d; }
 .gs-70487f5.gs-70487f5.gs-70487f5.gs-70487f5.gs-70487f5 { cursor: pointer; font-weight: 700; color: var(--chrome-cyan); }
@@ -89,7 +89,7 @@
 .gs-895d2ed.gs-895d2ed.gs-895d2ed.gs-895d2ed.gs-895d2ed { font-size: 0.82rem; color: var(--text-muted); }
 .gs-8da7173.gs-8da7173.gs-8da7173.gs-8da7173.gs-8da7173 { color: var(--accent-purple); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); }
 .gs-921a80f.gs-921a80f.gs-921a80f.gs-921a80f.gs-921a80f { font-size: 0.9rem; margin-bottom: 8px; }
-.gs-9a82779.gs-9a82779.gs-9a82779.gs-9a82779.gs-9a82779 { --label-2: 'sys2rust (WinSafe + Iced)'; --label-3: 'Scattered System Utilities'; --label-4: 'Ad-Hoc PowerShell / WMI'; }
+.gs-9a82779.gs-9a82779.gs-9a82779.gs-9a82779.gs-9a82779 { --label-2: 'sys2rust (Iced 0.14)'; --label-3: 'Scattered System Utilities'; --label-4: 'Ad-Hoc PowerShell / WMI'; }
 .gs-9aeea25.gs-9aeea25.gs-9aeea25.gs-9aeea25.gs-9aeea25 { font-size: 1.3rem; margin-bottom: 8px; }
 .gs-9be6c76.gs-9be6c76.gs-9be6c76.gs-9be6c76.gs-9be6c76 { font-size: 1.25rem; }
 .gs-9ceddd1.gs-9ceddd1.gs-9ceddd1.gs-9ceddd1.gs-9ceddd1 { --label-1: 'CLI Subcommand'; --label-2: 'View Title'; --label-3: 'Primary Scope / Telemetry'; --label-4: 'MCP Tool ID'; }
@@ -143,11 +143,11 @@
 .gs-d8278f7.gs-d8278f7.gs-d8278f7.gs-d8278f7.gs-d8278f7 { font-size: 0.92rem; color: var(--python-color); font-family: var(--font-mono); }
 .gs-d918432.gs-d918432.gs-d918432.gs-d918432.gs-d918432 { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px; }
 .gs-da1352f.gs-da1352f.gs-da1352f.gs-da1352f.gs-da1352f { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.gs-db38e1d.gs-db38e1d.gs-db38e1d.gs-db38e1d.gs-db38e1d { --label-2: 'fs2rust (WinSafe + Iced)'; --label-3: 'Legacy Search / Disk Tools'; --label-4: 'Ad-Hoc PowerShell Scripts'; }
+.gs-db38e1d.gs-db38e1d.gs-db38e1d.gs-db38e1d.gs-db38e1d { --label-2: 'fs2rust (Iced 0.14)'; --label-3: 'Legacy Search / Disk Tools'; --label-4: 'Ad-Hoc PowerShell Scripts'; }
 .gs-deb00b4.gs-deb00b4.gs-deb00b4.gs-deb00b4.gs-deb00b4 { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
 .gs-df471bf.gs-df471bf.gs-df471bf.gs-df471bf.gs-df471bf { color: var(--accent-red); }
 .gs-e29d0c2.gs-e29d0c2.gs-e29d0c2.gs-e29d0c2.gs-e29d0c2 { font-size: 0.82rem; margin-bottom: 0; }
-.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d { --label-2: 'net2rust (WinSafe + Iced)'; --label-3: 'Legacy Standalone Net Utils'; --label-4: 'Raw netsh / tshark Scripts'; }
+.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d.gs-e3e1c8d { --label-2: 'net2rust (Iced 0.14)'; --label-3: 'Legacy Standalone Net Utils'; --label-4: 'Raw netsh / tshark Scripts'; }
 .gs-e48fae4.gs-e48fae4.gs-e48fae4.gs-e48fae4.gs-e48fae4 { text-align: center; margin-top: 12px; }
 .gs-e508374.gs-e508374.gs-e508374.gs-e508374.gs-e508374 { color: #f59e0b; }
 .gs-e50956d.gs-e50956d.gs-e50956d.gs-e50956d.gs-e50956d { font-size: 1.45rem; margin-bottom: 10px; }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP</title>
-  <meta name="description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.">
+  <meta name="description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Iced 0.14 GUI.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="guap">
   <meta property="og:title" content="guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP">
-  <meta property="og:description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.">
+  <meta property="og:description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Iced 0.14 GUI.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guap.ca/guap/">
   <meta property="og:image" content="https://guap.ca/assets/og/guap.png">
@@ -29,7 +29,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP">
-  <meta name="twitter:description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.">
+  <meta name="twitter:description" content="Single-machine pure-Rust offline AI &amp; IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Iced 0.14 GUI.">
   <meta name="twitter:image" content="https://guap.ca/assets/og/guap.png">
   <meta name="twitter:image:alt" content="guap — Pure-Rust Offline AI &amp; IT Admin Appliance | GUAP">
   <meta name="twitter:creator" content="@adpaolucci">
@@ -66,7 +66,7 @@
       "operatingSystem": "Windows 10, Windows 11, Windows Server 2019+, Linux (X11/Wayland)",
       "applicationCategory": "SystemApplication",
       "programmingLanguage": "Rust",
-      "description": "Single-machine pure-Rust offline AI & IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Win32/Iced GUIs.",
+      "description": "Single-machine pure-Rust offline AI & IT admin appliance federating 10 GUAP suites (329 MCP tools), 7 runbooks, Approval Cards, and Iced 0.14 GUI.",
       "url": "https://guap.ca/guap/",
       "image": "https://guap.ca/assets/og/guap.png",
       "codeRepository": "https://github.com/TitanHold/guap",
@@ -90,7 +90,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/guap-md3.css?v=3" data-local-href="../assets/guap-md3.css?v=3">
-<link rel="stylesheet" href="/assets/guap-inline.css?v=2" data-local-href="../assets/guap-inline.css?v=2">
+<link rel="stylesheet" href="/assets/guap-inline.css?v=3" data-local-href="../assets/guap-inline.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -127,8 +127,8 @@
         <div class="guap-page-links">
           <a href="#runbooks" class="guap-page-link">7 Runbooks</a>
           <a href="#router" class="guap-page-link">6-Meta-Tool Router</a>
-          <a href="#guis" class="guap-page-link">Dual GUIs</a>
-          <a href="#architecture" class="guap-page-link">7 Crates</a>
+          <a href="#guis" class="guap-page-link">Iced 0.14 GUI</a>
+          <a href="#architecture" class="guap-page-link">6 Crates</a>
           <a href="#cli" class="guap-page-link">Interactive CLI</a>
         </div>
         <div class="guap-nav-actions">
@@ -144,8 +144,8 @@
       <div class="guap-mobile-grid">
         <a href="#runbooks" class="guap-mobile-link">7 Runbooks</a>
         <a href="#router" class="guap-mobile-link">6-Meta-Tool Router</a>
-        <a href="#guis" class="guap-mobile-link">Dual GUIs</a>
-        <a href="#architecture" class="guap-mobile-link">7 Crates</a>
+        <a href="#guis" class="guap-mobile-link">Iced 0.14 GUI</a>
+        <a href="#architecture" class="guap-mobile-link">6 Crates</a>
         <a href="#cli" class="guap-mobile-link">Interactive CLI</a>
         <a href="https://github.com/TitanHold/guap/wiki" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">Wiki &#8599;</a>
         <a href="https://github.com/TitanHold/guap" target="_blank" rel="noopener noreferrer" class="guap-mobile-link">GitHub &#8599;</a>
@@ -156,12 +156,12 @@
   <main id="main-content">
     <section class="hero-section">
       <div class="container">
-        <div class="hero-tag">v0.1.0 Preview &bull; Active Development &bull; Pure Rust 2024 (MSRV 1.92) &bull; 7 Crates &bull; 10 Suites Federated (329 Tools)</div>
+        <div class="hero-tag">v0.1.0 Preview &bull; Active Development &bull; Pure Rust 2024 (MSRV 1.92) &bull; 6 Crates &bull; 10 Suites Federated (329 Tools)</div>
         <div role="status" class="md3-dev-banner">
           <strong>Status: Active Development &mdash; Not Ready for Public Use.</strong> GUAP is currently under active development; APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use.
         </div>
         <h1 class="hero-title">Single-Machine <span class="gradient-accent">Offline AI &amp; IT Administration</span> Appliance.</h1>
-        <p class="hero-subtitle">Unifies all 10 GUAP domain suites (329 MCP tools: 250 read-only + 79 policy-gated mutating) behind 7 deterministic offline Rust IT runbooks, an ~800-token 6-meta-tool lazy MCP router, human Approval Cards, Merkle-signed <code>guap-portable</code> USB bundles, loopback-only <code>llama-server</code> inference, and dual Win32/Iced consoles.</p>
+        <p class="hero-subtitle">Unifies all 10 GUAP domain suites (329 MCP tools: 250 read-only + 79 policy-gated mutating) behind 7 deterministic offline Rust IT runbooks, an ~800-token 6-meta-tool lazy MCP router, human Approval Cards, Merkle-signed <code>guap-portable</code> USB bundles, loopback-only <code>llama-server</code> inference, and a unified <code>Iced 0.14</code> (<code>tiny-skia</code>) console.</p>
 
         <div class="gs-d4e6f9f">
           <a href="#cli" class="btn btn-accent">Try Interactive CLI Builder &darr;</a>
@@ -314,23 +314,16 @@
     <section class="section" id="guis">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Dual Pure-Rust Consoles</span>
-          <h2 class="section-title">Native Win32 (<code>guap-win32</code>) &amp; Cross-Platform Iced 0.14 (<code>guap-iced</code>)</h2>
+          <span class="section-eyebrow">Unified Pure-Rust Console</span>
+          <h2 class="section-title">Cross-Platform Iced 0.14 Console (<code>guap-iced</code>)</h2>
         </div>
         <div class="dual-gui-grid">
-          <div class="gui-card win32">
-            <h3><code>guap-win32.exe</code> — Zero-GPU WinSafe Workstation</h3>
-            <ul class="gui-specs-list">
-              <li>Virtual <code>SysListView32</code> with Common Controls v6 PerMonitorV2 DPI manifest</li>
-              <li>7 unified tabs: Suites, 329 Tool Index, Runbooks, Findings, Approval Cards, Jobs, Custody Ledger</li>
-              <li>Built-in operator sign-off &amp; Cockpit <code>1-Click Undo</code> actions (<code>router.approve_card</code>, <code>router.reject_card</code>, and <code>router.rollback_card</code>)</li>
-            </ul>
-          </div>
           <div class="gui-card iced">
             <h3><code>guap-iced</code> — Cross-Platform Elm-Architecture Console</h3>
             <ul class="gui-specs-list">
-              <li>Windows and Linux via <code>iced 0.14</code> (pure-Rust <code>tiny-skia</code> CPU renderer)</li>
-              <li>Interactive <code>GuapQuery</code> filter bar, regex toggle, sorting, pagination, JSON schema inspector &amp; Cockpit <code>1-Click Undo</code></li>
+              <li>Windows and Linux via <code>iced 0.14</code> (pure-Rust <code>tiny-skia</code> CPU software rasterizer, zero GPU/OpenGL crash risk)</li>
+              <li>7 unified views: Suites, 329 Tool Index, Runbooks, Findings, Approval Cards, Jobs, Custody Ledger</li>
+              <li>Interactive <code>GuapQuery</code> filter bar, regex toggle, sorting, pagination, JSON schema inspector &amp; operator actions (<code>router.approve_card</code>, <code>router.reject_card</code>, <code>router.rollback_card</code> / Cockpit <code>1-Click Undo</code>)</li>
               <li>7-format CWE-1236-safe table export via <code>guap-export</code></li>
             </ul>
           </div>
@@ -342,7 +335,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Clean-Room Workspace &bull; #![forbid(unsafe_code)]</span>
-          <h2 class="section-title">Seven Modular Rust Crates</h2>
+          <h2 class="section-title">Six Modular Rust Crates</h2>
         </div>
         <div class="crates-grid">
           <div class="crate-card"><div class="crate-name">guap-catalog</div><p class="crate-desc">Portable, sibling, and PATH discovery across all 10 suites with pre-spawn JSON Schema validation and bounded-timeout JSON-RPC stdio client.</p></div>
@@ -350,8 +343,7 @@
           <div class="crate-card"><div class="crate-name">guap-router</div><p class="crate-desc">6-meta-tool lazy MCP gateway, SQLite Approval Cards, <code>router.rollback_card</code> / <code>guap/rollback</code> compensating undo (<code>.rollback.receipt.json</code> / <code>.rollback.custody.json</code>), Job Profiles, and custody audit ledger.</p></div>
           <div class="crate-card"><div class="crate-name">guap-llm</div><p class="crate-desc">Loopback-enforced HTTP/1.1 client, bundled llama-server supervisor, and multi-turn OpenAI tool agent.</p></div>
           <div class="crate-card"><div class="crate-name">guap-cli</div><p class="crate-desc">Unified <code>guap</code> CLI (including <code>guap approvals rollback &lt;card_id&gt; [--dry-run]</code>), standalone <code>guap-mcp</code> server (<code>capabilities.experimental.guapRollback = true</code>), and Merkle-signed <code>guap-portable</code> bundle builder/verifier.</p></div>
-          <div class="crate-card"><div class="crate-name">guap-win32</div><p class="crate-desc">Native zero-GPU Windows console built on guap-gui-win32 and WinSafe.</p></div>
-          <div class="crate-card"><div class="crate-name">guap-iced</div><p class="crate-desc">Cross-platform desktop console built on guap-gui-iced and Iced 0.14.</p></div>
+          <div class="crate-card"><div class="crate-name">guap-iced</div><p class="crate-desc">Cross-platform desktop console built on guap-gui-iced and Iced 0.14 (<code>tiny-skia</code> CPU software rasterizer).</p></div>
         </div>
       </div>
     </section>
@@ -436,7 +428,7 @@
               </tr>
               <tr>
                 <th scope="row">GUI &amp; Local AI</th>
-                <td>Native Win32 + Iced 0.14; loopback-only <code>llama-server</code> (<code>127.0.0.1</code>).</td>
+                <td>Iced 0.14 (<code>tiny-skia</code> CPU rasterizer); loopback-only <code>llama-server</code> (<code>127.0.0.1</code>).</td>
                 <td>Zero-GPU <code>guap-iced</code> via <code>tiny-skia</code> software rendering; headless deterministic runbooks.</td>
               </tr>
               <tr>
@@ -459,7 +451,7 @@
           </div>
           <div class="crate-card phase-partial">
             <div class="crate-name">Phase 3: USB Bundle, Runbook #7 &amp; Tier-4 E2E <span class="phase-tag partial">(Core Implemented &middot; GUI Badges Planned)</span></div>
-            <p class="crate-desc">Runbook #7 (<code>usb_offline_triage</code>), <code>guap bundle create --profile usb-forensics</code> / <code>verify</code>, and Tier-4 zero-write integrity checks in <code>guap-e2e</code> are implemented; <code>tiny-skia</code> / Win32 profile &amp; mount badges remain planned.</p>
+            <p class="crate-desc">Runbook #7 (<code>usb_offline_triage</code>), <code>guap bundle create --profile usb-forensics</code> / <code>verify</code>, and Tier-4 zero-write integrity checks in <code>guap-e2e</code> are implemented; <code>tiny-skia</code> profile &amp; mount badges remain planned.</p>
           </div>
         </div>
 
@@ -473,7 +465,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">v1 Alpha Clean-OS Captures &bull; 2026.12.20-3921</span>
-          <h2 class="section-title">Verified Dual-GUI Screenshots (Win32 &amp; Iced 0.14)</h2>
+          <h2 class="section-title">Verified Iced 0.14 GUI Screenshot</h2>
           <p class="gs-e8dee32">
             Captured in a clean-OS Windows Sandbox from the static-CRT <code>2026.12.20-3921</code> release build (Windows <code>x86_64</code> and Linux <code>x86_64</code>; macOS is not currently supported).
           </p>
@@ -482,25 +474,13 @@
         <div class="screenshots-grid">
           <div class="screenshot-card">
             <div class="screenshot-thumb">
-              <a href="/assets/screenshots/guap/guap-win32.png" data-local-href="../assets/screenshots/guap/guap-win32.png" target="_blank" rel="noopener noreferrer">
-                <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/guap/guap-win32.png" data-local-src="../assets/screenshots/guap/guap-win32.png" alt="guap Win32 native GUI v1 Alpha screenshot">
-              </a>
-            </div>
-            <div class="screenshot-desc">
-              <h3><code>guap-win32.exe</code> (Native Win32)</h3>
-              <p>Zero-GPU WinSafe desktop console rendered in Windows Sandbox (<code>gate-20261215092540</code>).</p>
-            </div>
-          </div>
-
-          <div class="screenshot-card">
-            <div class="screenshot-thumb">
               <a href="/assets/screenshots/guap/guap-iced.png" data-local-href="../assets/screenshots/guap/guap-iced.png" target="_blank" rel="noopener noreferrer">
                 <img loading="lazy" decoding="async" width="1520" height="775" src="/assets/screenshots/guap/guap-iced.png" data-local-src="../assets/screenshots/guap/guap-iced.png" alt="guap Iced 0.14 cross-platform GUI v1 Alpha screenshot">
               </a>
             </div>
             <div class="screenshot-desc">
               <h3><code>guap-iced</code> (Cross-Platform Iced 0.14)</h3>
-              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU rendering.</p>
+              <p>Windows &amp; Linux Elm-MVU GUI rendered via pure-Rust <code>tiny-skia</code> CPU software rasterizer.</p>
             </div>
           </div>
         </div>
@@ -522,7 +502,7 @@
           <div class="download-card">
             <div>
               <h3>Windows (64-Bit)</h3>
-              <p>Includes <code>guap.exe</code>, <code>guap-win32.exe</code>, <code>guap-iced.exe</code>, and <code>guap-mcp.exe</code> (<code>+crt-static</code>).</p>
+              <p>Includes <code>guap.exe</code>, <code>guap-iced.exe</code> (<code>Iced 0.14</code> <code>tiny-skia</code>), and <code>guap-mcp.exe</code> (<code>+crt-static</code>).</p>
             </div>
             <a href="https://github.com/TitanHold/guap/releases/tag/2026.12.20-3921" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download v1 Alpha (2026.12.20-3921) &#8599;</a>
           </div>
